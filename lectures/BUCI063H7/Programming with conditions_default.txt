@@ -1,0 +1,215 @@
+
+[00:00:00.000 --> 00:00:09.000]   In this lecture we're going to look at programming with conditions, specifically the if statement in the Python programming language.
+[00:00:09.000 --> 00:00:20.000]   Using this feature you'll be able to write programs that make simple decisions based on the data that you input into your program.
+[00:00:20.000 --> 00:00:29.000]   Before we look in detail at the Python if statement, we need to consider what a program control structure is.
+[00:00:29.000 --> 00:00:34.000]   There are three control structures in the Python programming language.
+[00:00:34.000 --> 00:00:41.000]   The default control structure is that your code will execute sequentially.
+[00:00:41.000 --> 00:00:45.000]   Each line of code will execute one after another.
+[00:00:45.000 --> 00:00:54.000]   And all the examples we've seen up until now have been examples of the default control structure.
+[00:00:58.000 --> 00:01:03.000]   The second type of control structure in Python is the if statement.
+[00:01:03.000 --> 00:01:12.000]   And this will allow us to make decisions in your code based on conditions being satisfied.
+[00:01:12.000 --> 00:01:21.000]   The third type of program control structure in Python is repetition, which is implemented using loops.
+[00:01:21.000 --> 00:01:24.000]   This is sometimes called iteration as well.
+[00:01:24.000 --> 00:01:29.000]   And we'll be covering that in topic two.
+[00:01:29.000 --> 00:01:35.000]   Program control structures are also sometimes called program flow control structures.
+[00:01:35.000 --> 00:01:47.000]   And in software engineering and programming textbooks, you might also find a fourth control structure described called the case control structure.
+[00:01:47.000 --> 00:01:52.000]   You should note that Python does not support the case control structure.
+[00:01:52.000 --> 00:01:57.000]   So we're not going to discuss that any further.
+[00:01:57.000 --> 00:02:02.000]   We now need to introduce the concept of a code body in Python.
+[00:02:02.000 --> 00:02:13.000]   This is one or more lines of code that always executes as a unit, i.e. using the sequential control structure.
+[00:02:13.000 --> 00:02:27.000]   In Python, a code body that is associated with a program control structure is indented to denote which part of the control structure it belongs to.
+[00:02:27.000 --> 00:02:35.000]   The indentation is a very important part of the Python syntax.
+[00:02:35.000 --> 00:02:42.000]   It also differentiates Python from many other high level programming languages like Java and C++.
+[00:02:42.000 --> 00:02:49.000]   Java and C++ use curly parenthesis to identify code bodies associated with program control structures.
+[00:02:49.000 --> 00:02:55.000]   But in Python, we have to be very, very careful to get our indentation correct.
+[00:02:55.000 --> 00:03:02.000]   Otherwise, we can completely change the way a program will run if we get that wrong.
+[00:03:02.000 --> 00:03:06.000]   So we're going to start off by looking at the single if statement.
+[00:03:06.000 --> 00:03:12.000]   And we're going to represent our control flow here by a flow diagram.
+[00:03:12.000 --> 00:03:17.000]   So you'll remember from a flow diagram or a flow chart that the diamonds represent a decision.
+[00:03:17.000 --> 00:03:24.000]   And the square boxes here represent some sort of action.
+[00:03:24.000 --> 00:03:28.000]   And in this particular case, these actions are represented by a code body.
+[00:03:28.000 --> 00:03:34.000]   So this is one or more lines of indented code when we look at our Python syntax here.
+[00:03:34.000 --> 00:03:41.000]   So the if statement syntax, it's if followed by some sort of Boolean condition.
+[00:03:41.000 --> 00:03:43.000]   And it must be a Boolean condition.
+[00:03:43.000 --> 00:03:47.000]   And remember, we covered that in the first lecture in this topic.
+[00:03:47.000 --> 00:03:54.000]   So this expression here must return either true or false.
+[00:03:54.000 --> 00:04:00.000]   If this condition returns true, then the code body is executed.
+[00:04:00.000 --> 00:04:04.000]   And that's the bit of code that is indented, which is one or more lines.
+[00:04:04.000 --> 00:04:14.000]   And if it is false, the indented code body is not executed.
+[00:04:14.000 --> 00:04:22.000]   Okay, so let's look at a problem that uses the single if statement, the simple if statement.
+[00:04:22.000 --> 00:04:27.000]   You'll find this under the demo problems for topic one.
+[00:04:27.000 --> 00:04:33.000]   So the problem definition, we're going to ask the user to input two numbers.
+[00:04:33.000 --> 00:04:40.000]   And if the first number is greater than the second number, the program should print the first number is greater.
+[00:04:40.000 --> 00:04:44.000]   Otherwise, the program prints nothing at all.
+[00:04:48.000 --> 00:04:52.000]   So the first task is to input the two numbers.
+[00:04:52.000 --> 00:04:55.000]   Now, we've already seen this in the previous lecture.
+[00:04:55.000 --> 00:04:59.000]   We do this using the input function.
+[00:04:59.000 --> 00:05:04.000]   So we're going to input and let's put a prompt in.
+[00:05:04.000 --> 00:05:16.000]   Enter first number and input second number.
+[00:05:16.000 --> 00:05:22.000]   Let's just put a comment at the top as well to say what we're solving here.
+[00:05:22.000 --> 00:05:31.000]   And this is topic one if statement demo.
+[00:05:31.000 --> 00:05:41.000]   Now, notice how Codeio, in common with most integrated development environments or IDEs, is color coding your code as you type it.
+[00:05:41.000 --> 00:05:48.000]   This is really useful and can highlight syntax errors very quickly.
+[00:05:48.000 --> 00:05:50.000]   So do take full advantage of that.
+[00:05:50.000 --> 00:05:57.000]   You will find that if you're using different tools for developing your code, that the color coding will be different depending on the tool.
+[00:05:57.000 --> 00:06:00.000]   In some tools you can actually configure it.
+[00:06:00.000 --> 00:06:15.000]   So in this particular case, our color coding here is in brown, strings are in red, and the input built-in function is in blue.
+[00:06:15.000 --> 00:06:20.000]   So you'll recall from the last lecture that the input function returns a string.
+[00:06:20.000 --> 00:06:31.000]   So let's set the return values from these two input functions to two strings, S1 and S2.
+[00:06:31.000 --> 00:06:38.000]   But we want to do a comparison by representing these two numbers as integers, don't we?
+[00:06:38.000 --> 00:06:43.000]   So we're going to need to convert these strings to integers.
+[00:06:43.000 --> 00:06:55.000]   So let's convert S1 to an integer variable N1.
+[00:06:55.000 --> 00:06:58.000]   And the same for S2.
+[00:06:58.000 --> 00:07:14.000]   So now we've got two integer values, N1 and N2, that we can use a comparison operator with, in order to determine which of those integers is the greater.
+[00:07:14.000 --> 00:07:17.000]   So let's write our if statement now.
+[00:07:17.000 --> 00:07:23.000]   So if, and you'll remember this takes a Boolean expression, which returns true or false.
+[00:07:23.000 --> 00:07:26.000]   So we're looking to see whether the first number is greater than the second number.
+[00:07:26.000 --> 00:07:31.000]   So if N1 is greater than N2.
+[00:07:31.000 --> 00:07:37.000]   And then we put a colon here to signify the end of the condition there.
+[00:07:37.000 --> 00:07:46.000]   And now we put the code body in that is associated with that if statement.
+[00:07:46.000 --> 00:07:48.000]   And this can be one or more lines of code.
+[00:07:48.000 --> 00:07:51.000]   In this particular case, I think we only need a single line.
+[00:07:51.000 --> 00:07:55.000]   And remember the indentation is really, really important here.
+[00:07:55.000 --> 00:07:59.000]   If you get the indentation wrong, your code may not run as expected.
+[00:08:02.000 --> 00:08:04.000]   So indented, it doesn't matter.
+[00:08:04.000 --> 00:08:09.000]   The convention is that in this particular case, I think it's indenting by two spaces.
+[00:08:09.000 --> 00:08:12.000]   Some development environments will indent by four spaces.
+[00:08:12.000 --> 00:08:18.000]   It doesn't matter as long as the indentation is consistent.
+[00:08:18.000 --> 00:08:23.000]   So in this particular case, we print out the first number is greater.
+[00:08:23.000 --> 00:08:24.000]   So let's just cut and paste that across.
+[00:08:24.000 --> 00:08:36.000]   And so what's happening here, if N1 is greater than N2, it prints this out.
+[00:08:36.000 --> 00:08:40.000]   If N1 is not greater than N2, the code will do nothing at all.
+[00:08:40.000 --> 00:08:47.000]   Because this line of code will not execute.
+[00:08:47.000 --> 00:08:49.000]   So let's run our code.
+[00:08:49.000 --> 00:08:51.000]   Press in the run button here.
+[00:08:51.000 --> 00:08:54.000]   And it's prompted us for the first number.
+[00:08:54.000 --> 00:08:57.000]   So let's put 10 in and then 20.
+[00:08:57.000 --> 00:09:00.000]   And there's no, there's no output.
+[00:09:00.000 --> 00:09:04.000]   And that's to be expected because the first number is not greater than the second number.
+[00:09:04.000 --> 00:09:06.000]   Let's run the code again.
+[00:09:06.000 --> 00:09:09.000]   So we go back to our Python script here.
+[00:09:09.000 --> 00:09:11.000]   And we run.
+[00:09:11.000 --> 00:09:14.000]   Enter the first number.
+[00:09:14.000 --> 00:09:16.000]   Let's do this the other way around now.
+[00:09:16.000 --> 00:09:17.000]   20 and 10.
+[00:09:17.000 --> 00:09:20.000]   And you can see it's output.
+[00:09:20.000 --> 00:09:24.000]   The first number is greater.
+[00:09:24.000 --> 00:09:29.000]   So it's run the code body here in our if statement.
+[00:09:29.000 --> 00:09:46.000]   So now let's extend our if statement to include an else statement.
+[00:09:46.000 --> 00:09:51.000]   Now here's the flowchart for this particular construct.
+[00:09:51.000 --> 00:09:55.000]   Again, we've got an if statement with a boolean expression.
+[00:09:55.000 --> 00:09:57.000]   This is our decision here.
+[00:09:57.000 --> 00:10:03.000]   If that returns true exactly the same way as for the simple single if statement,
+[00:10:03.000 --> 00:10:08.000]   the if statement code body is executed.
+[00:10:08.000 --> 00:10:10.000]   However, what's different now,
+[00:10:10.000 --> 00:10:15.000]   if the condition in the if statement is force,
+[00:10:15.000 --> 00:10:20.000]   it then executes the else statement code body rather than doing nothing.
+[00:10:20.000 --> 00:10:22.000]   So there are two code bodies now.
+[00:10:22.000 --> 00:10:25.000]   So if this condition evaluates to true,
+[00:10:25.000 --> 00:10:28.000]   this code body will execute.
+[00:10:28.000 --> 00:10:32.000]   And if this condition is force,
+[00:10:32.000 --> 00:10:38.000]   then this code body, the else code body, will execute.
+[00:10:42.000 --> 00:10:48.000]   So let's look at a revised version of our previous example.
+[00:10:48.000 --> 00:10:50.000]   In this particular case,
+[00:10:50.000 --> 00:10:53.000]   the first part of the problem is identical.
+[00:10:53.000 --> 00:10:55.000]   If the first number is greater than the second number,
+[00:10:55.000 --> 00:10:59.000]   your program should print the first number is greater.
+[00:10:59.000 --> 00:11:03.000]   But now if the first number is not greater than the second number,
+[00:11:03.000 --> 00:11:07.000]   our program should print the first number is not greater.
+[00:11:07.000 --> 00:11:10.000]   So we can do this using the else statement.
+[00:11:10.000 --> 00:11:24.000]   Now it's important to remember that the else statement must be at the same indentation level as the if statement it is associated with.
+[00:11:24.000 --> 00:11:38.000]   So again, indentation is crucial in Python when you're using if statements and when you're using the other flow control structures.
+[00:11:39.000 --> 00:11:49.000]   So in this particular case, we're going to put another print statement in indented because this is the code body associated with the else statement now.
+[00:11:49.000 --> 00:11:54.000]   And we're going to print out the first number is not greater.
+[00:11:54.000 --> 00:12:07.000]   So let's test this bit of code, let's run that.
+[00:12:07.000 --> 00:12:11.000]   So let's start off with the first scenario where the first number is greater than the first.
+[00:12:11.000 --> 00:12:15.000]   And it prints out the first number is greater.
+[00:12:15.000 --> 00:12:17.000]   Let's run it again.
+[00:12:17.000 --> 00:12:24.000]   And this time put in 10 for the first number and 20 for the second.
+[00:12:24.000 --> 00:12:27.000]   And now it says the first number is not greater.
+[00:12:27.000 --> 00:12:32.000]   What happens if we put two numbers in that are the same?
+[00:12:32.000 --> 00:12:44.000]   It actually prints out the code body associated with the else statement.
+[00:12:44.000 --> 00:12:47.000]   So it's saying the first number is not greater.
+[00:12:47.000 --> 00:12:49.000]   So if we look at our code, we can understand why that is.
+[00:12:49.000 --> 00:12:55.000]   If the two numbers are the same, this condition evaluates, this Boolean expression evaluates to false.
+[00:12:55.000 --> 00:13:00.000]   And therefore it goes to the else statement and prints out the first number is not greater.
+[00:13:04.000 --> 00:13:09.000]   Now let's look at the full if, else, if, else Python control flow statement here.
+[00:13:09.000 --> 00:13:13.000]   And again, we've got our flow, our flow chart here.
+[00:13:13.000 --> 00:13:18.000]   And in this particular case, we've got an if statement as before.
+[00:13:18.000 --> 00:13:36.000]   But what happens here, if this if statement evaluates to force, it then goes to the next else if, or l if statement here, and looks to see if the Boolean expression associated with that particular statement is true or false.
+[00:13:36.000 --> 00:13:39.000]   If both are false.
+[00:13:39.000 --> 00:13:40.000]   If both are false.
+[00:13:40.000 --> 00:13:42.000]   Then the code body in the else statement is executed.
+[00:13:42.000 --> 00:13:51.000]   So the important thing to recognise here is that only one of these code bodies will be executed.
+[00:13:51.000 --> 00:13:57.000]   If condition A evaluates to true, this one will be executed.
+[00:13:57.000 --> 00:14:03.000]   If condition B is true, then this code body will be executed.
+[00:14:03.000 --> 00:14:06.000]   Otherwise this code body will be executed.
+[00:14:06.000 --> 00:14:13.000]   And you can have any arbitrary number of else if statements between an if statement and an else statement.
+[00:14:18.000 --> 00:14:19.000]   So let's go back to CODIO.
+[00:14:19.000 --> 00:14:25.000]   And we've modified our problem definition now.
+[00:14:25.000 --> 00:14:32.000]   So if the first number is greater than the second number, your program should print the first number is greater as before.
+[00:14:32.000 --> 00:14:37.000]   But now if the two numbers are equal, our program should print the two numbers are equal.
+[00:14:37.000 --> 00:14:42.000]   And if the first number is less than the second number, it should print the first number is less.
+[00:14:42.000 --> 00:14:52.000]   So this is an example of where we need to use the if, the full if, else if, else Python programming construct here.
+[00:14:52.000 --> 00:14:57.000]   So let's modify our code.
+[00:14:57.000 --> 00:15:01.000]   Now this first part of the if statement is correct.
+[00:15:01.000 --> 00:15:07.000]   But now we need to put the else if statement in when n1 is equal to n2.
+[00:15:11.000 --> 00:15:16.000]   And so we put the boolean expression in here.
+[00:15:16.000 --> 00:15:20.000]   And this time we use the equality comparison operator here.
+[00:15:20.000 --> 00:15:23.000]   Remember to use two equals rather than a single equals.
+[00:15:23.000 --> 00:15:26.000]   As we talked about in the last lecture.
+[00:15:26.000 --> 00:15:29.000]   Don't confuse assignment with equality.
+[00:15:29.000 --> 00:15:33.000]   And again we put a colon on the end of there.
+[00:15:33.000 --> 00:15:35.000]   Make sure you put your colons on the end.
+[00:15:35.000 --> 00:15:37.000]   Otherwise your code will not run.
+[00:15:37.000 --> 00:15:43.000]   And in this particular case we want it to print out
+[00:15:43.000 --> 00:15:52.000]   the two numbers are equal.
+[00:15:52.000 --> 00:15:56.000]   Now notice how I'm actually cut and pasting these strings from the problem definition.
+[00:15:56.000 --> 00:16:01.000]   It's very important that you adhere very precisely to these problem definitions.
+[00:16:01.000 --> 00:16:07.000]   When you're producing your solutions for the code.io assignments.
+[00:16:07.000 --> 00:16:12.000]   You need to make sure your output is exactly as defined in the problem.
+[00:16:12.000 --> 00:16:18.000]   Otherwise your code will not run correctly against our test cases.
+[00:16:18.000 --> 00:16:20.000]   And it will be marked as incorrect.
+[00:16:20.000 --> 00:16:25.000]   So the else statement here is this final one.
+[00:16:25.000 --> 00:16:26.000]   The string is different this time.
+[00:16:26.000 --> 00:16:28.000]   So let's just cut and paste that in.
+[00:16:28.000 --> 00:16:30.000]   And then we'll test our code.
+[00:16:30.000 --> 00:16:35.000]   So let's run.
+[00:16:35.000 --> 00:16:39.000]   So we'll start off.
+[00:16:39.000 --> 00:16:42.000]   There's three different scenarios we need to test here.
+[00:16:42.000 --> 00:16:43.000]   To test this.
+[00:16:43.000 --> 00:16:45.000]   Each of the paths through the code.
+[00:16:45.000 --> 00:16:47.000]   Let's start off with 10.
+[00:16:47.000 --> 00:16:50.000]   Where the first number is less than the second.
+[00:16:50.000 --> 00:16:51.000]   The first number is less.
+[00:16:51.000 --> 00:16:56.000]   So that's given us the correct output there.
+[00:16:56.000 --> 00:17:02.000]   And then the second scenario is where the first number is greater than the second.
+[00:17:02.000 --> 00:17:04.000]   And we've got the output.
+[00:17:04.000 --> 00:17:05.000]   The first number is greater.
+[00:17:05.000 --> 00:17:06.000]   So that's worked.
+[00:17:06.000 --> 00:17:10.000]   And then the final test scenario here.
+[00:17:10.000 --> 00:17:13.000]   That we need to make sure works.
+[00:17:13.000 --> 00:17:15.000]   Is when the two numbers are equal.
+[00:17:15.000 --> 00:17:19.000]   And that corresponds to the elif statement in here.
+[00:17:19.000 --> 00:17:21.000]   So let's make sure that runs.
+[00:17:21.000 --> 00:17:24.000]   So let's put two numbers that are equal in.
+[00:17:24.000 --> 00:17:26.000]   10 and 10.
+[00:17:26.000 --> 00:17:28.000]   The two numbers are equal.
+[00:17:28.000 --> 00:17:31.000]   So see how in each of those test cases here.
+[00:17:31.000 --> 00:17:33.000]   Each time I run it.
+[00:17:33.000 --> 00:17:36.000]   I've tested a different path through the code.
+[00:17:36.000 --> 00:17:39.000]   The first time I tested this path.
+[00:17:39.000 --> 00:17:42.000]   Where this condition was true.
+[00:17:42.000 --> 00:17:44.000]   The second time I actually tested the el statement.
+[00:17:44.000 --> 00:17:47.000]   Which is when neither of these conditions are true.
+[00:17:47.000 --> 00:17:49.000]   And the third test was.
+[00:17:49.000 --> 00:17:52.000]   I tested the elif condition here.
+[00:17:52.000 --> 00:17:54.000]   For when the two numbers are equal.
+[00:17:54.000 --> 00:17:59.000]   So that completes our discussion of programming with conditions.
+[00:17:59.000 --> 00:18:02.000]   Where we've introduced a program control structure.
+[00:18:02.000 --> 00:18:04.000]   The first of those.
+[00:18:04.000 --> 00:18:05.000]   In the next topic.
+[00:18:05.000 --> 00:18:10.000]   We're going to be looking at the next program control structure.
+[00:18:10.000 --> 00:18:11.000]   Which is looping.
+[00:18:11.000 --> 00:18:13.000]   And there's two variations of those loops.
+[00:18:13.000 --> 00:18:17.120]   of those loops as we'll see the while loop and the for loop. Thank you.

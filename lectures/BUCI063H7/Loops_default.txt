@@ -1,0 +1,322 @@
+
+[00:00:00.000 --> 00:00:07.000]   In this lecture we're going to discuss loops and iteration.
+[00:00:07.000 --> 00:00:15.000]   You'll recall in the previous topic we talked about program control structures
+[00:00:15.000 --> 00:00:21.000]   and we identified three control structures supported by the Python programming language.
+[00:00:21.000 --> 00:00:25.000]   The default sequential control structure.
+[00:00:25.000 --> 00:00:33.000]   The selection or decision making control structure implemented using the if, else if and else programming features.
+[00:00:33.000 --> 00:00:43.000]   And the third program control structure, the repetition or loop.
+[00:00:43.000 --> 00:00:49.000]   In programming we often use the term iteration to describe a loop.
+[00:00:49.000 --> 00:00:57.000]   Very simply, iteration is the repetitive execution of the same block of code over and over again.
+[00:00:57.000 --> 00:01:05.000]   So let's go to our Python command line prompt and look at a scenario where a loop might be useful.
+[00:01:05.000 --> 00:01:19.000]   Let's declare a variable called s and initialize that to a string containing hello.
+[00:01:19.000 --> 00:01:23.000]   So we can print that out in the normal way.
+[00:01:23.000 --> 00:01:31.000]   And what would happen if we wanted to concatenate or add to the end of the string an exclamation mark.
+[00:01:31.000 --> 00:01:35.000]   Well, there's a concatenation operator for strings.
+[00:01:35.000 --> 00:01:38.000]   We'll be looking at strings in more detail in the next topic.
+[00:01:38.000 --> 00:01:44.000]   But we can use the plus equals operator which is equivalent to s equal to s plus.
+[00:01:44.000 --> 00:01:53.000]   And we can concatenate a character onto the end of our string there.
+[00:01:53.000 --> 00:01:59.000]   And you can see our string now contains hello exclamation mark.
+[00:01:59.000 --> 00:02:06.000]   So consider the scenario where we wanted to add five further exclamation marks to our string.
+[00:02:06.000 --> 00:02:08.000]   We could do it this way.
+[00:02:08.000 --> 00:02:10.000]   S plus equal to.
+[00:02:10.000 --> 00:02:19.000]   And we can carry on executing that line of code however many times we need to.
+[00:02:19.000 --> 00:02:30.000]   In this particular case let's add five more exclamation marks.
+[00:02:30.000 --> 00:02:38.000]   And there you can see the result when we print out the string s is hello and six exclamation marks.
+[00:02:38.000 --> 00:02:42.000]   The original one we concatenated and five further ones.
+[00:02:42.000 --> 00:02:45.000]   Now you can see this isn't really very scalable, is it?
+[00:02:45.000 --> 00:02:55.000]   So if we wanted to add a thousand exclamation marks we wouldn't want to write a thousand lines of code concatenating a single exclamation mark on each line of code.
+[00:02:58.000 --> 00:03:02.000]   So the Python programming language has two different kinds of loops.
+[00:03:02.000 --> 00:03:06.000]   The first one is a while loop and the second one is a for loop.
+[00:03:06.000 --> 00:03:09.000]   Let's look at the while loop first of all.
+[00:03:09.000 --> 00:03:16.000]   We've got our normal flow diagram over here that explains how a while loop works.
+[00:03:16.000 --> 00:03:25.000]   So basically we have a while statement here that has a boolean expression associated with it.
+[00:03:25.000 --> 00:03:29.000]   And remember a boolean expression can only return true or force.
+[00:03:29.000 --> 00:03:40.000]   And whenever the boolean expression evaluates the true, the while statement code body executes.
+[00:03:40.000 --> 00:03:45.000]   And so it will go round and round this loop while this boolean expression is true.
+[00:03:45.000 --> 00:03:55.000]   When the boolean expression becomes force, the loop ends and we carry on with the lines of code after our while statement.
+[00:03:55.000 --> 00:04:04.000]   So this is the syntax here, while condition, condition being a boolean expression, a colon to signify the end of the while statement here.
+[00:04:04.000 --> 00:04:09.000]   And in a similar way to the if statement we have an indented code body.
+[00:04:09.000 --> 00:04:23.000]   The indentation is really important and this can be one or more lines of code and these are the lines of code that get executed while the condition is true.
+[00:04:23.000 --> 00:04:34.000]   So let's have a look how we might rewrite this bit of code here where we were appending to a string six times in this particular case.
+[00:04:34.000 --> 00:04:41.000]   Let's rewrite this bit of code using a while loop to illustrate how this programming feature works.
+[00:04:41.000 --> 00:04:49.000]   So rather than doing this on the command line now, I'm going to actually open a file because although we could do this on the command line,
+[00:04:49.000 --> 00:05:01.000]   once we start using indentation and writing code bodies, it's this is the point where we really need to start putting our lines of code into a file and running them.
+[00:05:01.000 --> 00:05:16.000]   So I'm going to go to file and new file and I'm just going to call this file loop dot py always put a dot py as an extension on your Python scripts.
+[00:05:16.000 --> 00:05:31.000]   That's just a convention, you could call your files anything you like, but by convention we always put dot py as the file extension here.
+[00:05:31.000 --> 00:05:43.000]   So what I'm going to do is write a little bit of code that actually asks the user to type in how many exclamation marks they want to append to the end of the string hello.
+[00:05:43.000 --> 00:05:56.000]   So let's declare our variable s again for the string and initialize it to hello.
+[00:05:56.000 --> 00:06:09.000]   And by the way, we'll talk about this more in a future topic, but you can use either single quotes or double quotes when you initialize a string.
+[00:06:09.000 --> 00:06:11.000]   They're interchangeable.
+[00:06:11.000 --> 00:06:13.000]   What you can't really do is this though.
+[00:06:13.000 --> 00:06:16.000]   That doesn't doesn't really make much sense.
+[00:06:16.000 --> 00:06:17.000]   We're going to be consistent.
+[00:06:17.000 --> 00:06:19.000]   So s equal to hello.
+[00:06:19.000 --> 00:06:30.000]   And then we're going to input the number of times we want to append or concatenate an exclamation mark to our string.
+[00:06:30.000 --> 00:06:35.000]   So we know how to do that from the last topic.
+[00:06:35.000 --> 00:06:37.000]   We know how to input from the keyboard.
+[00:06:37.000 --> 00:06:55.000]   So the number of concatenations that we want is we're going to declare a variable n and we're going to initialize that to what is returned from an input function, the built in function.
+[00:06:55.000 --> 00:07:04.000]   And we'll prompt the user how many times.
+[00:07:04.000 --> 00:07:08.000]   Now you'll remember the input function returns a string and we want n to be an integer.
+[00:07:08.000 --> 00:07:19.000]   So we're going to need to convert this explicitly to an integer and we do that like this.
+[00:07:19.000 --> 00:07:23.000]   So now let's implement our while loop.
+[00:07:23.000 --> 00:07:29.000]   So let's have a counter for the number of times that we've appended an exclamation mark to our string s.
+[00:07:29.000 --> 00:07:32.000]   And we're going to call that counter m.
+[00:07:32.000 --> 00:07:35.000]   And we'll initialize that to zero.
+[00:07:35.000 --> 00:07:38.000]   And then we'll write our while statement.
+[00:07:38.000 --> 00:07:51.000]   And so it's while a Boolean expression, which in this particular case while m is less than the number of times we want to concatenate our exclamation mark.
+[00:07:51.000 --> 00:07:57.000]   So m is going to be a counter that we're going to increment each time around our loop.
+[00:07:57.000 --> 00:08:02.000]   Colon to signify the end of the line with the while condition.
+[00:08:02.000 --> 00:08:14.000]   And then the code body is going to be, we're going to concatenate s plus equal to exclamation mark.
+[00:08:14.000 --> 00:08:17.000]   And we're going to increment our counter.
+[00:08:17.000 --> 00:08:21.000]   So that's m plus equal to one.
+[00:08:21.000 --> 00:08:33.000]   So let's run our code.
+[00:08:33.000 --> 00:08:37.000]   How many times do we want to append to our string s?
+[00:08:37.000 --> 00:08:38.000]   Ten times.
+[00:08:38.000 --> 00:08:41.000]   Well, the problem here is we've got no output.
+[00:08:41.000 --> 00:08:47.000]   So we need to go back to our loop.py and put a print s at the end so we can see the result.
+[00:08:47.000 --> 00:08:54.000]   Now note that the editor in Codeo thinks that we're still writing on this body of code.
+[00:08:54.000 --> 00:08:58.000]   So we want to make sure that the print statement is outside this body of code.
+[00:08:58.000 --> 00:09:04.000]   Otherwise it will execute every time we loop around in our while statement here.
+[00:09:04.000 --> 00:09:08.000]   So we need to delete that indentation there.
+[00:09:08.000 --> 00:09:16.000]   So the control flow here is that when we reach the while statement, it'll go round and round this loop.
+[00:09:16.000 --> 00:09:23.000]   N times until m is less than n, which is the number of times we want to append the exclamation mark.
+[00:09:23.000 --> 00:09:31.000]   And then it'll fall out of the while loop and proceed to the next statement in our program or script.
+[00:09:31.000 --> 00:09:36.000]   So let's run that.
+[00:09:36.000 --> 00:09:37.000]   How many times?
+[00:09:37.000 --> 00:09:38.000]   Ten.
+[00:09:38.000 --> 00:09:43.000]   And you can see, hopefully you can count those and see that there's ten exclamation marks there.
+[00:09:43.000 --> 00:09:48.000]   So you can see this approach is now scalable compared to the original approach we had on the,
+[00:09:48.000 --> 00:09:53.000]   when we were doing that on the terminal,
+[00:09:53.000 --> 00:09:56.000]   in the terminal on the command line here.
+[00:09:56.000 --> 00:09:57.000]   It's scalable.
+[00:09:57.000 --> 00:10:03.000]   We've only had to write the S plus equal to exclamation mark once in our code.
+[00:10:03.000 --> 00:10:11.000]   So let's consider another example of a while loop.
+[00:10:11.000 --> 00:10:15.000]   Suppose we wanted to ask the user for a number of,
+[00:10:15.000 --> 00:10:18.000]   to input a number of words from the keyboard and concatenate them together.
+[00:10:18.000 --> 00:10:21.000]   But we don't know how many words there are going to be in advance.
+[00:10:21.000 --> 00:10:29.000]   We want the user to be able to carry on typing words in until they type the word stop in.
+[00:10:29.000 --> 00:10:42.000]   And at that point the program will display the result of the concatenated words and exit.
+[00:10:42.000 --> 00:10:46.000]   So let's create a new file to do this.
+[00:10:46.000 --> 00:10:49.000]   We'll call it loop to.
+[00:10:49.000 --> 00:10:51.000]   Give it a py extension.
+[00:10:57.000 --> 00:11:02.000]   So what we're going to do, first of all, is input our first word.
+[00:11:02.000 --> 00:11:04.000]   Current underscore word.
+[00:11:04.000 --> 00:11:06.000]   Using the input function.
+[00:11:06.000 --> 00:11:11.000]   So we're going to assign that to a variable called current underscore word.
+[00:11:11.000 --> 00:11:14.000]   And this is going to be a string returned from the input function.
+[00:11:14.000 --> 00:11:17.000]   And we'll put a prompt in.
+[00:11:17.000 --> 00:11:19.000]   Enter a word.
+[00:11:23.000 --> 00:11:25.000]   Then we're going to implement our while loop.
+[00:11:25.000 --> 00:11:32.000]   Remember, we want this loop to go round and round until the user enters the word stop.
+[00:11:38.000 --> 00:11:41.000]   So we'll use the not equal comparison operator.
+[00:11:41.000 --> 00:11:51.000]   And so this will return a boolean true or force depending on where the current underscore word is equal to the word stop.
+[00:11:51.000 --> 00:11:58.000]   So if it is equal to the word stop, this is going to evaluate to force and our while loop will end.
+[00:11:58.000 --> 00:12:06.000]   So we're going to need a body of code here for concatenating the words together.
+[00:12:06.000 --> 00:12:09.000]   So let's have a think about how we might do that.
+[00:12:14.000 --> 00:12:21.000]   Let's create a string where we concatenate our words together.
+[00:12:21.000 --> 00:12:24.000]   And that's going to start off as being an empty string.
+[00:12:24.000 --> 00:12:33.000]   And then each time round our loop, when the word is not equal to stop.
+[00:12:33.000 --> 00:12:43.000]   All we do is concatenate or append our word that we've just input to our result.
+[00:12:43.000 --> 00:12:51.000]   And the next thing we need to do in our while loop is input the next word.
+[00:12:51.000 --> 00:12:55.000]   So this will be a duplication of this line of code here.
+[00:12:55.000 --> 00:13:13.000]   And then when the user does enter the word stop, we just want to print out the result.
+[00:13:13.000 --> 00:13:26.000]   Now one thing that it might be nice to do is to actually add some spaces between the words as we concatenate them together.
+[00:13:26.000 --> 00:13:35.000]   So to do that, that's just a simple matter of adding a space every time we concatenate the current word into our results.
+[00:13:35.000 --> 00:13:41.000]   So each time round the loop, it'll concatenate the current word and a space.
+[00:13:41.000 --> 00:13:44.000]   So let's run this code and see if it works.
+[00:13:44.000 --> 00:13:55.000]   So let's put the word one in first, and then the word two, and then the word three.
+[00:13:55.000 --> 00:13:57.000]   And then let's enter stop.
+[00:13:57.000 --> 00:14:01.000]   And you can see the result is one, two, and three.
+[00:14:01.000 --> 00:14:05.000]   It's appended those, concatenated those words together with spaces in between them.
+[00:14:05.000 --> 00:14:09.000]   And so that's done exactly what we wanted it to do.
+[00:14:09.000 --> 00:14:20.000]   So one thing to recognize in this particular problem, before we ran the code, we didn't know how many times round the loop we needed to go.
+[00:14:20.000 --> 00:14:35.000]   So bear that in mind when we start talking about the for loop in a moment, because this is an important distinction we need to make when we decide whether to use a while loop or a for loop when we have iteration in our code.
+[00:14:35.000 --> 00:14:41.000]   Now just one point I will make before we move on from this particular problem.
+[00:14:41.000 --> 00:14:47.000]   Why did we need to initialize the result to an empty string at the beginning?
+[00:14:47.000 --> 00:14:51.000]   Well, let's take that comment, that line of code out.
+[00:14:51.000 --> 00:14:55.000]   So I'm commenting that out by just putting a hash at the beginning.
+[00:14:55.000 --> 00:15:00.000]   And remember that in Python a hash at the beginning of a line, that means this is a comment.
+[00:15:00.000 --> 00:15:04.000]   So the interpreter will not run this line of code now.
+[00:15:04.000 --> 00:15:08.000]   So let's run the code and see if it still works.
+[00:15:12.000 --> 00:15:14.000]   And you see it falls over with an error.
+[00:15:14.000 --> 00:15:16.000]   It says the name result is not defined.
+[00:15:16.000 --> 00:15:18.000]   So why is that?
+[00:15:18.000 --> 00:15:27.000]   That is because we're using this plus equal operator here, which is a shorthand for result is equal to result plus.
+[00:15:27.000 --> 00:15:33.000]   So remember, with assignment, we evaluate the right hand side of the assignment first.
+[00:15:33.000 --> 00:15:37.000]   And it's saying result plus current word plus space.
+[00:15:37.000 --> 00:15:41.000]   But the first time around the loop, result doesn't exist.
+[00:15:41.000 --> 00:15:44.000]   So that's that variable doesn't actually exist.
+[00:15:44.000 --> 00:15:47.000]   So that's why we get that particular error message.
+[00:15:47.000 --> 00:15:50.000]   So be careful when you use the plus equal operator.
+[00:15:50.000 --> 00:15:56.000]   You must make sure that your variable has been initialized to some value beforehand.
+[00:16:01.000 --> 00:16:05.000]   Now, before we look at the second type of loop that we can have in Python,
+[00:16:05.000 --> 00:16:14.000]   we need to talk about iteration and introduce the term iterable.
+[00:16:14.000 --> 00:16:20.000]   An iterable is a data type which we can return the values from one at a time.
+[00:16:20.000 --> 00:16:24.000]   Now we're going to see several of these data types in topic three.
+[00:16:24.000 --> 00:16:32.000]   But we've already had one data type where that is an iterable and that is a string.
+[00:16:32.000 --> 00:16:43.000]   Because as a string, we can treat that as an iterable so that we can use it in a manner where we can return the characters from a string one at a time.
+[00:16:43.000 --> 00:16:50.000]   And I'll show you an example of this in a moment, which will illustrate what I mean.
+[00:16:50.000 --> 00:16:53.000]   I'm also going to introduce another example of an iterable.
+[00:16:53.000 --> 00:16:56.000]   There is a built in function called range.
+[00:16:56.000 --> 00:17:03.000]   And this is really useful when we're writing loops and in particular for loops, which we're going to talk about in a moment,
+[00:17:03.000 --> 00:17:13.000]   because it returns a sequence of numbers between a start argument and a stop argument that we specify in our range function.
+[00:17:13.000 --> 00:17:18.000]   Now, there's also an optional step argument in here.
+[00:17:18.000 --> 00:17:27.000]   And if you're not familiar with this notation here, when we're describing syntax in programming languages,
+[00:17:27.000 --> 00:17:35.000]   if we put something in square brackets, that means it's an optional argument or parameter.
+[00:17:35.000 --> 00:17:46.000]   So this will return a sequence of numbers between start and stop and it will return integers.
+[00:17:46.000 --> 00:17:49.000]   And it will return up to stop minus one.
+[00:17:49.000 --> 00:17:52.000]   So it's exclusive of the stop argument.
+[00:17:52.000 --> 00:18:03.000]   So for example, if we had a range zero to three, zero comma three in here, the sequence would be zero, one and two.
+[00:18:03.000 --> 00:18:12.000]   Now the step defaults to plus one, but we can also have a step of any, any integer and even a negative number.
+[00:18:12.000 --> 00:18:19.000]   Now I'll show you how this works in a moment in practice.
+[00:18:19.000 --> 00:18:25.000]   So now we can introduce the second kind of loop in Python, which is the for statement.
+[00:18:25.000 --> 00:18:33.000]   So again, we've got a flowchart here and for each item in a sequence.
+[00:18:33.000 --> 00:18:42.000]   And this is why we've introduced that term iterable, because the syntax here for I in sequence, sequence here must be an iterable.
+[00:18:42.000 --> 00:18:56.000]   So it must either be a data type that we can iterate over like a string, or we could use the range built in function that returns a sequence as well, that is iterable.
+[00:18:56.000 --> 00:19:15.000]   So what happens here, the for loop checks each time around the loop before it starts executing the code body associated with it, it checks to see whether the last item in our iterable has been reached.
+[00:19:15.000 --> 00:19:22.000]   If it has, then the code continues to the next line of code after the indented code body.
+[00:19:22.000 --> 00:19:27.000]   Otherwise, it executes the indented code body again.
+[00:19:27.000 --> 00:19:33.000]   So I in here is what we sometimes call the control variable for the for loop.
+[00:19:33.000 --> 00:19:42.000]   And each time around the for loop, I will be set to the next value in the iterable.
+[00:19:42.000 --> 00:19:54.000]   So let's write some code using for loops to illustrate how this works in practice.
+[00:19:54.000 --> 00:19:59.000]   Let's start off with a simple example that uses the range built in function.
+[00:19:59.000 --> 00:20:06.000]   So I'm going to specify control variable, we can call the control variable anything we like.
+[00:20:06.000 --> 00:20:15.000]   There is a convention if it's just some sort of index to use, to use the variable name i, but you don't have to use that.
+[00:20:15.000 --> 00:20:22.000]   And if there's a more meaningful description of what that control variable is, please do use that instead.
+[00:20:22.000 --> 00:20:28.000]   So let's specify a range.
+[00:20:28.000 --> 00:20:30.000]   Let's start off with a very simple range.
+[00:20:30.000 --> 00:20:34.000]   First of all, zero to four.
+[00:20:34.000 --> 00:20:39.000]   We're not going to specify a step, so it'll default to a step of plus one.
+[00:20:39.000 --> 00:20:45.000]   And then let's just print the control variable each time around the loop.
+[00:20:45.000 --> 00:20:55.000]   And then at the end, and again make sure the line of code that's outside of the loop here is not indented.
+[00:20:55.000 --> 00:21:03.000]   The indentation is crucial in Python to identify which code belongs to the for loop and which code doesn't.
+[00:21:03.000 --> 00:21:11.000]   So let's just put, just to make sure that's absolutely clear.
+[00:21:11.000 --> 00:21:17.000]   And let's just run that little bit of code.
+[00:21:17.000 --> 00:21:22.000]   And you can see it's printed out 0, 1, 2 and 3.
+[00:21:22.000 --> 00:21:26.000]   And so it prints from the first value to the second value minus one.
+[00:21:26.000 --> 00:21:29.000]   So it's exclusive of the second value.
+[00:21:29.000 --> 00:21:32.000]   So it's important to remember that when you define your ranges,
+[00:21:32.000 --> 00:21:36.000]   if you just choose to use the range built-in function here.
+[00:21:38.000 --> 00:21:42.000]   So let's just illustrate how the range function works with a step.
+[00:21:42.000 --> 00:21:44.000]   We could have a step of two.
+[00:21:44.000 --> 00:21:48.000]   So we could go from zero to 100 with a step of two.
+[00:21:48.000 --> 00:21:50.000]   Let's just run that.
+[00:21:50.000 --> 00:21:58.000]   And you can see it displays the numbers from zero to 100, adding two each time.
+[00:21:58.000 --> 00:22:07.000]   In fact, it only goes up to 98 because remember that it goes up to, from zero to a maximum value of 99.
+[00:22:07.000 --> 00:22:13.000]   But because it's going up in steps in two, the maximum value is actually going to be 98 that it will print out here.
+[00:22:13.000 --> 00:22:23.000]   We can also put negative, negative steps in so we can have a range, a sequence of values that goes backwards.
+[00:22:23.000 --> 00:22:28.000]   So we could have, we can go from five to zero with a, with a minus one step.
+[00:22:28.000 --> 00:22:30.000]   And let's just run that.
+[00:22:30.000 --> 00:22:41.000]   And again, five, four, three, two, one, as you would expect there, doesn't include the, the two value, the zero here.
+[00:22:43.000 --> 00:22:46.000]   So that's how the range function works.
+[00:22:52.000 --> 00:22:57.000]   Now I mentioned that the string data type is also an iterable.
+[00:22:57.000 --> 00:23:03.000]   So we could have a string in here rather than a range or any other data type that turns out to be iterable.
+[00:23:03.000 --> 00:23:11.000]   At the moment, the only iterable data type that we've covered is the string, but we'll be covering many more iterable data types in topic three.
+[00:23:11.000 --> 00:23:17.000]   So let's declare a string S one.
+[00:23:17.000 --> 00:23:21.000]   Let's use our hello string again.
+[00:23:21.000 --> 00:23:28.000]   And this time we're going to iterate over the variable S one.
+[00:23:28.000 --> 00:23:31.000]   So what's going to happen here.
+[00:23:31.000 --> 00:23:39.000]   Each time around the loop, it's going to, I is going to be set to the next character in the string.
+[00:23:39.000 --> 00:23:43.000]   So it starts off with the first character here, then the second and so on.
+[00:23:43.000 --> 00:23:49.000]   And the for loop will terminate when it gets to the end of the string.
+[00:23:49.000 --> 00:23:51.000]   So you don't have to work that out yourself.
+[00:23:51.000 --> 00:23:54.000]   The Python interpreter will do that for you.
+[00:23:54.000 --> 00:23:56.000]   So let's just run that code.
+[00:23:56.000 --> 00:24:03.000]   And you can see it's printing out each of the characters one by one on a separate line then.
+[00:24:03.000 --> 00:24:16.000]   So let's go back to the bit of code we wrote a little bit earlier using a while loop to concatenate exclamation marks to a string hello.
+[00:24:16.000 --> 00:24:21.000]   And we asked the user how many times we wanted to concatenate the exclamation mark.
+[00:24:21.000 --> 00:24:30.000]   So can we rewrite this as a for loop?
+[00:24:30.000 --> 00:24:31.000]   I think we can.
+[00:24:31.000 --> 00:24:32.000]   So let's have a go at that.
+[00:24:32.000 --> 00:24:34.000]   So rather than have, well, m is less than n.
+[00:24:34.000 --> 00:24:55.000]   Let's replace this with a for loop and m in range 0 to n, which is the number of times we want to concatenate the exclamation mark.
+[00:24:55.000 --> 00:25:08.000]   And at this point I don't actually think we need this line of code anymore because we don't need to maintain a count because the for loop does that for us.
+[00:25:08.000 --> 00:25:13.000]   So basically the range built in function is going to return an iterable.
+[00:25:13.000 --> 00:25:23.000]   So each time around the loop, the value m, which we're not actually going to use, is going to be 0, 1, 2, 3 up to n minus 1.
+[00:25:23.000 --> 00:25:28.000]   So let's run that and see if that bit of code works.
+[00:25:28.000 --> 00:25:33.000]   And absolutely it has, hasn't it?
+[00:25:33.000 --> 00:25:39.000]   Let's type 10 in and hello and 10 exclamation marks there.
+[00:25:39.000 --> 00:25:46.000]   So what can we observe about this?
+[00:25:46.000 --> 00:25:49.000]   It's less lines of code.
+[00:25:49.000 --> 00:25:51.000]   It's much more succinct.
+[00:25:51.000 --> 00:25:55.000]   And it's much more efficient for that reason.
+[00:25:55.000 --> 00:26:00.000]   And so when you can use a for loop, it's much better to use a for loop than a while loop.
+[00:26:00.000 --> 00:26:04.000]   So how do you know when to use a for loop and when to use a while loop?
+[00:26:04.000 --> 00:26:13.000]   The biggest clue is, do we know how many times around the loop we need to go before we start our loop?
+[00:26:13.000 --> 00:26:20.000]   In this particular case, we know beforehand that we're going to need to go around the loop n times.
+[00:26:20.000 --> 00:26:23.000]   Therefore, we can implement this as a for loop.
+[00:26:24.000 --> 00:26:31.000]   But in our other problem, where we're inputting words until the user entered the word stop,
+[00:26:31.000 --> 00:26:35.000]   we don't know beforehand how many times around the loop we're going to go.
+[00:26:35.000 --> 00:26:40.000]   So in this particular example, we cannot use a for loop.
+[00:26:41.000 --> 00:26:45.000]   But it's worth noting that whenever you use a for loop,
+[00:26:45.000 --> 00:26:48.000]   you can always implement this as a while loop instead.
+[00:26:49.000 --> 00:26:58.000]   So it's a matter of good coding practice to identify beforehand whether you should use a while loop or a for loop
+[00:26:58.000 --> 00:27:03.000]   by identifying whether before the loop starts, you know how many times around the loop you need to go.
+[00:27:08.000 --> 00:27:16.000]   Now you can also nest for loops, and indeed you can nest any of the Python program control structures.
+[00:27:17.000 --> 00:27:22.000]   While statements, while loops, if statements, for loops, and so on.
+[00:27:23.000 --> 00:27:26.000]   You can nest them to any arbitrary level and you can mix the control structures.
+[00:27:27.000 --> 00:27:32.000]   So you can have very complex flow control structures in your programs.
+[00:27:32.000 --> 00:27:38.000]   So let's just have a look at a fairly simple example of using nested for loops.
+[00:27:39.000 --> 00:27:46.000]   We're going to write a program that for a particular value n, prints a pyramid of numbers, a simple pyramid here.
+[00:27:46.000 --> 00:27:51.000]   So in this example, for n equals 3, the output should be three lines.
+[00:27:52.000 --> 00:27:56.000]   And the first line should be, it should print one once.
+[00:27:56.000 --> 00:27:58.000]   The second line, it should print two twice.
+[00:27:58.000 --> 00:28:02.000]   And the third line, it should print three, three times with spaces between them.
+[00:28:03.000 --> 00:28:07.000]   So let's have a go at that, how that code would be written.
+[00:28:15.000 --> 00:28:20.000]   So for the purpose of, we'll keep this really simple, we won't input the value n from the keyboard.
+[00:28:20.000 --> 00:28:26.000]   Let's just do what we call hard coding the value in for the time being, for simplicity.
+[00:28:27.000 --> 00:28:30.000]   And then we're going to write our for loop.
+[00:28:30.000 --> 00:28:35.000]   And what I'm going to suggest is that we use nested for loops.
+[00:28:36.000 --> 00:28:41.000]   The outer for loop is going to be printing each line in our pyramid.
+[00:28:43.000 --> 00:28:44.000]   So how's that going to work?
+[00:28:44.000 --> 00:28:49.000]   We're going to have, let's have a control variable i in here.
+[00:28:49.000 --> 00:28:52.000]   And that, let's use the range built in function.
+[00:28:53.000 --> 00:29:01.000]   And this is going to go from the value 1 to n plus 1.
+[00:29:02.000 --> 00:29:09.000]   Because we're going to want it to print out the value 1 in the first line, 2 in the second line and 3 in the third line.
+[00:29:10.000 --> 00:29:14.000]   So we want it to go from 1 to the value 3.
+[00:29:15.000 --> 00:29:25.000]   And because the range goes from a start value to a stop value minus 1, we're going to have to add 1 to n here to make sure that the range of values is correct.
+[00:29:26.000 --> 00:29:29.000]   So each time around the loop, first time around the loop i will be 1.
+[00:29:30.000 --> 00:29:31.000]   The second time around the loop i will be 2.
+[00:29:32.000 --> 00:29:34.000]   And the third time around the loop i will be 3.
+[00:29:35.000 --> 00:29:36.000]   And then the loop will terminate.
+[00:29:40.000 --> 00:29:44.000]   So let's just print out the value i here.
+[00:29:45.000 --> 00:29:47.000]   So this is not complete yet.
+[00:29:48.000 --> 00:29:49.000]   But let's just see what this does.
+[00:29:49.000 --> 00:29:51.000]   Make sure this works as far as we've got.
+[00:29:54.000 --> 00:29:55.000]   There we go.
+[00:29:55.000 --> 00:29:58.000]   So it prints out 1, 2 and 3 on each line.
+[00:30:04.000 --> 00:30:09.000]   So now rather than just printing out the number 1, 2 or 3 on each line,
+[00:30:09.000 --> 00:30:15.000]   we want to actually print out the number multiple times depending on which row it is.
+[00:30:15.000 --> 00:30:18.000]   So we can do that using a nested for loop here.
+[00:30:18.000 --> 00:30:25.000]   So we replace the print i with another for loop using a different control variable.
+[00:30:26.000 --> 00:30:27.000]   In this case we'll call it j.
+[00:30:28.000 --> 00:30:30.000]   And what is the range going to be?
+[00:30:31.000 --> 00:30:43.000]   The number of times we're going to want to go around this loop is from 0 to i.
+[00:30:44.000 --> 00:30:45.000]   That's the number of times.
+[00:30:46.000 --> 00:30:55.000]   So for the first line we're going to want to go around this loop once, second time, twice, and the third time three times.
+[00:30:56.000 --> 00:30:58.000]   So again we put a colon on the end there.
+[00:30:59.000 --> 00:31:03.000]   So the nesting shows that this for loop is nested within this for loop.
+[00:31:07.000 --> 00:31:08.000]   And we print out i.
+[00:31:09.000 --> 00:31:13.000]   But we don't actually want a new line.
+[00:31:14.000 --> 00:31:20.000]   By default a print statement will put a new line at the end of each invocation of the print.
+[00:31:21.000 --> 00:31:26.000]   What we actually want it to do is to put a space at the end rather than a new line.
+[00:31:27.000 --> 00:31:34.000]   So what we can do is then pass the print statement an optional parameter.
+[00:31:37.000 --> 00:31:46.000]   And this is identified as the end and we assign to end a space.
+[00:31:47.000 --> 00:31:50.000]   So by default this parameter is set to a new line.
+[00:31:51.000 --> 00:31:58.000]   So we've overridden that and so rather than putting a new line at the end of each of these print statements it's going to put a space there.
+[00:32:01.000 --> 00:32:10.000]   And then at the end of each outer loop we're going to need to print a new line at the end.
+[00:32:11.000 --> 00:32:12.000]   And we can just do that.
+[00:32:13.000 --> 00:32:14.000]   Easy way of doing that.
+[00:32:15.000 --> 00:32:17.000]   Print and no parameters we'll just print a new line.
+[00:32:20.000 --> 00:32:21.000]   So let's see if that runs.
+[00:32:25.000 --> 00:32:26.000]   And there we go you can see that's worked nicely.
+[00:32:27.000 --> 00:32:30.000]   So there's an example of a nested for loop.
+[00:32:31.000 --> 00:32:33.000]   So just to be clear what's happening there.
+[00:32:36.000 --> 00:32:40.000]   For each i in the outer loop this for loop will then run.
+[00:32:41.000 --> 00:32:49.000]   So for i equals one the inner for loop will run once.
+[00:32:50.000 --> 00:32:56.000]   For i equals two the inner for loop will run twice.
+[00:32:57.000 --> 00:33:01.000]   And for i equals three the inner for loop will run three times.
+[00:33:02.000 --> 00:33:12.000]   So in this lecture we've covered the two types of loops in the python programming language the for loop and the while loop.
+[00:33:13.000 --> 00:33:17.000]   And we've also understood what an iterable is in the context of a for loop.
+[00:33:18.000 --> 00:33:19.000]   Thank you.
+[00:33:20.000 --> 00:33:20.620]   Thank you.

@@ -1,0 +1,206 @@
+
+[00:00:00.000 --> 00:00:08.080]   Welcome to session 2.3 of the Linear Algebra part of Analytic Foundations of Data Science.
+[00:00:08.640 --> 00:00:17.040]   Today we're going to discuss eigenvectors. So we will almost get straight into it after a
+[00:00:17.040 --> 00:00:22.400]   short motivation. We will discuss the definition of eigenvectors and eigenvalues
+[00:00:23.040 --> 00:00:28.320]   and then we will discuss how you can compute them. And at the end of this lecture and after
+[00:00:28.320 --> 00:00:33.200]   reviewing the homework, hopefully you should be able to define what eigenvalues and eigenvectors
+[00:00:33.200 --> 00:00:40.000]   of a matrix are and set up a system of linear equations to find the eigenvector to a given
+[00:00:40.000 --> 00:00:48.160]   eigenvalue. As for the motivation, let us look at the following process. So this is inspired by
+[00:00:48.160 --> 00:00:55.440]   kind of analysis of ecosystems. So let's say we have a very simple ecosystem consisting of a single plant
+[00:00:55.440 --> 00:01:03.440]   and this plant undergoes three stages in its lifetime. It is either a seed, it is a young plant,
+[00:01:03.440 --> 00:01:11.120]   or it is an adult plant. And every season a plant undergoes some kind of growth. So a seed has a
+[00:01:11.120 --> 00:01:20.560]   certain chance, or let's say on average, 10% of the seeds grow into young plants. Young plants stay with
+[00:01:20.560 --> 00:01:28.320]   80% probability stay a young plant and with 10% probability turn into an adult plant. Adult plants
+[00:01:28.320 --> 00:01:36.000]   stay adult plants with 90% probability. The rest die off. Anything not covered by these percentages. So 10% here
+[00:01:36.000 --> 00:01:44.800]   dies off every season. And a adult plant produces on average 15 seeds. A young plant can also produce a few
+[00:01:44.800 --> 00:01:51.680]   seeds, five of them on average. Okay, so this is obviously totally made up. The study of these types of
+[00:01:51.680 --> 00:02:02.000]   processes is its own whole mathematical area of study. We can translate these transition quantities into a
+[00:02:02.000 --> 00:02:08.480]   matrix. And the matrix is supposed to be read as follows. So in this column we have what a seed turns
+[00:02:08.480 --> 00:02:15.600]   into with what probability or with what, you know, average quantity. So a seed with zero probability
+[00:02:15.600 --> 00:02:22.080]   stays a seed with 10% probability turns into young plant, with 0% probability turns into an adult plant.
+[00:02:22.080 --> 00:02:27.760]   And whatever is left over, those are seeds that are eaten by birds or vanish in some other way. The young
+[00:02:27.760 --> 00:02:35.280]   plants we have, they produce up to five seeds. They remain a young plant with 80% probability. They turn into an
+[00:02:35.280 --> 00:02:42.480]   adult plant with 10% probability and whatever is left over dies or is eaten. And we do the same for the adult
+[00:02:42.480 --> 00:02:50.320]   plant. So this matrix captures the same information as this transition diagram. But now notice that if we
+[00:02:50.320 --> 00:02:56.880]   take this matrix and we multiply a vector with three entries on it, where the top entry is the number of
+[00:02:57.440 --> 00:03:04.080]   seeds, the middle entry, the number of young plants, the bottom entry is the number of adult plants. Then what we get
+[00:03:04.080 --> 00:03:13.520]   here is the new distribution of seeds, young plants and dull plants. So by a simple vector multiplication,
+[00:03:13.520 --> 00:03:21.840]   we can turn the current population of this plant. We get to see how the population in the say next season
+[00:03:21.840 --> 00:03:30.080]   looks like. And one question that is attached to this type of modeling is, is there what is called a steady
+[00:03:30.080 --> 00:03:37.520]   state? Is there a population distribution that remains stable under this type of transition? Because if a
+[00:03:37.520 --> 00:03:43.120]   population doesn't remain stable, there's only two options. That is either the population as a whole dies
+[00:03:43.120 --> 00:03:50.080]   off, or the population goes to infinity. And neither of them are scenarios that are sustainable for an ecosystem.
+[00:03:51.440 --> 00:03:58.880]   We can rephrase this question as, is there a distribution vector x, which tells us how many seeds, young plants and adult plants there
+[00:03:58.880 --> 00:04:04.880]   are currently, such that if we apply the transition matrix, we just get back the same population again.
+[00:04:04.880 --> 00:04:12.320]   So we are in a steady state in a stable population situation. All right, we'll have to shelve this question, but in this
+[00:04:12.320 --> 00:04:17.600]   lecture, we'll learn the tools to answer this question. And at the end of the lecture, I'll come back to this
+[00:04:17.600 --> 00:04:23.040]   example. And the tools that we need here are eigenvectors and eigenvalues.
+[00:04:25.360 --> 00:04:31.520]   Let's dive straight into it. A vector v is an eigenvector of an n by n matrix A. So we're
+[00:04:31.520 --> 00:04:40.320]   only talking about square matrices here. If there exists some number lambda, such that the matrix vector
+[00:04:40.320 --> 00:04:48.080]   product A times V is equal to lambda times V. That means that what happens to V under this matrix operation
+[00:04:48.080 --> 00:04:56.080]   A is that V simply gets scaled by some amount. And this number, the scaling coefficient, is called the
+[00:04:56.080 --> 00:05:04.160]   eigenvalue of this eigenvector V. You can already see that every matrix has a zero as an eigenvector,
+[00:05:04.160 --> 00:05:09.920]   because any matrix times zero is zero. But that's the one vector we're really not interested in. We're
+[00:05:09.920 --> 00:05:15.280]   interested in the non-zero eigenvectors. One way to interpret this is that if we look at a bunch of
+[00:05:15.280 --> 00:05:20.480]   vectors, or like all the vectors that live in our vector space, and we apply a transformation matrix A,
+[00:05:21.040 --> 00:05:28.480]   V is a direction in which this transformation A only scales. It only changes the length of the
+[00:05:28.480 --> 00:05:33.840]   vectors. It doesn't change their direction. We'll see some plots in a bit that hopefully help you
+[00:05:33.840 --> 00:05:39.520]   solidify that intuition. In a way, the eigenvalues will be the more interesting
+[00:05:39.520 --> 00:05:47.360]   objects or the more primary objects. And the reason is that every eigenvalue has infinitely many eigenvectors
+[00:05:47.360 --> 00:05:53.600]   associated with it. And the reason for that is very simple. If V is an eigenvector of a matrix A with
+[00:05:53.600 --> 00:05:59.840]   eigenvalue lambda, then of course, by the very definition, we have A times V is equal to lambda times V.
+[00:05:59.840 --> 00:06:09.760]   Now, take any non-zero number T and notice that if we scale V by T and then multiply with A from the left,
+[00:06:10.320 --> 00:06:16.560]   then notice that we can move the scalar to the left. We've seen this a couple of times. The scalar
+[00:06:16.560 --> 00:06:22.800]   multiplication is commutative. And now notice that A times V, we know what it is. That is lambda times V.
+[00:06:22.800 --> 00:06:28.800]   So we know this is also associative. So we can just compute this first. So we have T times lambda V.
+[00:06:29.440 --> 00:06:34.800]   But now we can just switch the numbers lambda and T around. And now notice that lambda times T times V,
+[00:06:35.360 --> 00:06:42.560]   this vector appears on both sides. So if we call this V prime, then what we have essentially written down
+[00:06:42.560 --> 00:06:50.000]   here is that A times V prime is equal to lambda V prime. But that means V prime is an eigenvector of
+[00:06:50.000 --> 00:06:56.000]   lambda. So V prime is also an eigenvector of lambda. That means that every scaling of an eigenvector is
+[00:06:56.000 --> 00:07:04.320]   again an eigenvector. To give you some intuition of what these things do, let's again look at this
+[00:07:04.320 --> 00:07:10.000]   transformation matrix that we saw some lectures ago. And we have the blue points that are just a
+[00:07:10.000 --> 00:07:15.840]   collection of vectors. And the red points are the blue points after being transformed by this matrix.
+[00:07:16.480 --> 00:07:21.680]   I remember we have this slightly nicer way of drawing this diagram where we draw little arrows
+[00:07:21.680 --> 00:07:30.480]   on all the blue points that indicate how the matrix A moves them around. So and the magnitude of the
+[00:07:30.480 --> 00:07:36.320]   length of these little arrows indicates how much they're being moved. It's not exact. So it's relative.
+[00:07:36.320 --> 00:07:41.840]   Like we know that this is being moved somewhere here. We shorten these arrows so that this becomes more
+[00:07:41.840 --> 00:07:48.240]   readable. But you can immediately see what's going on here, how these vectors are moved around and in
+[00:07:48.240 --> 00:07:56.320]   what directions. And these two vectors here, the yellow ones, are the eigenvectors, the two eigenvectors of
+[00:07:56.320 --> 00:08:03.920]   this matrix. And notice what's happening to the points along these eigenvectors. They're only being moved
+[00:08:03.920 --> 00:08:10.320]   along these lines, right? So if we imagine the vectors corresponding to these points,
+[00:08:11.920 --> 00:08:17.520]   we see that the resulting vectors are just either shorter or longer, but they remain on this line. The
+[00:08:17.520 --> 00:08:23.600]   direction of this vector doesn't change. And the same is true down here, right? We can only see it
+[00:08:23.600 --> 00:08:29.520]   as the first one point up here and down here. If we look at the vector that goes from here up to here,
+[00:08:29.520 --> 00:08:35.440]   it's only being shortened a little bit. But its orientation doesn't change. It doesn't point in
+[00:08:35.440 --> 00:08:39.360]   another direction. So this is what eigenvectors represent for a matrix.
+[00:08:41.760 --> 00:08:46.640]   Now, how do we get those things? How do we get eigenvectors and eigenvalues? So how do we compute these
+[00:08:46.640 --> 00:08:54.880]   things? Let's start with eigenvectors. And before that, let's quickly establish some facts. Again,
+[00:08:54.880 --> 00:09:00.240]   we're only talking about square matrices, otherwise the notion of an eigenvector doesn't make sense.
+[00:09:00.240 --> 00:09:07.360]   And an n by n matrix has exactly n eigenvalues. But not all of these will be useful to us. So some of
+[00:09:07.360 --> 00:09:13.920]   these eigenvalues might be identical. But then these eigenvalues have multiple distinct eigenvectors
+[00:09:13.920 --> 00:09:20.000]   associated with them. And some of the eigenvalues might be complex numbers. So this is something we're
+[00:09:20.000 --> 00:09:25.520]   sometimes interested in, but not in the context of this lecture. So these eigenvalues we might not
+[00:09:25.520 --> 00:09:30.800]   see if we only restrict ourselves to real numbers. And then we get less than eigenvalues in total.
+[00:09:32.240 --> 00:09:38.080]   All right. So let's assume for now that we're given an eigenvalue and we want to compute an
+[00:09:38.080 --> 00:09:45.840]   associated eigenvector. So lambda is an eigenvalue of a square matrix A. Then, well, the definition of
+[00:09:45.840 --> 00:09:53.120]   an eigenvector for this eigenvalue is that A_x is equal to lambda_x. We can slightly rewrite this by
+[00:09:53.120 --> 00:09:58.720]   bringing the lambda_x to the left of the equation. So A_x minus lambda_x is equal to the zero vector.
+[00:09:59.520 --> 00:10:06.080]   And now we can rewrite this a little bit further by applying a small trick, namely that lambda_x
+[00:10:07.040 --> 00:10:16.400]   is the same as lambda times the identity matrix, the n by n identity matrix times x. And again, we have
+[00:10:17.120 --> 00:10:26.480]   that the scalar multiplication is commutative. So we can write this as i times lambda times x.
+[00:10:27.520 --> 00:10:36.560]   And if we do that, this whole term becomes A_x minus i lambda times x. And now we can factor out this x.
+[00:10:36.560 --> 00:10:41.440]   This is a matrix vector multiplication. This is a matrix vector multiplication.
+[00:10:42.720 --> 00:10:49.040]   Therefore, we can write this as A minus the identity matrix times lambda. And notice that that is simply
+[00:10:49.840 --> 00:10:58.880]   the matrix of a matrix of n by n where lambda is on the diagonal and everywhere else it's zero, right?
+[00:10:58.880 --> 00:11:06.240]   This is what this really means. So we subtract that from A and multiply times x and this is going
+[00:11:06.240 --> 00:11:13.120]   to be equal to zero. So this is an alternative way of defining an eigenvector. And we do it this way
+[00:11:13.120 --> 00:11:19.360]   because this leads us to a system of linear equations that we can solve to find x. Namely,
+[00:11:19.840 --> 00:11:28.080]   notice that A minus i times lambda is simply A, but you subtract a variable lambda or like if we're given
+[00:11:28.080 --> 00:11:35.120]   the eigenvalue, a specific value from the diagonal of A. And then you ask the question, this new matrix times x is
+[00:11:35.120 --> 00:11:40.800]   equal to zero. Well, that is just a system of linear equations. And if we can solve it, we can find an eigenvector x.
+[00:11:42.000 --> 00:11:50.720]   So for example, the matrix A, this has eigenvalues 1, minus 2, and 1/2. We're just given those eigenvalues.
+[00:11:50.720 --> 00:11:57.200]   And we can find corresponding eigenvectors by solving these three linear system of equations.
+[00:11:57.200 --> 00:12:04.000]   We subtract A minus the eigenvalue times the identity matrix, right? And then write up this new matrix
+[00:12:04.000 --> 00:12:10.800]   times x is equal to zero. We do the same thing for the eigenvalue minus 2 and 1/2. So let's do that.
+[00:12:10.800 --> 00:12:15.840]   As a reminder, on the top, we have the coefficient matrix, the eigenvalue that we're currently working
+[00:12:15.840 --> 00:12:20.880]   with. And this is the system of linear equations that we determined will help us solve the system.
+[00:12:22.000 --> 00:12:27.520]   So here we're writing down the augmented matrix corresponding to this system of linear equations.
+[00:12:27.520 --> 00:12:34.160]   So here's the matrix A. We subtracted one from the diagonal, as we saw up here.
+[00:12:35.680 --> 00:12:40.320]   Well, if we just perform that, we get this new augmented matrix. Notice that we have zero on the
+[00:12:40.320 --> 00:12:47.360]   right-hand side because we have the zero vector on the right-hand side. And if we apply the Gauss-Jordan
+[00:12:47.360 --> 00:12:53.120]   elimination, then we get a matrix again in reduced row echelon form. And we saw that that means that
+[00:12:53.120 --> 00:13:02.560]   we've solved the system. So the first row here translates to x1 is equal to x2. Yeah. So if this
+[00:13:02.560 --> 00:13:10.000]   is the column for x1, this is the column for x2. If we put the x2 over here, we get x1 is equal to x2.
+[00:13:11.200 --> 00:13:19.040]   And the second row gives us that x3 has to be zero, right? x2 is a free variable. We see down here,
+[00:13:19.040 --> 00:13:24.800]   we have a zero row. That means we'll either have a system with infinitely many solutions or with no
+[00:13:24.800 --> 00:13:30.160]   solutions because the right-hand side here is zero. It's going to be infinitely many solutions. So we'll
+[00:13:30.160 --> 00:13:37.040]   expect to have a free variable and that's going to be x2. The solutions will have the form, well, x1 is
+[00:13:37.040 --> 00:13:44.000]   equal to x2 and we can choose x2. Let's rename that to the variable t. So a solution has the form t, t
+[00:13:44.000 --> 00:13:50.640]   and then zero, remember x3 is always equal zero, for any number that we can choose. And so if we want to
+[00:13:50.640 --> 00:13:56.800]   have a concrete eigenvector, well, let's just choose a convenient one. Let's set t equal to one. So we get
+[00:13:56.800 --> 00:14:08.320]   the eigenvector v1 associated with the eigenvalue 1 equal to 110. So that's how we get the first one. And now
+[00:14:08.320 --> 00:14:14.640]   we proceed to do the same thing for the second eigenvalue, which is minus 2. We again set up our
+[00:14:14.640 --> 00:14:20.880]   augmented matrix. We are subtracting our eigenvalue minus 2 from the diagonal. So that's equivalent to
+[00:14:20.880 --> 00:14:27.680]   adding 2 to every entry here. That gives us this new matrix. We again apply the Gaussian elimination.
+[00:14:28.320 --> 00:14:35.520]   We again get our reduced row echelon form. In the first row we see that x1 is going to be 0 and in
+[00:14:35.520 --> 00:14:42.880]   the second that x3 is going to be 0. In the third row we get 0 equals 0. Therefore we can choose the
+[00:14:42.880 --> 00:14:49.840]   remaining variable x2 however we like. So we find that the solutions to the system will have the form
+[00:14:49.840 --> 00:14:56.800]   0, t, 0. You can choose a convenient value like t equals 1 to get an eigenvector for the eigenvalue
+[00:14:56.800 --> 00:15:05.360]   minus 2, which gives us the vector 0, 1, 0. And finally we can do the same thing for lambda equal to 1/2.
+[00:15:05.360 --> 00:15:12.160]   We set up the matrix. We subtract 1/2 from the diagonal. We apply our Gauss-Jordan elimination.
+[00:15:12.160 --> 00:15:21.600]   We get reduced row echelon form. This time we get that x1 is equal to x3. This is x1, x2, x3.
+[00:15:22.160 --> 00:15:29.040]   Put the x3 on the other side. x1 is equal to x3. The second variable is x2 is going to be 0. So x3 is
+[00:15:29.040 --> 00:15:36.720]   going to be our free variable. And now we have eigenvectors of the form t, 0, t. So we replaced the free
+[00:15:36.720 --> 00:15:45.200]   variable x3 with t. And we know it's going to be equal to x1. So we'll have this form. We use t equal 1 again
+[00:15:45.200 --> 00:15:51.760]   just for convenience and we get the eigenvector or an eigenvector for the eigenvalue 1/2. That is 101.
+[00:15:55.120 --> 00:16:02.400]   And that's it. We can now test our solution here. Let's just do this for one vector.
+[00:16:04.000 --> 00:16:09.760]   For the top one. If you want to check that this is indeed an eigenvector for the eigenvalue 1.
+[00:16:10.640 --> 00:16:18.480]   We multiply it with this matrix. Let's use the definition of the matrix vector product where
+[00:16:18.480 --> 00:16:25.520]   we use the column vectors and multiply them by the entries of the vector. We haven't done that in a
+[00:16:25.520 --> 00:16:33.760]   while. So we have 1 times the first column is 1 3 0. 1 times the second column here is 0 minus 2 0.
+[00:16:33.760 --> 00:16:40.480]   And 0 times the last column which is going to vanish. So that's going to be 1 plus 1 in the first entry.
+[00:16:40.480 --> 00:16:47.440]   That's going to be 3 minus 2 in the second is 1. And that's going to be 0 plus 0. It's going to be 0
+[00:16:47.440 --> 00:16:52.480]   in the third entry. And that's of course the vector that we started out with which is precisely what we
+[00:16:52.480 --> 00:16:58.640]   wanted because 1 times this vector. So this is supposed to be an eigenvector for the eigenvalue 1.
+[00:16:59.200 --> 00:17:02.000]   And therefore we expect this to be exactly the same.
+[00:17:02.720 --> 00:17:08.160]   And you can do the same thing for the other two vectors to check that they're indeed eigenvectors.
+[00:17:12.080 --> 00:17:17.680]   This is how we compute eigenvectors if we're given eigenvalues. But how do we compute the eigenvalues?
+[00:17:18.800 --> 00:17:24.480]   Well the general algorithm to do that to compute eigenvalues needs a few additional concepts which
+[00:17:24.480 --> 00:17:30.080]   we don't have time to introduce. They are called the determinant of a matrix and the characteristic
+[00:17:30.080 --> 00:17:36.400]   polynomial. So we can't cover this here. But we have amazing libraries which help us to solve these
+[00:17:36.400 --> 00:17:41.600]   types of problems. So you can use the NumPy library for example to set up a matrix here.
+[00:17:42.320 --> 00:17:47.280]   Then simply ask what are the eigenvalues and the eigenvectors and you'll get the eigenvalues back
+[00:17:47.280 --> 00:17:56.400]   and the associated eigenvectors as columns of this matrix that it returns. And well that is the answer
+[00:17:56.400 --> 00:18:01.200]   that I have to give you for this lecture. If we had more time we would go into determinants and
+[00:18:01.200 --> 00:18:04.160]   characteristic polynomials. But we won't do that here.
+[00:18:06.320 --> 00:18:12.000]   There are some situations where computing the eigenvalues is very easy and it's worthwhile knowing
+[00:18:12.000 --> 00:18:19.760]   that. So for example if we look at a square matrix where all of the entries below the diagonal or all
+[00:18:19.760 --> 00:18:24.800]   the entries above the diagonal are zero. That is called a triangular matrix. And if you have
+[00:18:24.800 --> 00:18:30.960]   a triangular matrix the eigenvalues of that matrix are simply the n diagonal elements.
+[00:18:33.200 --> 00:18:35.840]   And so this is specifically also true for
+[00:18:38.320 --> 00:18:44.240]   diagonal matrices where only the diagonal has non-zero entries. So one special case is our identity
+[00:18:44.240 --> 00:18:49.120]   matrix which only has ones on the diagonal and zeros everywhere else. This immediately tells you that
+[00:18:49.120 --> 00:18:52.560]   this has a single eigenvalue namely the number one.
+[00:18:55.600 --> 00:19:00.000]   The other option is that we can compute eigenvalues by hand if we use the definition.
+[00:19:00.640 --> 00:19:03.920]   Let's look at a small example to see how that works.
+[00:19:05.200 --> 00:19:11.520]   If we have a two by two matrix here and we are trying to compute an eigenvalue lambda we know that
+[00:19:11.520 --> 00:19:16.800]   it must be true that this matrix times some eigenvector is equal to lambda times its eigenvector.
+[00:19:16.800 --> 00:19:23.360]   And that's of course a system of linear equations again. But this time we have this additional variable
+[00:19:23.360 --> 00:19:29.600]   lambda and that means that we can't solve this using Goss-Jordan elimination or only up to a point. At
+[00:19:29.600 --> 00:19:37.040]   some point we'll have to be a little bit creative. So if we stare at these equations then this is quite
+[00:19:37.040 --> 00:19:42.000]   simple because this second equation can only be true in two cases.
+[00:19:43.600 --> 00:19:49.120]   One of them is if lambda is minus one then this is just a true statement which says minus
+[00:19:49.120 --> 00:19:54.640]   x2 is equal to minus x2. That is the first possibility. But there's a second one which we shouldn't miss
+[00:19:54.640 --> 00:20:01.440]   and that is if x2 is equal to zero then it doesn't matter what lambda is. So we can look at both cases.
+[00:20:02.160 --> 00:20:10.160]   If lambda is equal to minus one then up here the first equation simplifies to x1 is equal to minus x2.
+[00:20:10.160 --> 00:20:15.440]   That just means that we can choose any vector that satisfies this constraint.
+[00:20:16.000 --> 00:20:23.120]   Remember if lambda is equal to minus one then the second equation is just trivially true. It's
+[00:20:23.120 --> 00:20:27.680]   essentially zero is equal to zero. So it doesn't tell us anything. So the only information we have is
+[00:20:27.680 --> 00:20:33.280]   that x1 is equal to x2 which means we can choose one of them and we get the other. So for example we
+[00:20:33.280 --> 00:20:40.320]   set x1 to 1 then x2 needs to be minus one and this gives us the first eigenvector eigenvalue pair.
+[00:20:42.080 --> 00:20:49.360]   The other option is that x2 is equal to zero and then the first equation up here simplifies to
+[00:20:49.360 --> 00:20:57.360]   x1 is equal to lambda x1. And again unless we are interested we want to look at the zero vector. So if
+[00:20:57.360 --> 00:21:04.160]   x1 is zero then of course this holds true but then we have x1 and x2 equal to zero and that's not terribly
+[00:21:04.160 --> 00:21:10.000]   interesting. If x1 is not zero then that means that lambda has to be one. So that gives us the eigenvalue
+[00:21:10.000 --> 00:21:17.360]   one and in this case x1 can take any value x2 has to be zero. So we might as well choose x1 to be equal
+[00:21:17.360 --> 00:21:25.520]   to one and we get the eigenvector one zero for the eigenvalue one. And we know that we're done now because
+[00:21:25.520 --> 00:21:33.280]   we have a two by two matrix up here. We have found two eigenvalues and we know that that's the maximum
+[00:21:33.280 --> 00:21:40.800]   amount that we can get. So again we can test this out do the matrix vector multiplication with our eigenvectors
+[00:21:40.800 --> 00:21:46.160]   and we write them so that we see yeah the eigenvalue times the eigenvector is equal to the matrix product
+[00:21:46.160 --> 00:21:56.720]   times the eigenvector in both cases. Now let us briefly before we conclude this session go back to the
+[00:21:56.720 --> 00:22:02.640]   process matrix that we looked at in the beginning. So we looked at this matrix corresponding to this
+[00:22:03.280 --> 00:22:11.280]   kind of this ecosystem of this plant undergoing certain stages in its life cycle and if we compute the eigenvalues
+[00:22:11.280 --> 00:22:17.840]   for this for example if we ask numpy to compute the eigenvalues for us then we get that it has three eigenvalues
+[00:22:19.120 --> 00:22:28.400]   and importantly one of them is the eigenvalue one and the eigenvalue one has we can compute an eigenvector
+[00:22:28.400 --> 00:22:35.840]   for that value for example 105.5 is an eigenvector for one which means that if we take the process matrix
+[00:22:35.840 --> 00:22:41.440]   and multiply it with this eigenvector which of course represents a distribution of seeds young plants and
+[00:22:41.440 --> 00:22:46.400]   adult plants then we get this eigenvector has the eigenvalue one we get the same vector
+[00:22:46.400 --> 00:22:52.080]   back so this is actually a steady state this is a stable population distribution
+[00:22:52.640 --> 00:23:00.240]   that under this type of seasonal change doesn't change actually and of course as we saw earlier
+[00:23:00.960 --> 00:23:06.720]   if we scale this vector by any number if we multiply this times 10 so divide by 5 or whatever
+[00:23:07.360 --> 00:23:14.320]   we again get a stable distribution so all distributions that are a multiple of this distribution are stable
+[00:23:14.320 --> 00:23:20.480]   under this process if we had found that our matrix doesn't have an eigenvalue one that actually means
+[00:23:20.480 --> 00:23:26.800]   that our process is not stable it will either any population will then either go to zero
+[00:23:27.360 --> 00:23:33.120]   or it will go to infinity like it will become arbitrarily big but it will never reach a stable state
+[00:23:33.120 --> 00:23:39.840]   there's a small caveat to that technically it could be that it undergoes cycles but let's not go into that
+[00:23:41.440 --> 00:23:47.840]   all right and that's it for today thank you for joining me again and i'll see you next week

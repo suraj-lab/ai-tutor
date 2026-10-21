@@ -1,0 +1,122 @@
+
+[00:00:00.000 --> 00:00:09.000]   Before we start discussing the collection data types in detail, we need to consider some new terminology.
+[00:00:09.000 --> 00:00:17.000]   And in topic three, lecture one, we're going to introduce the concepts of objects, methods and mutation.
+[00:00:17.000 --> 00:00:28.000]   We need to understand why some operations are permissible and some operations are not permissible, depending on the data type.
+[00:00:28.000 --> 00:00:40.000]   We first need to introduce the concept of the object, and here we have a high level description of what an object is.
+[00:00:40.000 --> 00:00:48.000]   An object consists of some data and some operations that we can perform on that data.
+[00:00:48.000 --> 00:01:00.000]   We often describe the data associated with an object as the state of the object, and the operations that we can perform on that data as the behaviour of that object.
+[00:01:00.000 --> 00:01:14.000]   An example of an object might be a person. And a person might have associated with it a weight, an age and a height.
+[00:01:14.000 --> 00:01:20.000]   Those three attributes could be considered as the state of the person object.
+[00:01:20.000 --> 00:01:26.000]   And then we can have some operations that we can perform on that object.
+[00:01:26.000 --> 00:01:33.000]   For example, eating. That could be something that changes the weight of the person object.
+[00:01:33.000 --> 00:01:40.000]   And so eating could be considered as part of the behaviour of the object.
+[00:01:40.000 --> 00:01:46.000]   Lists, sets, tuples and dictionaries are all kinds of objects.
+[00:01:46.000 --> 00:01:52.000]   And in the Python programming language, it's worth noting that although we haven't considered them in this context yet,
+[00:01:52.000 --> 00:01:58.000]   the primitive data types or the simple data types can also be considered as objects.
+[00:01:58.000 --> 00:02:09.000]   So specifically the booleans, the integers, the strings and the floats, all kinds of objects as well.
+[00:02:09.000 --> 00:02:14.000]   We'll be discussing objects in much more detail when we come to topics seven and eight.
+[00:02:14.000 --> 00:02:22.000]   Specifically, we're going to discuss object-oriented programming and the features in the Python programming language that support that.
+[00:02:22.000 --> 00:02:26.000]   That will allow you to define your own data types and objects.
+[00:02:26.000 --> 00:02:39.000]   But for the moment, we need to consider our collection data types as objects that have state and behaviour.
+[00:02:39.000 --> 00:02:46.000]   As well as state and behaviour, we often say that an object has identity as well.
+[00:02:46.000 --> 00:02:53.000]   And all this means is that we can create more than one object of a particular data type.
+[00:02:53.000 --> 00:02:57.000]   So we can have lots of lists, lots of sets, lots of tuples.
+[00:02:57.000 --> 00:03:03.000]   And how do we differentiate between two lists in the Python programming language?
+[00:03:03.000 --> 00:03:06.000]   Quite simply, using variables.
+[00:03:06.000 --> 00:03:10.000]   So each list that we create will have a different variable name.
+[00:03:10.000 --> 00:03:17.000]   And so that's how we distinguish one list from another.
+[00:03:17.000 --> 00:03:23.000]   We covered the concept of a function in the previous topic, topic two.
+[00:03:23.000 --> 00:03:29.000]   But now we need to consider what a function is in the context of an object.
+[00:03:29.000 --> 00:03:35.000]   Quite simply, a function is an operation that is not part of an object.
+[00:03:35.000 --> 00:03:45.000]   So if we were to create a list, a function is an operation that is not specific to that list.
+[00:03:45.000 --> 00:03:56.000]   But although the function is not part of the object, it may take other objects as arguments or return them as results.
+[00:03:56.000 --> 00:04:04.000]   And remember that at this point, we now consider integers, booleans and the other simple data types or primitive data types.
+[00:04:04.000 --> 00:04:07.000]   We consider these data types as objects as well.
+[00:04:09.000 --> 00:04:12.000]   So here are a couple of examples and the syntax.
+[00:04:12.000 --> 00:04:18.000]   We've already come across this particular syntax here for the function in topic two.
+[00:04:18.000 --> 00:04:23.000]   Where we take a function, we give it a name and we pass it some arguments.
+[00:04:23.000 --> 00:04:25.000]   And it may return some arguments.
+[00:04:25.000 --> 00:04:27.000]   And all those arguments are objects.
+[00:04:30.000 --> 00:04:37.000]   An example of a function that operates on an object is the len function.
+[00:04:37.000 --> 00:04:41.000]   This is a very useful function because it works with pretty much all the collection data types.
+[00:04:41.000 --> 00:04:46.000]   And it returns the number of elements in that particular collection data type.
+[00:04:46.000 --> 00:04:56.000]   So if we had a list of three numbers, one, two and three, we could pass that list, that object to the len function.
+[00:04:56.000 --> 00:04:59.000]   And it will return the value three.
+[00:04:59.000 --> 00:05:06.000]   That's an example of a function because that function is not specific to that particular list, even though it takes a list as an argument.
+[00:05:08.000 --> 00:05:12.000]   So let's now consider the Python syntax for how we actually call a method.
+[00:05:13.000 --> 00:05:21.000]   Because a method is an operation on a specific object, we first need to specify which object we're actually going to be calling the method on.
+[00:05:23.000 --> 00:05:27.000]   So you'll recall we talked about the identity of an object a few moments ago.
+[00:05:27.000 --> 00:05:32.000]   And the identity of the object is the variable name that we've assigned the object to.
+[00:05:32.000 --> 00:05:47.000]   So the syntax is the variable name that we've assigned the object to, and then a dot, and then the name of the method, followed by some arguments in brackets.
+[00:05:47.000 --> 00:06:02.000]   So to take an example, if we had a list that we'd assigned to a variable called my underscore list, and we wanted to call a method called sort on it.
+[00:06:02.000 --> 00:06:07.000]   This is the syntax that we would use my underscore list dot sort.
+[00:06:07.000 --> 00:06:10.000]   And in this particular case, there are no arguments.
+[00:06:10.000 --> 00:06:24.000]   And as you might expect of what this does, if we had a list that had the elements one, three and two in it, it would sort it into a list that contains the elements one, two and three.
+[00:06:24.000 --> 00:06:34.000]   So there are lots of methods you can call on the collection data types, and we'll be covering those in more detail in the next two lectures.
+[00:06:34.000 --> 00:06:42.000]   But just to give you a flavor of what's to come on a list, you can add elements to an existing list.
+[00:06:42.000 --> 00:06:44.000]   You can remove items from a list.
+[00:06:44.000 --> 00:06:47.000]   We sometimes term that popping items from a list.
+[00:06:47.000 --> 00:06:50.000]   We could search for a particular element in a list.
+[00:06:50.000 --> 00:06:57.000]   We could sort the list into an order, and we could reverse the order of the elements in a list.
+[00:06:57.000 --> 00:07:09.000]   When we're using objects and methods, we need to consider very carefully which methods modify the objects on which they're called on and which don't.
+[00:07:09.000 --> 00:07:15.000]   And this is where we introduce the terms mutable and immutable objects.
+[00:07:15.000 --> 00:07:20.000]   So let's consider first an example of a mutating method.
+[00:07:20.000 --> 00:07:27.000]   This is a method which changes the state of an object that calls it.
+[00:07:27.000 --> 00:07:35.000]   Let's go to our Python terminal and see how a mutating method works in practice on a list.
+[00:07:35.000 --> 00:07:43.000]   Now we're going to be covering the detailed syntax of how you create lists and how you manipulate lists during the next lecture.
+[00:07:43.000 --> 00:07:46.000]   But here's just a little flavor of what's to come.
+[00:07:46.000 --> 00:07:56.000]   And we'll use this to illustrate how a mutating method works and how a non-mutating method works.
+[00:07:56.000 --> 00:08:01.000]   So the first thing we need to do is to create a list.
+[00:08:01.000 --> 00:08:03.000]   And remember that concept of identity.
+[00:08:03.000 --> 00:08:06.000]   How do we determine the identity of an object?
+[00:08:06.000 --> 00:08:11.000]   We give it a variable name and we're going to call that my_list.
+[00:08:11.000 --> 00:08:18.000]   And we're going to assign that to a list with two elements in.
+[00:08:18.000 --> 00:08:23.000]   Now the different collection data types in Python use different sorts of brackets.
+[00:08:23.000 --> 00:08:26.000]   And for lists we use square brackets.
+[00:08:26.000 --> 00:08:30.000]   Let's say we'll be covering this in more detail in the next lecture.
+[00:08:30.000 --> 00:08:35.000]   And what we're going to do, we're going to initialize this list as containing two elements.
+[00:08:35.000 --> 00:08:47.000]   And each of those elements is going to be a string.
+[00:08:47.000 --> 00:08:59.000]   And so we could do a print my_list and the print function recognises my_list as a list and put square brackets around it.
+[00:08:59.000 --> 00:09:04.000]   So when you see it displayed on the screen you know it's a list.
+[00:09:04.000 --> 00:09:05.000]   This my_list dot append three.
+[00:09:05.000 --> 00:09:06.000]   What happens, what is actually returned from that method?
+[00:09:06.000 --> 00:09:07.000]   Does it have a return value even?
+[00:09:07.000 --> 00:09:11.000]   What we could do is type bigger_list is equal to my_list dot append.
+[00:09:11.000 --> 00:09:18.000]   And let's append a fourth element onto here.
+[00:09:18.000 --> 00:09:25.000]   A string containing the characters f-o-u-alpha-4.
+[00:09:25.000 --> 00:09:34.000]   And then let's see what bigger_list is.
+[00:09:34.000 --> 00:09:37.000]   Actually has the data type none.
+[00:09:37.000 --> 00:09:52.000]   So what that's telling us is that the append method hasn't actually returned a value.
+[00:09:52.000 --> 00:10:11.000]   But if we were to do print my_list, you can see that it has mutated the original list my_list.
+[00:10:11.000 --> 00:10:18.000]   So you can see that this line of code here really doesn't make any sense, does it?
+[00:10:18.000 --> 00:10:21.000]   The append method doesn't actually return anything.
+[00:10:21.000 --> 00:10:30.000]   And so bigger_list will be assigned to the Python data type none, which is just a null value.
+[00:10:30.000 --> 00:10:32.000]   It just means it's empty.
+[00:10:36.000 --> 00:10:40.000]   So now let's look at an example of a non-mutating method.
+[00:10:40.000 --> 00:10:45.000]   This is a method that doesn't change the state of an object.
+[00:10:45.000 --> 00:10:49.000]   Now these methods will produce other objects' return values.
+[00:10:52.000 --> 00:10:59.000]   And it sometimes turns out there are both mutating and non-mutating methods that perform the same action.
+[00:11:00.000 --> 00:11:04.000]   So let's go back to this set_difference example again.
+[00:11:06.000 --> 00:11:13.000]   In this particular case, the difference method, as we saw, is a non-mutating method.
+[00:11:13.000 --> 00:11:19.000]   But there is also a mutating version that does exactly the same thing.
+[00:11:19.000 --> 00:11:25.000]   Only rather than returning a new set with the difference in, it mutates the set on which it is called upon.
+[00:11:25.000 --> 00:11:32.000]   And replaces that set with the difference between the set.
+[00:11:32.000 --> 00:11:34.000]   No, no, that's rubbish.
+[00:11:34.000 --> 00:11:42.000]   So in our previous example, we saw here with the difference method on a set.
+[00:11:42.000 --> 00:11:51.000]   This is a non-mutating method in that it returns a new set and doesn't modify the set on which it's been called upon.
+[00:11:51.000 --> 00:12:00.000]   But there is also a set difference method called difference_update that is a mutating version.
+[00:12:00.000 --> 00:12:13.000]   So, my_set.difference_update, and if we were to pass that, our same set.
+[00:12:13.000 --> 00:12:30.000]   This time, if we print my_set, it has replaced the set that we initialized my_set to, i.e. the one, two and three.
+[00:12:30.000 --> 00:12:50.000]   It's replaced it with the difference between this set here and the set that we passed as an argument.
+[00:12:50.000 --> 00:12:56.000]   And the difference is three.
+[00:12:56.000 --> 00:13:04.000]   So we can deduce at this point that if an object has a set of methods and they're all non-mutating,
+[00:13:04.000 --> 00:13:13.000]   then the object itself is immutable, because it is actually not possible to change the state of that object.
+[00:13:13.000 --> 00:13:22.000]   However, it only needs one method to be mutating that you can call on that object, and that object will be mutable.
+[00:13:22.000 --> 00:13:34.000]   And we'll explore this a little bit more in the next two lectures where we start talking about lists, tuples, dictionaries, and strings, and sets as well.
+[00:13:34.000 --> 00:13:41.000]   And we'll discover that some of those data types are mutable, and some of them are immutable.
+[00:13:41.000 --> 00:13:51.000]   And it's important when we start using those data types that we use the correct and most appropriate data type for our particular programming problem.
+[00:13:51.000 --> 00:13:52.000]   Thank you.
+[00:13:52.000 --> 00:14:01.000]   So a reminder of what we've covered in this lecture.
+[00:14:01.000 --> 00:14:07.000]   We've covered the concept of the object and how the collection data types are examples of objects.
+[00:14:07.000 --> 00:14:23.000]   We've covered the concept of mutating and non-mutating methods, and the concept of a mutable and immutable data type or object.
+[00:14:23.000 --> 00:14:24.820]   Thank you.

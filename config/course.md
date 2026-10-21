@@ -1,0 +1,38 @@
+# Course: MSc Data Science and AI — Birkbeck (part-time, 2 years, Oct start)
+
+Teach from what the lectures cover. Lecture files live in `lectures/<module-code>/`.
+Source: Birkbeck programme specification 2026-27 (public). Moodle content not yet included.
+
+## Year 1
+| Code | Module | Credits | Term |
+|---|---|---|---|
+| BUCI063H7 | Principles of Programming | 15 | 1 |
+| BUCI091H7 | Analytical Foundations of Data Science | 15 | 1 |
+| BUCI042H7 | Data Analytics using R | 15 | 2 |
+
+## Year 2
+| Code | Module | Credits | Term |
+|---|---|---|---|
+| COIY061H7 | Data and Knowledge Management | 15 | 1 |
+| BUCI057H7 | Data Science Techniques and Applications | 15 | 3 |
+| BUCI058D7 | MSc Data Science Project | 60 | proposal Apr, work over summer |
+
+## Year 1 or 2 (student's choice)
+| Code | Module | Credits | Term |
+|---|---|---|---|
+| BUCI077H7 | Applied Machine Learning | 15 | 2 |
+| COIY064H7 | Natural Language Processing | 15 | 3 |
+| COIY065H7 | Neural Networks and Deep Learning | 15 | 3 |
+
+## Lectures so far
+Each video has a timestamped transcript `<video>.txt` beside it (`scripts/transcribe.sh`).
+
+**BUCI091H7** — linear algebra part. File prefix `21` = session 2.1 (section 2, part 1).
+- 1.1 vectors (+ slides `11-vectors.pdf`), 1.2 geometry, 1.3 matrices
+- 2.1 systems of linear equations, 2.2 Gauss–Jordan, 2.3 eigenvectors
+- 3.1 matrix multiplication and inverses, 3.2 eigendecomposition, 3.3 singular value decomposition (no slides PDFs yet; key slides were read from video frames)
+
+**BUCI063H7** — Python. Filenames carry no numbers; topics inferred from what the lecturer says.
+- Topic 1: simple data types, arithmetic & Boolean expressions → variables, assignments, input & output → programming with conditions
+- Topic 2: loops, functions (order within topic unconfirmed)
+- Topic 3: 3.1 objects, methods & mutation → 3.2 lists & sets → dictionaries, tuples & strings (3.3 likely)

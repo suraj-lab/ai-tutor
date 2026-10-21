@@ -1,0 +1,324 @@
+
+[00:00:00.000 --> 00:00:09.000]   In lecture one, we briefly introduced the lists and sets Python data types in the context of our
+[00:00:09.000 --> 00:00:15.720]   discussion on objects, methods and mutability. In this lecture, we're going to look at these
+[00:00:15.720 --> 00:00:23.580]   two data types in a lot more depth. Let's remind ourselves what a list is. It's a collection of
+[00:00:23.580 --> 00:00:29.280]   zero or more elements where the order is significant. When we initialize a list,
+[00:00:29.280 --> 00:00:35.280]   we use square brackets and the elements are separated by commas. The elements within the
+[00:00:35.280 --> 00:00:41.040]   list can be any data type. They could be the primitive or simple data types like booleans
+[00:00:41.040 --> 00:00:47.820]   and integers, or they could be other collection data types like sets, or they could be data types
+[00:00:47.820 --> 00:00:55.020]   that we created ourselves as we'll discover in topics seven and eight later on in the module.
+[00:00:58.560 --> 00:01:10.320]   So let's create a list. And we can, by the way, create an empty list that we're perhaps going to add elements to
+[00:01:10.320 --> 00:01:22.080]   a later point in our code just by using an empty set of square brackets like this. And do you remember, in the last
+[00:01:22.080 --> 00:01:30.320]   lecture, we mentioned the length, the len function, and it's not a, it's not actually a method because it's not specific to the object.
+[00:01:30.320 --> 00:01:42.080]   What we could do at this point is print len my underscore list. And you'll see that the length
+[00:01:42.080 --> 00:01:53.840]   of this list, i.e. the number of elements in it is zero. So let's reinitialize our variable my underscore list to be
+[00:01:53.840 --> 00:02:07.600]   one, two, three
+[00:02:07.600 --> 00:02:11.600]   now let's just
+[00:02:11.600 --> 00:02:13.600]   create a second list
+[00:02:13.600 --> 00:02:25.360]   one, three, two
+[00:02:25.360 --> 00:02:31.360]   so it's the same elements but in a different order
+[00:02:31.360 --> 00:02:41.120]   and let's see if those are the same or not. My underscore list
+[00:02:41.120 --> 00:02:54.880]   "list is equal to" using the logical comparison operator there is equal to my underscore list to
+[00:02:54.880 --> 00:03:05.520]   and you can see it returns false. Because the elements are in a different order, these two lists are not the same.
+[00:03:09.520 --> 00:03:13.520]   In most programming problems it turns out that all the lists,
+[00:03:13.520 --> 00:03:19.360]   all the elements in our list will be of the same data type but we're not actually restricted to that in
+[00:03:19.360 --> 00:03:24.640]   the python programming language so we could have a list with lots of different data types mixed
+[00:03:24.880 --> 00:03:27.120]   so we could in this particular case the
+[00:03:28.000 --> 00:03:32.000]   the first or sometimes we call it the zeroth element for reasons that will become obvious in
+[00:03:32.000 --> 00:03:34.080]   a moment when we try to access the elements
+[00:03:35.360 --> 00:03:42.160]   this is an integer. The first element here is a string and the second element here is a float.
+[00:03:44.640 --> 00:03:48.880]   It turns out that in most python implementations though if you start
+[00:03:48.880 --> 00:03:54.560]   mixing data types in a list your code is not going to be very efficient.
+[00:03:54.560 --> 00:03:58.560]   So think very carefully before mixing your data types in a list.
+[00:04:03.200 --> 00:04:07.360]   So now let's discuss how we access elements within our list.
+[00:04:08.000 --> 00:04:12.560]   We use this square bracket notation to what we call index into our list
+[00:04:13.280 --> 00:04:23.280]   and so the index 0 is the zeroth element and so on 1 and 2 which is why I term it the zeroth element
+[00:04:23.280 --> 00:04:28.880]   rather than the first element. So the indexes go from 0 to the number of elements minus 1.
+[00:04:29.440 --> 00:04:35.920]   And in this particular case if we try to access element 3 you would actually get an error.
+[00:04:35.920 --> 00:04:39.840]   So this is element 0, this is element 1 and this is element 2.
+[00:04:45.680 --> 00:04:59.600]   So let's try this out in the python interpreter we can print out element 1 for instance in my underscore list
+[00:05:01.200 --> 00:05:09.840]   and as you can see it returns the string 2 and to illustrate what happens if we try to access element 3.
+[00:05:17.600 --> 00:05:26.240]   you can see that we get an error and the python interpreter will normally give you a fairly useful error message.
+[00:05:26.240 --> 00:05:29.760]   It says index error list index out of range.
+[00:05:36.960 --> 00:05:45.760]   Now you can also index relative to the last element in our list and the last element is can be indexed using minus 1.
+[00:05:47.200 --> 00:05:54.320]   So this is useful if you don't know how many elements in your list but you need to access the last but one element for instance.
+[00:05:54.320 --> 00:05:59.360]   You would specify the index minus 2 so let's have a go at that my underscore
+[00:06:06.000 --> 00:06:14.000]   and you see you've got the last element there and similarly for the last element minus 1 you put minus 2 in there.
+[00:06:14.720 --> 00:06:17.840]   So this is minus 1 minus 2 and minus 3.
+[00:06:19.680 --> 00:06:24.640]   So what are the valid indexes for this particular for this particular list?
+[00:06:25.200 --> 00:06:32.720]   You can have 0 1 and 2 and you can have minus 1 minus 2 and minus 3.
+[00:06:33.600 --> 00:06:44.480]   So the valid ranges of indexes on this particular list of 3 elements is between minus 3 and plus 2.
+[00:06:48.480 --> 00:06:51.280]   You'll recall in topic 2 we talked about for loops.
+[00:06:52.720 --> 00:07:00.080]   It's a very common programming problem where we want to process each element in our list one at a time.
+[00:07:00.080 --> 00:07:04.640]   And that's what we mean by processing lists by individuals.
+[00:07:08.080 --> 00:07:10.960]   So we already know how a for loop works.
+[00:07:10.960 --> 00:07:13.440]   We know how the range function works.
+[00:07:13.440 --> 00:07:15.600]   We know how the length function works.
+[00:07:15.600 --> 00:07:19.680]   And we know how to index into a list.
+[00:07:20.240 --> 00:07:29.120]   So we already know all of the programming features in the Python programming language for processing lists by individuals.
+[00:07:34.480 --> 00:07:40.960]   So let's illustrate how we could write a for loop using the programming features we've covered already in the module
+[00:07:41.760 --> 00:07:46.960]   to print out each element of the list on a separate line with a suitable annotation.
+[00:07:48.560 --> 00:07:54.480]   So let's initialize a list with five elements in.
+[00:07:57.920 --> 00:08:05.520]   We'll just make them integers but it doesn't really matter whether they're integers or strings or booleans or whatever you want them to be.
+[00:08:05.520 --> 00:08:08.160]   And then write our for loop.
+[00:08:09.920 --> 00:08:13.440]   Our control variable is going to be index in this particular case.
+[00:08:14.160 --> 00:08:18.720]   And then we're going to iterate over each element in our list.
+[00:08:18.720 --> 00:08:21.200]   So we use the range function for that.
+[00:08:21.760 --> 00:08:24.080]   And we can go from index zero.
+[00:08:24.800 --> 00:08:26.000]   And we could put this in.
+[00:08:28.000 --> 00:08:30.400]   And that would work with this particular list.
+[00:08:30.400 --> 00:08:33.040]   But it's good practice not to assume the length of the list.
+[00:08:33.040 --> 00:08:38.000]   Because we might put this code into a function, for instance, we want to reuse.
+[00:08:38.000 --> 00:08:40.240]   We might want it to work with any length of list.
+[00:08:40.720 --> 00:08:42.320]   So it's a matter of good practice.
+[00:08:43.760 --> 00:08:45.600]   Let's get the length from the length function.
+[00:08:51.760 --> 00:08:55.920]   And this will return five in this particular case.
+[00:08:55.920 --> 00:09:01.440]   So the range function, if you remember, goes from the first argument up to the second argument minus one.
+[00:09:03.600 --> 00:09:08.480]   And so the indexes will go from zero to four in this particular case, which is exactly what we want.
+[00:09:09.120 --> 00:09:14.640]   And then we indent for our body of code for the for loop.
+[00:09:22.720 --> 00:09:28.640]   We print out the index, i.e. which element it is.
+[00:09:29.520 --> 00:09:34.160]   And then we print out, let's put some spaces in here, make sure it's formatted nicely.
+[00:09:36.800 --> 00:09:48.000]   And then we print out whatever that element is, which is going to be my underscore list using the square bracket notation to index into our list.
+[00:09:48.480 --> 00:09:50.400]   And that is going to be index.
+[00:09:56.320 --> 00:09:56.960]   And there we go.
+[00:09:56.960 --> 00:10:03.360]   So that's a way of iterating over our list.
+[00:10:03.920 --> 00:10:11.040]   And if you remember an example we had earlier on in the module where we had employee salaries.
+[00:10:11.040 --> 00:10:18.480]   If these represented employee salaries, we could, for instance, process the salaries in the body of the for loop here.
+[00:10:18.480 --> 00:10:21.360]   Such that, for instance, we were adding 100 to each salary.
+[00:10:21.920 --> 00:10:25.840]   So we can do whatever we like in the body of the code to each element of the list.
+[00:10:28.720 --> 00:10:36.400]   But it turns out in many scenarios, we don't actually need to know the index as we go around the loop.
+[00:10:36.400 --> 00:10:40.800]   For instance, if we were adding 100 to each of these values, we don't actually need to know the index.
+[00:10:41.360 --> 00:10:48.560]   And there is a much quicker way, a much more succinct way of implementing this loop.
+[00:10:49.600 --> 00:10:51.280]   It's a much neater syntax.
+[00:10:51.760 --> 00:10:57.120]   We can just do the element in my underscore list.
+[00:11:00.400 --> 00:11:08.000]   And what this does, it does all this hard work that we've put in the range function here for you.
+[00:11:08.000 --> 00:11:10.320]   Basically, it iterates over the list.
+[00:11:10.320 --> 00:11:12.320]   It knows how long the list is.
+[00:11:12.320 --> 00:11:22.080]   And each time around the for loop, the variable, the control variable element will be set to the element in the list.
+[00:11:22.080 --> 00:11:27.360]   So first time around the for loop, it'll be 5, second time around the for loop, 2, and so on.
+[00:11:28.960 --> 00:11:39.120]   So we could put something like element is in the list.
+[00:11:45.280 --> 00:11:45.760]   There we go.
+[00:11:45.760 --> 00:11:50.800]   And as you can see, this is a much more succinct and elegant way of implementing this loop.
+[00:11:54.880 --> 00:11:56.640]   You can also process lists as a whole.
+[00:11:57.200 --> 00:12:06.320]   And you can use this slicing syntax in Python to get effectively a subset of the elements
+[00:12:06.320 --> 00:12:08.240]   between two indexes.
+[00:12:08.240 --> 00:12:13.040]   So we've got two indexes now in our square brackets, separated by a colon,
+[00:12:13.040 --> 00:12:16.640]   that specify a from and a to index.
+[00:12:17.200 --> 00:12:18.400]   So let's have a go at that.
+[00:12:21.040 --> 00:12:26.080]   So let's start off with our list with five elements in again, 5, 2, 1, 4, and 7.
+[00:12:26.720 --> 00:12:29.280]   We've seen before that we can access a single element.
+[00:12:31.680 --> 00:12:37.040]   For instance, the second element should be this one here, using index 2.
+[00:12:40.240 --> 00:12:46.960]   But what we could also do is specify a range of values, a from and a to value separated by a colon.
+[00:12:47.920 --> 00:12:54.160]   So if I were to put 4 in here, we get this value and this value.
+[00:12:54.160 --> 00:12:58.000]   So what's happened here, it starts with the second element.
+[00:12:58.000 --> 00:12:59.600]   That's the first element it returns.
+[00:12:59.600 --> 00:13:04.160]   And then it returns every element up to the second value minus 1.
+[00:13:04.160 --> 00:13:07.520]   So in this particular case, it returns elements 2 and 3.
+[00:13:09.440 --> 00:13:20.960]   So I could put, for instance, values 1 to 4 in there, and it will return elements 1, 2, and 3.
+[00:13:23.440 --> 00:13:33.360]   Now, the left-hand parameter here, the left-hand argument, and the right-hand argument are both optional.
+[00:13:34.320 --> 00:13:38.560]   If you leave the first, the left-hand one out, it'll default to 0.
+[00:13:39.680 --> 00:13:50.640]   And if you leave the right-hand one out, it'll default to the length of the list.
+[00:13:50.640 --> 00:13:51.840]   So let's see how that works.
+[00:13:53.680 --> 00:13:55.040]   If I leave the first one out,
+[00:13:59.280 --> 00:14:04.480]   it'll give you 0, 1, 2, and 3, 0, 1, 2, and 3.
+[00:14:09.600 --> 00:14:17.520]   And if I were to put 2 in here and leave the right-hand argument out,
+[00:14:19.360 --> 00:14:26.080]   it'll return elements 2, 3, and 4, i.e. 1, 4, and 7.
+[00:14:29.600 --> 00:14:37.440]   So this is a very useful way of processing subsets of elements in your list.
+[00:14:38.800 --> 00:14:41.920]   There are a large number of methods that you can call on a list,
+[00:14:42.560 --> 00:14:49.680]   and you can find the definitive list and complete list of these on the Python documentation pages
+[00:14:49.680 --> 00:14:51.520]   at docs.python.org.
+[00:14:52.320 --> 00:14:57.040]   In this particular case, I'm looking at data structures in the Python tutorial.
+[00:14:58.000 --> 00:15:02.320]   I'm now going to give a quick overview of some of the more useful methods.
+[00:15:05.840 --> 00:15:11.200]   Firstly, how do we modify an element within our list?
+[00:15:11.200 --> 00:15:17.120]   Well, that's pretty easy, fairly intuitive syntax here.
+[00:15:17.120 --> 00:15:22.320]   My list, let's change element 1, for instance, from 2 to 3.
+[00:15:22.320 --> 00:15:27.440]   So that's element 1 to 2, or sorry, to 3.
+[00:15:28.240 --> 00:15:31.760]   And print my_list.
+[00:15:35.040 --> 00:15:41.040]   And so at this point, we can make an interesting observation that a list is mutable,
+[00:15:41.040 --> 00:15:42.480]   because we've been able to change it.
+[00:15:47.360 --> 00:15:51.200]   There are a large number of useful methods that you can call on a list.
+[00:15:51.200 --> 00:15:55.840]   And you can find a comprehensive list of these.
+[00:15:58.800 --> 00:16:02.000]   So let's look how we might append to a list.
+[00:16:02.000 --> 00:16:04.560]   And by append, I mean add an element to the end of a list.
+[00:16:04.560 --> 00:16:11.520]   We can use the append method to do this, and we pass it a parameter.
+[00:16:11.520 --> 00:16:16.320]   The parameters are always passed in round brackets to methods, remember.
+[00:16:16.880 --> 00:16:18.960]   And let's add the integer 8.
+[00:16:18.960 --> 00:16:21.840]   And let's see if that's worked.
+[00:16:25.680 --> 00:16:26.160]   There we go.
+[00:16:26.160 --> 00:16:29.920]   We can see we've added a new element to the end of our list.
+[00:16:30.960 --> 00:16:32.160]   And that's 8.
+[00:16:32.160 --> 00:16:40.240]   So what would happen if we wanted to append multiple values to our list?
+[00:16:40.240 --> 00:16:44.400]   We could do it with a lot of appends, a separate line of code for each.
+[00:16:44.400 --> 00:16:47.040]   But that's a little bit cumbersome.
+[00:16:47.040 --> 00:16:50.000]   So we have an extend method that helps us do that.
+[00:16:50.560 --> 00:16:55.120]   And the syntax for that, rather than append, let's do an extend.
+[00:16:56.160 --> 00:16:59.360]   Rather than passing a single element, we pass a set of elements.
+[00:16:59.360 --> 00:17:01.280]   The set of elements that we want to add.
+[00:17:01.280 --> 00:17:06.560]   So if we wanted to add 10, 11 and 12 to that, it's a set.
+[00:17:06.560 --> 00:17:09.600]   So we put it in square brackets within our round brackets.
+[00:17:12.080 --> 00:17:19.920]   And then you can see that we've added 10, 11 and 12 to the end of our list there.
+[00:17:22.320 --> 00:17:24.560]   You can also insert a value into our list.
+[00:17:24.560 --> 00:17:37.040]   So if we wanted to insert a value at index 2, for instance, we can do my underscore list
+[00:17:40.480 --> 00:17:52.240]   dot inserts at element 2 and let's put the value 99 in there.
+[00:17:57.360 --> 00:17:58.640]   And can you see what's happened there?
+[00:17:58.640 --> 00:18:04.080]   It's inserted it at element 2 and all the other elements have moved down one index.
+[00:18:04.080 --> 00:18:07.840]   So we've added one to the index of all of the other elements effectively there.
+[00:18:13.120 --> 00:18:14.400]   Some other useful methods.
+[00:18:15.360 --> 00:18:21.280]   You can sort, reverse and merge lists with the other lists.
+[00:18:21.840 --> 00:18:23.360]   So let's have a go at those.
+[00:18:23.360 --> 00:18:31.040]   We've got a list here, five, two, one, four and seven, my underscore list dot sort.
+[00:18:39.920 --> 00:18:48.240]   And hopefully you'll recognize this as being a mutating method here in that it's changed the object on which it's operated on.
+[00:18:48.240 --> 00:18:52.240]   And so it's sorted them into numeric order here.
+[00:18:54.000 --> 00:18:56.720]   If we wanted to reverse the order.
+[00:19:05.760 --> 00:19:16.640]   You can see that it's reversed the elements that were in the list that it operated on.
+[00:19:19.760 --> 00:19:26.960]   So as we've mentioned before, the objects or the elements stored within the list don't necessarily have to be primitives.
+[00:19:27.680 --> 00:19:32.720]   They can be other data types, including lists themselves.
+[00:19:32.720 --> 00:19:35.600]   So you can have nested lists or other collections.
+[00:19:36.960 --> 00:19:46.720]   We're going to be covering matrices and implementing a matrix as a nested list in much more depth in topic four.
+[00:19:46.720 --> 00:19:49.520]   But just to give you a flavor of how that might work.
+[00:19:49.520 --> 00:19:51.120]   There's an example given here.
+[00:19:51.760 --> 00:19:54.080]   So in this, this is an example of a matrix.
+[00:19:54.080 --> 00:19:58.240]   How might we represent that in Python using a list of lists?
+[00:19:59.200 --> 00:20:01.760]   And this is how we do it.
+[00:20:02.320 --> 00:20:09.040]   So we've got three elements in our list and each of those elements is a list with four elements in.
+[00:20:09.920 --> 00:20:15.200]   So the number of elements in the outer list is the number of rows in our matrix.
+[00:20:15.200 --> 00:20:24.160]   And the number of columns in our matrix here is the number of elements in each of the nested lists here.
+[00:20:26.800 --> 00:20:28.160]   So let's have a go at that.
+[00:20:31.280 --> 00:20:34.640]   So let's define our matrix as in the slides.
+[00:20:37.840 --> 00:20:41.120]   How would we access this element here, for instance?
+[00:20:43.600 --> 00:20:46.400]   Now the longhand notation for this would be
+[00:20:50.320 --> 00:20:51.440]   as follows.
+[00:20:51.440 --> 00:20:52.560]   MTRX.
+[00:20:53.280 --> 00:20:57.360]   We're accessing element 1, 0, 1.
+[00:20:57.360 --> 00:20:58.880]   So it's 0, 1, 2.
+[00:20:58.880 --> 00:21:00.960]   Element 2 in the outer,
+[00:21:02.880 --> 00:21:03.840]   in the outer list.
+[00:21:04.480 --> 00:21:09.840]   And then we're accessing element 1 in the inner list here.
+[00:21:17.360 --> 00:21:19.920]   So that's the longhand way that we would do this.
+[00:21:19.920 --> 00:21:22.160]   And you can see it returns the value 0.
+[00:21:22.880 --> 00:21:27.280]   But Python allows a shorthand notation for these nested data structures.
+[00:21:27.280 --> 00:21:28.800]   That's really quite useful.
+[00:21:28.800 --> 00:21:32.560]   We can just remove the brackets here.
+[00:21:36.320 --> 00:21:40.320]   And the first index will be the first level of nesting.
+[00:21:40.320 --> 00:21:43.600]   And the second index will be the second level of nesting.
+[00:21:43.600 --> 00:21:49.840]   So this index here shows that we're accessing element 0, 1, 2 of the outer list.
+[00:21:49.840 --> 00:21:54.320]   And this index here says that we're accessing index 1 of the inner list.
+[00:21:54.320 --> 00:21:55.920]   So this value here.
+[00:21:59.520 --> 00:22:04.000]   So it turns out we can nest our data structures
+[00:22:04.640 --> 00:22:06.000]   to any arbitrary level.
+[00:22:06.000 --> 00:22:09.360]   We can have lists of tuples, of dictionaries.
+[00:22:10.800 --> 00:22:13.440]   And this is a very powerful technique
+[00:22:14.320 --> 00:22:16.560]   when we're solving programming problems.
+[00:22:16.560 --> 00:22:20.720]   And when you're modelling the data in your code.
+[00:22:21.200 --> 00:22:22.640]   And we'll be returning to that.
+[00:22:22.640 --> 00:22:24.480]   And you'll be getting some experience of this
+[00:22:25.520 --> 00:22:30.480]   during the assessment, the main assessment later on in the module.
+[00:22:33.200 --> 00:22:38.240]   Now we're going to consider the second of our collection data types, the set.
+[00:22:40.240 --> 00:22:45.040]   You'll know from your mathematics that a set is a collection of zero or more elements
+[00:22:45.040 --> 00:22:47.120]   where the order is not significant.
+[00:22:47.920 --> 00:22:50.800]   And also we cannot have duplicates in a set.
+[00:22:54.960 --> 00:22:59.440]   So let's initialize a set as follows.
+[00:22:59.440 --> 00:23:03.680]   Note how we're using curly brackets now to denote a set in Python.
+[00:23:04.480 --> 00:23:09.600]   So remember for lists we use square brackets and for sets we use curly brackets.
+[00:23:10.720 --> 00:23:13.200]   Now you'll notice some similarities to a list here.
+[00:23:14.480 --> 00:23:17.680]   We can mix data types for each of the elements here.
+[00:23:17.680 --> 00:23:22.000]   So we've got an integer, a float, a string and a boolean here.
+[00:23:23.120 --> 00:23:26.560]   But remember the order is not significant.
+[00:23:26.560 --> 00:23:29.920]   And that's a key difference between a list and a set.
+[00:23:32.240 --> 00:23:35.200]   So if we were to define another set, for example.
+[00:23:35.760 --> 00:23:39.520]   And let's just swap the order of two of the elements around.
+[00:23:43.600 --> 00:23:48.560]   Now we did the same exercise with a list a little bit earlier on.
+[00:23:48.560 --> 00:23:49.840]   And then we did a print.
+[00:23:51.520 --> 00:23:59.280]   Let's see whether s1 is the same using the logical comparison operator is s2.
+[00:23:59.280 --> 00:24:02.400]   Now when we did this same sort of example with a list,
+[00:24:04.400 --> 00:24:06.080]   we got the value force.
+[00:24:06.080 --> 00:24:11.280]   But because the order is not significant from the Python perspective,
+[00:24:11.280 --> 00:24:13.200]   these two sets are identical.
+[00:24:15.680 --> 00:24:21.280]   Now the other thing we mentioned was you cannot have duplicate elements in a list.
+[00:24:21.280 --> 00:24:24.800]   So if I were to define a list as follows.
+[00:24:27.040 --> 00:24:28.000]   3.6
+[00:24:29.520 --> 00:24:31.680]   3.62
+[00:24:34.400 --> 00:24:35.520]   Doesn't actually give an error.
+[00:24:36.880 --> 00:24:39.120]   But when we print s2,
+[00:24:40.240 --> 00:24:42.800]   you will see it's actually eliminated the duplicates.
+[00:24:43.360 --> 00:24:48.160]   So that's important difference to understand between a list and a set.
+[00:24:54.080 --> 00:24:58.320]   Now if you want to create an empty set, you have to be a little bit careful here.
+[00:24:59.200 --> 00:25:03.440]   You'll recall when we created an empty list, we could do this.
+[00:25:06.640 --> 00:25:11.440]   In fact, we could just check the type of that by passing it to the type function.
+[00:25:11.440 --> 00:25:12.720]   And you can see that it's a list.
+[00:25:14.240 --> 00:25:19.920]   So it might be reasonable to assume that you could create a set, an empty set like this.
+[00:25:21.600 --> 00:25:21.840]   Well,
+[00:25:24.480 --> 00:25:26.080]   let's see what type that is.
+[00:25:27.760 --> 00:25:30.320]   And you'll see it's not actually a set, it's a dictionary.
+[00:25:31.600 --> 00:25:35.520]   And we'll see more about that in the next lecture.
+[00:25:35.520 --> 00:25:40.800]   But be aware, if you want to create an empty set, you have to explicitly call
+[00:25:43.440 --> 00:25:45.280]   the set function like this.
+[00:25:46.720 --> 00:25:49.920]   And that will then create an empty set for you.
+[00:25:55.920 --> 00:25:59.920]   Like lists, there are lots of useful methods you can call on a set data type.
+[00:26:00.480 --> 00:26:04.000]   You can find a comprehensive list in the official Python documentation.
+[00:26:04.000 --> 00:26:06.640]   And you can also refer to the other module resources.
+[00:26:07.120 --> 00:26:08.640]   But here are a few useful ones.
+[00:26:09.200 --> 00:26:16.080]   If we wanted to add element to set S1 here, we can use the add method.
+[00:26:16.080 --> 00:26:18.640]   So if we wanted to add the integer 5.
+[00:26:24.160 --> 00:26:25.440]   You can see we've added that in.
+[00:26:25.440 --> 00:26:27.840]   Notice it hasn't necessarily gone on the end.
+[00:26:28.480 --> 00:26:29.840]   That doesn't actually matter.
+[00:26:29.840 --> 00:26:32.240]   Because remember, the order is not significant.
+[00:26:32.240 --> 00:26:35.760]   There are no operations in sets that rely on the order.
+[00:26:39.760 --> 00:26:43.280]   It's actually an invalid operation to assume the ordering of a set.
+[00:26:43.280 --> 00:26:46.240]   Which is why you can't actually index into a set.
+[00:26:46.240 --> 00:26:51.280]   So if I were to try and do this sort of thing, you'll get an error message.
+[00:26:51.280 --> 00:26:53.280]   It says it's not subscriptable.
+[00:26:53.280 --> 00:26:58.720]   And that's because you cannot index into a set because the order is not significant.
+[00:27:00.560 --> 00:27:04.000]   You can also do some standard set operations on sets.
+[00:27:04.000 --> 00:27:08.000]   Things like intersection, union and set difference.
+[00:27:08.000 --> 00:27:09.680]   Let's have a look at a couple of examples of that.
+[00:27:09.680 --> 00:27:14.320]   Let's redefine S1 to be 1, 2 and 3.
+[00:27:15.840 --> 00:27:23.200]   And a set S2 to be equal to 3, 4 and 5.
+[00:27:26.000 --> 00:27:30.480]   We can do a set union using the pipe symbol.
+[00:27:35.760 --> 00:27:36.160]   Oops.
+[00:27:37.920 --> 00:27:39.920]   Got a curly bracket on the end.
+[00:27:39.920 --> 00:27:41.120]   That should be a round bracket.
+[00:27:42.320 --> 00:27:46.560]   And that's all the elements that are in sets 1, S1 and S2.
+[00:27:46.560 --> 00:27:48.480]   So it's 1, 2, 3, 4, 5.
+[00:27:48.480 --> 00:27:50.560]   Eliminating the duplicates as usual.
+[00:27:50.560 --> 00:27:52.000]   So that's a set union.
+[00:27:52.560 --> 00:27:57.600]   We can do a set intersection using the ampersand.
+[00:27:59.200 --> 00:28:04.000]   And that will return all the elements that are in both S1 and S2.
+[00:28:04.000 --> 00:28:05.280]   And that's just 3.
+[00:28:06.160 --> 00:28:08.240]   We could also do a set difference.
+[00:28:10.000 --> 00:28:12.640]   So that's S1 minus S2.
+[00:28:15.120 --> 00:28:20.320]   So that's all the elements that are in set 1 minus the elements that are also in set 2.
+[00:28:21.200 --> 00:28:22.400]   So that's just 1 and 2.
+[00:28:29.280 --> 00:28:32.160]   Now what data types can we store in a set?
+[00:28:33.840 --> 00:28:39.440]   Essentially the data types that we can store in a set have to be immutable.
+[00:28:40.560 --> 00:28:46.640]   Now all the primitive data types, strings, booleans, integers and floats are immutable.
+[00:28:47.200 --> 00:28:48.800]   And so they're all fine.
+[00:28:48.800 --> 00:28:53.600]   But what you can't have in a set is a mutable data type.
+[00:28:53.600 --> 00:28:57.120]   So you couldn't have a set, for instance, with a list in it.
+[00:29:05.120 --> 00:29:06.720]   And this is the message you get back.
+[00:29:06.720 --> 00:29:08.240]   Unhashable type list.
+[00:29:10.240 --> 00:29:14.240]   So that's one limitation of a set that you need to be aware of.
+[00:29:18.400 --> 00:29:22.320]   So let's contrast what we've learned about sets with lists.
+[00:29:24.560 --> 00:29:27.920]   Sets are mutable because we can add elements to them.
+[00:29:27.920 --> 00:29:31.120]   So in that respect, both lists and sets are the same.
+[00:29:31.120 --> 00:29:32.080]   They're both mutable.
+[00:29:33.680 --> 00:29:35.200]   Sets are unordered.
+[00:29:35.200 --> 00:29:36.960]   And this is where they differ from a list.
+[00:29:36.960 --> 00:29:38.480]   A list is ordered.
+[00:29:39.360 --> 00:29:44.560]   And because sets are unordered, we cannot use this index notation.
+[00:29:45.440 --> 00:29:46.640]   It just doesn't make sense.
+[00:29:49.360 --> 00:29:51.840]   Sets do not contain duplicates.
+[00:29:51.840 --> 00:29:57.120]   And they will be eliminated if you try to add a duplicate to a set in Python.
+[00:29:58.000 --> 00:30:00.080]   A list can contain duplicates.
+[00:30:02.640 --> 00:30:05.360]   Sets must store immutable objects.
+[00:30:06.160 --> 00:30:11.120]   So it can store integers, floats, strings, booleans.
+[00:30:11.680 --> 00:30:14.640]   But it cannot store lists and other sets.
+[00:30:16.000 --> 00:30:17.760]   And that differs from lists as well.
+[00:30:17.760 --> 00:30:20.720]   Because lists can store any object at all.
+[00:30:21.280 --> 00:30:22.640]   Immutable or mutable.
+[00:30:27.040 --> 00:30:29.840]   Okay, well that brings us to an end of this lecture.
+[00:30:29.840 --> 00:30:32.080]   Where we've covered lists and sets.
+[00:30:32.080 --> 00:30:37.440]   In the next lecture, we'll start looking at three further collection data types.
+[00:30:38.080 --> 00:30:41.040]   Strings, which we've already touched upon in previous topics.
+[00:30:41.600 --> 00:30:45.200]   and dictionaries and tuples. Thank you.

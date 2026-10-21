@@ -1,0 +1,223 @@
+
+[00:00:00.720 --> 00:00:06.720]   welcome to session 3.2 of the linear algebra part of analytic foundations of data science
+[00:00:07.280 --> 00:00:14.480]   today we're going to discuss eigendecompositions and for that we'll first go over what it means to
+[00:00:14.480 --> 00:00:20.880]   decompose a vector then we will define the eigendecomposition then we will look at a special
+[00:00:20.880 --> 00:00:25.760]   case called the spectral decomposition and try to interpret that and then we will look at some
+[00:00:25.760 --> 00:00:31.200]   applications and hopefully after listening to this lecture and revising the homework you should
+[00:00:31.200 --> 00:00:35.840]   be able to decompose a vector according to an orthogonal set of vectors you should be able to
+[00:00:35.840 --> 00:00:40.800]   define the spectral and the eigendecomposition of a matrix you should know and understand the
+[00:00:40.800 --> 00:00:46.080]   concept of an orthogonal matrix and you should be able to explain the difference between the two
+[00:00:46.080 --> 00:00:53.200]   decompositions that we are seeing today let us first look into what it means to decompose a vector
+[00:00:55.120 --> 00:01:02.960]   so often it is the case that it is useful to express one vector in this case this vector u as a so-called
+[00:01:02.960 --> 00:01:09.440]   linear combination of other vectors and a linear combination is simply a summation of other vectors
+[00:01:09.440 --> 00:01:15.440]   and we're allowed to scale each of those vectors specifically here we want to express u as some
+[00:01:15.440 --> 00:01:22.400]   multiple of v plus some multiple of w and in this example this is precisely the task so we're given the
+[00:01:22.400 --> 00:01:30.400]   vector u v and w and we're tasked with finding suitable scalars a and b such that this equation holds
+[00:01:33.440 --> 00:01:41.040]   and we look at a simplified situation where v and w are orthogonal which means that their dot product is
+[00:01:41.040 --> 00:01:47.840]   zero and in the geometric interpretation it means that the angle between the two vectors is 90 degrees
+[00:01:48.560 --> 00:01:54.400]   we'll also look at the case where both vectors are unit vectors that is not a huge restriction if we're given
+[00:01:54.400 --> 00:01:59.040]   a set of vectors we can always scale them to unit length and work with those vectors instead
+[00:02:01.200 --> 00:02:08.080]   and now if we apply some basic geometry we can actually compute the values a and b so if you look at this
+[00:02:08.080 --> 00:02:17.760]   situation here since a and b are at a 90 degree angle we know that wherever u points to if we take this point
+[00:02:17.760 --> 00:02:26.000]   and look at triangles formed by this point and by an orthogonal line that's orthogonal to this direction
+[00:02:26.000 --> 00:02:34.480]   or parallel to w and this line which is parallel to v then you see that this forms a nice rectangle so we can
+[00:02:34.480 --> 00:02:42.720]   decompose this into right triangles and then there's a simple formula to compute the length of this side
+[00:02:42.720 --> 00:02:54.800]   namely this is just the cosine of this angle so the angle between u and v times the length of the hypotenuse
+[00:02:54.800 --> 00:03:01.760]   which is simply the length of u but remember that cosines they always look nasty but in vector
+[00:03:01.760 --> 00:03:09.760]   equations we can always replace cosines by this nice dot product equality specifically that the cosine of the
+[00:03:09.760 --> 00:03:16.000]   angle between two vectors is the dot product divided by the length but notice that the length of v was
+[00:03:16.000 --> 00:03:23.440]   defined as one so that vanishes and you can see that the length of u cancels out so we're left just with
+[00:03:23.440 --> 00:03:29.200]   the dot product between u and v and we have the same situation up here we want to compute the length of
+[00:03:29.200 --> 00:03:37.520]   this the side of the triangle b now we take the angle between u and w replace it by this dot product
+[00:03:38.080 --> 00:03:44.880]   we can see that everything cancels out w again is a unit vector so the coefficients a and b are simply
+[00:03:44.880 --> 00:03:54.320]   the dot product with w and v respectively so it turns out that i mean this geometric decomposition looks
+[00:03:54.320 --> 00:04:00.400]   a little bit scary but if we look at the mathematics that come out of that we find that the coefficients a
+[00:04:00.400 --> 00:04:07.840]   and b are just the dot products with the respective vectors and the decomposition of u alongside v and w is
+[00:04:07.840 --> 00:04:16.320]   simply the dot product of v and u times the vector v plus the dot product of the vector w and u multiplied
+[00:04:16.320 --> 00:04:22.960]   with w notice that everything was very simple here partially because these are unit vectors but that's
+[00:04:22.960 --> 00:04:28.480]   not a huge restriction this would look only mildly more annoying if you didn't have unit vectors that
+[00:04:28.480 --> 00:04:33.440]   would be you would have to divide by the length of v and w respectively but the thing that makes it really
+[00:04:33.440 --> 00:04:40.320]   easy is that these two vectors are orthogonal that is why this decomposition is so easy to solve as soon
+[00:04:40.320 --> 00:04:45.360]   as v and w have a different angle to each other you can still do this but it becomes much more
+[00:04:45.360 --> 00:04:50.640]   complicated you essentially have to solve a set of linear equations this is the case where we want to
+[00:04:50.640 --> 00:04:58.000]   decompose a vector along two directions two orthogonal directions the general case is that we're given a set of unit vectors
+[00:04:58.000 --> 00:05:06.480]   v1 to v and all of these vectors are assumed to be pairs orthogonal so any pair of these vectors and
+[00:05:06.480 --> 00:05:14.960]   if you take the dot product it is zero if that is the case and if u can be expressed as a linear combination of these vectors
+[00:05:15.600 --> 00:05:21.840]   it's always possible that you have a vector that can't be expressed then the decomposition of u alongside
+[00:05:21.840 --> 00:05:28.720]   these directions v1 to vd is as we just saw earlier in the example for two directions the dot products
+[00:05:28.720 --> 00:05:39.520]   of each vector with u so here times the respective vectors and notice that the way we will encounter this
+[00:05:39.520 --> 00:05:47.920]   later is as a matrix product so in a way you can do this with a single matrix multiplication and what we
+[00:05:47.920 --> 00:05:54.640]   will find is the following we'll have a matrix where the rows so these are vectors with that are transposed
+[00:05:54.640 --> 00:06:00.400]   so you have to imagine them as rows and they have the same dimension as u if we take this matrix where
+[00:06:00.400 --> 00:06:06.400]   we put all of these direction vectors as rows and we take the matrix product if you look at what's happening
+[00:06:06.400 --> 00:06:15.360]   well you're multiplying each row with this vector which is essentially just the dot product between this
+[00:06:15.360 --> 00:06:23.440]   vector and u this vector and u and down to this vector and u so you get these coefficients here
+[00:06:24.240 --> 00:06:33.360]   simply a nicely arranged in a vector and now what's missing is simply multiplying this vector by these
+[00:06:33.360 --> 00:06:39.200]   directional vectors and we can do that by expanding this a little bit so now we take the following
+[00:06:40.080 --> 00:06:48.480]   matrix matrix vector product we take one matrix where the columns are the direction vectors as before
+[00:06:48.480 --> 00:06:55.040]   we take one matrix where the same vectors are now the rows and if you look at what this multiplication does
+[00:06:55.040 --> 00:07:01.440]   so we already saw what this times u does right it gives us this these coefficients here neatly in a
+[00:07:01.440 --> 00:07:08.880]   vector and now imagine i'm doing the same product again remember we can imagine a matrix vector product
+[00:07:08.880 --> 00:07:14.880]   as taking the columns of the matrix and multiplying each column with the respective entry in the vector so the
+[00:07:14.880 --> 00:07:23.600]   first column times this cases this second column times this and down to the last column times this so we can
+[00:07:23.600 --> 00:07:32.800]   express this whole decomposition as a product with two matrices of now with that said we can start
+[00:07:32.800 --> 00:07:42.560]   defining eigen decompositions we call a matrix a diagonalizable if there exists an invertible matrix p
+[00:07:43.200 --> 00:07:50.560]   and a diagonal matrix d and all of these will be n by n matrices so that a can be written as this matrix p
+[00:07:51.120 --> 00:07:57.840]   times a diagonal matrix remember a diagonal matrix is a matrix where only the entries on the diagonal are
+[00:07:57.840 --> 00:08:03.600]   non-zero and everything else is zeros times the inverse of p so we can write it down like this
+[00:08:04.320 --> 00:08:10.640]   we don't know what p is it's some kind of transformation matrix but then we only have these coefficients here on
+[00:08:10.640 --> 00:08:17.520]   the diagonal and the idea is that the diagonal matrix has nice properties as we'll see these matrices p also
+[00:08:17.520 --> 00:08:23.760]   have nice properties so if we can do this then certain things will be much easier and we'll look at some
+[00:08:23.760 --> 00:08:31.120]   applications at the end of the lecture this is the general idea of a matrix being diagonalizable and a
+[00:08:31.120 --> 00:08:38.000]   special case of this is a so-called eigen decomposition and here the entries of the matrix are actually the
+[00:08:38.000 --> 00:08:44.640]   eigenvalues of a and the columns of p of this matrix here are the corresponding eigenvectors so all things
+[00:08:44.640 --> 00:08:51.600]   that we know how to compute or at least yeah to some extent so the decomposition we could actually write it
+[00:08:51.600 --> 00:08:57.840]   out like this we have the eigenvalues of a here on the diagonal and the corresponding eigenvectors as columns
+[00:08:57.840 --> 00:09:06.160]   in this matrix p and then well we have the inverse of p and that doesn't really have a nice structure but this matrix has some nice properties
+[00:09:08.160 --> 00:09:14.080]   so this is what's called the eigen decomposition and we can't do this for every matrix there's certain conditions
+[00:09:14.080 --> 00:09:20.640]   they have to do with eigenvalues and so on eigenvalue multiplicities so i don't want to go into detail
+[00:09:20.640 --> 00:09:28.400]   just remember not every n by n matrix is diagonalizable but if it is we can derive some useful properties for this matrix
+[00:09:29.360 --> 00:09:35.200]   in order to understand this type of decomposition a bit better we want to look at a special case of the eigen decomposition
+[00:09:36.080 --> 00:09:42.560]   and for that we need to introduce the concept of an orthogonal matrix so a square matrix is called
+[00:09:42.560 --> 00:09:48.720]   orthogonal if its inverse is simply its transpose and remember computing an inverse is a bit annoying you
+[00:09:48.720 --> 00:09:54.400]   need to set up a set of linear equations you need to solve it using something like ghost jordan or something
+[00:09:54.400 --> 00:10:02.880]   similar but computing a transpose is simply a matter of rearranging the rows and columns well swapping the rows and
+[00:10:02.880 --> 00:10:09.440]   columns of your matrix so that's a great property additionally the column vectors of an orthogonal
+[00:10:09.440 --> 00:10:14.800]   matrix all have unit length so if you look at every column and you compute its length according to the
+[00:10:14.800 --> 00:10:19.920]   you know how you compute the length for a vector you'll get a one and those vectors will be pairwise
+[00:10:19.920 --> 00:10:26.880]   orthogonal and the same will hold for the rows for the row vectors as well so why do we care about
+[00:10:26.880 --> 00:10:32.720]   these types of matrices well first of all computing the inverse is incredibly easy so whenever
+[00:10:32.720 --> 00:10:38.400]   we have an orthogonal matrix things become much much easier so and the property we'll use is that
+[00:10:38.400 --> 00:10:45.440]   multiplying p transposed with p which is now the same as multiplying its inverse with p simply the
+[00:10:45.440 --> 00:10:50.720]   identity matrix and the same holds if we multiply p with e transpose and again i will also use the
+[00:10:50.720 --> 00:10:57.360]   property that every row and over column of p when expressed as a vector has length one and for every
+[00:10:57.360 --> 00:11:02.560]   pair of columns or pairs of rows we get that their pairwise dot product is zero so these are
+[00:11:02.560 --> 00:11:09.360]   all important properties of orthogonal matrices and here comes the the very nice property that holds for
+[00:11:09.360 --> 00:11:15.440]   certain matrices namely if we have a matrix with real entries it is square and is symmetric which means
+[00:11:15.440 --> 00:11:23.120]   that if you mirror the entries along the diagonal so let's say this is my matrix this is the diagonal
+[00:11:23.680 --> 00:11:33.680]   and if i look at some entry here at ij then i have a corresponding entry here at ji and these two have to
+[00:11:33.680 --> 00:11:40.560]   be the same so whenever you look at some value say here the value across the diagonal on the other side
+[00:11:40.560 --> 00:11:46.080]   has to be the same value that's a big restriction of course so this is why we get nice properties because
+[00:11:46.080 --> 00:11:52.880]   the structure of these matrices are quite restricted and these not only have an eigen decomposition but
+[00:11:52.880 --> 00:11:57.920]   they have a special type of eigen decomposition which is called well the these matrices are called
+[00:11:57.920 --> 00:12:04.320]   orthogonally diagonalizable and they have what is called the spectral decomposition and this simply means
+[00:12:04.320 --> 00:12:11.200]   that again we get a decomposition into a diagonal matrix with some other matrix p but now its inverse
+[00:12:11.200 --> 00:12:16.880]   is an orthogonal matrix so it has a lot of additional nice properties so if we write out
+[00:12:16.880 --> 00:12:23.600]   decomposition like this again we get that the diagonal entries of this matrix are actually the eigenvalues of a
+[00:12:24.160 --> 00:12:32.240]   and now we get again that the matrix p is the set of eigenvectors of a but additionally these eigenvectors
+[00:12:32.240 --> 00:12:37.280]   are orthogonal to each other so each pair of them has a dot product of zero and that means that the
+[00:12:37.280 --> 00:12:43.280]   inverse of p has a much nicer structure it is now simply the transpose of this so we find a matrix
+[00:12:43.280 --> 00:12:51.760]   where every row is simply one of the eigenvectors of the matrix a this eigenvector e1 belongs to the eigenvalue
+[00:12:51.760 --> 00:12:57.120]   lambda 1 and e2 belongs to lambda 2 and so on so the order of these is not arbitrary
+[00:12:59.120 --> 00:13:05.600]   let's try to understand what this decomposition does and we'll do that by looking at what the matrix
+[00:13:05.600 --> 00:13:12.560]   a does in terms of transforming some vector x so we look at the product ax and now since a we assume is
+[00:13:12.560 --> 00:13:21.360]   a symmetric real square matrix we get the spectral decomposition and now let's have a look how x when we
+[00:13:21.360 --> 00:13:27.200]   perform this multiplication step by step in in the decomposition form how we can interpret what's
+[00:13:27.200 --> 00:13:32.800]   happening to this vector x and that's going to be instructive to understand the general eigen decomposition
+[00:13:32.800 --> 00:13:39.280]   and then in the next session the singular value decomposition so let's look at first what happens
+[00:13:39.280 --> 00:13:46.000]   when we multiply p transpose with x and this is precisely why we looked at the decomposition of the
+[00:13:46.000 --> 00:13:52.960]   vector according to an orthogonal set of vectors earlier we now have that these eigenvectors here are all
+[00:13:52.960 --> 00:13:57.840]   first of all the unit vectors second they are powers orthogonal which means that well if we do this
+[00:13:57.840 --> 00:14:03.520]   multiplication we get the dot product of these individual eigenvectors and now notice if we would
+[00:14:03.520 --> 00:14:10.000]   just ignore the diagonal d what we would have exactly the situation that we had earlier if we multiply with
+[00:14:10.000 --> 00:14:15.840]   p now as well so with the matrix here but not transposed then we simply get the decomposition
+[00:14:15.840 --> 00:14:21.280]   of x according to these directions so very similar to the example that we saw in the very beginning with
+[00:14:21.280 --> 00:14:26.880]   only two vectors and now what's going to happen next as well we're going to multiply this diagonal matrix
+[00:14:26.880 --> 00:14:33.200]   d with all of the eigenvalues of a and if you look at the structure of this and if you do this multiplication
+[00:14:33.200 --> 00:14:39.600]   you will simply see that we're scaling every value here by one of the lambdas so we'll scale the dot
+[00:14:39.600 --> 00:14:48.480]   product of e1 with x with lambda 1 the dot product of e2 with x lambda 2 and so on and now the final matrix
+[00:14:48.480 --> 00:14:52.880]   where we have all of the eigenvectors as columns does something very similar to what we looked at
+[00:14:52.880 --> 00:14:59.680]   earlier when we just decomposed the vector it now multiplies these products that we saw in the
+[00:14:59.680 --> 00:15:07.200]   vector resulting from this multiplication by the corresponding directions and if you look at this
+[00:15:07.200 --> 00:15:12.240]   this looks very similar to what we saw before when we simply decomposed with a matrix like that and the
+[00:15:12.240 --> 00:15:22.800]   matrix like that there we simply had p1 x e1 plus and so on so we are essentially just missing a
+[00:15:22.880 --> 00:15:31.280]   the scaling factors by the eigenvalues so if we try to summarize what's happening here
+[00:15:32.240 --> 00:15:39.200]   first the matrix p transpose transforms the vector into eigenvector components so for every eigenvector
+[00:15:39.200 --> 00:15:46.800]   of a it determines how much the projection of x onto this direction how long this is right this is exactly
+[00:15:46.800 --> 00:15:52.400]   what we saw in the beginning so now the coordinates of the resulting vector represent this dot product
+[00:15:52.400 --> 00:15:57.680]   which tells us essentially how much is x pointing in this direction and you know for all of the directions
+[00:15:57.680 --> 00:16:04.000]   that we get through the different eigenvectors then d scales each of the eigenvector components
+[00:16:04.000 --> 00:16:12.160]   according to the eigenvalue lambda i and then p transforms the vector back into the regular coordinate system
+[00:16:12.160 --> 00:16:19.760]   and all of this is simply this is what a does to x right so it's a reinterpretation of what this matrix
+[00:16:19.760 --> 00:16:26.960]   a does to a vector x by transforming it into essentially what's called an eigen space of the matrix so we
+[00:16:26.960 --> 00:16:33.520]   express x in a different coordinate system and in this coordinate system what a does to x is very simple
+[00:16:33.520 --> 00:16:41.040]   because we simply scale every component with an eigenvalue with a single number and then we transform it back to
+[00:16:41.040 --> 00:16:46.800]   express it essentially in the regular coordinate system so this is a good way of understanding
+[00:16:46.800 --> 00:16:51.920]   decompositions like this that we have some transformation into some new coordinate system
+[00:16:51.920 --> 00:16:58.000]   here then we have some kind of transformation and then we have a back transformation this is why
+[00:16:58.000 --> 00:17:03.760]   we have three parts and usually pretty much always this this first and last part are simply transformations
+[00:17:03.760 --> 00:17:10.080]   and in the middle is what's really happening and if we go back to the eigen decomposition where
+[00:17:10.080 --> 00:17:15.920]   the we don't get the transpose of this matrix p but we only get the inverse it essentially does the same
+[00:17:15.920 --> 00:17:21.280]   thing it's a little bit harder to see that we don't really know what the inverse of p looks like
+[00:17:21.280 --> 00:17:27.280]   that's not as nice as with the transpose but still what p inverse does it it transforms x into some
+[00:17:27.280 --> 00:17:33.120]   different representation that has something to do with the eigenvectors of d and in this new representation
+[00:17:33.120 --> 00:17:39.360]   the the transformation that a is applying to x is now very simple because it comes down to scaling every
+[00:17:39.360 --> 00:17:46.160]   component of this new vector and then we have p again which transforms this transformed vector back
+[00:17:46.160 --> 00:17:52.720]   into the regular coordinate system so these decompositions give us a better understanding of
+[00:17:52.720 --> 00:17:58.960]   what a matrix in general can do or matrix of this type can do a diagonalizable matrix
+[00:18:00.320 --> 00:18:05.680]   so this is very abstract let's look why are we learning about this so let's look at two applications here
+[00:18:06.960 --> 00:18:12.560]   the first one is more of the mathematical nature but it's a very neat trick and it can really help a few
+[00:18:12.560 --> 00:18:18.640]   sessions ago we looked at these type of processes where we have a certain distribution of things and
+[00:18:18.640 --> 00:18:23.840]   according to some matrix essentially a matrix vector product we can figure out what is the distribution
+[00:18:23.840 --> 00:18:31.920]   if we apply this process once so we have some matrix m and this describes a certain process and now note
+[00:18:31.920 --> 00:18:38.640]   that if we want to figure out what happens after say k steps what we'll have to do is multiply x onto m and
+[00:18:38.640 --> 00:18:44.720]   the resulting vector onto m onto m onto m and we have to do this k types which as we now know is the same as
+[00:18:44.720 --> 00:18:51.840]   multiplying the matrix m k times with itself so if we simply want to if you simply compute m to the k
+[00:18:51.840 --> 00:18:59.120]   for very large values of k it gives us an idea of how this process will behave in the long term
+[00:18:59.120 --> 00:19:03.520]   and this might be very interesting in terms of the stability of a system like that for example
+[00:19:04.800 --> 00:19:11.920]   but computing a matrix product is relatively expensive in particular if it's a very large matrix and doing
+[00:19:11.920 --> 00:19:19.920]   it well a lot of times is even more expensive in the case where this matrix m is diagonalizable we can
+[00:19:19.920 --> 00:19:26.400]   apply a very neat trick which makes this computation very very simple and almost independent of k
+[00:19:27.120 --> 00:19:35.920]   so let's say m is diagonalizable so we can express m as this product p times d times p inverse and d is a
+[00:19:35.920 --> 00:19:42.320]   diagonal matrix we'll multiply this matrix k times with itself but now note if we write out this product
+[00:19:43.200 --> 00:19:51.200]   and notice how each of those blocks ends with a p inverse the next block starts with a p and now
+[00:19:51.760 --> 00:19:58.240]   since we know that the matrix product is associative we can change the order in which we want to apply
+[00:19:58.240 --> 00:20:06.640]   these multiplications and still get the same result in particular if we group every p inverse with the p matrix
+[00:20:06.640 --> 00:20:13.120]   from the next block then notice that these will cancel out because p inverse times p is of course the identity
+[00:20:13.120 --> 00:20:22.400]   matrix right the identity matrix doesn't do anything so after canceling all of this out we get p times d
+[00:20:22.400 --> 00:20:30.000]   raised to the power k times p inverse and i claim that this is much better simply because if you look at the
+[00:20:30.640 --> 00:20:37.040]   kth power of a diagonal matrix and if you do this computation it turns out that this is the same as
+[00:20:37.040 --> 00:20:44.400]   simply raising each diagonal entry to the power k but these are just n numbers so this is very very cheap
+[00:20:44.400 --> 00:20:49.040]   compared to something like n by n numbers where you would have to do this matrix multiplication
+[00:20:49.040 --> 00:20:55.680]   which takes at least you know something like a bit more than n squared time so this is much more efficient
+[00:20:55.680 --> 00:21:00.640]   and these types of tricks in general have a lot of applications whenever you find something can be
+[00:21:00.640 --> 00:21:06.640]   expressed as a matrix product and you can assume some special properties of that matrix often these
+[00:21:06.640 --> 00:21:09.840]   decompositions help to make computations much more efficient
+[00:21:12.400 --> 00:21:18.640]   and the second application to motivate that i would like to remind you of the rosetta mission which
+[00:21:18.640 --> 00:21:27.040]   made news in 2014 but was actually launched almost 20 years ago in 2004 which was a probe launched to
+[00:21:27.040 --> 00:21:34.080]   meet with a comet called 67p and the probe for 10 years essentially flew around the solar system doing
+[00:21:34.080 --> 00:21:40.720]   various slingshot maneuvers to gather speed and then finally rendezvous with the comet in 2014 and it
+[00:21:40.720 --> 00:21:47.280]   took the first ever close-up image of a comet this picture that i'm showing to you here was sent over
+[00:21:47.280 --> 00:21:54.880]   distance of 400 million kilometers at a very very slow transmission speed namely 90 kilobit per second
+[00:21:54.880 --> 00:22:00.480]   because of course the probe had to send this all back to earth via a relatively low powered antenna to
+[00:22:00.480 --> 00:22:05.600]   save energy you can imagine that if we want to send a picture like that over such distances we want to
+[00:22:05.600 --> 00:22:11.920]   compress the picture as much as possible without losing much fidelity and so here's one way of compressing
+[00:22:11.920 --> 00:22:17.760]   an image it's not a method that is used but it's a method that inspired other methods which are used
+[00:22:17.760 --> 00:22:28.800]   like jpeg and to do that we can view this image as an n by n matrix where every pixel is a number between 0 and 255
+[00:22:28.800 --> 00:22:35.360]   and well if this is a matrix we could try to diagonalize it and we can compute the eigen decomposition
+[00:22:35.360 --> 00:22:42.720]   and then the idea is well in this new form we can manipulate this matrix quite nicely simply by looking
+[00:22:42.720 --> 00:22:49.840]   at the diagonal entries and if you zero out certain diagonal entries you're removing essentially a column
+[00:22:49.840 --> 00:22:56.560]   from p and a row from p inverse remove one diagonal entry remove the corresponding row and column in d
+[00:22:56.560 --> 00:23:02.640]   and then also remove the corresponding column in p and the corresponding row in p minus one and the
+[00:23:02.640 --> 00:23:08.000]   product still gives you an n by n matrix but it it loses some of the information and it turns out that
+[00:23:08.000 --> 00:23:15.280]   the size of the eigenvalues that we have at this diagonal correspond to the importance of the information
+[00:23:15.280 --> 00:23:23.760]   so the eigenvalues which are large in absolute values there might be negative ones but we take the absolute
+[00:23:23.760 --> 00:23:31.200]   values are more important for the reconstruction of this image than the lower ones and we can see that
+[00:23:31.200 --> 00:23:37.760]   for example this matrix by the way it turns out to have like almost 750 eigenvalues if we only use the
+[00:23:37.760 --> 00:23:43.200]   first 100 we get a picture that is well you can see there's a lot of artifacts here and there's not
+[00:23:43.840 --> 00:23:50.400]   great contrast but we can already see something if we use 300 eigenvalues then again we get a few
+[00:23:50.400 --> 00:23:57.200]   artifacts but much fewer of them and probably after some image processing some contrast enhancement and so
+[00:23:57.200 --> 00:24:03.200]   on we're probably very close to this image here and this is the full image if we have all of the eigenvalues
+[00:24:03.760 --> 00:24:09.920]   then that's the reconstruction we get and to show you kind of how this process looks like if we if we go
+[00:24:09.920 --> 00:24:15.280]   from the most important eigenvalues and then progressively add more you can see how in the
+[00:24:15.280 --> 00:24:22.640]   beginning only rough shapes can be seen and then slowly these artifacts fade away and down here we
+[00:24:22.640 --> 00:24:29.440]   already can see quite a lot so that's one interesting application of using this type of things and of course you
+[00:24:29.440 --> 00:24:34.640]   don't have to apply this to image data it's just very nice to visualize this if this is your data set you
+[00:24:34.640 --> 00:24:42.000]   can also do that and you can imagine that you get a low resolution representation of your data by using
+[00:24:42.000 --> 00:24:46.960]   only a few of these eigenvalues and there's some somewhere some optimum for your respective application
+[00:24:47.840 --> 00:24:54.240]   where you have enough fidelity but on the other hand you essentially reduce the dimensionality of your data
+[00:24:54.880 --> 00:25:00.800]   next week we'll see a method that is specifically used for that the drawback here of course is that
+[00:25:01.440 --> 00:25:07.280]   you can only do this if your data matrix is square and you can only do that if that square matrix
+[00:25:07.280 --> 00:25:14.320]   happens to be diagonalizable so in the next session we'll finally talk about the singular value decomposition
+[00:25:14.320 --> 00:25:20.000]   which can be applied to non-square matrices and has some additional nice properties and that's it for today
+[00:25:20.560 --> 00:25:24.560]   thanks a lot for joining me and i'll see you in the next session

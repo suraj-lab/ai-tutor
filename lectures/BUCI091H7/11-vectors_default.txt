@@ -1,0 +1,177 @@
+
+[00:00:00.000 --> 00:00:07.200]   Hello and welcome to this session of
+[00:00:07.200 --> 00:00:12.960]   analytic foundations of data science. This is the first session of the linear algebra part of this
+[00:00:12.960 --> 00:00:21.840]   module and today we're going to talk about vectors. So we go through some basic motivation for why
+[00:00:21.840 --> 00:00:26.880]   we're looking at these mathematical objects in the first place and what their role is in data
+[00:00:26.880 --> 00:00:33.840]   science and then we'll look at some basic vector operations and then one slightly more advanced
+[00:00:33.840 --> 00:00:39.200]   concept called the vector dot product and at the end of this lecture I hope that you will be able
+[00:00:39.200 --> 00:00:46.880]   to perform basic vector operations and compute the dot product between two vectors. So let us get
+[00:00:46.880 --> 00:00:53.280]   started with some motivation. The content of this lecture is rather abstract in the beginning and then
+[00:00:53.280 --> 00:01:00.320]   we'll move into some data science related topics at the end of it. So I just want to give you some
+[00:01:00.880 --> 00:01:05.280]   you know initial motivation of why we're looking at that that hopefully carries you through the next few
+[00:01:05.280 --> 00:01:10.640]   weeks before you finally see some applications. We have to go over a lot of theoretical basics in the
+[00:01:10.640 --> 00:01:19.040]   beginning. So let's say we have a data set of something say dogs. There are several very common
+[00:01:19.040 --> 00:01:25.360]   operations that you want to do with the data set like that. One of them would be to query the data set
+[00:01:26.320 --> 00:01:33.280]   where you are asking well is there an object with certain properties in in my data set and so you
+[00:01:33.280 --> 00:01:39.120]   have to describe that somehow and say like I want to have you know a dog with these and these properties.
+[00:01:39.120 --> 00:01:45.680]   Is there something like that in my data set? So that's a very common one. The next one would be that we want
+[00:01:45.680 --> 00:01:51.040]   to compare the objects that are inside of our data set by having some kind of similarity measure which
+[00:01:51.040 --> 00:01:57.280]   tells us how similar or dissimilar any pair of objects are. So in our case we want to know how similar
+[00:01:57.280 --> 00:02:04.560]   dogs are according to some metric. And the last one is that we often want to partition a data set. We want to
+[00:02:05.040 --> 00:02:11.440]   group all the objects in our data set into some finite number of groups that tells us something about
+[00:02:12.320 --> 00:02:15.040]   the objects.
+[00:02:15.600 --> 00:02:22.160]   Now in order to do that we have to somehow represent the objects in our data set by some mathematical
+[00:02:23.520 --> 00:02:28.800]   construct and the weapon of choice here are vectors.
+[00:02:29.440 --> 00:02:35.600]   So a vector at the end of the day is just a bunch of numbers in a well we write it in a column.
+[00:02:36.960 --> 00:02:43.120]   So I'm now representing all of my dogs as numbers and these numbers describe properties of my dogs.
+[00:02:43.120 --> 00:02:46.320]   Could be like the age of the dog or the height of a dog.
+[00:02:50.000 --> 00:02:58.400]   The number of teeth they have something like that. And geometrically I can also group vectors quite
+[00:02:58.400 --> 00:03:04.640]   quite easily by drawing what is called a well in this case it's a line in higher dimensions it would
+[00:03:04.640 --> 00:03:11.520]   be some kind of hyperplane which partitions my data set into two halves. Like the things that
+[00:03:12.160 --> 00:03:16.720]   lie on the one side of the hyperplane and the things that lie on the other side of the hyperplane.
+[00:03:16.720 --> 00:03:23.920]   And this can be used to group objects together. For example this is done this is how support vector
+[00:03:23.920 --> 00:03:25.600]   machines in machine learning work.
+[00:03:27.840 --> 00:03:33.120]   So this is our motivation of why we're looking at vectors in a data science context.
+[00:03:35.920 --> 00:03:43.040]   So formally a vector and we're talking about vectors based on real numbers only so they're called
+[00:03:43.040 --> 00:03:50.320]   real vectors. A real d dimensional vector x is a collection of d real numbers x i range i ranging
+[00:03:50.320 --> 00:03:57.520]   from 1 to d and we arrange them in a column. All right so this down here is our vector. It has the entries
+[00:03:57.520 --> 00:04:06.240]   or coordinates x1 x2 down to xd and we'll write them in these brackets to you know indicate that this
+[00:04:06.240 --> 00:04:15.360]   is a vector. When we have a variable that represents a vector in this lecture series i will denote them
+[00:04:15.360 --> 00:04:23.520]   in blue and in boldface like a fat little little number. There's other conventions you'll sometimes see vectors
+[00:04:23.520 --> 00:04:32.800]   with an arrow on top or a bar or a dot i believe or a dot under like said there's several different variants but we'll go with
+[00:04:34.560 --> 00:04:35.920]   the boldface letters.
+[00:04:38.320 --> 00:04:42.160]   And the dimension of a vector is simply the number of entries.
+[00:04:43.920 --> 00:04:45.840]   So the dimension of this vector is d.
+[00:04:51.280 --> 00:05:00.640]   And we will write r to the d so r this r the nodes the real numbers and r raised to the power of d is
+[00:05:00.640 --> 00:05:06.400]   supposed to represent the set of all d dimensional vectors. So any collection of d numbers that i can write
+[00:05:06.400 --> 00:05:09.040]   like that is in my r to the d set.
+[00:05:12.560 --> 00:05:19.280]   One common vector that you should be aware of are the standard unit vectors.
+[00:05:19.840 --> 00:05:24.080]   And those are the vectors that contain a single one and are otherwise zero.
+[00:05:25.120 --> 00:05:31.600]   And so in our set r to the d if we have vectors of dimension d then there will be exactly d of those
+[00:05:31.600 --> 00:05:36.400]   standard unit vectors because you can put the one in any of the d positions and the rest have to be zero.
+[00:05:37.600 --> 00:05:45.200]   In lower dimensions these vectors also have usually special names so in r two in the two-dimensional space we have the
+[00:05:45.200 --> 00:05:54.080]   x unit vector e x and the y unit vector. So the x unit vector has we often call the first component the the x component and then
+[00:05:54.960 --> 00:06:04.240]   the second one y in two dimensions. So this is one zero is the x vector. So because it points in the x-axis direction
+[00:06:06.000 --> 00:06:08.000]   and e y has zero one.
+[00:06:09.680 --> 00:06:12.880]   The same we have a similar notation in three dimensions where we usually have
+[00:06:13.440 --> 00:06:15.120]   called the dimensions x y and z.
+[00:06:16.240 --> 00:06:22.640]   So we have 100 is the e x vector, e y is zero one zero and e z is zero zero one.
+[00:06:23.200 --> 00:06:30.800]   In higher dimensions we usually don't give letters to the to the different dimensions anymore. You call them x1 x2 down to xd or something like that.
+[00:06:31.920 --> 00:06:34.480]   So these are the standard unit vectors and they'll crop up a lot.
+[00:06:38.320 --> 00:06:42.720]   Now the vectors are by themselves a little bit boring. Of course we want to do something with them
+[00:06:43.520 --> 00:06:48.400]   and the first operation that we're going to look at is the addition of two vectors. So
+[00:06:49.440 --> 00:06:57.120]   to sum two d dimensional vectors so both of them have to have the same dimension otherwise this definition doesn't work and it doesn't make sense.
+[00:06:58.800 --> 00:07:04.560]   If to sum vectors x and y we simply sum the entries or the coordinates.
+[00:07:05.600 --> 00:07:11.920]   What do we mean by that? So x plus y if you write up the vector x as x1 x2 down to xd and y1
+[00:07:12.480 --> 00:07:21.200]   the vector y2 down to yd then the result of the addition is the vector where the first component is x1 plus y1.
+[00:07:21.200 --> 00:07:27.200]   So we add the first components of the first vector to get of the first two vectors to get the
+[00:07:27.200 --> 00:07:33.200]   resulting vector the first component of the resulting vector. Then we add x2 and y2 to get
+[00:07:33.200 --> 00:07:41.440]   the second component or coordinate of the resulting vector and so on down to xd yd which gives us the last component.
+[00:07:41.440 --> 00:07:50.960]   We define the difference between the vectors exactly the same so x minus y now we just take the component
+[00:07:50.960 --> 00:08:00.160]   y's difference between them so x1 minus y1 will be the first component and so on down to xd minus yd will be the last component.
+[00:08:00.160 --> 00:08:08.880]   Last component. So that's nice and simple actually.
+[00:08:08.880 --> 00:08:14.880]   Let's look at a quick example. So we're adding two four-dimensional vectors here together we look at the
+[00:08:14.880 --> 00:08:22.960]   first component that's seven plus one is eight second component is minus one plus two is one
+[00:08:23.920 --> 00:08:32.880]   zero plus one is one and five plus zero is zero and maybe just note like we can have negative numbers in these components
+[00:08:38.400 --> 00:08:47.920]   one special kind of notation that we'll use sometimes is taking the inverse of a vector and we'll see in the
+[00:08:47.920 --> 00:08:56.400]   next session that that has a very nice geometric interpretation. We write this as so if we have a vector x we write the inverse vector as minus x so the minus is like a sign now in the same way that you have a negative sign kind of a negative sign in front of a number you have the number two and you have the number minus two.
+[00:08:56.400 --> 00:09:16.400]   Yeah so this is how this minus is to be understood and the definition is to be understood and the definition is simply that we negate all components inside of the vector simply enough.
+[00:09:16.400 --> 00:09:38.400]   So quick example if my vector a has the components zero minus two five and minus three then to take the inverse well the inverse of zero zero the inverse of minus two is two inverse of five is minus five inverse of minus three is of course three.
+[00:09:38.400 --> 00:09:45.520]   Okay also as you can see all of these operations so far we simply operate component wise we do the
+[00:09:45.520 --> 00:09:50.960]   same operations we would do with single numbers but now we apply them to all numbers in the vector.
+[00:09:55.440 --> 00:10:05.520]   Now because these are not just numbers we need to ensure that the the properties that these operations
+[00:10:06.080 --> 00:10:11.200]   have that they're similar to to the properties that we're used to when we're dealing with numbers.
+[00:10:13.840 --> 00:10:19.040]   And all of these are very easy to verify I encourage you to try to verify them
+[00:10:19.680 --> 00:10:23.200]   yourself using the definitions of of the vector addition.
+[00:10:24.800 --> 00:10:30.800]   In order to talk about this we also need to just define the zero vector so the zero vector is simply a vector
+[00:10:31.440 --> 00:10:38.000]   so well in it has d entries if we are talking about d dimensional vectors and all of the entries are zero.
+[00:10:38.720 --> 00:10:44.720]   And we'll usually denote the the the zero vector simply by a blue fat zero.
+[00:10:46.400 --> 00:10:51.760]   Now with that in hand we can now look at some properties that the vector addition has.
+[00:10:52.400 --> 00:10:57.680]   So first of all it's what we call commutative so x plus y is the same as y plus x.
+[00:10:57.680 --> 00:11:02.720]   We're very used to that property in numbers and we like to use them all the time but this is one of
+[00:11:02.720 --> 00:11:07.600]   those properties that in mathematics if you look at more complicated objects and numbers this often
+[00:11:07.600 --> 00:11:14.480]   doesn't hold. For vector addition it nicely holds so instead of adding x and y together like that we
+[00:11:14.480 --> 00:11:19.680]   can add them together like that and that's totally equivalent. Again if you just look at the component
+[00:11:19.680 --> 00:11:27.120]   y's definition of this addition this becomes clear because it just derives from the fact that numbers
+[00:11:27.120 --> 00:11:33.760]   are commutative under addition. The addition is also the vector addition is also associative.
+[00:11:33.760 --> 00:11:40.080]   This means that if we're adding three things together like x plus y plus z we can either do this by
+[00:11:40.080 --> 00:11:49.040]   first adding x plus y together and then adding the result of that to z or we can add y plus z together
+[00:11:49.040 --> 00:11:56.800]   and then add the result with x. And if we take this together with the commutativity up here then it
+[00:11:56.800 --> 00:12:02.160]   means we can actually add them in any order. But these are two different properties like this this
+[00:12:02.160 --> 00:12:07.920]   second property could hold without the commutativity. That would be possible but both together mean
+[00:12:07.920 --> 00:12:11.120]   you can add them in any way you like in any order you like.
+[00:12:14.240 --> 00:12:19.440]   The zero vector that we just defined is what's called the neutral element of the addition. That
+[00:12:19.440 --> 00:12:24.720]   means that if we add the zero vector to another vector we just get this other vector back. This is
+[00:12:24.720 --> 00:12:29.920]   also how we're used to thinking about zeros when it comes to numbers.
+[00:12:32.080 --> 00:12:37.360]   And finally the addition and subtraction are inverse operations. Again that's something that we
+[00:12:37.360 --> 00:12:42.320]   know from numbers right. If we if I add five to something and then I subtract five I essentially
+[00:12:42.320 --> 00:12:48.640]   didn't change anything. The same holds here because x minus x you can check the definition easily is
+[00:12:48.640 --> 00:12:54.320]   equal to the zero vector. So if we do something like we add x to y and then subtract x again
+[00:12:55.120 --> 00:13:02.480]   we can use this here to instead of first adding x and then subtracting x we can do this and then we
+[00:13:02.480 --> 00:13:09.520]   know this is equal to the zero vector and by this property we know that y plus zero is equal y. So this is
+[00:13:10.240 --> 00:13:17.280]   doing this like adding something and then subtracting it again doesn't do anything. Again that seems
+[00:13:18.160 --> 00:13:22.720]   common sense but there are mathematical objects where this doesn't hold and we have to get into the
+[00:13:23.520 --> 00:13:27.360]   the habit of checking these things and making them very explicit.
+[00:13:32.400 --> 00:13:37.920]   All right so we talked about additional subtraction now let's get to multiplication and there's two
+[00:13:37.920 --> 00:13:43.600]   multiplications that we have to talk about and both are a little bit odd. So this is where we're kind of
+[00:13:43.600 --> 00:13:50.000]   deviating from vectors just behave like numbers. This is where vectors behave quite differently to numbers.
+[00:13:50.960 --> 00:13:57.840]   So the first multiplication we're talking about is called also called scaling and here the important
+[00:13:57.840 --> 00:14:03.520]   thing is that we're not multiplying two vectors together but we're multiplying a vector with a
+[00:14:03.520 --> 00:14:13.440]   number which in this context is then just called a scalar. And the definition is again component-wise. So a times the vector x is simply
+[00:14:14.160 --> 00:14:19.520]   apply multiplying a with every component of the vector individually.
+[00:14:22.560 --> 00:14:28.400]   So the result of this operation is a vector. So the result of this operation is a vector. I'm taking a number and a vector and the result is a vector.
+[00:14:29.440 --> 00:14:50.560]   And again this has some important properties for example this is called the additivity in the scalar. So if I have two numbers c and d and I add them together and multiply that with a I can either do it in that order or I can multiply c with a and d with a and add the two resulting vectors together and that's going to come out to be the same.
+[00:14:51.360 --> 00:15:02.400]   So again this kind of boils down to everything being component component-wise right. The multiplication with a scalar is defined component-wise and the vector addition is also defined component-wise.
+[00:15:02.400 --> 00:15:12.800]   So if you write if you take both sides write them out what they should be just by the definition you'll get the same thing on the left and right hand side. I encourage you to do that in your own time.
+[00:15:14.400 --> 00:15:22.000]   A similar type of property holds but now the roles are reversed. We have a scalar c here and we're multiplying that with a sum of two vectors.
+[00:15:22.400 --> 00:15:27.280]   So we can either compute it by summing the vectors first and then multiplying the resulting vector with a scalar
+[00:15:27.840 --> 00:15:32.800]   or we can scale each vector individually and then add the the result together.
+[00:15:33.520 --> 00:15:42.560]   And these properties are useful if you want to simplify certain operations. We have some scaling and addition operations and sometimes it's more convenient to do it in one way or another.
+[00:15:44.080 --> 00:15:47.120]   And finally we have these kind of special
+[00:15:48.160 --> 00:15:52.800]   elements zero and one as they are special in normal multiplication of course.
+[00:15:53.280 --> 00:16:05.520]   If we must do these if we scale a vector with zero then we get the zero vector and if we scale a vector with one then we just get the vector back.
+[00:16:07.200 --> 00:16:16.480]   The last thing I want to say about vector scaling is that we always want to write the vector to the left the the scalar to the left of the vector.
+[00:16:17.200 --> 00:16:22.160]   It's not strictly necessary. We could define that x times a is the same thing.
+[00:16:22.160 --> 00:16:29.600]   But I think this is good practice because it highlights which of those two elements is the scalar and which of those is the vector.
+[00:16:29.600 --> 00:16:33.280]   So you will always see me try to write it out like that.
+[00:16:37.440 --> 00:16:45.680]   Okay, let's look at a quick example. We just said well vector scaling is just component wise multiplication. So we multiply 10 with a five dimensional vector.
+[00:16:46.240 --> 00:16:54.720]   10 times 1 is 10. 10 times 4 is 40. 10 times 0 is 0 of course. 10 times minus 5 is minus 50.
+[00:16:55.360 --> 00:17:00.400]   And 10 times 2 is 20. And that's all there is to it mathematically.
+[00:17:06.400 --> 00:17:11.840]   Now let's get to the second kind of product. And again, this is a slightly odd product.
+[00:17:13.200 --> 00:17:15.120]   Now we're multiplying two vectors.
+[00:17:16.960 --> 00:17:18.960]   Of the same dimension again, that's important.
+[00:17:20.720 --> 00:17:27.040]   And the dot product between these two vectors is defined as well. I take the component wise multiplication.
+[00:17:27.040 --> 00:17:31.760]   So x1 times y1 x times times y2 and so on.
+[00:17:32.480 --> 00:17:36.240]   Down to xd times yd. But now I don't write this down in a vector.
+[00:17:36.240 --> 00:17:41.040]   No, I sum this all up. And so this will be just a number.
+[00:17:43.920 --> 00:17:49.920]   Yeah, so I'm multiplying two vectors, but what I'm getting out at the end is not another vector.
+[00:17:49.920 --> 00:17:51.120]   It is a single number.
+[00:17:53.600 --> 00:17:55.200]   That's what makes this somewhat odd.
+[00:17:58.560 --> 00:18:04.160]   Again, looking at the properties, there's too many m's on this slide.
+[00:18:05.040 --> 00:18:07.680]   The dot product is commutative.
+[00:18:08.320 --> 00:18:13.760]   So x times y is the same as y times x. We can easily verify that using this definition up here.
+[00:18:15.040 --> 00:18:21.120]   It also commutes with scalars. And what we mean by that is if I take the dot product between x and
+[00:18:21.680 --> 00:18:30.640]   a scaling of y by some number c, I can as well scale the vector x by c and then take the dot product with y.
+[00:18:30.640 --> 00:18:34.160]   Or I take the dot product between the two vectors first and then scale them.
+[00:18:34.800 --> 00:18:40.720]   And again, this boils down to the definition that we're doing the scaling component wise.
+[00:18:41.520 --> 00:18:46.320]   So if we take c times y, let's say we do this up here, we take c times y.
+[00:18:46.960 --> 00:18:49.920]   Then, well, what's going to happen is that in each of these
+[00:18:52.240 --> 00:18:55.280]   terms, we get a multiplication by c.
+[00:18:55.280 --> 00:19:01.440]   But of course, instead of multiplying by c here, we could multiply instead by c here in front of the x.
+[00:19:04.320 --> 00:19:11.040]   Right. We could do this as well. This is equivalent, which then corresponds to multiplying the scaling the vector x.
+[00:19:11.840 --> 00:19:17.760]   And of course, we can also pull out the c because it's a common factor in all of these.
+[00:19:18.400 --> 00:19:23.280]   Right. So we have c times all of this and that would correspond to
+[00:19:23.920 --> 00:19:27.200]   taking the dot product first and then multiplying by c right down here.
+[00:19:28.560 --> 00:19:31.520]   Right. So simply from the definition, we see that this holds true
+[00:19:32.080 --> 00:19:36.800]   and that we can choose how we want to in what order we want to apply these operations.
+[00:19:38.400 --> 00:19:41.520]   And finally, the dot product is also distributive.
+[00:19:42.080 --> 00:19:48.240]   This means that if I take the dot product between x and the sum of two vectors, y and z,
+[00:19:49.280 --> 00:19:53.600]   I can either compute this by computing the sum first and then the dot product as written here,
+[00:19:53.600 --> 00:19:59.520]   or I can apply this distributive property, take the dot product between x and y.
+[00:19:59.520 --> 00:20:04.960]   So this is a number now. And then the dot product between x and z, this is also a number now.
+[00:20:05.920 --> 00:20:12.320]   And the whole will be the same thing as taking the dot product between x and the sum of the two vectors.
+[00:20:16.800 --> 00:20:19.760]   At this point, you probably ask yourself, why would we need this?
+[00:20:20.960 --> 00:20:23.920]   What is the point of a weird operation like that?
+[00:20:24.960 --> 00:20:30.880]   And the answer to that I can only give you in the next session because we'll have to talk about
+[00:20:30.880 --> 00:20:35.200]   the geometric interpretation of all of the operations that we saw now.
+[00:20:35.200 --> 00:20:46.800]   And that gives us a good motivation for why we need something like the dot product.

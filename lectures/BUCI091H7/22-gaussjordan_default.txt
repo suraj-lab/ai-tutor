@@ -1,0 +1,237 @@
+
+[00:00:00.320 --> 00:00:05.600]   Welcome to session 2.2 of the linear algebra part of analytic foundations of data science.
+[00:00:06.160 --> 00:00:09.360]   Today we're going to discuss the Gauss-Jordan elimination.
+[00:00:11.920 --> 00:00:17.440]   So we will learn today how we can express system of linear equations using matrices,
+[00:00:17.440 --> 00:00:24.800]   so that's our connection to matrices. We will discuss the row echelon form and the reduced
+[00:00:24.800 --> 00:00:30.720]   row echelon form of matrices and then we're going to go into the Gauss-Jordan elimination.
+[00:00:32.560 --> 00:00:38.320]   So the learning goals today are that you should be able to express a system of linear equations
+[00:00:38.320 --> 00:00:43.600]   as an augmented matrix. We'll see what that is. You should be able to recognize when a matrix is
+[00:00:43.600 --> 00:00:49.840]   present in row echelon form and you should be able to perform Gauss-Jordan elimination to solve a
+[00:00:49.840 --> 00:00:57.920]   system of linear equations. The motivation for today is very simple. This is too much to write.
+[00:00:57.920 --> 00:01:02.640]   Writing down system of linear equations, you have all of these variables, you have to constantly write
+[00:01:02.640 --> 00:01:07.200]   them and it turns out that these variables, although they're of course very important,
+[00:01:08.080 --> 00:01:13.280]   it's not really necessary to write them down. What we really want to track are these,
+[00:01:14.080 --> 00:01:19.520]   the coefficients, right? The coefficients in front of them is what really matters.
+[00:01:21.920 --> 00:01:24.320]   And of course the right hand sides. The rest doesn't matter.
+[00:01:25.520 --> 00:01:33.200]   So to make that a little bit more formal, let's look as a system of linear equations in m equations
+[00:01:33.200 --> 00:01:38.320]   and n variables. We saw that is this thing over here. It's quite verbose. It's a lot to write.
+[00:01:39.680 --> 00:01:46.640]   And the system consists of three big things, right? We have n times n coefficients here, right? In yellow.
+[00:01:47.600 --> 00:01:54.320]   Here, here, here. Then we have n variables, which are going to be the same in every column.
+[00:01:55.280 --> 00:02:01.200]   And we have m constants on the right hand side. Now we already saw that we can write
+[00:02:02.160 --> 00:02:08.160]   a single equation as a dot product between the coefficient vector and the variable vector.
+[00:02:09.840 --> 00:02:14.080]   We can do the same for a system of linear equations using a matrix.
+[00:02:15.040 --> 00:02:19.920]   So our matrix is going to contain the coefficients a11 down to amn.
+[00:02:20.880 --> 00:02:27.360]   Then we will have a variable vector x1 down to xn. And we have a vector b1 to bm,
+[00:02:27.840 --> 00:02:33.360]   which will contain the right hand side of our system. And given these three things,
+[00:02:33.360 --> 00:02:39.440]   we can express the system of linear equations very succinctly as a matrix vector product between
+[00:02:39.440 --> 00:02:46.640]   the coefficient matrix and the variable vector. And we equate that to the right hand sides,
+[00:02:47.280 --> 00:02:51.680]   namely the constant vector b. That's much nicer, right?
+[00:02:52.720 --> 00:03:00.640]   Now, in order to do what we're going to do in this session, namely the Gauss-Jordan elimination,
+[00:03:00.640 --> 00:03:05.600]   there's a slightly different notation because it's still too much to write.
+[00:03:05.600 --> 00:03:11.120]   We still have to write the vector x and then this equation sign and this b. And all of these things
+[00:03:11.120 --> 00:03:16.000]   don't change while we do our transformations. Remember, we're taking a system of linear equations,
+[00:03:16.000 --> 00:03:20.080]   we're transforming it down to a triangular form, and then we solve it via back substitution.
+[00:03:20.080 --> 00:03:24.400]   We're still doing the same thing, but now we want to do that without so much hassle.
+[00:03:25.680 --> 00:03:30.560]   So the way we're going to write down our system of linear equations is going to be,
+[00:03:30.560 --> 00:03:35.520]   we're going to write the coefficient matrix here, then we're going to draw a divider line,
+[00:03:36.160 --> 00:03:41.840]   and then we're going to draw the right hand side. Because we know where these variables go,
+[00:03:41.840 --> 00:03:46.720]   right? We don't have to write that down every time. So essentially the coefficient matrix with the
+[00:03:47.280 --> 00:03:52.640]   right hand side vector attached to the right of it, and we draw this line to ensure that we don't forget
+[00:03:52.640 --> 00:03:57.520]   that this is the right hand side, which is not connected to these variables, right? It's just
+[00:03:57.520 --> 00:04:02.640]   constant numbers. And then these are the coefficients, and we have to imagine that, well, every coefficient
+[00:04:02.640 --> 00:04:08.880]   here is multiplied by x1, every coefficient here is multiplied by x2, and here times xn.
+[00:04:08.880 --> 00:04:14.560]   Yeah, so this is what's called an augmented matrix. And specifically for this purpose, like we don't
+[00:04:14.560 --> 00:04:15.680]   see them for other purposes.
+[00:04:18.400 --> 00:04:24.960]   Now remember last time we discussed that we want to take a system of linear equations and bring it into
+[00:04:24.960 --> 00:04:27.920]   triangular form, because then we can apply back substitution.
+[00:04:29.120 --> 00:04:34.480]   Now this is a slightly more formal definition, but it does exact the same thing. This is what the
+[00:04:34.480 --> 00:04:42.880]   triangular form will look like in the augmented matrix notation. And we call this row echelon form.
+[00:04:42.880 --> 00:04:50.320]   Echelon is a formation of ships or troops or something like that, where they are kind of staggered
+[00:04:50.320 --> 00:04:59.920]   along a diagonal line. An augmented matrix is in row echelon form. If the first non-zero elements of
+[00:04:59.920 --> 00:05:07.600]   every row, right? I've marked them here with these red stars, form a staircase pattern. And it doesn't
+[00:05:07.600 --> 00:05:13.280]   have to be an even staircase that goes one step every time, but it has to be there's a step, and then
+[00:05:13.280 --> 00:05:19.920]   there's another step, and then another step, and there's a long step. But we always move kind of towards
+[00:05:19.920 --> 00:05:28.400]   the right if we move down the staircase. We never have to move to the left. And we always do a step when
+[00:05:28.400 --> 00:05:33.760]   there's one of these red elements. And these red elements are called the pivots of this row echelon
+[00:05:33.760 --> 00:05:40.320]   form. Particular this means like if we look at the pivot, so first of all, everything to the left of
+[00:05:40.320 --> 00:05:46.880]   it is going to be zero, and everything below it, all of the the whole column below it is going to be zero.
+[00:05:46.880 --> 00:05:52.560]   The same here. We don't know what it what's above it, probably not zeros, but we all we know that below
+[00:05:52.560 --> 00:05:58.960]   it's all zeros, the same here below is all zeros. At the bottom we might have some rows of all zeros.
+[00:05:58.960 --> 00:06:04.480]   It doesn't have to be, but that's a possibility. Okay, and if our matrix, our augmented matrix is in this
+[00:06:04.480 --> 00:06:11.280]   form, then we call this the row echelon form. Technically this also exists for regular matrices.
+[00:06:11.280 --> 00:06:18.240]   If you just imagine these coefficients to be gone and the rest of the shape is the same,
+[00:06:18.240 --> 00:06:21.840]   this matrix is also called row echelon form. It doesn't have to be an augmented matrix.
+[00:06:23.600 --> 00:06:33.040]   So let us look at some examples. So which of these matrices are in row echelon form and which aren't?
+[00:06:33.040 --> 00:06:38.960]   It's quite nice if we just mark the pivots and then see whether the remaining conditions apply.
+[00:06:39.600 --> 00:06:45.440]   So we have a pivot here, we have a pivot here, we have a pivot here, and you can see below the
+[00:06:45.440 --> 00:06:52.560]   pivots it's all zeros. To the left of the pivots it's all zeros. So this is row echelon form. What
+[00:06:52.560 --> 00:07:01.040]   about this? Well we have a pivot here because it's the first non-zero entry in the first row, but then
+[00:07:01.040 --> 00:07:07.920]   here below it we have a non-zero entry. This is not in row echelon form. This might look a little bit
+[00:07:07.920 --> 00:07:13.680]   like a staircase pattern, but don't forget as soon as you have a pivot you have to do a step, right? So this
+[00:07:13.680 --> 00:07:18.720]   needs to be zero. If this was zero and then it would be in row echelon form.
+[00:07:19.840 --> 00:07:25.360]   What about this one? Well, if we find the we do have a staircase pattern here, but it's kind of it's the wrong
+[00:07:25.360 --> 00:07:31.760]   way around, right? If we look at the first pivot here, well we have a bunch of non a bunch of things down here
+[00:07:31.760 --> 00:07:35.760]   which are not zero. So this is not in row echelon form.
+[00:07:38.160 --> 00:07:43.520]   This is the only pivot that we have. Everything below it is zero. Everything to the left which is nothing is zero.
+[00:07:44.080 --> 00:07:50.960]   And then while we have a bunch of zero rows down here, so this is fine. This is in row echelon form.
+[00:07:52.560 --> 00:07:57.920]   What about this one? So this pivot looks fine. Everything to the left is zero. Everything down is zero.
+[00:07:57.920 --> 00:08:06.400]   But here we don't have a period. This is a zero line. So if we would put this, if we would swap these two
+[00:08:06.400 --> 00:08:12.480]   columns, it would be in row echelon form because then this would become the the pivot up here and then
+[00:08:12.480 --> 00:08:16.640]   all the conditions would be met. But as it stands, this is not in row echelon form.
+[00:08:18.400 --> 00:08:24.080]   Okay, let's look at this last one. This is a pivot. This is a pivot. This is a pivot. We have a bunch
+[00:08:24.080 --> 00:08:30.640]   of zeros here, but that doesn't matter. We don't care what's above the pivots. For every pivot we have
+[00:08:30.640 --> 00:08:36.640]   that below it we only find zeros. To the left we only find zeros. So this is also in row echelon form.
+[00:08:40.480 --> 00:08:46.080]   Now there's a variant of this which is called reduced row echelon form. And this has some
+[00:08:46.080 --> 00:08:51.520]   additional conditions. A matrix or an augmented matrix is in reduced row echelon form. If it's first of
+[00:08:51.520 --> 00:08:56.720]   all it needs to be in row echelon form. But then we have additional conditions. First of all, every pivot
+[00:08:57.360 --> 00:09:06.640]   needs to be equal to one. And second of all, now the whole pivot column needs to be zeros except for the
+[00:09:06.640 --> 00:09:14.000]   pivot. So not only do we have to have zeros below, but also zeros above every pivot. And this seems a bit
+[00:09:14.000 --> 00:09:21.520]   arbitrary, but we'll see why this is a very nice thing to have when we solve system of linear equations using this
+[00:09:21.520 --> 00:09:22.400]   augmented matrix.
+[00:09:24.400 --> 00:09:30.480]   So yeah, let's look at why a row echelon form is useful. Well, if we have an augmented matrix
+[00:09:31.360 --> 00:09:36.800]   that is in row echelon form and it is here now, you can see these are for simplicity the pivots here on the
+[00:09:36.800 --> 00:09:41.920]   diagonal. It's just easier to to write down. Everything below is zero. Everything to the left of the pivot is zero.
+[00:09:41.920 --> 00:09:49.040]   Then if we translate this into a system of linear equations, you should remember this type of form.
+[00:09:49.040 --> 00:09:55.680]   This is the reduced triangle form. So here we know we can apply back substitution to solve the system of
+[00:09:55.680 --> 00:10:01.040]   linear equations. So if we get to this point here, or if we're using augmented matrix, if we get to this
+[00:10:01.040 --> 00:10:07.760]   point, we're done. We can solve the system. If the augmented matrix is in row echelon form, the system of
+[00:10:07.760 --> 00:10:12.560]   linear equations that it corresponds to is in triangular form and we can use back substitution.
+[00:10:13.120 --> 00:10:18.960]   So in the last session, we looked at how we can turn one system of linear equations into an equivalent
+[00:10:18.960 --> 00:10:25.440]   system of linear equations that is in triangular form by using three operations. We were allowed to
+[00:10:25.440 --> 00:10:31.280]   interchange two equations. We are allowed to multiply one equation by a non-zero number. And then we had this
+[00:10:31.280 --> 00:10:36.640]   slightly weird but very useful operation of taking a multiple of one equation and adding it to another
+[00:10:36.640 --> 00:10:43.520]   equation. And that's what really helps us to eliminate variables. We can do the same thing or the same
+[00:10:43.520 --> 00:10:48.560]   operations for augmented matrices. But now we need to describe them slightly differently because now we
+[00:10:48.560 --> 00:10:55.200]   don't see the equations anymore. So we can interchange any two rows in an augmented matrix and that the
+[00:10:55.200 --> 00:10:59.760]   augmented matrix we get out of that represents an equivalent system of linear equations to our
+[00:10:59.760 --> 00:11:05.760]   previous system. We can multiply any row by a non-zero number and we can add a multiple of one row to
+[00:11:05.760 --> 00:11:10.560]   another row. So these are exactly the same operations and if we look at what's happening to the system of
+[00:11:10.560 --> 00:11:16.320]   linear equations that these matrices represent we have exactly our three previous operations but now it's
+[00:11:16.320 --> 00:11:25.520]   phrased in terms of matrix operations. So let's look at an example. We have a system of linear equations
+[00:11:26.080 --> 00:11:33.520]   and the first these are the steps that we need to do. We need to transform the system of linear equations
+[00:11:33.520 --> 00:11:43.120]   into an augmented matrix. Then there's like a slight technical condition. There might be a zero coefficient
+[00:11:43.120 --> 00:11:50.080]   in the first equation here but we want to use the first equation to eliminate the rest. So we need to
+[00:11:50.080 --> 00:11:56.400]   find one of the equations where the coefficient is non-zero. That means we need to find a row where the
+[00:11:56.400 --> 00:12:03.120]   leftmost entry is non-zero and swap it to the top. Then we divide the whole row by the value that we have
+[00:12:03.120 --> 00:12:09.520]   there. That is the pivot value that turns this coefficient into a one. Then we use this to eliminate
+[00:12:09.520 --> 00:12:15.360]   all entries in the column in the whole column below the pivot and above the pivot and then we repeat
+[00:12:15.360 --> 00:12:22.400]   this step for the next pivot right which in this case would be x the x2 column. And at the end we
+[00:12:22.400 --> 00:12:28.480]   have to do some cleanup. We move all the all zero rows to the bottom and then we'll arrive at an
+[00:12:28.480 --> 00:12:32.400]   augmented matrix that is in reduced row echelon form.
+[00:12:33.120 --> 00:12:38.720]   So let's apply this. The first step is we translate the system of linear equations
+[00:12:38.720 --> 00:12:44.720]   into an augmented matrix. So we have a coefficient of one here. We put a one here. Coefficient of minus
+[00:12:44.720 --> 00:12:51.520]   six, minus six, minus four, four. Here we draw the dividing line to signify that this is the right hand side.
+[00:12:51.520 --> 00:12:57.600]   We put a minus five here. And then we proceed with the other coefficients two, minus ten, minus nine, minus four,
+[00:12:58.240 --> 00:13:03.840]   minus one, six, five and three. And so we have augmented matrix and now we don't have to write all of this
+[00:13:04.480 --> 00:13:12.320]   at every step. So now we would have to swap if the top left entry is zero then we have to find a row where
+[00:13:12.320 --> 00:13:17.360]   the first entry is not zero. In our case this is already fine. So we don't have to do anything here.
+[00:13:18.640 --> 00:13:26.720]   Now we need to divide the whole top row by the pivot value. This is a one already so nothing is going
+[00:13:26.720 --> 00:13:34.880]   to change if you divide by one. That's great. And now we use this top row and this this pivot value to
+[00:13:34.880 --> 00:13:41.440]   eliminate all other values in this column above and below. In this case it's only below right. So we
+[00:13:41.440 --> 00:13:48.000]   subtract the first row twice from the second row. So this is this notation. We take row two. We subtract
+[00:13:48.000 --> 00:13:55.680]   two times the first row and we replace the second row with that result. So that's going to be two minus one.
+[00:13:56.720 --> 00:14:03.600]   Two minus two times one is of course going to be zero. Minus ten minus two times minus six
+[00:14:04.240 --> 00:14:12.720]   is going to be plus twelve. It's going to be two. Minus nine nine minus eight is going to be minus minus
+[00:14:12.720 --> 00:14:16.800]   eight. It's going to be plus eight. It's going to be minus one. And let's not forget the right hand side.
+[00:14:16.800 --> 00:14:22.880]   That's very important. Minus four minus minus ten. Same as plus ten. It's going to be six. And we do
+[00:14:22.880 --> 00:14:28.080]   the same thing for the third row. Here we have a minus one. So we essentially just add the first
+[00:14:28.080 --> 00:14:33.600]   and the last row together and that eliminates the first entry. It also eliminates the second
+[00:14:33.600 --> 00:14:41.520]   entry by chance. So we got a bit lucky there. All right. And now we need to repeat the step for the
+[00:14:41.520 --> 00:14:49.040]   next pivot. So this was the first pivot up here. The one next pivot is going to be here. In the next row
+[00:14:49.040 --> 00:14:54.560]   is going to be the two. Again, if this was a zero, we would have to first find a non-zero row, put this
+[00:14:54.560 --> 00:14:59.680]   on the top so we can perform this operation. In this case, we already have the correct row.
+[00:15:03.200 --> 00:15:08.800]   Well, the first thing is we need to divide by the pivot values to divide the second row by two.
+[00:15:11.360 --> 00:15:18.000]   Sorry, that should be a two here. So we're going to get a one here and then we'll half these two values.
+[00:15:20.880 --> 00:15:28.480]   And now we eliminate all the other column values in the second column using this pivot. And now remember,
+[00:15:28.480 --> 00:15:33.840]   we're not only going to eliminate the values below us, but also above us. And as you can see, because
+[00:15:34.720 --> 00:15:40.160]   everything to the left of this pivot is a zero, it's not going to affect this pivot value here. That's
+[00:15:40.160 --> 00:15:49.440]   going to remain one. So we add the second equation six times to the first equation. So row one plus six
+[00:15:49.440 --> 00:15:55.200]   times row two is going to be our new row one. Of course, here nothing changes. Of course, this is going
+[00:15:55.200 --> 00:16:01.040]   to be zero because that's how we did it. We're going to get at minus three here. So that's minus seven.
+[00:16:01.040 --> 00:16:11.280]   We're going to add 18 here and that's going to be 13. Okay. All right. And well, the last row already
+[00:16:11.280 --> 00:16:19.360]   has a zero here, so we don't need to do anything there. Now, this is our last pivot row. It is already
+[00:16:19.360 --> 00:16:24.240]   it was already one. So we don't need to do anything. We don't need to swap anything because it's the last
+[00:16:24.240 --> 00:16:30.640]   row and it has a pivot value here. Great. Now we can use that to eliminate everything in column three.
+[00:16:31.840 --> 00:16:37.680]   And it's the same stuff as four. We added seven times to the first and we added times one half to the
+[00:16:37.680 --> 00:16:44.480]   second one. And that's going to eliminate the seven here and we get minus one here. And it's going to
+[00:16:44.480 --> 00:16:51.200]   eliminate the minus one half here and we get a two here. And now we have an augmented matrix
+[00:16:51.920 --> 00:16:59.200]   which is in reduced row echelon form. For every pivot, we have every pivot is one. Everything to the
+[00:16:59.200 --> 00:17:04.960]   left is zero. Everything below and above is zero as well. So now you can see why the reduced row echelon
+[00:17:04.960 --> 00:17:09.920]   form is so nice. Because if we translate this back into a system of linear equations,
+[00:17:09.920 --> 00:17:15.600]   what does it say? Well, this is the x1 column. This is the x2 column. This is the x3 column.
+[00:17:15.600 --> 00:17:21.680]   And now because there's just a single one here and zeros elsewhere, we get that x1 is already exactly
+[00:17:21.680 --> 00:17:28.720]   the value that we have here, minus 1. x2 is exactly the value that we get here, namely 2. And x3 is the
+[00:17:28.720 --> 00:17:34.720]   value here. This is why the reduced row echelon form is so nice. And we can just read off the solution,
+[00:17:34.720 --> 00:17:38.880]   namely minus 2, 2, minus 2 from this augmented matrix.
+[00:17:42.480 --> 00:17:49.680]   So we observe that if the reduced echelon form of the augmented matrix has only diagonal entries,
+[00:17:49.680 --> 00:17:55.760]   there will be 1 and everything else will be 0. In this case, we can read off the solution on the
+[00:17:55.760 --> 00:18:04.240]   right hand side here. x1 is 5, x2 is 3, x3 is minus 1, and x4 is 7. And if you forget these things,
+[00:18:04.240 --> 00:18:08.480]   you can just always translate back to the system of linear equations. So that's the thing that you need
+[00:18:08.480 --> 00:18:12.960]   to remember. How does this translate into a system of linear equations? Then you can easily recover
+[00:18:12.960 --> 00:18:19.520]   that with some extra steps. Now it's also of course possible, we discussed this, a system of linear
+[00:18:19.520 --> 00:18:24.800]   equations can have a unique solution, or it has no solution, or it has infinitely many solutions. So
+[00:18:24.800 --> 00:18:31.840]   let's look at how we recognize that when we do the Gauss-Jordan elimination and we end up in a matrix in
+[00:18:32.720 --> 00:18:38.000]   reduced row echelon form. So this is in reduced row echelon form. Let's quickly convince ourselves.
+[00:18:38.000 --> 00:18:42.960]   These are the pivots. Everything to the left of the pivots is 0, everything below the pivots is 0,
+[00:18:42.960 --> 00:18:49.120]   and the two last rows are all 0 rows. That is allowed. If we have these all 0 rows, that's already an
+[00:18:49.120 --> 00:18:54.160]   indication that there's not going to be a unique solution. The system will either have an infinite
+[00:18:54.160 --> 00:19:00.640]   number of solutions or no solution. If we go back to the system of linear equations here, then we can
+[00:19:00.640 --> 00:19:07.600]   already see what the problem is. If we have an all 0 row and the right hand side is not 0, that's going
+[00:19:07.600 --> 00:19:13.920]   to give us a contradiction here. If we are in reduced row echelon form and we have some all 0 rows and we
+[00:19:13.920 --> 00:19:19.680]   find a row where the right hand side is non-0, there's not going to be a solution. Notice this is not a
+[00:19:19.680 --> 00:19:24.160]   problem. An all 0 row with a 0 on the right hand side is not a problem. That's just a true statement.
+[00:19:26.000 --> 00:19:32.960]   That's precisely the last case, of course. That should be 0. What if we arrive at an
+[00:19:32.960 --> 00:19:39.840]   augmented matrix in reduced row echelon form and we have some all 0 rows but the right hand sides are
+[00:19:39.840 --> 00:19:48.000]   all 0? Well, in this case we will have an infinite number of solutions. At that point, you kind of have
+[00:19:48.000 --> 00:19:52.480]   to go back to the system of linear equations to write down the parameters that it's going to be the same
+[00:19:52.480 --> 00:19:59.600]   thing as before. We get a few equations. I recommend that you take the the variables corresponding to the
+[00:20:00.240 --> 00:20:05.040]   pivots in those rows. Those are going to be our dependent variables and all the other variables
+[00:20:05.040 --> 00:20:09.280]   we're going to turn into three variables which means we move them onto the right hand side.
+[00:20:09.280 --> 00:20:15.840]   Yeah, so x3 and x4 we move them on the right hand side. Now we have expressed x1
+[00:20:16.720 --> 00:20:24.960]   independence of x3 and x4 and x2 also independence in this case only x3. Then we do the usual renaming because
+[00:20:24.960 --> 00:20:36.160]   otherwise this set looks a bit horrible. So let's call x3 s and x4 t and then we can write down the
+[00:20:36.160 --> 00:20:46.560]   solution. So x1 is going to be 7 minus s minus t. x2 is going to be minus s and well x3 is as itself
+[00:20:46.560 --> 00:20:52.320]   and x4 is so maybe we should write that down. We do the following renaming operation.
+[00:20:54.800 --> 00:21:01.520]   x3 is s, x4 is t. So for any value that we choose for these two values we can compute a solution for this
+[00:21:01.520 --> 00:21:11.440]   system of linear equations. All right, so now we covered all the cases. So to summarize, we saw how we can solve
+[00:21:11.440 --> 00:21:18.000]   system of linear equations using the Gauss-Jordan elimination which is the same algorithm that we
+[00:21:18.000 --> 00:21:24.080]   discussed last time but now we're using a much more succinct notation using these augmented matrices.
+[00:21:24.080 --> 00:21:31.040]   that is it for the session. I have some additional bonus content for anyone who is interested. Now that we
+[00:21:31.040 --> 00:21:37.440]   have the notation of expressing systems of linear equations as matrices, we can actually prove quite
+[00:21:37.440 --> 00:21:42.240]   simply that every system of linear equation that every system of linear equation will either have no solution,
+[00:21:42.240 --> 00:21:47.920]   one solution or an infinite number. So you can stick around if you're interested but this is optional content.
+[00:21:47.920 --> 00:21:49.440]   This is not something that you need to know.
+[00:21:52.640 --> 00:21:59.760]   So let's get into it. Thanks for sticking around by the way. So we want to prove the following claim:
+[00:21:59.760 --> 00:22:04.880]   that every system of linear equation has either no solution, one solution or infinitely many solutions.
+[00:22:06.240 --> 00:22:12.560]   We can write down a system of linear equations as the matrix vector product between the coefficient
+[00:22:12.560 --> 00:22:18.960]   matrix a and the variables x and then we have the right hand side b as a vector. So this is our system
+[00:22:18.960 --> 00:22:24.080]   of linear equations. And what we're going to prove is that if the system of linear equations has two
+[00:22:24.080 --> 00:22:30.320]   solutions, at least two solutions, then it already has an infinite number of solutions. And that's enough
+[00:22:30.320 --> 00:22:36.720]   here, right? Because there's only three possibilities: a system of linear equation has no solution,
+[00:22:36.720 --> 00:22:43.040]   it has one solution and we just leave those cases, or it has at least two solutions. And now we show,
+[00:22:43.040 --> 00:22:47.360]   well, if it has two solutions, it has infinitely many solutions and that's going to prove the claim.
+[00:22:48.240 --> 00:22:55.680]   So let's assume that the system has at least two distinct solutions, s_1 and s_2. And what does
+[00:22:55.680 --> 00:23:02.640]   it mean for them to be solutions? Well, it means that a times s_1 and s_1, the solution, I'm writing
+[00:23:02.640 --> 00:23:09.360]   this as a vector. Yeah, so this is going to assign one value to every variable in my variable vector x.
+[00:23:10.960 --> 00:23:18.400]   So s_1 being a solution means that a times the vector s_1 is equal to b and a s_2 being a solution means
+[00:23:18.400 --> 00:23:23.520]   that a times s_2 is equal to b. And we assume that these are not the same solutions, right? So they
+[00:23:23.520 --> 00:23:32.720]   differ in at least one place. Now, take any pair of numbers c and d that add up to one. But c and d are
+[00:23:32.720 --> 00:23:38.240]   also allowed to be negative numbers, right? They just have to be, their sum needs to be one.
+[00:23:39.600 --> 00:23:46.160]   Then we can do the following nice little trick. We claim that the combination of s_1 and s_2
+[00:23:46.160 --> 00:23:53.360]   multiplied by c and d. So c times s_1. So we scale s_1 by c and we scale s_2 by d and add this together.
+[00:23:53.360 --> 00:23:58.080]   We claim that this is also a solution to the system of linear equations. And to test that,
+[00:23:58.080 --> 00:24:02.960]   what we're going to do is we're going to take the matrix vector product between a and this new
+[00:24:02.960 --> 00:24:09.120]   solution vector. And we want to show that this is equal to b because that's what it means to be a
+[00:24:09.120 --> 00:24:16.080]   solution. So remember that we know that the matrix vector product distributes via vector addition.
+[00:24:16.080 --> 00:24:22.720]   So we can rewrite this as a times c times s_1 plus a times d times s_2. And now we're going to use the
+[00:24:22.720 --> 00:24:32.320]   fact that the scaling operation commutes. So we can pull the scalars to the front. So we get c times a
+[00:24:32.320 --> 00:24:42.960]   times s_1 plus d times a times s_2. But this here and this here is just equal to b. That was our assumption
+[00:24:42.960 --> 00:24:51.040]   up here that a times s_1 and s times s_2 is equal to b. So this is going to be c_b plus d_b. Well, we know
+[00:24:51.040 --> 00:24:59.360]   that the scalar addition and the scaling product distributes. So we're doing the reverse operation.
+[00:25:00.400 --> 00:25:09.040]   So c_b plus d_b is equal to c plus d times b. By our assumption c and d add up to one. So this is going
+[00:25:09.040 --> 00:25:15.520]   to be just the vector b. Which means if you read the very left and the very right here that this vector
+[00:25:16.080 --> 00:25:25.920]   is a solution by definition. And that's what we set up to prove. So since we can choose an infinite
+[00:25:25.920 --> 00:25:31.840]   pairs of numbers c and d that add up to one, we can generate an infinite number of solutions just from
+[00:25:31.840 --> 00:25:37.840]   these two solutions s_1 and s_2 that we started out with. Which means that this system of linear equations
+[00:25:37.840 --> 00:25:43.920]   in fact has an infinite number of solutions and therefore we have proven that every system of linear
+[00:25:43.920 --> 00:25:50.400]   equations either has no one or infinitely many solutions. And that's it. Thanks for sticking around.

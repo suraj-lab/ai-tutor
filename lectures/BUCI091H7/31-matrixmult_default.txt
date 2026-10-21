@@ -1,0 +1,433 @@
+
+[00:00:00.800 --> 00:00:07.360]   Welcome to session 3.1 of the linear algebra part of analytic foundations of data science.
+[00:00:08.240 --> 00:00:16.160]   Today we're going to discuss matrix multiplication. So today's plan is that after short motivation we
+[00:00:16.160 --> 00:00:24.320]   will look at what matrix multiplication is, how it is defined, and then we will look at the inverse
+[00:00:24.320 --> 00:00:29.680]   operation of matrix multiplication called taking the inverse of a matrix. After this lecture and
+[00:00:29.680 --> 00:00:34.160]   after revising the homework, you should be able to compute the product of two matrices,
+[00:00:34.160 --> 00:00:39.360]   understand the concept of an inverse matrix and its uses, and you should be able to apply the
+[00:00:39.360 --> 00:00:49.680]   modified Gauss-Jordan algorithm to compute the inverse of a matrix. Now as motivation let us look
+[00:00:49.680 --> 00:00:57.440]   at the matrix vector product again. So here we are given a vector a and two matrices and the idea is
+[00:00:57.440 --> 00:01:05.440]   that we want to apply first the matrix r to this vector and then the matrix f. So we first transform
+[00:01:05.440 --> 00:01:12.480]   a to obtain a prime by multiplying a and r and then we'll take this result so this is going to be a prime
+[00:01:12.480 --> 00:01:20.720]   and we multiply it with f and we get our vector a prime. Now the question is that we here we have two
+[00:01:20.720 --> 00:01:27.520]   vector matrix products or matrix vector products. The question is could we do this in a different way
+[00:01:28.320 --> 00:01:36.560]   where we multiply the two matrices and then multiply the vector and that could be useful for example if we
+[00:01:36.560 --> 00:01:43.600]   want to do this operation a lot of times then maybe computing a single matrix once and then applying it a lot
+[00:01:43.600 --> 00:01:48.960]   of times to a lot of vectors might be more efficient than applying these two multiplications every single
+[00:01:48.960 --> 00:01:56.000]   time. This is actually a quite common situation if you're using any kind of graphics program that allows you to
+[00:01:56.000 --> 00:02:03.360]   move objects around rotate them scale them up and down and maybe distort them then these operations are often
+[00:02:03.360 --> 00:02:09.520]   stored as so-called transformation matrices. With every operation you would get a new one of these matrices that you have to store and apply.
+[00:02:09.520 --> 00:02:23.520]   And so it's nice if you can summarize all of the transformations that you applied to your image in a single matrix instead of having like a long history of matrices and this is where this matrix multiplication comes in.
+[00:02:23.520 --> 00:02:33.520]   So to summarize we're asking is there a matrix m such that a prime prime is equal to m times a so can we kind of avoid doing two matrix vector products and instead have a single product.
+[00:02:33.520 --> 00:02:53.520]   And here's a graphical representation of what's happening so a is taken to a prime a prime is taken to a double prime so this happens via the matrix r this happens via the matrix f and so the question is is there some matrix m which does the same job for us in a single step.
+[00:02:53.520 --> 00:03:09.520]   All right and the answer to this problem is going to be yes there is an operation that you can perform between matrices which does exactly what we just discussed before we get into that we need a little bit more notation and definitions.
+[00:03:09.520 --> 00:03:35.520]   The first one is the first one is the first one is the transpose of a matrix this sounds very complicated it is absolutely not you'll see in a minute but as often like writing this down mathematically is a bit cumbersome so if we have a matrix a then the matrix a race to the power t as it's written here and we read this as this is just called a transpose.
+[00:03:35.520 --> 00:03:54.520]   The next one is the matrix is the matrix is the matrix that we obtain by swapping rows and columns so what we mean by that is that the first column becomes the first row and the first row becomes the first column so in particular if you have a non square matrix an m by n matrix then afterwards you get an n by m matrix.
+[00:03:54.520 --> 00:04:09.520]   And formally what we say is that the entry a ij of the matrix a becomes the entry a j i of the matrix a transpose so we swap around the indices that represent rows and columns.
+[00:04:09.520 --> 00:04:13.520]   Again a simple picture explains this much better.
+[00:04:13.520 --> 00:04:28.520]   So we have our matrix b here you can see this is a four by three matrix we have our matrix b transpose here it's a three by four matrix if we look at say the first column of b.
+[00:04:28.520 --> 00:04:47.520]   Then it becomes the first row of b transpose if we look at the second column becomes the second row of b transpose and if you look at this third column it becomes third row and you can do it the other way around if you look at a row of b it's going to be a column of b transpose.
+[00:04:47.520 --> 00:05:08.520]   Maybe you can already tell here if you apply this operation twice then you simply get your original matrix back all right this seems a little bit curious maybe but in the coming sessions you'll see why this is a useful operation.
+[00:05:08.520 --> 00:05:16.520]   Two other definitions that we'll need is that of column vectors of a matrix and row vectors of a matrix we essentially already have discussed column vectors.
+[00:05:16.520 --> 00:05:25.520]   What we mean by that is that we take a matrix a and we look at the columns and treat them as individual m dimensional vectors.
+[00:05:25.520 --> 00:05:34.520]   The matrix a has dimensions n by n the number of rows is m so every column has exactly m entries so we get m dimensional vectors.
+[00:05:34.520 --> 00:05:45.520]   We can do the same thing with the rows of a matrix and then we get something that is often called a row vector so instead of a vector that has entries like this.
+[00:05:45.520 --> 00:05:50.520]   We get a vector that has entries like that.
+[00:05:50.520 --> 00:05:59.520]   And I think the best way to think about this is simply that this is a one by n matrix because everything we're doing here is well defined.
+[00:05:59.520 --> 00:06:04.520]   For example if we multiply a one by n matrix with a an n dimensional vector.
+[00:06:04.520 --> 00:06:19.520]   And this is just the dot product this thing behaves a lot like a certain type of vector but I think it's nicer to treat them as mostly as one times n matrices.
+[00:06:19.520 --> 00:06:33.520]   Okay so these are column vectors and row vectors and with that we can define the matrix multiplication and again this is a slightly scary definition but this is simply because the bookkeeping is a little bit complicated.
+[00:06:33.520 --> 00:06:37.520]   So describing it in terms of indices is cumbersome.
+[00:06:37.520 --> 00:06:44.520]   I'll show you a visual example of how to do this just after the slide and then things will become very clear I promise.
+[00:06:44.520 --> 00:06:47.520]   But we should go through the mathematical definition first.
+[00:06:47.520 --> 00:07:03.520]   So if we take the product between two matrices A and B and A is an M by N matrix and B is an N by P matrix and important here is that this dimension and this dimension.
+[00:07:03.520 --> 00:07:10.520]   So the number of columns of A and the number of rows of A and the number of rows of B match otherwise this is not well defined.
+[00:07:10.520 --> 00:07:17.520]   And the result of this operation is going to be an M by P matrix that we'll call C here.
+[00:07:17.520 --> 00:07:24.520]   And the entries of C are computed as the dot product between the ith row vector of A.
+[00:07:24.520 --> 00:07:35.520]   So we take the ith row of A and interpret it as a 1 by N matrix and the jth column vector of B which is going to be well a vector of dimension N.
+[00:07:35.520 --> 00:07:42.520]   So for this entry we'll get here we get this row vector this 1 by N row vector from A.
+[00:07:42.520 --> 00:07:57.520]   If we look inside of A we took this from row I and then we have a column vector B which we took.
+[00:07:57.520 --> 00:08:07.520]   So this is A this is B and we took this from column J as determined by what entry of C we are currently computing.
+[00:08:07.520 --> 00:08:10.520]   And this is simply the dot product.
+[00:08:10.520 --> 00:08:18.520]   Well you can treat it as the matrix product between a 1 by N matrix or you can essentially look at this as a vector and just do the dot product.
+[00:08:18.520 --> 00:08:27.520]   So we multiply the first entries of both vectors then the second entries and so on up to the nth entries.
+[00:08:27.520 --> 00:08:32.520]   We add it all up you know this from the dot product and that's going to be the resulting entry.
+[00:08:32.520 --> 00:08:38.520]   Alright so this looks a bit scary but I promise you that it's not.
+[00:08:38.520 --> 00:08:42.520]   It's just a matter of arranging these matrices properly.
+[00:08:42.520 --> 00:08:49.520]   So let's say we want to multiply these two matrices A and B and you should do this with pen and paper.
+[00:08:49.520 --> 00:08:55.520]   I highly recommend that you do that particular for the exercises because this is how you remember how this is done.
+[00:08:55.520 --> 00:08:59.520]   What you're going to do is draw the matrices like that.
+[00:08:59.520 --> 00:09:04.520]   So the resulting matrix is going to be here that's going to be our matrix C.
+[00:09:04.520 --> 00:09:14.520]   We draw our left matrix of the product on the left here and we raise the other matrix while we put it kind of on top here.
+[00:09:14.520 --> 00:09:28.520]   And already here you can see the dimensions of the resulting matrix C because it's going to inherit the height of A so the number of rows which is going to be M.
+[00:09:28.520 --> 00:09:35.520]   And it's going to inherit the width of B which is of course the number of columns which is going to be P.
+[00:09:35.520 --> 00:09:41.520]   So already this gives you a much better idea of how the resulting matrix looks like.
+[00:09:41.520 --> 00:09:44.520]   I can never remember how the matrix product works.
+[00:09:44.520 --> 00:09:49.520]   I'll always have to write it out like that and then recover you know what the resulting dimensions are going to be.
+[00:09:49.520 --> 00:09:55.520]   What I do remember is how to draw this picture and then how to do the multiplication itself.
+[00:09:55.520 --> 00:10:01.520]   And so let's do that now in order to compute the first entry C 1 1.
+[00:10:01.520 --> 00:10:09.520]   We're going to take the first row of A and the first column of B and we're going to perform the usual dot product.
+[00:10:09.520 --> 00:10:14.520]   So we're going to multiply A 1 1 B 1 1 as the first entries here.
+[00:10:14.520 --> 00:10:26.520]   Then A 1 2 B 2 1 as the second entries and so on down to the last entries A 1 N and B N 1.
+[00:10:26.520 --> 00:10:31.520]   And we're going to sum this all up and this is going to be our entry C 1 1.
+[00:10:31.520 --> 00:10:34.520]   Now we do the same thing for C 1 2 for the next entry.
+[00:10:34.520 --> 00:10:39.520]   We're still taking the first row of A but now we're taking the second column of B.
+[00:10:39.520 --> 00:10:48.520]   And you can see how these two things because the way we drew this matrix how they both point exactly to the entry that we're currently computing.
+[00:10:48.520 --> 00:10:55.520]   So again you're taking the dot product A 1 1 B 1 2 plus A 1 2 B 2 2 and so on A 1 N B N 2.
+[00:10:55.520 --> 00:10:57.520]   Sum this all up and put the entry here.
+[00:10:59.520 --> 00:11:04.520]   And you're going to keep on doing this for every column of B until you reach the last column.
+[00:11:04.520 --> 00:11:13.520]   You compute C 1 P and then it's on to the second row of A and we're going to repeat the process.
+[00:11:13.520 --> 00:11:15.520]   So we take the second row of A.
+[00:11:15.520 --> 00:11:18.520]   We take the dot product with the first column of B.
+[00:11:18.520 --> 00:11:20.520]   The result is going to be C 2 1.
+[00:11:20.520 --> 00:11:23.520]   So it's going to be in the second row first column.
+[00:11:23.520 --> 00:11:28.520]   Then we're going to do the same thing with the second column of B and the second row of A.
+[00:11:28.520 --> 00:11:37.520]   That's going to give us the entry C 2 2 so in row 2 column 2 and proceed as before.
+[00:11:37.520 --> 00:11:44.520]   We walk through the whole matrix B column by column until we reach the last entry of C in the second row.
+[00:11:44.520 --> 00:11:53.520]   And then we go down one row again with A until we reach the last row of A.
+[00:11:53.520 --> 00:11:54.520]   We're going to do this once more.
+[00:11:54.520 --> 00:12:02.520]   We're going to step through B column by column until we have computed all entries.
+[00:12:02.520 --> 00:12:05.520]   And that's it. That's how matrix multiplication works.
+[00:12:05.520 --> 00:12:12.520]   So you do this a few times with pen and paper and it's going to be second nature.
+[00:12:12.520 --> 00:12:15.520]   So let's look at a concrete example.
+[00:12:15.520 --> 00:12:20.520]   We're going to take the product between this matrix and this matrix here.
+[00:12:20.520 --> 00:12:26.520]   And I've already arranged them in this pattern that easily tells us what we're supposed to compute at what time.
+[00:12:26.520 --> 00:12:35.520]   So to compute the first entry of the resulting matrix we take the first row of the left matrix and the first column of the second one.
+[00:12:35.520 --> 00:12:36.520]   Let me call them A and B.
+[00:12:36.520 --> 00:12:38.520]   So let me call this A and B.
+[00:12:38.520 --> 00:12:45.520]   We call this C just because it's easier and we're going to compute A times B equals C.
+[00:12:45.520 --> 00:12:53.520]   So 1 times minus 2 is going to be minus 2 plus 0 times something plus 1 times 4.
+[00:12:53.520 --> 00:12:56.520]   That's going to be 2 plus 0 is going to be 2.
+[00:12:56.520 --> 00:13:00.520]   So we did the dot product between this row and this column.
+[00:13:00.520 --> 00:13:01.520]   We got the first entry.
+[00:13:01.520 --> 00:13:05.520]   Now onto the second column of B.
+[00:13:05.520 --> 00:13:08.520]   So minus 2 times 2.
+[00:13:08.520 --> 00:13:09.520]   Let me do some.
+[00:13:09.520 --> 00:13:11.520]   So that's going to be minus 4.
+[00:13:11.520 --> 00:13:13.520]   0 times doesn't matter.
+[00:13:13.520 --> 00:13:15.520]   1 times minus 2 is minus 2.
+[00:13:15.520 --> 00:13:18.520]   0 times 0 is 0.
+[00:13:18.520 --> 00:13:20.520]   So this is going to be minus 6.
+[00:13:20.520 --> 00:13:22.520]   Minus 6 here.
+[00:13:22.520 --> 00:13:27.520]   Now we do the same thing with the third column of B.
+[00:13:27.520 --> 00:13:30.520]   Minus 2 times 7 is going to be minus 14.
+[00:13:30.520 --> 00:13:32.520]   0 doesn't matter.
+[00:13:32.520 --> 00:13:35.520]   Plus 1 plus 0.
+[00:13:35.520 --> 00:13:37.520]   So that's going to be minus 13.
+[00:13:37.520 --> 00:13:42.520]   And now we're done with the first row of A.
+[00:13:42.520 --> 00:13:45.520]   And we proceed to the second row of A.
+[00:13:45.520 --> 00:13:49.520]   So now we multiply the second row of A with the first column of B.
+[00:13:49.520 --> 00:13:51.520]   1 times 1 is 1.
+[00:13:51.520 --> 00:13:54.520]   3 times 0 doesn't matter.
+[00:13:54.520 --> 00:13:57.520]   Minus 2 times 4 is minus 8.
+[00:13:57.520 --> 00:13:59.520]   And the last entry is 0 again.
+[00:13:59.520 --> 00:14:01.520]   So that should be minus 7.
+[00:14:01.520 --> 00:14:06.520]   Now the second column of B.
+[00:14:06.520 --> 00:14:08.520]   1 times 1 is 2.
+[00:14:08.520 --> 00:14:11.520]   3 times 1 is 3.
+[00:14:11.520 --> 00:14:14.520]   Minus 2 times minus 4 is plus 4.
+[00:14:14.520 --> 00:14:16.520]   And then there's a 0 entry here.
+[00:14:16.520 --> 00:14:18.520]   So that should be 9.
+[00:14:18.520 --> 00:14:24.520]   Now onto the last column of B.
+[00:14:24.520 --> 00:14:27.520]   1 times 7 is 7.
+[00:14:27.520 --> 00:14:29.520]   3 times minus 3 is minus 9.
+[00:14:29.520 --> 00:14:32.520]   Minus 2 times 1 is minus 2.
+[00:14:32.520 --> 00:14:35.520]   5 times 1 is 5.
+[00:14:35.520 --> 00:14:36.520]   5.
+[00:14:36.520 --> 00:14:38.520]   1 if I'm not mistaken.
+[00:14:38.520 --> 00:14:39.520]   Yeah.
+[00:14:39.520 --> 00:14:40.520]   1.
+[00:14:40.520 --> 00:14:44.520]   And we're done with the second row of A.
+[00:14:44.520 --> 00:14:46.520]   So onto the third row of A.
+[00:14:46.520 --> 00:14:48.520]   2 times 1 is 2.
+[00:14:48.520 --> 00:14:49.520]   4 times 0 doesn't matter.
+[00:14:49.520 --> 00:14:51.520]   0 times something doesn't matter.
+[00:14:51.520 --> 00:14:54.520]   So that's just going to be 2.
+[00:14:54.520 --> 00:14:57.520]   2 times 2 is 4.
+[00:14:57.520 --> 00:15:00.520]   4 times 1 is 4.
+[00:15:00.520 --> 00:15:01.520]   0.
+[00:15:01.520 --> 00:15:02.520]   0.
+[00:15:02.520 --> 00:15:04.520]   So that should be 8.
+[00:15:04.520 --> 00:15:09.520]   And we compute the last entry of C.
+[00:15:09.520 --> 00:15:12.520]   That's going to be the last column of B.
+[00:15:12.520 --> 00:15:14.520]   And the last row of A.
+[00:15:14.520 --> 00:15:17.520]   So 2 times 7 is 14.
+[00:15:17.520 --> 00:15:20.520]   4 times minus 3 is minus 12.
+[00:15:20.520 --> 00:15:25.520]   That's 0 minus 1.
+[00:15:25.520 --> 00:15:27.520]   And that should be 1.
+[00:15:27.520 --> 00:15:29.520]   And that's it.
+[00:15:29.520 --> 00:15:31.520]   That is the product between these two matrices.
+[00:15:31.520 --> 00:15:35.520]   As promised, not too difficult.
+[00:15:35.520 --> 00:15:42.520]   Now again, we should discuss certain properties of this matrix product to know what we're allowed to do.
+[00:15:42.520 --> 00:15:49.520]   This should look very familiar because these properties are essentially the same properties as for the matrix vector product.
+[00:15:49.520 --> 00:15:54.520]   Because the matrix vector product is really just a special case of the matrix matrix product.
+[00:15:54.520 --> 00:15:59.520]   We can view a vector as an n times 1 matrix.
+[00:15:59.520 --> 00:16:02.520]   And then all of these operations are just the matrix multiplication.
+[00:16:02.520 --> 00:16:03.520]   This is the more general case.
+[00:16:03.520 --> 00:16:07.520]   We already saw that the identity matrix is neutral.
+[00:16:07.520 --> 00:16:09.520]   So that translates here as well.
+[00:16:09.520 --> 00:16:13.520]   So the identity matrix times the matrix is the matrix itself.
+[00:16:13.520 --> 00:16:20.520]   And it doesn't matter whether we multiply it from the left or the right as long as the dimensions are correct.
+[00:16:20.520 --> 00:16:23.520]   The matrix product commutes with scalars.
+[00:16:23.520 --> 00:16:37.520]   So if we have the multiplication between two matrices and one of them is scaled, the scaling operation, we can either apply it to this matrix B, we can apply it to this matrix A first, or we can apply it to the result of the matrix product.
+[00:16:37.520 --> 00:16:38.520]   So all of these things will be the same.
+[00:16:38.520 --> 00:16:39.520]   So all of these things will be the same.
+[00:16:39.520 --> 00:16:42.520]   And there's also a distributive property.
+[00:16:42.520 --> 00:16:50.520]   If we have A times B plus C, then we can distribute that and get A plus B plus A times C.
+[00:16:50.520 --> 00:16:55.520]   Of course, because there's an addition here, these two matrices must have exactly the same dimensions.
+[00:16:55.520 --> 00:16:57.520]   So all of these things work out.
+[00:16:59.520 --> 00:17:03.520]   And again, a warning, the matrix multiplication is not commutative.
+[00:17:04.520 --> 00:17:07.520]   So A times B is not the same as B times A.
+[00:17:07.520 --> 00:17:10.520]   And sometimes it's not even defined if the dimensions don't match up.
+[00:17:10.520 --> 00:17:18.520]   But if you're looking at square matrices, then at least from the perspective of the dimensions, it all works.
+[00:17:18.520 --> 00:17:22.520]   Even for square matrices, the matrix product does not commute.
+[00:17:22.520 --> 00:17:24.520]   And a quick example could be this down here.
+[00:17:24.520 --> 00:17:27.520]   So we have two matrices here, let's call them X and Y.
+[00:17:27.520 --> 00:17:32.520]   So I take the product of X and Y here and I take the product Y times X here.
+[00:17:32.520 --> 00:17:35.520]   And as you can see, you get wildly different results.
+[00:17:39.520 --> 00:17:45.520]   You might be asking, well, if I can multiply matrices, can I also divide by matrices?
+[00:17:45.520 --> 00:17:50.520]   And the answer is mostly no, but sometimes yes.
+[00:17:50.520 --> 00:17:55.520]   It's not really division, but it acts like division in a lot of ways.
+[00:17:55.520 --> 00:17:59.520]   And the objects we're going to look at are the so-called inverse matrices.
+[00:18:00.520 --> 00:18:06.520]   So the inverse of a matrix A is, well, we read this as A inverse.
+[00:18:06.520 --> 00:18:07.520]   That's going to be our notation.
+[00:18:07.520 --> 00:18:25.520]   So this is another matrix so that A times the inverse of A is going to be the identity matrix.
+[00:18:25.520 --> 00:18:30.520]   And A inverse times A is also going to be the identity matrix.
+[00:18:30.520 --> 00:18:34.520]   And this only works if you have square matrices.
+[00:18:34.520 --> 00:18:37.520]   So this must be a square matrix.
+[00:18:37.520 --> 00:18:40.520]   Otherwise, there's no chance of this existing.
+[00:18:40.520 --> 00:18:44.520]   And even if you have a square matrix, it might not have an inverse.
+[00:18:44.520 --> 00:18:46.520]   Only some square matrices have that.
+[00:18:47.520 --> 00:18:54.520]   And the usage of that is that we can essentially do something that division often does when we are solving equations.
+[00:18:55.520 --> 00:19:01.520]   So let's say we have an invertible matrix A and we want to solve the following task.
+[00:19:01.520 --> 00:19:08.520]   We are given a matrix A and a matrix C and we want to find a matrix B so that A times B is equal to C.
+[00:19:08.520 --> 00:19:15.520]   So this is similar to solved set of linear equations, but instead of having vectors here, we have matrices.
+[00:19:16.520 --> 00:19:21.520]   Now, if A is invertible, this becomes very easy because of the following.
+[00:19:22.520 --> 00:19:33.520]   If AB is equal to C, if such a B exists, what we can do is we multiply both sides of the equation from the left with the inverse matrix of A.
+[00:19:34.520 --> 00:19:39.520]   And now we can simplify this by saying, well, A inverse times A is just the identity matrix.
+[00:19:40.520 --> 00:19:43.520]   And the identity matrix times B, we can simplify this further.
+[00:19:43.520 --> 00:19:45.520]   Well, this must just be B.
+[00:19:45.520 --> 00:19:48.520]   Therefore, B must be A inverse times C.
+[00:19:49.520 --> 00:19:56.520]   So if we have the inverse of A, if it exists and we have it at hand, we can solve this type of question very, very quickly.
+[00:19:57.520 --> 00:20:03.520]   And a special case of this is that if we are looking at a matrix vector product.
+[00:20:04.520 --> 00:20:10.520]   And we transform some vector X by multiplying it with A and we obtain some vector Y here.
+[00:20:11.520 --> 00:20:19.520]   Then the inverse of the matrix lets us recover the original vector because A inverse times Y is the same as well.
+[00:20:19.520 --> 00:20:23.520]   Y is just A times X, right? That's just how we define Y.
+[00:20:24.520 --> 00:20:27.520]   Now we know that the matrix product is associative.
+[00:20:28.520 --> 00:20:34.520]   So instead of multiplying A and X first and then multiply with A inverse, we can multiply A inverse and A.
+[00:20:35.520 --> 00:20:39.520]   But that's just the identity matrix and we recover our vector X.
+[00:20:40.520 --> 00:20:42.520]   So A inverse undoes the operation A.
+[00:20:43.520 --> 00:20:48.520]   And maybe to give you some intuition when we can have an inverse and when we cannot.
+[00:20:49.520 --> 00:20:53.520]   So this is what's called a rotation matrix in two dimensions.
+[00:20:54.520 --> 00:20:56.520]   These are all just numbers, but they're really ugly if I write them out as numbers.
+[00:20:57.520 --> 00:21:01.520]   So this general matrix, what it does is you plug in an angle.
+[00:21:02.520 --> 00:21:14.520]   Then you compute these four entries and then the transformation that this matrix applies is a counterclockwise rotation around the origin of your vector by this angle.
+[00:21:15.520 --> 00:21:23.520]   So you can see this here, every point here gets rotated by 30 degrees around the origin.
+[00:21:24.520 --> 00:21:25.520]   You can see this nice swirling pattern.
+[00:21:25.520 --> 00:21:31.520]   So these are my starting vectors and this is how they look after I applied this transformation.
+[00:21:32.520 --> 00:21:40.520]   Again, we look at the standard unit vectors here and see how they are tilted by this rotation by, well, this is going to be 30 degrees here.
+[00:21:41.520 --> 00:21:53.520]   And you can easily imagine that this transformation can be reversed if every point is just rotated by 30 degrees counterclockwise around the origin.
+[00:21:53.520 --> 00:21:54.520]   Well, I just do the reverse.
+[00:21:54.520 --> 00:21:58.520]   I just take a point and rotate it back and then I get the original point back.
+[00:21:59.520 --> 00:22:02.520]   So this matrix does indeed have an inverse.
+[00:22:03.520 --> 00:22:06.520]   Now, when do you not get an inverse?
+[00:22:07.520 --> 00:22:10.520]   Again, two dimensional example, because it's easy to see.
+[00:22:10.520 --> 00:22:12.520]   So this is just a matrix I made up.
+[00:22:13.520 --> 00:22:15.520]   So it has entries one half and one repeated.
+[00:22:16.520 --> 00:22:22.520]   And well, if you look at kind of where points are moving in this diagram, you don't, might not see an inverse.
+[00:22:23.520 --> 00:22:30.520]   But if you just look at the final output, you can see that every point is squashed onto this 45 degree line.
+[00:22:31.520 --> 00:22:37.520]   And also in particular, the two standard unit vectors, you can see they suddenly are pointing here in the same direction.
+[00:22:38.520 --> 00:22:39.520]   So this is the one of them.
+[00:22:39.520 --> 00:22:40.520]   This is the other.
+[00:22:40.520 --> 00:22:45.520]   And now you can see why this doesn't have an inverse.
+[00:22:45.520 --> 00:22:50.520]   Because if I look at a point here, where did this point originate from?
+[00:22:51.520 --> 00:22:55.520]   Because the problem is that there's multiple points that will be mapped onto this very point.
+[00:22:56.520 --> 00:22:57.520]   Right?
+[00:22:57.520 --> 00:22:58.520]   There's no one to one correspondence.
+[00:22:58.520 --> 00:23:08.520]   A lot of points will be, will meet on this line because I'm taking all of these vectors here and I'm projecting them onto this line.
+[00:23:08.520 --> 00:23:10.520]   And I cannot undo this operation.
+[00:23:11.520 --> 00:23:12.520]   Let's look at the second example here.
+[00:23:12.520 --> 00:23:13.520]   That's similar.
+[00:23:13.520 --> 00:23:14.520]   It's slightly different matrix.
+[00:23:14.520 --> 00:23:20.520]   But again, this one projects all the points downwards again on this 45 degree line.
+[00:23:21.520 --> 00:23:30.520]   And again, this point here, it's going to be an infinite number of points are projected here, namely all of the points that have a Y coordinate of minus three.
+[00:23:30.520 --> 00:23:33.520]   They're all going to land here from the top and from the bottom.
+[00:23:34.520 --> 00:23:38.520]   So now if I look at this point, I don't know how to undo this operation.
+[00:23:39.520 --> 00:23:44.520]   A matrix has an inverse if the operation that it does to vectors can be reversed.
+[00:23:45.520 --> 00:23:50.520]   And there's a more precise mathematical statement to do that, but that's the intuition that I want to provide to you.
+[00:23:52.520 --> 00:23:53.520]   All right.
+[00:23:53.520 --> 00:23:57.520]   Let's look at one last usage of invertible matrices.
+[00:23:58.520 --> 00:24:06.520]   Let's say we want to solve a system of linear equations where this matrix A is invertible.
+[00:24:07.520 --> 00:24:20.520]   Then it turns out that for any B, for any right hand side that you can put in this system of linear equations, as long as this is the same matrix A, you will always get a unique solution for X.
+[00:24:21.520 --> 00:24:22.520]   And we discussed this, right?
+[00:24:22.520 --> 00:24:26.520]   Like a system of linear equations can have no solution, a unique solution or infinitely many.
+[00:24:26.520 --> 00:24:33.520]   This says now, well, if A is invertible, then it doesn't even matter what you put on the right hand side, you will always get a unique solution.
+[00:24:34.520 --> 00:24:35.520]   You cannot break the system.
+[00:24:36.520 --> 00:24:38.520]   You cannot put something here that makes it have no solution.
+[00:24:39.520 --> 00:24:41.520]   It would always have a solution and it will always be unique.
+[00:24:42.520 --> 00:24:43.520]   And the proof isn't difficult.
+[00:24:44.520 --> 00:24:46.520]   Because what we're going to do is the same trick as before.
+[00:24:47.520 --> 00:24:57.520]   If we view the system of linear equations simply as an equation that says AX is equal to B, we can multiply this from the left by the inverse of A, which we know exists by assumption.
+[00:24:58.520 --> 00:25:00.520]   Then again, this is going to be the identity matrix here.
+[00:25:01.520 --> 00:25:07.520]   And we obtain that the solution for X is simply the vector product of A inverse with B.
+[00:25:08.520 --> 00:25:09.520]   And that is a unique solution.
+[00:25:09.520 --> 00:25:13.520]   We can always do this product between A inverse and B.
+[00:25:14.520 --> 00:25:30.520]   And one interesting consequence of that is that if you have an inverted matrix and you look at the system A times X is equal to the zero vector, then the only solution that the system can have is X equal to the zero vector.
+[00:25:30.520 --> 00:25:34.520]   We just said no matter what you put on the right hand side, there's one unique solution.
+[00:25:35.520 --> 00:25:37.520]   Well, the zero vector is always a solution to the system.
+[00:25:38.520 --> 00:25:40.520]   Therefore, it must be the only solution to the system.
+[00:25:45.520 --> 00:25:50.520]   Now, we discussed what the inverse is and we saw a few examples of what we can do with that.
+[00:25:51.520 --> 00:25:56.520]   But of course, the question is also how do we compute it and how do we recognize whether a matrix has an inverse or not?
+[00:25:57.520 --> 00:26:00.520]   And the answer is that you have to solve a system of linear equations.
+[00:26:01.520 --> 00:26:02.520]   That is the general answer.
+[00:26:02.520 --> 00:26:04.520]   And we'll see in a moment how that works.
+[00:26:05.520 --> 00:26:12.520]   But at least for two by two matrices, which do crop up in certain applications, there is a nice formula that makes things easier.
+[00:26:13.520 --> 00:26:20.520]   Variations of this formula also exist for higher dimensions, but it becomes already, I would say for three dimensions, it becomes very impractical.
+[00:26:21.520 --> 00:26:24.520]   It's very important for mathematical proofs and so on.
+[00:26:24.520 --> 00:26:27.520]   But if you want to compute the inverse of a matrix, these formulas don't work.
+[00:26:28.520 --> 00:26:30.520]   But for two by two matrices, it's quite nice.
+[00:26:30.520 --> 00:26:34.520]   So if we have a two by two matrix and we have entries A, B, C, D.
+[00:26:35.520 --> 00:26:40.520]   And the condition that we have is that A times D minus C times B.
+[00:26:40.520 --> 00:26:46.520]   So you're kind of you're multiplying these two and these two and you're subtracting one from the other.
+[00:26:47.520 --> 00:26:48.520]   A times D minus C, B.
+[00:26:49.520 --> 00:26:57.520]   If this is not zero, then the inverse is going to be this factor, which now because this is not zero, it exists.
+[00:26:58.520 --> 00:27:00.520]   If this is zero, obviously we can't do this.
+[00:27:01.520 --> 00:27:08.520]   So one over this coefficient and then we simply have the entries D and A minus C and minus B.
+[00:27:08.520 --> 00:27:14.520]   So we swap the entries on this diagonal and we negate the entries on the other diagonal.
+[00:27:15.520 --> 00:27:16.520]   And that's it.
+[00:27:16.520 --> 00:27:17.520]   So that's very nice.
+[00:27:17.520 --> 00:27:22.520]   And this is actually this determines whether the inverse exists or not.
+[00:27:22.520 --> 00:27:24.520]   If this is zero, you do not have an inverse.
+[00:27:24.520 --> 00:27:27.520]   If this is non zero, then you do have an inverse.
+[00:27:28.520 --> 00:27:30.520]   But it only works for two by two matrices.
+[00:27:32.520 --> 00:27:41.520]   To find a general algorithm, I'm going to call the inverse B here because it's the we want to find this matrix is a little bit easier to talk about it.
+[00:27:41.520 --> 00:27:48.520]   So let's say we're trying to find a matrix B so that A times B is equal to the identity matrix.
+[00:27:48.520 --> 00:27:50.520]   So that means B would be the inverse if it exists.
+[00:27:51.520 --> 00:28:00.520]   So if this is true and we look at the Ith column of B, then notice that if we just take the product A times this column,
+[00:28:01.520 --> 00:28:07.520]   then this has to be the standard unit vector where the Ith entry is a one and everything else is zeros.
+[00:28:08.520 --> 00:28:09.520]   Why does this have to be true?
+[00:28:10.520 --> 00:28:17.520]   If I look at my matrix A and I multiply it with my matrix B and I'm going to draw the matrix B up here for convenience,
+[00:28:18.520 --> 00:28:22.520]   then I demand that this is supposed to be the identity matrix.
+[00:28:22.520 --> 00:28:26.520]   So I have ones on the diagonal and it's going to be zero everywhere else.
+[00:28:27.520 --> 00:28:35.520]   Now, if you look at, say, the Ith column of B, and we'll call this BI,
+[00:28:35.520 --> 00:28:52.520]   then this column vector is going to be simply the matrix A times this column BI.
+[00:28:52.520 --> 00:29:00.520]   Because we're taking the product of this with this row, this row, this row, this row, this row to get this entry, this entry, this entry, this entry.
+[00:29:01.520 --> 00:29:10.520]   So you can kind of pick out a single column of this matrix and the resulting matrix and, you know, just do this multiplication A times this column must be this column.
+[00:29:11.520 --> 00:29:12.520]   But what is this column?
+[00:29:12.520 --> 00:29:14.520]   Well, this is the identity matrix.
+[00:29:14.520 --> 00:29:21.520]   So we know that this is going to have a bunch of zeros, then a one, and then a bunch of zeros.
+[00:29:21.520 --> 00:29:27.520]   And this one is going to live at, well, because it's the identity matrix, this is the Ith column.
+[00:29:28.520 --> 00:29:31.520]   Then the one is at the Ith row, right?
+[00:29:32.520 --> 00:29:33.520]   This is at index I.
+[00:29:34.520 --> 00:29:39.520]   So, and we call this thing, for convenience, E sub I.
+[00:29:41.520 --> 00:29:43.520]   Okay, so this is our observation.
+[00:29:44.520 --> 00:29:46.520]   This must be true if B is the inverse of A.
+[00:29:47.520 --> 00:29:58.520]   But now, if you just look at this system, this equation, A times BI is equal to EI, that's just a bunch of systems of linear equations, right?
+[00:29:59.520 --> 00:30:05.520]   So here we have the augmented matrix for AB1 is equal to E1, right?
+[00:30:06.520 --> 00:30:12.520]   Here you can see the right hand side is the standard unit vector where the first coordinate is one and everything else is zero, right?
+[00:30:13.520 --> 00:30:15.520]   The B1 is, of course, implicit, right?
+[00:30:16.520 --> 00:30:18.520]   These are just the variables of the system.
+[00:30:19.520 --> 00:30:24.520]   This is going to be AB2 equal to E2, right?
+[00:30:25.520 --> 00:30:33.520]   We have this at entry two and we get ABN equal to EN entry N.
+[00:30:34.520 --> 00:30:35.520]   And this we know how to do.
+[00:30:36.520 --> 00:30:37.520]   It's N systems of linear equations.
+[00:30:37.520 --> 00:30:40.520]   That's not very nice to solve, but we could just solve it like that.
+[00:30:41.520 --> 00:30:43.520]   You know how to proceed from here, right?
+[00:30:43.520 --> 00:30:45.520]   You have your augmented matrices, you apply Gauss-Jordan.
+[00:30:46.520 --> 00:30:49.520]   So this is a way of doing it, but we can do it slightly small.
+[00:30:50.520 --> 00:30:54.520]   And the observation here is that if you think to the Gauss-Jordan algorithm,
+[00:30:55.520 --> 00:31:01.520]   what we're doing here is we bring the left hand side into a reduced row echelon form.
+[00:31:02.520 --> 00:31:08.520]   And notice that to do that, the operations we do, we never even look at what's happening on the right hand side.
+[00:31:09.520 --> 00:31:11.520]   We have to carry the result here, right?
+[00:31:12.520 --> 00:31:16.520]   We have to make sure that if we say we add two rows together, we also add these two entries together.
+[00:31:17.520 --> 00:31:20.520]   But the decisions of which row are we using now?
+[00:31:20.520 --> 00:31:21.520]   What is the pivot?
+[00:31:21.520 --> 00:31:23.520]   Which operations are we doing?
+[00:31:23.520 --> 00:31:25.520]   Is totally independent on the right hand side.
+[00:31:26.520 --> 00:31:32.520]   And that means if you do Gauss-Jordan elimination for a matrix with some right hand side,
+[00:31:33.520 --> 00:31:38.520]   and then you change what's on the right hand side, you can just perform the same steps again.
+[00:31:38.520 --> 00:31:42.520]   You'll get the same results here on the left hand side.
+[00:31:42.520 --> 00:31:44.520]   Everything is going to be the same.
+[00:31:45.520 --> 00:31:49.520]   So essentially, you only have to apply it to the right hand side, right?
+[00:31:49.520 --> 00:31:51.520]   So which things are you adding together?
+[00:31:51.520 --> 00:31:52.520]   In what order?
+[00:31:52.520 --> 00:31:53.520]   What are you multiplying things with?
+[00:31:53.520 --> 00:31:54.520]   And so on.
+[00:31:54.520 --> 00:31:55.520]   So we can save time here.
+[00:31:55.520 --> 00:32:00.520]   Instead of solving this augmented matrix, this augmented matrix, and this augmented matrix,
+[00:32:00.520 --> 00:32:08.520]   we can solve all of these systems at once because what we're doing in the Gauss-Jordan to the matrix itself is always going to be the same thing.
+[00:32:09.520 --> 00:32:15.520]   In practice, this means instead of taking each of the systems, bringing them into reduced row echelon form,
+[00:32:15.520 --> 00:32:19.520]   and then reading off the result here, we are going to do this all at once.
+[00:32:19.520 --> 00:32:23.520]   And notice that the result here, this would be the first column of B.
+[00:32:23.520 --> 00:32:27.520]   This is the second column of B, nth column of B.
+[00:32:27.520 --> 00:32:31.520]   So if I assemble all of these in a matrix, put the first column here, right?
+[00:32:31.520 --> 00:32:41.520]   This is going to be B1, here's B2, down to Bn, B2.
+[00:32:41.520 --> 00:32:46.520]   If I assemble them like that, then of course, this thing is going to be my matrix B, right?
+[00:32:46.520 --> 00:32:52.520]   So this is how solving these systems of linear equations gives me the inverse of the matrix.
+[00:32:53.520 --> 00:32:58.520]   So, but instead of doing this one after another, we're going to do it as follows.
+[00:32:58.520 --> 00:33:03.520]   We're going to write all of these right-hand sides on the right-hand side.
+[00:33:03.520 --> 00:33:08.520]   So this is the first, this is E1, this is E2, and so on, this is En.
+[00:33:08.520 --> 00:33:13.520]   Essentially, I'm writing down the identity matrix here on the right-hand side.
+[00:33:13.520 --> 00:33:15.520]   So this is my right-hand side.
+[00:33:15.520 --> 00:33:21.520]   And it corresponds to all of the n different systems of linear equations that we're solving.
+[00:33:21.520 --> 00:33:26.520]   And now we're applying the ghost Jordan as usual to the left-hand side, right?
+[00:33:26.520 --> 00:33:30.520]   We want to bring this into reduced row echelon form.
+[00:33:30.520 --> 00:33:37.520]   And while we're doing that, we're applying these operations also to these rows, as you would do, right?
+[00:33:37.520 --> 00:33:43.520]   If you multiply the first row by two, you put a two here and whatever is here, you multiply everything by two.
+[00:33:43.520 --> 00:33:48.520]   So if you add this row to this row, you add all of that to all of that.
+[00:33:48.520 --> 00:33:50.520]   So it's no different, the algorithm.
+[00:33:50.520 --> 00:33:53.520]   You just have kind of a larger right-hand side.
+[00:33:53.520 --> 00:33:57.520]   Instead of the right-hand side being a single column, you have multiple columns.
+[00:33:57.520 --> 00:34:04.520]   And once you've reached reduced row echelon form, there's two possibilities.
+[00:34:04.520 --> 00:34:10.520]   Either the reduced matrix on the left here is simply the identity matrix.
+[00:34:10.520 --> 00:34:15.520]   You have all of the diagonal entries are one, everything else is zero.
+[00:34:15.520 --> 00:34:19.520]   If that is the case, then this is the inverse here.
+[00:34:19.520 --> 00:34:27.520]   So this would be, so we call it B, but what it represents is the inverse of A.
+[00:34:27.520 --> 00:34:38.520]   If this is equal to the identity matrix.
+[00:34:38.520 --> 00:34:42.520]   If this side is equal to the identity matrix, I was successful and this is the inverse.
+[00:34:42.520 --> 00:34:46.520]   If this has any other shape, there could be multiple entries here.
+[00:34:46.520 --> 00:34:49.520]   There could be rows of zeros at the bottom.
+[00:34:49.520 --> 00:34:54.520]   If anything like that happens, then the matrix A was not invertible.
+[00:34:54.520 --> 00:35:00.520]   All right, let's finish this lecture by doing a small example.
+[00:35:00.520 --> 00:35:04.520]   So we want to invert the matrix A, this three by three matrix here.
+[00:35:04.520 --> 00:35:09.520]   So we write it as our coefficient matrix in the augmented matrix.
+[00:35:09.520 --> 00:35:13.520]   And we put, because we have to solve three different system of linear equations.
+[00:35:13.520 --> 00:35:16.520]   Relating to this column, this column, this column.
+[00:35:16.520 --> 00:35:20.520]   And we represent that by simply writing down the identity matrix.
+[00:35:20.520 --> 00:35:24.520]   And now we perform the Gauss-Jordan elimination.
+[00:35:24.520 --> 00:35:27.520]   So we identify the first pivot.
+[00:35:27.520 --> 00:35:32.520]   We divide the whole row by three to make this a one.
+[00:35:32.520 --> 00:35:35.520]   Now we're going to eliminate the entry here, right?
+[00:35:35.520 --> 00:35:38.520]   And as you can see, we subtracted the top row from the bottom one.
+[00:35:38.520 --> 00:35:41.520]   And you can see, we also did this over here.
+[00:35:41.520 --> 00:35:44.520]   So this one third came down here.
+[00:35:44.520 --> 00:35:46.520]   Now we identify the next pivot.
+[00:35:46.520 --> 00:35:51.520]   We multiply the whole row by minus three to get a one here.
+[00:35:51.520 --> 00:35:54.520]   Now we have to eliminate this and this entry.
+[00:35:54.520 --> 00:35:58.520]   So we're going to divide this by three and subtract it from the first row.
+[00:35:58.520 --> 00:36:00.520]   And just subtract it from the last row.
+[00:36:00.520 --> 00:36:04.520]   So that's what happens at the top.
+[00:36:04.520 --> 00:36:06.520]   That's what's happening at the bottom.
+[00:36:06.520 --> 00:36:09.520]   And you can see the matrix on the right.
+[00:36:09.520 --> 00:36:12.520]   The right hand side is slowly filling up.
+[00:36:12.520 --> 00:36:15.520]   Now I'm down to the last pivot.
+[00:36:15.520 --> 00:36:16.520]   It's minus 12.
+[00:36:16.520 --> 00:36:19.520]   So I multiply the whole row by minus 12.
+[00:36:19.520 --> 00:36:22.520]   Sorry, divided by minus 12 to get a one here.
+[00:36:22.520 --> 00:36:26.520]   Now I can remove these two entries.
+[00:36:26.520 --> 00:36:29.520]   And as you can see, we were successful.
+[00:36:29.520 --> 00:36:31.520]   This is now in reduced row echelon form.
+[00:36:31.520 --> 00:36:35.520]   It also is identical to the identity matrix.
+[00:36:35.520 --> 00:36:37.520]   Only the diagonal entries are one.
+[00:36:37.520 --> 00:36:40.520]   We have no zero rows at the end or something like that.
+[00:36:40.520 --> 00:36:47.520]   So this here is going to be our matrix A inverse.
+[00:36:47.520 --> 00:36:50.520]   And as a great exercise for you at home,
+[00:36:50.520 --> 00:36:54.520]   I would suggest that you take A and multiply it with A inverse here.
+[00:36:54.520 --> 00:37:05.520]   And then check that the result is going to be the identity matrix.
+[00:37:05.520 --> 00:37:06.520]   And that's it for today.
+[00:37:06.520 --> 00:37:09.520]   So we learned about matrix multiplication.
+[00:37:09.520 --> 00:37:11.520]   And we learned about the inverse of a matrix.
+[00:37:11.520 --> 00:37:13.520]   And we learned how to compute it.
+[00:37:13.520 --> 00:37:17.520]   And these concepts will be very important in the following lectures.
+[00:37:17.520 --> 00:37:18.520]   See you there.
+[00:37:20.520 --> 00:37:50.500]   Thank you.

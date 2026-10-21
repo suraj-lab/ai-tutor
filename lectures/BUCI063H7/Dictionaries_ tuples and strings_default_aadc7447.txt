@@ -1,0 +1,263 @@
+
+[00:00:00.000 --> 00:00:28.000]   in this lecture we're going to look at three more collection data types in Python dictionaries tuples and strings now we've already come across strings before in previous lectures and topics but we'll be going into a lot more detail in this lecture and also showing how the string can be considered a collection data type
+[00:00:30.000 --> 00:00:34.800]   so now let's take a look at some of the details of dictionaries how we initialize them
+[00:00:34.800 --> 00:00:40.720]   how we access elements how we change elements and how we delete elements
+[00:00:43.520 --> 00:00:49.040]   the essential purpose of a dictionary in python is to store pairs where there is an association
+[00:00:49.040 --> 00:00:56.240]   between a key component and a value component the classic example we often use to illustrate
+[00:00:56.240 --> 00:01:00.880]   dictionaries is the telephone book
+[00:01:02.560 --> 00:01:09.200]   so let's go to the python command line and initialize a dictionary
+[00:01:10.960 --> 00:01:15.360]   so we've declared a variable called phone book
+[00:01:15.360 --> 00:01:21.040]   and we've initialized that to a dictionary with two key value pairs
+[00:01:21.040 --> 00:01:25.040]   so the things to observe here are firstly we're using curly brackets
+[00:01:25.040 --> 00:01:30.640]   you remember with lists we used square brackets and with sets we used curly brackets as well
+[00:01:31.280 --> 00:01:37.680]   so the brackets we use are the same as for sets so we have to be careful to distinguish between the two
+[00:01:39.280 --> 00:01:43.760]   as with all the collection data types the elements are separated by commas
+[00:01:44.320 --> 00:01:53.120]   but each element in a dictionary has the two components the key and the value and the key and the value are separated by a colon
+[00:01:57.040 --> 00:01:59.680]   now the keys in a dictionary must be unique
+[00:02:00.320 --> 00:02:06.880]   so we can only have one john dowel for instance as a as a key in a particular dictionary
+[00:02:08.000 --> 00:02:12.880]   so what data types can the keys and values be in the key value pairs
+[00:02:13.920 --> 00:02:20.400]   there is no restriction on the value component of the key value pair so you can use any data type at
+[00:02:20.400 --> 00:02:25.280]   all in there and this example we've got integers to represent our telephone numbers
+[00:02:25.840 --> 00:02:29.680]   but we are restricted on the data types we can use for the keys
+[00:02:30.240 --> 00:02:37.760]   they must be immutable data types so you'll recall that that means that we can use any of the simple
+[00:02:37.760 --> 00:02:43.200]   data types because they are all immutable so it could be a string an integer a float
+[00:02:45.040 --> 00:02:48.880]   but we can't use lists or sets
+[00:02:51.600 --> 00:02:58.080]   we haven't covered tuples yet but tuples is another example of an immutable data type so we can use tuples
+[00:02:58.800 --> 00:03:01.760]   as the key component of a key value pair
+[00:03:05.360 --> 00:03:11.120]   we've also talked about with the lists and sets data types whether
+[00:03:11.840 --> 00:03:16.000]   those are ordered whether the elements are ordered in those data types
+[00:03:16.000 --> 00:03:18.880]   now with dictionaries it's a little bit more confusing
+[00:03:18.880 --> 00:03:22.640]   because it's actually changed in recently in the python programming language
+[00:03:23.280 --> 00:03:32.320]   up until version 3.6 the order was not significant but since version 3.6 the order is significant
+[00:03:37.120 --> 00:03:39.280]   so how do we create an empty dictionary
+[00:03:41.920 --> 00:03:45.440]   quite simply it's an open and close curly bracket
+[00:03:52.560 --> 00:03:57.440]   and we can check the type in the normal way with the type built-in function
+[00:03:59.680 --> 00:04:05.280]   you'll recall when we discuss sets when you create an empty set you have to explicitly say
+[00:04:06.240 --> 00:04:14.080]   my underscore set is equal to set because by default if you use the open and close curly brackets you
+[00:04:14.080 --> 00:04:20.080]   will get a dictionary rather than a set now you can hopefully see some similarities here actually
+[00:04:20.080 --> 00:04:27.840]   between a a set and a dictionary hence the reason why they both use curly curly brackets and because the
+[00:04:27.840 --> 00:04:35.840]   keys have to be unique that means the key value pairs are also unique so that means you can't have
+[00:04:35.840 --> 00:04:39.200]   duplicate key value pairs in a dictionary
+[00:04:42.080 --> 00:04:45.360]   so let's now consider how we access elements in our dictionary
+[00:04:47.360 --> 00:04:54.960]   dictionaries are very optimized for looking up the values based on a key
+[00:04:55.600 --> 00:05:00.240]   and we use the square bracket indexing notation similar to a list in order to do this
+[00:05:01.040 --> 00:05:08.480]   now this is one of the reasons why the keys have to be immutable by using that property of the keys being
+[00:05:08.480 --> 00:05:15.120]   immutable the dictionary is very optimized for lookup in this direction so it's very easy and
+[00:05:15.120 --> 00:05:21.200]   efficient to look up a value based on a key it's less efficient to do it the other way around so if
+[00:05:21.200 --> 00:05:26.880]   you wanted to look up the key based on a value you can do that but it's not very efficient particularly
+[00:05:26.880 --> 00:05:31.920]   if you've got very large dictionaries and complex nested uh nested data types
+[00:05:36.800 --> 00:05:42.000]   so let's try looking up the phone number for john dow the way we would do this let's just pass it to a print
+[00:05:42.800 --> 00:05:49.840]   function the name of our dictionary and in square brackets the key that we want to look
+[00:05:49.840 --> 00:05:54.480]   up the value for which is john dow in this case
+[00:05:57.280 --> 00:06:00.960]   and that returns the value corresponding to that key
+[00:06:06.560 --> 00:06:12.560]   so what would happen if we try to look up the phone number for a key that doesn't actually
+[00:06:12.560 --> 00:06:14.240]   exist in our phone book dictionary
+[00:06:16.640 --> 00:06:20.800]   so let's try and look up the phone number for david barry for instance
+[00:06:25.200 --> 00:06:32.640]   it actually gives you a key error here um so you can't actually do that um so bear that in mind that
+[00:06:32.640 --> 00:06:37.280]   if you try to look up a a value for a key that doesn't exist your your code is actually going to
+[00:06:37.280 --> 00:06:44.400]   crash unless you handle that particular condition and we'll talk about later in a later topic how we
+[00:06:44.400 --> 00:06:49.360]   handle these particular error conditions and uh because we sometimes call these exceptions
+[00:06:54.000 --> 00:07:01.200]   so let's look up some other operations on dictionaries how would we create a new pair a new key value pair
+[00:07:01.200 --> 00:07:06.160]   in our existing dictionary phone book so if we wanted to
+[00:07:08.400 --> 00:07:18.960]   create a dictionary key value pair for david bowie we would simply put phone book and index
+[00:07:20.160 --> 00:07:28.560]   using the square bracket notation notation into our dictionary and put some sort of number there two
+[00:07:28.560 --> 00:07:37.200]   seven three six four five so now if we print our phone book
+[00:07:40.560 --> 00:07:43.920]   you can see a new key value pair has been added
+[00:07:46.160 --> 00:07:54.560]   so now when we run that line that we had previously to access the value for the key david bowie that now
+[00:07:54.560 --> 00:07:56.000]   works rather than giving an error
+[00:08:03.680 --> 00:08:10.720]   so another operation that is very useful is to check if a key is actually present so we're not actually
+[00:08:10.720 --> 00:08:16.720]   going to get the value for the particular key we just want to see if it exists or not so if we wanted to
+[00:08:16.720 --> 00:08:25.920]   check to see whether marilyn munro exists as a key in our phone book we can just do marilyn
+[00:08:30.880 --> 00:08:35.040]   marilyn munro in phone book
+[00:08:37.680 --> 00:08:44.880]   and this is a boolean expression and so it returns true in this particular case because marilyn munro
+[00:08:45.520 --> 00:08:53.600]   is in our phone book as a key so this is very useful you'll recall that we use boolean expressions with if
+[00:08:53.600 --> 00:09:00.240]   statements and with while statements and so you'll quite often see this sort of boolean expression
+[00:09:01.040 --> 00:09:05.280]   with those flow control with those program control structures
+[00:09:09.920 --> 00:09:17.040]   we can also delete a key value pair from our phone book or dictionary and we only need to specify the key
+[00:09:17.040 --> 00:09:22.560]   remembering that the key is unique so that we don't have to specify the value as well and we could just put
+[00:09:24.240 --> 00:09:45.040]   del phone book in square brackets the name or the key value or the key i should say of the key value pair that we want to delete
+[00:09:45.040 --> 00:09:52.160]   and so you can see marilyn munro has now been deleted from that phone book
+[00:09:56.320 --> 00:09:59.840]   so like all of the collection data types the lists and the sets
+[00:10:01.200 --> 00:10:07.440]   the dictionary is what we call an iterable which means we can use it in a for loop to iterate through
+[00:10:07.440 --> 00:10:15.200]   our dictionaries so for example we could say for key in phone book
+[00:10:18.720 --> 00:10:20.160]   and then we indent
+[00:10:22.320 --> 00:10:27.520]   and print the control variable is key so each time around the for loop
+[00:10:28.400 --> 00:10:37.680]   the variable key will be set to the next key in the in the dictionary so we can put key and if we wanted to
+[00:10:37.680 --> 00:10:46.400]   display the um the value as well we can just access our dictionary in the normal way via the key
+[00:10:51.920 --> 00:11:00.160]   and there we go that displays the key value pairs using a for loop and using the property of the dictionary
+[00:11:00.160 --> 00:11:01.200]   that it's an iterable
+[00:11:04.160 --> 00:11:08.400]   there is an alternative syntax for this that we could use that we haven't really come across yet
+[00:11:09.360 --> 00:11:11.840]   and this is where you have two control variables
+[00:11:15.840 --> 00:11:24.400]   and in this particular case we're going to access our phone book via a method that we can call on here
+[00:11:26.160 --> 00:11:32.320]   items so we put uh round brackets at the end because it's a method with no parameters
+[00:11:34.080 --> 00:11:40.320]   and what this does each time around the for loop it populates the key control variable with the key
+[00:11:40.320 --> 00:11:46.960]   and the vowel control variable with the value for each element each key value pair in our dictionary
+[00:11:48.240 --> 00:11:56.240]   so now in our print statement all we need to do is print key and vowel so these two bits of syntax are
+[00:11:56.240 --> 00:12:02.720]   exactly equivalent and you will often find that in python there's more than one way to do exactly the
+[00:12:02.720 --> 00:12:04.560]   same thing so there we go
+[00:12:10.480 --> 00:12:14.960]   so we've covered the basic operations that you can perform on dictionaries
+[00:12:16.320 --> 00:12:18.720]   so let's just summarize the key facts
+[00:12:19.760 --> 00:12:24.720]   dictionaries themselves are mutable because we can change an entry in a dictionary
+[00:12:25.600 --> 00:12:31.440]   but we have to remember that the keys have to be immutable so what does that mean in practice
+[00:12:31.440 --> 00:12:38.400]   it either has to be one of the uh one of the simple data types like an integer or a float or a string
+[00:12:39.120 --> 00:12:43.200]   or a tuple which we haven't actually covered yet we're going to cover that in a moment but it
+[00:12:43.200 --> 00:12:49.280]   could be a tuple if if you want but it cannot be a mutable data type such as a list or a set
+[00:12:50.800 --> 00:12:55.760]   the values can be any data type you like regardless of whether they're mutable or immutable
+[00:12:59.600 --> 00:13:04.640]   as with all the collection data types there's a rich set of methods that you can call on your
+[00:13:04.640 --> 00:13:11.040]   dictionaries and you can find full details of those in the module resources and on the official python
+[00:13:11.040 --> 00:13:12.720]   documentation website
+[00:13:15.680 --> 00:13:19.520]   so now let's move on to the next collection data type we're going to consider
+[00:13:20.080 --> 00:13:20.720]   the tuple
+[00:13:22.240 --> 00:13:24.960]   now tuples are very similar to lists
+[00:13:26.320 --> 00:13:31.760]   they're an ordered sequence of elements and you can have duplicates in that sequence
+[00:13:33.760 --> 00:13:40.000]   the key difference between a list and a tuple is that the tuple is immutable
+[00:13:41.120 --> 00:13:47.680]   that means when we create a tuple the number of elements is fixed so we tend to use them in a
+[00:13:47.680 --> 00:13:55.520]   slightly different context we use them in scenarios where we the number of elements is fixed and known in
+[00:13:55.520 --> 00:14:04.240]   advance and generally speaking the scenarios where they're normally most applicable is where the number of elements is small
+[00:14:06.080 --> 00:14:13.520]   the classic example of a tuple is coordinates on a map for instance a longitude and a latitude coordinate
+[00:14:17.040 --> 00:14:23.120]   so although the tuple itself is immutable in as much that we can't add or delete elements from
+[00:14:23.120 --> 00:14:30.800]   it once it's created the actual elements themselves can be any data type either mutable or immutable
+[00:14:33.040 --> 00:14:35.840]   so why do we use tuples rather than lists
+[00:14:36.480 --> 00:14:42.640]   because having identified the difference whenever we have a tuple we could implement it as a list as well
+[00:14:44.400 --> 00:14:49.200]   the very short answer to that question is that the tuple is much more efficient
+[00:14:50.400 --> 00:15:00.240]   so if you don't need your sequence to be mutable then it is much more efficient to implement it as a tuple in python
+[00:15:07.280 --> 00:15:15.280]   okay let's uh create a tuple on the python command line and see what sort of operations we can perform on it
+[00:15:16.480 --> 00:15:25.280]   so let's uh create a tuple uh a variable called triple one and initialize that and we use round brackets
+[00:15:25.280 --> 00:15:36.880]   for tuples so we need to remember that for lists we use square brackets for dictionaries and sets we use curly brackets and for tuples we use round brackets
+[00:15:37.280 --> 00:15:43.440]   and comma separated elements as before as with lists
+[00:15:47.840 --> 00:15:51.680]   so we've got an integer a string so we can mix data types again but remember
+[00:15:52.320 --> 00:16:00.560]   the uh the triple although the sorry the tuple is immutable the actual elements can be mutable or immutable
+[00:16:00.560 --> 00:16:05.680]   can be mutable or immutable so we can use any data types we like in here and we can also
+[00:16:05.680 --> 00:16:11.920]   mix data types in a similar way that we do with uh that we can do with lists and sets
+[00:16:19.680 --> 00:16:27.040]   so we access an element in exactly the same way we would for a list uh using the indexing notation
+[00:16:27.040 --> 00:16:28.320]   with square brackets so
+[00:16:30.560 --> 00:16:32.960]   we want to access element one
+[00:16:40.240 --> 00:16:45.200]   that returns element one here that's the zeroth element that's the first element that's the second
+[00:16:45.200 --> 00:16:50.160]   element and uh that returns the string um is smaller than
+[00:16:54.000 --> 00:17:02.800]   but because our tuple is immutable what we cannot do is add an element onto the end and we can't change
+[00:17:02.800 --> 00:17:11.440]   an element in it so if we try to for instance order this element here from five to six
+[00:17:17.120 --> 00:17:22.640]   we get an error uh it says the tuple object does not support item assignment
+[00:17:23.760 --> 00:17:29.120]   but what you can to work your way around this if you really do need to change that element
+[00:17:29.120 --> 00:17:38.640]   what you have to use is um reassignment you have to create a new tuple essentially and uh reassign
+[00:17:38.640 --> 00:17:42.160]   that to the to the verbal name triple one so how would you do that
+[00:17:45.520 --> 00:17:51.200]   a couple of ways you could do that triple two so you create a new uh a new variable triple two and
+[00:17:52.160 --> 00:17:54.960]   the only way you could do this and it's a little bit clumsy in some ways
+[00:17:55.840 --> 00:18:02.160]   which is why if you start doing this a lot in your code you should perhaps think about whether you'll
+[00:18:02.160 --> 00:18:09.840]   be better off using a list so we'd have to access the elements individually triple one
+[00:18:12.080 --> 00:18:14.560]   and then change this value to six
+[00:18:16.640 --> 00:18:22.560]   um that's triple one fix that
+[00:18:29.840 --> 00:18:37.680]   and then you could reassign the variable um triple one to be equal to triple two if you liked um so you
+[00:18:37.680 --> 00:18:39.680]   could for instance
+[00:18:47.840 --> 00:18:50.160]   do this as well so use reassignment there
+[00:18:56.320 --> 00:19:01.360]   but the important thing there is that you're creating a new object you're creating a new tuple
+[00:19:01.360 --> 00:19:05.280]   object you're not modifying the existing one you're not mutating it
+[00:19:08.080 --> 00:19:15.040]   now a tuple is iterable just like lists and sets and dictionaries um so i'm not going to go over that
+[00:19:15.040 --> 00:19:21.280]   again you can um you can use it as an iterable in a for loop and to access the elements one at a time
+[00:19:22.960 --> 00:19:33.840]   now there is a shorthand notation for initializing a tuple creating a tuple object and um so i can do tuple 4
+[00:19:36.800 --> 00:19:42.880]   is equal to and leave out the round brackets and just put 0 1 and 2 in there
+[00:19:44.320 --> 00:19:47.600]   and if we look to see what type tuple 4 is
+[00:19:52.160 --> 00:19:57.760]   you'll see that it's created an object of type tuple so that's correct there so we can miss out the
+[00:19:57.760 --> 00:20:03.520]   round brackets just a shorthand notation uh exactly you could put the leave the round brackets in there
+[00:20:03.520 --> 00:20:08.320]   if you think think it's clearer but there is this principle in python programming to write your code as
+[00:20:08.320 --> 00:20:15.920]   succinctly as possible um interesting problem what would happen if you wanted to create a tuple
+[00:20:15.920 --> 00:20:24.320]   with a single element in for the string in for instance so we wanted to create tuple 5 is equal to
+[00:20:27.120 --> 00:20:33.440]   you might think you could do that let's have a look to see what type it is
+[00:20:36.240 --> 00:20:40.480]   and we've got a problem here it says it's a string and that's not what we want we want it to be a
+[00:20:40.480 --> 00:20:49.920]   tuple how do we get around that um well um we can use the shorthand notation or put round brackets
+[00:20:49.920 --> 00:20:55.040]   around it doesn't matter but to signify that it is a tuple we put a comma on the end which looks a
+[00:20:55.040 --> 00:21:03.280]   little odd um but that's the way the syntax works and now if we do type tuple 5 you can see it's created
+[00:21:03.280 --> 00:21:11.600]   um created a tuple object now so let's clarify our understanding of the tuple data type being
+[00:21:11.600 --> 00:21:22.320]   immutable but the elements within it being mutable let's create a tuple to up and we'll set that to
+[00:21:22.960 --> 00:21:30.000]   two integers and a list nested within our tuple
+[00:21:34.240 --> 00:21:40.080]   so the integers are immutable but the list we know is a mutable data type
+[00:21:42.400 --> 00:21:50.960]   so can we change the elements no we know that uh um the tuple is immutable so we can't change entire elements
+[00:21:50.960 --> 00:22:01.600]   elements so uh we can't do tuple zero is equal to six and neither could we change the list as element
+[00:22:01.600 --> 00:22:03.840]   two to another list
+[00:22:08.080 --> 00:22:16.720]   but what we can do is change the elements within this list here so we're not creating a new list so we're not
+[00:22:16.720 --> 00:22:24.160]   breaking the immutability of the tuple by doing that and so let's uh illustrate that um
+[00:22:25.920 --> 00:22:28.800]   in a way such that we index
+[00:22:32.080 --> 00:22:38.800]   into element two of the tuple and then we use this syntax to index into the nested data structure
+[00:22:38.800 --> 00:22:45.840]   the nested list as element two so we've got two indexes in square brackets um so we can set
+[00:22:46.800 --> 00:22:50.720]   element zero of the list at element two of our tuple
+[00:22:52.400 --> 00:23:01.440]   to 500 and that works and similarly we could change element one to 600
+[00:23:08.320 --> 00:23:10.720]   so let's print out what the tuple looks like now
+[00:23:12.880 --> 00:23:16.960]   so it looks as though we've mutated it but we actually haven't because this is the same list
+[00:23:16.960 --> 00:23:24.160]   but the actual element itself is is mutable so be very clear um in your mind and this is really
+[00:23:24.160 --> 00:23:30.080]   important if you start using tuples um be very clear what's mutable and what's immutable
+[00:23:35.200 --> 00:23:39.840]   so let's move on to the final collection data type that we're going to consider
+[00:23:39.840 --> 00:23:45.120]   on this module and that is the string now we've already used strings quite extensively in the
+[00:23:45.120 --> 00:23:52.480]   first couple of topics of this module um now we can think of strings in terms of collections
+[00:23:52.480 --> 00:23:56.320]   we've handled it largely as a sim as a simple data type up until now
+[00:23:57.360 --> 00:24:06.240]   we can consider it as being a hybrid in some ways between a list and a tuple but where the elements
+[00:24:06.240 --> 00:24:09.120]   are restricted to alpha numerical symbols
+[00:24:14.400 --> 00:24:22.320]   so let's have a look at strings in more detail let's create a variable str and assign that
+[00:24:23.680 --> 00:24:28.640]   to an object with a string a b c d 0 1
+[00:24:36.160 --> 00:24:42.720]   so we can access individual elements in that string by considering a bit like a list
+[00:24:42.720 --> 00:24:50.480]   or a tuple using the indexing notation with square brackets so we could for instance access
+[00:24:51.280 --> 00:24:59.360]   element 0 and element uh one two three four five which would be the last character in that string
+[00:25:00.800 --> 00:25:06.240]   and it prints out a and uh the the one at the end there
+[00:25:09.280 --> 00:25:15.600]   now you can also use the slicing indexing notation that we introduced with lists so we could
+[00:25:18.720 --> 00:25:22.080]   print out the elements between zero and
+[00:25:25.840 --> 00:25:33.840]   four and that will print out a b c and d so it prints out element zero one two and three so it prints
+[00:25:33.840 --> 00:25:36.800]   out from element zero to the second value minus one
+[00:25:41.840 --> 00:25:46.640]   but in common with the other simple data types and also the tuple and this is where it's a little
+[00:25:46.640 --> 00:25:55.280]   bit more similar to a tuple than to a list the string is immutable so we cannot change an element
+[00:25:55.280 --> 00:25:58.880]   within our string so if i try to change element zero
+[00:26:02.160 --> 00:26:10.400]   to an x for example we're going to get that same error that we saw with tuples the object does not support
+[00:26:10.400 --> 00:26:20.000]   so if we needed to change an element in a string you'd have to create a new string object
+[00:26:20.960 --> 00:26:22.240]   and so we could do that
+[00:26:25.120 --> 00:26:32.080]   so if we did want to replace element zero with an x what we'd have to do is something like this and use the
+[00:26:32.080 --> 00:26:45.440]   splicing so we're going to pick up elements one to the end so we don't specify two um uh two arguments in the slice
+[00:26:48.720 --> 00:26:49.920]   and now if we print
+[00:26:54.960 --> 00:27:02.400]   you can see it's changed the uh the zeroth element um from an a to an x but it's a new object that's
+[00:27:02.400 --> 00:27:08.160]   the important thing we haven't changed the original object because the original object is immutable
+[00:27:09.760 --> 00:27:17.360]   we can also do reassignment um so we could rather than creating a new variable here we could have used the
+[00:27:17.360 --> 00:27:18.000]   old variable
+[00:27:20.640 --> 00:27:36.640]   but once again it's creating a new object and then assigning that new object to this variable here
+[00:27:36.640 --> 00:27:47.680]   once again as with all the collection data types there's a rich set of uh um methods that you can call
+[00:27:47.680 --> 00:27:52.480]   on the string object and if you go to the standard python documentation
+[00:27:53.360 --> 00:27:58.560]   and go to python standard library and the text sequence type str
+[00:28:00.080 --> 00:28:06.160]   you can find documented an exhaustive list the comprehensive and definitive list
+[00:28:06.160 --> 00:28:14.880]   of all the methods that you can call on the string object i do recommend just having a glance through
+[00:28:14.880 --> 00:28:21.600]   this no necessity to learn all of these or to understand them all but just to be aware of some
+[00:28:21.600 --> 00:28:29.040]   of the capabilities of these methods because what you don't want to be doing is writing lots and lots
+[00:28:29.040 --> 00:28:32.560]   of code when there's a method that already does exactly what you need
+[00:28:36.640 --> 00:28:40.640]   so let's just have a look at an example of a couple of very useful string methods
+[00:28:41.280 --> 00:28:48.000]   let's declare a string assign it to a variable called str and we'll initialize this to
+[00:28:49.600 --> 00:28:58.080]   this is a test string one thing i'm going to put at the end is a new line and we do that with slash n
+[00:28:59.280 --> 00:29:03.600]   so this is what we call escape character and so rather than actually putting slash n
+[00:29:04.480 --> 00:29:09.840]   as two characters into the string what actually is in the string is a new line
+[00:29:11.680 --> 00:29:18.000]   so if we were to print str there we go you can see it's actually printed the string and there's
+[00:29:18.000 --> 00:29:21.840]   actually a new line on the end it's not entirely obvious on the on the command line but you can
+[00:29:21.840 --> 00:29:27.200]   see there's a blank line here and that's because we put this slash n in here and i put that in
+[00:29:28.080 --> 00:29:34.160]   to illustrate how one of the methods um on strings actually works it's one of the useful methods
+[00:29:34.160 --> 00:29:47.120]   that you probably need to know about so let's try a very simple method um again remember that our string
+[00:29:47.120 --> 00:29:53.760]   is immutable so we can't change the um change the any of the characters in this string but what we
+[00:29:53.760 --> 00:30:02.000]   can do is create a new string so str and let's call the upper method and you can probably guess what
+[00:30:02.000 --> 00:30:18.400]   this is going to do it converts any lowercase characters in your string to uppercase so that
+[00:30:18.400 --> 00:30:24.560]   can be very useful when processing a string um and you're not sure whether the users input lowercase or
+[00:30:24.560 --> 00:30:30.480]   uppercase um and you want to see if it contains a particular word for instance rather than testing for
+[00:30:30.480 --> 00:30:35.520]   both cases you can just convert it to uppercase and then you only need to test um to test to see
+[00:30:35.520 --> 00:30:44.640]   whether it contains the uppercase version of that word so another method that is useful is rstrip
+[00:30:53.840 --> 00:30:58.800]   and you'll see this time there's no new line on the end it's stripped out uh it's stripped out that uh
+[00:30:58.800 --> 00:31:05.120]   new line at the end there so that's a useful method and then another method that you'll come across
+[00:31:05.120 --> 00:31:10.800]   um in the programming problems the codio coding problems you'll need to use this quite extensively
+[00:31:10.800 --> 00:31:20.240]   potentially is str um let's try str um let's try str dot split
+[00:31:29.040 --> 00:31:32.160]   and you'll see what's happened here it's created a list
+[00:31:33.680 --> 00:31:42.240]   and it each element of the list is a word from this string so basically it's looked for the spaces
+[00:31:42.880 --> 00:31:51.040]   in our string here and it it's used the space as a separator and each element in the list is a word
+[00:31:51.040 --> 00:31:55.280]   from this string that can be really useful when processing user input
+[00:32:00.160 --> 00:32:07.520]   so the final slide in this lecture is just a few words about what we've been talking about in the
+[00:32:07.520 --> 00:32:15.440]   demonstration just now about uh reassignment and uh how we use that with immutable objects
+[00:32:16.080 --> 00:32:21.760]   so remember an integer is an immutable object so if we had an integer x and we add one to it
+[00:32:22.400 --> 00:32:28.880]   we're not actually changing the object we're creating a new object and reassigning that new object to the
+[00:32:28.880 --> 00:32:38.240]   old variable name so it's very uh it's very important to consider what's happening at the memory level
+[00:32:38.880 --> 00:32:45.040]   in the uh in the in your python programming in terms of the data types and whether they're mutable and
+[00:32:45.040 --> 00:32:51.200]   immutable particularly when you're using assignments and distinguishing whether it's an assignment or a
+[00:32:51.200 --> 00:33:00.400]   reassignment so that completes the final lecture on collection data types we've covered dictionaries
+[00:33:00.400 --> 00:33:06.880]   tuples and strings we've talked extensively about mutability and immutability
+[00:33:09.600 --> 00:33:14.320]   so hopefully with all the information you have from this lecture and the previous two lectures
+[00:33:15.040 --> 00:33:22.960]   you should have um a good knowledge of all the collection data types in the python programming language
+[00:33:22.960 --> 00:33:29.760]   and you should be in a position by considering the the differences between these data types when you've
+[00:33:29.760 --> 00:33:36.800]   got a particular programming problem and a particular set of data in your programming problem to identify
+[00:33:36.800 --> 00:33:42.320]   the correct data type to use to represent that data thank you

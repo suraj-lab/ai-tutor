@@ -1,0 +1,234 @@
+
+[00:00:00.000 --> 00:00:07.000]   In this lecture we're going to be talking about Python functions. Now we've
+[00:00:07.000 --> 00:00:12.960]   already been making quite extensive use of functions in our Kodeo programming
+[00:00:12.960 --> 00:00:18.160]   problems and in the previous lectures. Examples of functions that we've been
+[00:00:18.160 --> 00:00:21.760]   using, we've been using the built-in, some of the Python built-in functions
+[00:00:21.760 --> 00:00:28.560]   such as print, input and range. So what we're going to be doing in this lecture
+[00:00:28.560 --> 00:00:35.460]   is writing our own functions. So what is a function? It's a body of code. So we've
+[00:00:35.460 --> 00:00:39.240]   already got this concept of a body of code from our program control structures.
+[00:00:39.240 --> 00:00:47.060]   It's a body of code that performs a specific and defined tasks. So why do we
+[00:00:47.060 --> 00:00:57.400]   write functions? Simply we write them to avoid repeating code in our programs.
+[00:00:57.400 --> 00:01:05.800]   When we're writing complex programs, they're also useful for breaking our programs down into
+[00:01:05.800 --> 00:01:11.380]   manageable chunks. So rather than writing hundreds of lines of monolithic code, if we
+[00:01:11.380 --> 00:01:19.060]   design our code carefully, we can break it down into specific functions. So let's look
+[00:01:19.060 --> 00:01:28.460]   at the syntax for a Python function. We start off with a reserved word def, standing for define.
+[00:01:28.460 --> 00:01:35.460]   And then we have a function name, which is a little bit like a variable name. This is used
+[00:01:35.460 --> 00:01:44.720]   to uniquely identify the function that we're defining. Then the function can contain any number of arguments
+[00:01:44.720 --> 00:01:51.120]   or parameters. Doesn't have to have any. So you can sometimes have a function that doesn't take any arguments at all.
+[00:01:51.120 --> 00:02:12.720]   Then we have a body of code. We've had this concept of body of code before. Again, we're using indentation to show the Python interpreter which lines of code belong to our function. Now that body of code can contain any of the Python control structures like if statements, for loops and while loops and so on.
+[00:02:12.720 --> 00:02:35.120]   Then we can have a return statement which is optional in a Python function. Doesn't have to be the last line of code by the way, but it normally is. And we can also return parameters or variables or data from our function as we'll see in a moment.
+[00:02:35.120 --> 00:02:47.520]   We also have something called a doc string here. Now, this is optional and you can see this is demarcated by these three double quotes.
+[00:02:47.520 --> 00:02:53.120]   Now, it's good practice to put a doc string in your functions and what it does, it's a bit of text that is not looked at by the interpreter. It's there to show the reader of the code what your function does. And you might want to define it.
+[00:02:53.120 --> 00:03:13.120]   what the arguments or parameters, the input parameters are for your function and what, if anything, the function returns in your doc string.
+[00:03:13.120 --> 00:03:35.120]   So the convention for naming functions is very similar to, in fact identical to that for variables. So your function name must begin with either an underscore or a letter and the name must only contain letters, numbers or underscores and no other special characters there.
+[00:03:35.120 --> 00:03:53.120]   As for variables, strongly recommend that you give your functions a meaningful name. Don't just call them A or B, give them names like update hotel booking or something like that.
+[00:03:53.120 --> 00:04:03.120]   And if you've got multiple words in your function name, separate them with underscores.
+[00:04:03.120 --> 00:04:16.120]   So let's talk a little bit more about these return values. The return statement is optional and is used to return a value from the function.
+[00:04:16.120 --> 00:04:29.120]   Now there are two types of functions in Python. There are those that return values and we call those fruitful functions and those that don't return values and we call those non fruitful functions.
+[00:04:29.120 --> 00:04:39.120]   So let's go to Kodeo and in a file that I call function1.py, let's write a very simple function.
+[00:04:39.120 --> 00:04:54.120]   So let's start off def for define. And what I'm going to do is write a function that takes a number as an argument or a parameter and returns that number plus one.
+[00:04:54.120 --> 00:05:04.120]   So it's about as simple as a function could be. So let's give it a meaningful name next underscore number that takes a value n.
+[00:05:04.120 --> 00:05:16.120]   This is just an identifier. This is how we're going to identify the value that we've passed in. So it's just like a variable.
+[00:05:16.120 --> 00:05:29.120]   And then we're going to declare a variable K. And to that we're going to assign the input value n plus one.
+[00:05:29.120 --> 00:05:40.120]   And we're going to return that from our function. And that's it really for defining that function there.
+[00:05:40.120 --> 00:05:50.120]   So how do we actually run this in our code? Now, if we were to run this as it stands, it wouldn't do anything because all we've done is defined a function.
+[00:05:50.120 --> 00:05:59.120]   So we actually need to call the function. So at the bottom of our script here, what I'm going to do is declare a variable 10.
+[00:05:59.120 --> 00:06:10.120]   And then I'm going to declare another variable C. And I'm going to call our function.
+[00:06:10.120 --> 00:06:21.120]   And pass it that variable a. And then we'll print the result. So let's just run that.
+[00:06:21.120 --> 00:06:31.120]   And perhaps not surprisingly, it prints the value 11.
+[00:06:31.120 --> 00:06:41.120]   So the control flow here, what the Python interpreter sees when it looks at our file function dot function one dot PY, it sees a function.
+[00:06:41.120 --> 00:06:49.120]   It's not going to run that. So it goes to the first non indented line down here, line that is not in a function.
+[00:06:49.120 --> 00:06:54.120]   So it will execute this line and then this line that calls this function.
+[00:06:54.120 --> 00:07:03.120]   And at this point, it will then execute the body of code in this function, passing the variable a, which is 10, to the function.
+[00:07:03.120 --> 00:07:08.120]   While we're in the function, n is going to be equal to 10, the value we've passed.
+[00:07:08.120 --> 00:07:13.120]   So k is going to be equal to 10 plus 1, and it's going to return 11.
+[00:07:13.120 --> 00:07:30.120]   To get a full understanding of functions in Python, we need to understand how the functions and the variables in the functions use the memory in your computer.
+[00:07:30.120 --> 00:07:35.120]   To do this, we're going to use a very useful tool called Python Tutor.
+[00:07:35.120 --> 00:07:38.120]   Now you can find this at PythonTutor.com.
+[00:07:38.120 --> 00:07:41.120]   It's also integrated into the Kodeo environment.
+[00:07:41.120 --> 00:07:50.120]   What it does, it gives a really nice graphical representation of how the memory is used in your programs.
+[00:07:50.120 --> 00:07:59.120]   So while you're learning Python, I do encourage you to have a look at this tool and you may find it very useful.
+[00:07:59.120 --> 00:08:11.120]   You basically go to the PythonTutor.com site and you click on start visualizing your code.
+[00:08:11.120 --> 00:08:14.120]   And you can write your code in this little panel here.
+[00:08:14.120 --> 00:08:18.120]   Now I will say this is not a fully fledged development environment.
+[00:08:18.120 --> 00:08:31.120]   It's really good as a learning tool for looking at small pieces of code up to probably about 20 lines of code to see how they're utilizing the memory.
+[00:08:31.120 --> 00:08:43.120]   So I've put this bit of code into Python Tutor within the Kodeo environment so we can see what's going on.
+[00:08:43.120 --> 00:08:51.120]   So the little red arrow here points at the next line of code that the interpreter is looking at.
+[00:08:51.120 --> 00:08:56.120]   So we haven't started running the code yet, so it will always point at line one to start with.
+[00:08:56.120 --> 00:09:08.120]   And then we can essentially step through the code and follow the control flow, the control structures within your code by clicking on the next button.
+[00:09:08.120 --> 00:09:10.120]   And you can see this color coding here.
+[00:09:10.120 --> 00:09:13.120]   So we've got the red arrow is the next line to execute.
+[00:09:13.120 --> 00:09:18.120]   And the green line arrow here is the line that has just executed.
+[00:09:22.120 --> 00:09:29.120]   So as we've described before, when we click on next, the first line of code that's actually going to execute is line five.
+[00:09:29.120 --> 00:09:32.120]   Because it will just, the Python interpreter will just see this as a function.
+[00:09:32.120 --> 00:09:33.120]   It hasn't been called.
+[00:09:33.120 --> 00:09:40.120]   So it's not actually going to, it's not actually going to run this code initially until it's actually called at line six.
+[00:09:40.120 --> 00:09:47.120]   So when we click on, click on the next button, what happens here?
+[00:09:47.120 --> 00:09:50.120]   Don't worry too much about some of the terminology here.
+[00:09:50.120 --> 00:09:55.120]   We'll be talking more about this in topic four, but we've got this concept of the global frame here.
+[00:09:55.120 --> 00:10:02.120]   Now we've talked about objects and you can see that Python actually considers a function as an object.
+[00:10:02.120 --> 00:10:11.120]   So what happens here is that it has created this function, hasn't called it, it's created this function.
+[00:10:11.120 --> 00:10:15.120]   And this is, there's a reference here in memory.
+[00:10:15.120 --> 00:10:17.120]   This is the memory on the left hand side.
+[00:10:17.120 --> 00:10:25.120]   There's a reference here so that it knows that next underscore number is pointing to where this code is for this function.
+[00:10:25.120 --> 00:10:40.120]   So we're going to click on the next button and we're going to execute line five and that's going to declare a variable called a and assign the integer 10 to it.
+[00:10:40.120 --> 00:10:44.120]   So you can see what's happened on the, in the global frame here.
+[00:10:44.120 --> 00:10:47.120]   This is just the memory in your, in your computer here.
+[00:10:47.120 --> 00:10:55.120]   So it's created the value 10 in memory and it's labeled that with the variable name a.
+[00:10:55.120 --> 00:11:02.120]   So consider this is just a box that we put the value 10 in and we've given it a label that we've called a.
+[00:11:05.120 --> 00:11:10.120]   So the next line of code here, we call our function.
+[00:11:10.120 --> 00:11:17.120]   And notice how it's created a new frame specific for this function here.
+[00:11:17.120 --> 00:11:29.120]   So what we see here, it's, this is sometimes called the scope of variables and this variable here n is only visible within this function here.
+[00:11:29.120 --> 00:11:34.120]   So we can't actually see the variable a in this function.
+[00:11:34.120 --> 00:11:39.120]   So we've called this function and we've passed it the value 10.
+[00:11:39.120 --> 00:11:50.120]   So the variable n, again, it's just a box in memory, the variable n has the value 10 in it.
+[00:11:50.120 --> 00:11:57.120]   But notice it's a different box than the, than where the value 10 is for the variable a.
+[00:12:01.120 --> 00:12:08.120]   So now we're looking at this blue global frame here, this, this frame here that's specific to this function.
+[00:12:08.120 --> 00:12:12.120]   So let's see what happens as we execute this function.
+[00:12:14.120 --> 00:12:16.120]   We're going to execute line two.
+[00:12:17.120 --> 00:12:23.120]   So that creates a variable K and note how that's not visible to the code down here.
+[00:12:23.120 --> 00:12:27.120]   So this frame here is visible to the main part of code down here.
+[00:12:27.120 --> 00:12:32.120]   This frame here is visible to the function next underscore number.
+[00:12:32.120 --> 00:12:35.120]   So we've taken, we've declared a new variable K.
+[00:12:35.120 --> 00:12:38.120]   So we've defined a new box for that.
+[00:12:38.120 --> 00:12:43.120]   And we've assigned to that the value n plus one, which is 11.
+[00:12:47.120 --> 00:12:49.120]   And then we've got our return statement.
+[00:12:49.120 --> 00:12:54.120]   And what Python tutor is telling us here is telling us what that return value is going to be.
+[00:12:54.120 --> 00:13:03.120]   And it's K, so it's created a new, a new box for the return value with the value 11 in it.
+[00:13:03.120 --> 00:13:08.120]   So now when we click next, it's going to go back to line six.
+[00:13:08.120 --> 00:13:17.120]   And what's going to happen is it's going to create the variable C and in this frame here.
+[00:13:17.120 --> 00:13:23.120]   And it's going to assign the return value from the function to that variable.
+[00:13:23.120 --> 00:13:30.120]   So notice how the frame for next underscore number has now gone.
+[00:13:30.120 --> 00:13:34.120]   It's, it's no longer, it's no longer there.
+[00:13:34.120 --> 00:13:39.120]   Those values, we can no longer access them because we've returned from our functions.
+[00:13:39.120 --> 00:13:41.120]   A K no longer exists.
+[00:13:41.120 --> 00:13:47.120]   And so C is now the value that's been returned from the function, which is 11.
+[00:13:47.120 --> 00:13:54.120]   And we print C and the outputs in Python tutor appears in this box here.
+[00:13:54.120 --> 00:14:01.120]   And that is the value 11.
+[00:14:01.120 --> 00:14:06.120]   So let's go back to Kodio and write some more functions.
+[00:14:06.120 --> 00:14:15.120]   Let's write a very simple function called PI that takes no parameters and just returns 3.14,
+[00:14:15.120 --> 00:14:19.120]   a literal floating point number there.
+[00:14:19.120 --> 00:14:23.120]   So let's test that out.
+[00:14:23.120 --> 00:14:27.120]   Print PI.
+[00:14:27.120 --> 00:14:32.120]   And even though it takes no parameters, we have to put the open and close round brackets in.
+[00:14:32.120 --> 00:14:34.120]   So let's just run that.
+[00:14:37.120 --> 00:14:38.120]   And there we go.
+[00:14:38.120 --> 00:14:42.120]   It displays the value 3.14.
+[00:14:46.120 --> 00:14:48.120]   So let's make things a little bit more interesting.
+[00:14:48.120 --> 00:14:53.120]   And define another function, which we're going to call print_double.
+[00:14:53.120 --> 00:14:57.120]   And that takes an argument or parameter n.
+[00:14:57.120 --> 00:15:00.120]   And what we're going to do is print.
+[00:15:00.120 --> 00:15:01.120]   We're not going to return this time.
+[00:15:01.120 --> 00:15:06.120]   We're going to print out double the value that we've passed to our function.
+[00:15:06.120 --> 00:15:08.120]   So n times 2.
+[00:15:08.120 --> 00:15:18.120]   So down here when we write some code to invoke our function, we don't have to put a print statement in, do we?
+[00:15:18.120 --> 00:15:20.120]   We can just call print_double.
+[00:15:20.120 --> 00:15:23.120]   And let's pass it the value 5.
+[00:15:23.120 --> 00:15:25.120]   Let's just run that.
+[00:15:25.120 --> 00:15:30.120]   And as you can see, it displays the value 10 there.
+[00:15:30.120 --> 00:15:37.120]   So let's look at the differences between these functions here.
+[00:15:37.120 --> 00:15:40.120]   Two of the functions take arguments.
+[00:15:40.120 --> 00:15:42.120]   This one here does not.
+[00:15:42.120 --> 00:15:44.120]   But let's look at the return here.
+[00:15:44.120 --> 00:15:49.120]   These two functions return a value, which means that they're fruitful functions.
+[00:15:49.120 --> 00:15:52.120]   This function here doesn't return anything.
+[00:15:52.120 --> 00:15:55.120]   So it is a non-fruitful function.
+[00:15:55.120 --> 00:16:02.120]   So notice when we wanted to print pi, we had to put the print statement,
+[00:16:02.120 --> 00:16:08.120]   call the print statement explicitly in our code down here, because pi is returning a value that is then printed.
+[00:16:08.120 --> 00:16:15.120]   Whereas when we call print_double, there's no point putting a print statement here
+[00:16:15.120 --> 00:16:17.120]   because this doesn't actually return anything.
+[00:16:17.120 --> 00:16:24.120]   And in fact, it will return the data type none.
+[00:16:24.120 --> 00:16:32.120]   And indeed, if we did try to assign what is returned from print_double to a variable.
+[00:16:32.120 --> 00:16:34.120]   So let's see if we can do that.
+[00:16:34.120 --> 00:16:41.120]   C is equal to print double 5.
+[00:16:41.120 --> 00:16:44.120]   Now that will run without any problems.
+[00:16:44.120 --> 00:16:46.120]   No errors.
+[00:16:46.120 --> 00:16:53.120]   But if we then try to print out the value of C, what would we get?
+[00:16:53.120 --> 00:16:56.120]   We get none.
+[00:16:56.120 --> 00:17:05.120]   And that's the Python interpreter telling us that C is actually a null object.
+[00:17:05.120 --> 00:17:11.120]   So C doesn't actually point to anything.
+[00:17:11.120 --> 00:17:12.120]   There's no value in the box.
+[00:17:12.120 --> 00:17:13.120]   There's no value in the box.
+[00:17:13.120 --> 00:17:15.120]   And that's what the interpreter is telling us there.
+[00:17:15.120 --> 00:17:17.120]   It's not been initialized or anything.
+[00:17:17.120 --> 00:17:21.120]   And that's because print_double is a non-fruitful function.
+[00:17:21.120 --> 00:17:31.120]   Okay, note also we could put a return statement in here.
+[00:17:31.120 --> 00:17:37.120]   It is optional and this wouldn't make any difference to this code.
+[00:17:37.120 --> 00:17:41.120]   This would still be a non-fruitful function because it's not actually returning a value.
+[00:17:41.120 --> 00:17:48.120]   So this function is exactly the same as this function.
+[00:17:48.120 --> 00:17:51.120]   We can also nest functions.
+[00:17:51.120 --> 00:17:55.120]   So we can call functions within other functions.
+[00:17:55.120 --> 00:17:58.120]   And this is a very powerful programming technique.
+[00:17:58.120 --> 00:18:08.120]   So let's give an example of that of functions calling other functions.
+[00:18:08.120 --> 00:18:20.120]   What I'm going to write is a function called next number even that takes an integer value.
+[00:18:20.120 --> 00:18:24.120]   And we'll return a boolean.
+[00:18:24.120 --> 00:18:38.120]   It's going to return a boolean of true if the next number is even and a boolean value of force if the next number is not even or odd.
+[00:18:38.120 --> 00:18:45.120]   So the first thing we need to do, rather than duplicating the code in this function here.
+[00:18:45.120 --> 00:18:48.120]   Okay, it's only one line of code in this particular case.
+[00:18:48.120 --> 00:18:52.120]   But in more complex examples, it could be hundreds of lines of code.
+[00:18:52.120 --> 00:18:57.120]   We're actually going to call this function from within our next number even function.
+[00:18:57.120 --> 00:19:02.120]   So we're going to assign the result of calling this function next number.
+[00:19:02.120 --> 00:19:11.120]   We're going to pass that the value n, same value that we've been passed into this function here.
+[00:19:11.120 --> 00:19:16.120]   And then we're going to determine what the result is.
+[00:19:16.120 --> 00:19:21.120]   Now we've covered boolean expressions extensively in the last topic.
+[00:19:21.120 --> 00:19:25.120]   So hopefully this will be fairly obvious to you.
+[00:19:25.120 --> 00:19:29.120]   What we're going to do to check to see if the number is even.
+[00:19:29.120 --> 00:19:34.120]   We're going to take the modulus of 2.
+[00:19:34.120 --> 00:19:44.120]   And if the modulus 2 is equal to 0, then we know the next number is even.
+[00:19:44.120 --> 00:19:49.120]   If k mod 2 is equal to 1, then it's going to be an odd number.
+[00:19:49.120 --> 00:19:56.120]   And then at this point, we can just return the result.
+[00:19:56.120 --> 00:20:02.120]   So I'm going to delete these lines of code now just to tidy things up.
+[00:20:02.120 --> 00:20:07.120]   And let's just set a as equal to 10.
+[00:20:07.120 --> 00:20:19.120]   And then we're going to print next number even a.
+[00:20:19.120 --> 00:20:22.120]   So let's run that little bit of code.
+[00:20:22.120 --> 00:20:27.120]   So we expect the next number from a is going to be 11.
+[00:20:27.120 --> 00:20:32.120]   11 and we know that's an odd number.
+[00:20:32.120 --> 00:20:34.120]   And we expect that to return false.
+[00:20:34.120 --> 00:20:38.120]   So that's correct.
+[00:20:38.120 --> 00:20:41.120]   Just to test it thoroughly, let's put the value number 11 in.
+[00:20:41.120 --> 00:20:44.120]   And this time the next number is 12, which is even.
+[00:20:44.120 --> 00:20:48.120]   So this should return true.
+[00:20:48.120 --> 00:20:49.120]   Okay, that's great.
+[00:20:49.120 --> 00:20:57.120]   When we're learning to program, it's quite useful to break our code down into several lines.
+[00:20:57.120 --> 00:21:00.120]   So we can see clearly how our code works.
+[00:21:00.120 --> 00:21:03.120]   But we can write this code a lot more succinctly.
+[00:21:03.120 --> 00:21:06.120]   In this particular case, we're returning results.
+[00:21:06.120 --> 00:21:10.120]   So we could actually abbreviate this code.
+[00:21:10.120 --> 00:21:14.120]   So we just return the result of this boolean expression here.
+[00:21:14.120 --> 00:21:18.120]   Indeed, we don't even need the brackets around here.
+[00:21:22.120 --> 00:21:24.120]   And we can run that code again.
+[00:21:24.120 --> 00:21:27.120]   And it runs correctly.
+[00:21:27.120 --> 00:21:30.120]   So do bear that in mind when you're writing your code.
+[00:21:30.120 --> 00:21:37.120]   That you can very often make your code a lot more succinct.
+[00:21:37.120 --> 00:21:41.120]   And it's normally good practice to do that within reason.
+[00:21:43.120 --> 00:21:50.120]   We do sometimes see examples where students have taken this to an extreme such that their code becomes unreadable.
+[00:21:50.120 --> 00:21:57.120]   But it is good practice in Python to write your code as succinctly as possible.
+[00:21:57.120 --> 00:22:04.120]   And indeed, we can make this code even more succinct.
+[00:22:04.120 --> 00:22:08.120]   Because we don't even need this variable k.
+[00:22:08.120 --> 00:22:15.120]   We could explicitly call this function from within this boolean expression here.
+[00:22:16.120 --> 00:22:18.120]   And get rid of this line altogether.
+[00:22:18.120 --> 00:22:20.120]   And let's run that.
+[00:22:20.120 --> 00:22:25.120]   And again, the code still works.
+[00:22:25.120 --> 00:22:29.120]   So we've reduced this function to one line of code.
+[00:22:29.120 --> 00:22:34.120]   So these sort of techniques come with practice.
+[00:22:34.120 --> 00:22:45.120]   While you're learning to program, don't worry too much if your code is not necessarily as succinct as perhaps a colleague's code or the sample solution that you might see for a particular problem.
+[00:22:45.120 --> 00:22:55.120]   Okay, so the last thing I'm going to mention in relation to functions is the scope of variables.
+[00:22:55.120 --> 00:22:58.120]   We talked about this briefly when we ran our code in Python Tutor.
+[00:22:58.120 --> 00:23:06.120]   The variable k here is only visible when we're running this function.
+[00:23:06.120 --> 00:23:10.120]   Once we've returned from this function, it just doesn't exist anymore.
+[00:23:10.120 --> 00:23:17.120]   So if I were to put print k in here, for instance.
+[00:23:17.120 --> 00:23:23.120]   And let's actually put it after this call to next number even.
+[00:23:23.120 --> 00:23:27.120]   And we run the code.
+[00:23:27.120 --> 00:23:30.120]   You'll see it says k is not defined.
+[00:23:30.120 --> 00:23:33.120]   So be aware of that.
+[00:23:33.120 --> 00:23:40.120]   Any variables that you declare inside a function here are only visible within that function.
+[00:23:40.120 --> 00:23:52.120]   However, the other way round, the function, a variable that's outside of a function here, a equals 11, that is visible within your function here.
+[00:23:52.120 --> 00:23:57.120]   So we could put a print a in here.
+[00:23:57.120 --> 00:23:58.120]   We'd run that code.
+[00:23:58.120 --> 00:24:00.120]   And no problem at all.
+[00:24:00.120 --> 00:24:04.120]   It will print the value of that variable out.
+[00:24:04.120 --> 00:24:13.120]   So that's it for our discussion on functions.
+[00:24:13.120 --> 00:24:18.120]   And we've talked how we define our own functions, how we call functions.
+[00:24:18.120 --> 00:24:22.120]   We've talked about the difference between fruitful and non fruitful functions.
+[00:24:22.120 --> 00:24:27.120]   And we've talked about how functions use the memory.
+[00:24:27.120 --> 00:24:28.120]   Thank you.

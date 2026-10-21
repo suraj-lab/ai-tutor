@@ -1,0 +1,194 @@
+
+[00:00:00.000 --> 00:00:09.000]   In this lecture we're going to introduce the concept of a variable. A variable allows us to keep track of the data in our program.
+[00:00:09.000 --> 00:00:18.000]   We'll then talk about assignment. This is how we assign data to variables and how we assign variables to other variables.
+[00:00:18.000 --> 00:00:25.000]   We're also going to talk about how we input data into our program, for instance from the keyboard,
+[00:00:25.000 --> 00:00:32.000]   and how we output data from our program, for example to the screen or display.
+[00:00:32.000 --> 00:00:41.000]   A variable is a named location for data. We can consider it as a labelled box which we put our data in.
+[00:00:41.000 --> 00:00:48.000]   Associated with each variable is a data type. We've already talked about data types in the previous lecture.
+[00:00:48.000 --> 00:01:03.000]   For instance, a variable could have a data type of boolean, an integer, a float or a string, or many other data types which we'll be introducing in future lectures and topics.
+[00:01:03.000 --> 00:01:13.000]   Python assigns a unique identifier to each variable and this identifier references where in memory the data is stored.
+[00:01:13.000 --> 00:01:20.000]   The identifier on some implementations of Python may actually be the memory address itself, but not necessarily.
+[00:01:20.000 --> 00:01:35.000]   Variable names must begin with either a letter or an underscore character and the variable name can contain letters, numbers or an underscore.
+[00:01:35.000 --> 00:01:42.000]   So you cannot use any other special characters like ampersands or asterisks in your variable names.
+[00:01:42.000 --> 00:01:56.000]   It is considered good practice to give your variables meaningful names so that when someone looks at your code, they can recognise what that variable represents.
+[00:01:56.000 --> 00:02:09.000]   So, for example, if you had a variable that represents the number of days in a hotel booking, you might want to call the variable num underscore days.
+[00:02:09.000 --> 00:02:22.000]   That's an additional coding convention that if your variable name comprises of multiple words, separate the words by an underscore.
+[00:02:22.000 --> 00:02:29.000]   Another restriction on variable names is that you must not use one of the Python programming language reserved words.
+[00:02:29.000 --> 00:02:38.000]   These words are reserved for the programming features, things like if statements and while loops and for loops, which we'll be encountering in future topics.
+[00:02:38.000 --> 00:02:45.000]   So examples of reserved words are if, while and for, and we've also encountered true and false.
+[00:02:45.000 --> 00:02:54.000]   Those are also reserved words in the Python programming language.
+[00:02:54.000 --> 00:03:00.000]   We covered the concept of type conversion in the previous lecture.
+[00:03:00.000 --> 00:03:08.000]   Python is what we term a loosely typed or type inferred language, and this differs from languages such as Java and C++.
+[00:03:08.000 --> 00:03:20.000]   And so for Python we don't actually need to explicitly define our data type when we create and initialise a variable.
+[00:03:20.000 --> 00:03:31.000]   So let's see how these concepts work in practice by going to the Python command line for the interpreter.
+[00:03:31.000 --> 00:03:37.000]   So let's create a variable called num underscore days.
+[00:03:37.000 --> 00:03:48.000]   So again, I'm giving it a meaningful name here, and I'm using the coding convention here of separating words in our variables with an underscore.
+[00:03:48.000 --> 00:03:51.000]   You don't actually have to do that, but it's considered good coding style.
+[00:03:51.000 --> 00:04:00.000]   And if you want to become a professional programmer, it's very important that you adhere to the coding styles, the accepted coding styles.
+[00:04:00.000 --> 00:04:07.000]   And you can actually find those coding styles documented in the official Python documentation, if you like.
+[00:04:07.000 --> 00:04:21.000]   So that's created this box, if you like, called num underscore days, and we're going to place in that box the value 2.
+[00:04:21.000 --> 00:04:27.000]   So what the Python interpreter has actually done here, it's allocated a new piece of memory.
+[00:04:27.000 --> 00:04:30.000]   We'll be talking a lot more about memory when we come to topic 4.
+[00:04:30.000 --> 00:04:40.000]   But for the moment, just consider this as having allocated a new piece of memory, and it's labelled that piece of memory num underscore days.
+[00:04:40.000 --> 00:04:45.000]   And it has stored the value 2 into that memory location.
+[00:04:45.000 --> 00:05:04.000]   So remember we talked about implicit type conversion in the last lecture, so let's see what data type this is.
+[00:05:04.000 --> 00:05:14.000]   And not surprisingly, it's determined implicitly that the data type for num underscore days is an integer.
+[00:05:14.000 --> 00:05:28.000]   Now I've just mentioned that as well as the name of the variable, each variable has assigned to it an identifier.
+[00:05:28.000 --> 00:05:43.000]   And there's a very useful built-in function called id, similar to type, that allows us to see the identifier for a particular variable.
+[00:05:43.000 --> 00:05:46.000]   So you can see it comes up with this number, which will be unique.
+[00:05:46.000 --> 00:05:52.000]   And as I say, on some implementations of Python, this is actually the memory location.
+[00:05:52.000 --> 00:05:58.000]   But it may actually just be a reference that gets translated to a memory location elsewhere.
+[00:05:58.000 --> 00:06:04.000]   So that's how assignment works.
+[00:06:04.000 --> 00:06:06.000]   So what about reassignment?
+[00:06:06.000 --> 00:06:12.000]   What would happen if I wanted to change num underscore days to three?
+[00:06:12.000 --> 00:06:18.000]   Well, it's simple enough to do.
+[00:06:18.000 --> 00:06:33.000]   And if we were to print num underscore days, you will see that the value of this variable has now changed from two to three.
+[00:06:33.000 --> 00:06:40.000]   But what's actually happened in terms of memory, and this is quite important to understand in the Python programming language.
+[00:06:40.000 --> 00:06:47.000]   Let's look at the id for this variable.
+[00:06:47.000 --> 00:06:50.000]   And you will see it has actually changed.
+[00:06:50.000 --> 00:07:04.000]   So rather than overwriting the value two in memory with the value three, it's actually created a new identifier and put three in that memory location that is referenced by that identifier.
+[00:07:04.000 --> 00:07:16.000]   So although it looks as though we've changed the value of this variable from two to three, what's actually happened in Python is that it's created a variable, assigned the value two to this.
+[00:07:16.000 --> 00:07:26.000]   But when we reassign a new value to this variable, it's created a new integer three in memory in a different place in memory.
+[00:07:26.000 --> 00:07:39.000]   So we can have any number of variables in our program and complex programs may have hundreds and possibly even thousands of variables.
+[00:07:39.000 --> 00:07:46.000]   So we can have a equals one, b equals two, c equals three.
+[00:07:46.000 --> 00:07:53.000]   But just remember, your variable name has to begin with either a letter or an underscore.
+[00:07:53.000 --> 00:08:06.000]   So you couldn't have a variable called one or two a, for instance, you'll get a syntax error if you try to do that.
+[00:08:06.000 --> 00:08:11.000]   But you can have one called a two.
+[00:08:11.000 --> 00:08:14.000]   Similarly, you can't use reserved words, as we mentioned.
+[00:08:14.000 --> 00:08:19.000]   So a reserved word in the Python programming language is four, because we use that in for loops.
+[00:08:19.000 --> 00:08:23.000]   We'll be talking more about that in the next topic.
+[00:08:23.000 --> 00:08:32.000]   So if I try to declare a variable called four and assign the value three to that, again, you will get a syntax error.
+[00:08:32.000 --> 00:08:39.000]   So far, we've just been assigning explicit values to our variables, but we can also assign one variable to another.
+[00:08:39.000 --> 00:08:49.000]   So for instance, we could declare a new variable called d and assign the variable c to that variable.
+[00:08:49.000 --> 00:08:51.000]   So what value would that be?
+[00:08:51.000 --> 00:08:54.000]   We initialized c with the value three.
+[00:08:54.000 --> 00:09:03.000]   So d will also contain the value three.
+[00:09:03.000 --> 00:09:09.000]   Is it actually the same, the same memory location?
+[00:09:09.000 --> 00:09:11.000]   Well, let's have a look.
+[00:09:11.000 --> 00:09:16.000]   For idc, it's this memory location.
+[00:09:16.000 --> 00:09:21.000]   And id d is the same memory location.
+[00:09:21.000 --> 00:09:26.000]   So these two variables are actually pointing to the same memory location.
+[00:09:26.000 --> 00:09:36.000]   We can also use arithmetic expressions in our assignments.
+[00:09:36.000 --> 00:09:44.000]   So for instance, if we wanted to add one to the variable a, we can do a is equal to a plus one.
+[00:09:44.000 --> 00:09:47.000]   Mathematically, that actually looks quite dubious.
+[00:09:47.000 --> 00:09:49.000]   But in programming, this is fine.
+[00:09:49.000 --> 00:09:55.000]   The way we consider this is that we evaluate the right hand side of the assignment here, a plus one.
+[00:09:55.000 --> 00:10:02.000]   And we set the variable on the left hand side to the result of the arithmetic expression on the right hand side there.
+[00:10:02.000 --> 00:10:11.000]   So if we do a print a, we get the value two, as we might expect.
+[00:10:11.000 --> 00:10:16.000]   Now, there is actually a shorthand notation in Python.
+[00:10:16.000 --> 00:10:21.000]   And you'll find lots of examples of this sort of thing in the Python programming language.
+[00:10:21.000 --> 00:10:24.000]   Ways to make your code more succinct.
+[00:10:24.000 --> 00:10:26.000]   We sometimes call it syntactic sugar.
+[00:10:26.000 --> 00:10:32.000]   You might come across that expression when you're reading about Python and other programming languages.
+[00:10:32.000 --> 00:10:39.000]   And we can actually abbreviate this line of code here to a plus equal to one.
+[00:10:39.000 --> 00:10:45.000]   And these two lines of code here and here are exactly equivalent.
+[00:10:45.000 --> 00:10:51.000]   So now when we print out a, we've added one to it again.
+[00:10:51.000 --> 00:10:52.000]   So it is now three.
+[00:10:52.000 --> 00:11:04.000]   So let's just do one last example of a variable and an assignment to a variable using a string this time.
+[00:11:04.000 --> 00:11:07.000]   Just to demonstrate that this works with any data type.
+[00:11:07.000 --> 00:11:16.000]   Whether it be boolean, strings, floats and integers, or any of the other data types that we're going to be introducing in the future topics.
+[00:11:16.000 --> 00:11:24.000]   So we could have s is equal to hello world.
+[00:11:24.000 --> 00:11:26.000]   And let's have a look at the type of that.
+[00:11:26.000 --> 00:11:28.000]   Not surprisingly, it's a string.
+[00:11:28.000 --> 00:11:38.000]   And we can create another string called s1 and assign that to s.
+[00:11:38.000 --> 00:11:45.000]   And type s1 will also be string.
+[00:11:45.000 --> 00:11:49.000]   And print s1 will be hello world.
+[00:11:49.000 --> 00:12:01.000]   So we'll be talking a lot more about strings in topic three.
+[00:12:01.000 --> 00:12:09.000]   I will point out at this point a very common programming error that people new to Python and computer programming often make.
+[00:12:09.000 --> 00:12:14.000]   And that is confusing the assignment and the equality operators.
+[00:12:14.000 --> 00:12:17.000]   The assignment operator is the equals.
+[00:12:17.000 --> 00:12:20.000]   And the equality operator is two equals.
+[00:12:20.000 --> 00:12:23.000]   So be careful not to confuse the two.
+[00:12:23.000 --> 00:12:29.000]   So if I were to create a new variable s2 and I were to put the equality operator in by mistake.
+[00:12:29.000 --> 00:12:30.000]   Is equal to s1.
+[00:12:30.000 --> 00:12:39.000]   What's happening here, it's trying to work out whether string s2 is the same as string s1.
+[00:12:39.000 --> 00:12:44.000]   But string s2 hasn't actually been declared or initialized yet.
+[00:12:44.000 --> 00:12:46.000]   So we get an error message there.
+[00:12:46.000 --> 00:12:58.000]   And similarly, when you're creating Boolean expressions, be careful to use when you're doing a comparison to make sure you use two equals rather than a single equals.
+[00:12:58.000 --> 00:12:59.000]   So be very clear.
+[00:12:59.000 --> 00:13:01.000]   Single equals is assignment.
+[00:13:01.000 --> 00:13:09.000]   Two equals is an equality comparison operator.
+[00:13:09.000 --> 00:13:12.000]   We now need to talk about input and output.
+[00:13:12.000 --> 00:13:15.000]   This is how we get data into and out of our program.
+[00:13:15.000 --> 00:13:27.000]   A program in isolation is not going to be very useful if the user can't create data for the program themselves and if they can't view the data that the program produces.
+[00:13:27.000 --> 00:13:31.000]   Now we've already been using print quite extensively.
+[00:13:31.000 --> 00:13:35.000]   So we've already seen an example of how to output to the screen.
+[00:13:35.000 --> 00:13:39.000]   Let's first of all consider how we input from the keyboard.
+[00:13:39.000 --> 00:13:59.000]   And this is going to be very important when you start looking at the Codeio assignments, because most of these assignments are going to require the user to input data into the program.
+[00:13:59.000 --> 00:14:03.000]   So let's first see how we input from the keyboard.
+[00:14:03.000 --> 00:14:06.000]   We use the built-in function input.
+[00:14:10.000 --> 00:14:12.000]   An input returns a string.
+[00:14:12.000 --> 00:14:16.000]   So let's call the string S1.
+[00:14:16.000 --> 00:14:18.000]   So we do an assignment there.
+[00:14:18.000 --> 00:14:24.000]   So the input function returns a string and assigns that to the string S1.
+[00:14:24.000 --> 00:14:25.000]   So I've pressed enter there.
+[00:14:25.000 --> 00:14:33.000]   So it's waiting for a line of input from the keyboard.
+[00:14:33.000 --> 00:14:39.000]   So let's put my name in here and press enter at the end.
+[00:14:39.000 --> 00:14:52.000]   So the input function will wait for an enter at the end of the line and it will assign the characters you've typed in to S1 and S1 will be a string.
+[00:14:52.000 --> 00:15:01.000]   So let's print out S1 and have a look at the type of S1.
+[00:15:01.000 --> 00:15:05.000]   And as expected, S1 is a string.
+[00:15:05.000 --> 00:15:10.000]   And the value associated with the variable S1 is Richard.
+[00:15:16.000 --> 00:15:21.000]   Now many functions in Python take what we call optional arguments.
+[00:15:21.000 --> 00:15:25.000]   In this particular case, we didn't pass an argument to the input function.
+[00:15:26.000 --> 00:15:29.000]   But there is an optional argument which is a prompt.
+[00:15:29.000 --> 00:15:36.000]   So we could do S2 is equal to and we pass as an optional argument a prompt as a string.
+[00:15:37.000 --> 00:15:40.000]   Please enter name.
+[00:15:40.000 --> 00:15:42.000]   We'll put a space on the end of there.
+[00:15:42.000 --> 00:15:46.000]   So it's formatted nicely as you'll see when we run this.
+[00:15:46.000 --> 00:15:54.000]   And you'll see this time, rather than it just giving us a cursor, it's given us a prompt to enter name.
+[00:15:54.000 --> 00:15:56.000]   So you can do the same thing as before.
+[00:16:06.000 --> 00:16:11.000]   So what happens if we wanted to enter an integer, for instance?
+[00:16:11.000 --> 00:16:15.000]   We might be tempted to write a line of code like this.
+[00:16:15.000 --> 00:16:20.000]   Number of days is equal to input.
+[00:16:20.000 --> 00:16:35.000]   And the code runs quite nicely, doesn't it?
+[00:16:35.000 --> 00:16:37.000]   So we type in the value three.
+[00:16:37.000 --> 00:16:41.000]   And then what would happen if we wanted to add one to that value?
+[00:16:42.000 --> 00:16:45.000]   Number underscore days plus equal to one.
+[00:16:46.000 --> 00:16:47.000]   We get an error.
+[00:16:47.000 --> 00:16:52.000]   And that's because the input function here returns a string.
+[00:16:52.000 --> 00:16:54.000]   And you can't add one to a string.
+[00:16:54.000 --> 00:16:56.000]   It doesn't make any sense.
+[00:16:56.000 --> 00:17:00.000]   So this is where we have to do an explicit type conversion.
+[00:17:00.000 --> 00:17:02.000]   So this line of code here.
+[00:17:02.000 --> 00:17:07.000]   If we wanted num underscore days to be an integer.
+[00:17:07.000 --> 00:17:14.000]   We can pass this to the, we sometimes call this casting, to the int function.
+[00:17:14.000 --> 00:17:22.000]   That forces the value returned as a string from input to be converted into an integer.
+[00:17:22.000 --> 00:17:32.000]   So now if I try to add one to that value, it works quite nicely.
+[00:17:32.000 --> 00:17:35.000]   So you'll need to be a little bit careful with the input function.
+[00:17:35.000 --> 00:17:37.000]   Remember, it always returns a string.
+[00:17:37.000 --> 00:17:46.000]   And if you want it to represent a float or some other data type, you may need to explicitly do this type conversion.
+[00:17:56.000 --> 00:18:00.000]   Now let's consider the print built in function in Python.
+[00:18:00.000 --> 00:18:04.000]   We've already been using this quite extensively for outputting to the screen.
+[00:18:04.000 --> 00:18:07.000]   And in this particular case here, we passed it a variable.
+[00:18:07.000 --> 00:18:12.000]   And what's happened here, the print statement has converted the variable into a string.
+[00:18:12.000 --> 00:18:16.000]   It knows it's an integer in this particular case, and it's converted it to a string for you.
+[00:18:16.000 --> 00:18:18.000]   You don't have to do that explicitly.
+[00:18:18.000 --> 00:18:23.000]   And then printed that to the screen, as here.
+[00:18:23.000 --> 00:18:29.000]   And similarly, we had string S2, for instance.
+[00:18:33.000 --> 00:18:39.000]   We can print out the value of S2, which is a string of characters, Richard there.
+[00:18:47.000 --> 00:18:52.000]   Now the print statement can take a variable number of arguments.
+[00:18:52.000 --> 00:18:58.000]   In a similar way, the input function here can take an optional string.
+[00:18:58.000 --> 00:19:03.000]   A print statement can take, in the examples we've used so far,
+[00:19:03.000 --> 00:19:05.000]   we've just been passing it a single variable.
+[00:19:05.000 --> 00:19:17.000]   We could pass it S1 and S2, for example.
+[00:19:17.000 --> 00:19:19.000]   And both these strings are set to Richard.
+[00:19:19.000 --> 00:19:25.000]   But we could also do print S1 and num underscore days.
+[00:19:25.000 --> 00:19:32.000]   And remember, we separate the arguments when we pass these variables to the print statement.
+[00:19:32.000 --> 00:19:35.000]   We separate them with a comma.
+[00:19:37.000 --> 00:19:41.000]   And I've got one extra bracket on there.
+[00:19:41.000 --> 00:19:42.000]   So let's fix that.
+[00:19:44.000 --> 00:19:51.000]   And you can see it prints the string representation of these two variables with a space in between.
+[00:19:51.000 --> 00:19:55.000]   So bear in mind, the print statement will put a space in between those for you.
+[00:19:55.000 --> 00:19:58.000]   You can also explicitly put a string between these.
+[00:19:58.000 --> 00:20:14.000]   So we could say Richard, represented by S1, has a booking for num day.
+[00:20:14.000 --> 00:20:17.000]   So we've got an explicit string in here.
+[00:20:17.000 --> 00:20:19.000]   So let's see what that does.
+[00:20:19.000 --> 00:20:20.000]   There we go.
+[00:20:20.000 --> 00:20:22.000]   Richard has a booking for five.
+[00:20:22.000 --> 00:20:30.000]   And similarly, we could add, just to make that look nice, we could put another explicit string on there.
+[00:20:30.000 --> 00:20:35.000]   And so the print statement is actually a really flexible function.
+[00:20:35.000 --> 00:20:44.000]   There's also functionality for formatting your strings that I'm not actually going to cover in this particular topic.
+[00:20:44.000 --> 00:20:47.000]   We'll see that in some of the demos in later topics.
+[00:20:47.000 --> 00:20:52.000]   So you can format your output in lots of nice ways.
+[00:20:52.000 --> 00:21:01.000]   So that completes our discussion for this lecture on variables assignment input and output.
+[00:21:01.000 --> 00:21:02.000]   Thank you.
