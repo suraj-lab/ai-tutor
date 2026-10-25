@@ -3,3 +3,7 @@
 
 # Compiled python
 __pycache__/
+
+# Local transcription setup (this machine only, not shared)
+scripts/transcribe.sh
+lectures/transcribe.log
