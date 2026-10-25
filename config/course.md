@@ -36,3 +36,4 @@ Each video has a timestamped transcript `<video>.txt` beside it (`scripts/transc
 - Topic 1: simple data types, arithmetic & Boolean expressions → variables, assignments, input & output → programming with conditions
 - Topic 2: loops, functions (order within topic unconfirmed)
 - Topic 3: 3.1 objects, methods & mutation → 3.2 lists & sets → dictionaries, tuples & strings (3.3 likely)
+- Topic 4: 4.1 data types and memory (stack vs heap) → 4.2 aliasing, copy & deep copy → 4.3 functions and memory (call by value / call by reference). Transcribed 25/10 on the laptop with whisper.cpp CUDA (43 min of audio in 180 s).

@@ -1,0 +1,126 @@
+
+[00:00:00.000 --> 00:00:07.000]   In the first lecture for topic 4, we're going to be looking at data types and memory.
+[00:00:07.000 --> 00:00:19.000]   You'll recall in topic 2, we've already talked a little bit about how the Python programming language utilizes the memory in the context of functions.
+[00:00:19.000 --> 00:00:29.000]   And we had an example that used the Python tutor utility to visualize how, when we call functions, the memory is utilized.
+[00:00:29.000 --> 00:00:38.000]   So you might ask the question at this stage, why do we actually need to know how the Python programming language utilizes the memory?
+[00:00:38.000 --> 00:00:43.000]   Can't we just program and let the Python interpreter worry about that?
+[00:00:43.000 --> 00:00:47.000]   Well, to a certain extent you can when you're writing very simple programs.
+[00:00:47.000 --> 00:00:58.000]   But when you start writing more complex programs, we have to understand how the language utilizes memory in order to make sure our programs are written efficiently.
+[00:00:58.000 --> 00:01:09.000]   And by understanding how the language utilizes memory, we can also avoid some of the common mistakes that people make when they're new to programming.
+[00:01:09.000 --> 00:01:23.000]   Some of the most common bugs that we find in Python computer programs arise because the programmer hasn't fully understood how the more complex data types utilize the computer memory.
+[00:01:23.000 --> 00:01:33.000]   And by more complex data types, we're talking about the data types we talked about in the last topic, specifically lists, dictionaries and sets.
+[00:01:33.000 --> 00:01:41.000]   But we also began to talk about how we can create more complex data structures by nesting those collection data types.
+[00:01:41.000 --> 00:01:52.000]   So we looked at how you might have a list, for instance, as the value, you know, in a dictionary.
+[00:01:52.000 --> 00:01:58.000]   The Python programming language uses the computer memory in two different ways.
+[00:01:58.000 --> 00:02:05.000]   It uses some of the memory for what we term the stack and some of the memory for what we term the heap.
+[00:02:05.000 --> 00:02:11.000]   So the actual physical memory of the chips in your computer that are used are exactly the same for the stack and the heap.
+[00:02:11.000 --> 00:02:17.000]   But the way that the Python interpreter accesses the memory is very, very different.
+[00:02:17.000 --> 00:02:26.000]   So to try and explain the differences between the stack and the heap at a conceptual level, we're going to introduce a metaphor.
+[00:02:26.000 --> 00:02:28.000]   Now, don't take this metaphor too literally.
+[00:02:28.000 --> 00:02:36.000]   The actual underlying details of how the Python programming language utilizes the memory are slightly different.
+[00:02:36.000 --> 00:02:40.000]   But the conceptually, this is a very valid metaphor.
+[00:02:40.000 --> 00:02:43.000]   Let us consider the concept of an online retailer.
+[00:02:43.000 --> 00:02:53.000]   And the retailer has two ways of storing storing items.
+[00:02:53.000 --> 00:02:55.000]   The first is a locker.
+[00:02:55.000 --> 00:02:59.000]   And the second is a warehouse.
+[00:02:59.000 --> 00:03:05.000]   Now, in our metaphor, we're going to use the locker as an analogy to the stack.
+[00:03:05.000 --> 00:03:21.000]   So access to the items is going to be very quick with this with the locker, but it's only suitable for very small items.
+[00:03:21.000 --> 00:03:28.000]   And we're going to use the warehouse as analogous to the heap.
+[00:03:28.000 --> 00:03:34.000]   The warehouse is suitable for very large items, but access to the items is slow because we're going to have to go into the warehouse.
+[00:03:34.000 --> 00:03:37.000]   And find where our large item is.
+[00:03:37.000 --> 00:03:44.000]   Whereas in the example of the locker, we just open the relevant locker and our items there.
+[00:03:44.000 --> 00:03:47.000]   So it's very quick.
+[00:03:47.000 --> 00:04:01.000]   So if we extend our metaphor to the data types in the Python programming language, we're suggesting that the stack is suitable for those simple data types that we introduced.
+[00:04:01.000 --> 00:04:08.000]   Things like the integer, the boolean, the float, and possibly the string as well.
+[00:04:08.000 --> 00:04:20.000]   Whereas the heap is more suitable for those large data structures, the complex data structures, the dictionaries, the lists of dictionaries and so on.
+[00:04:20.000 --> 00:04:35.000]   So if we extend our metaphor to the concept of delivering items here, which is analogous to storing data in the memory and retrieving data from our memory.
+[00:04:35.000 --> 00:04:45.000]   So if we have a very small data item that needs to be delivered, then we can just put that item into our locker.
+[00:04:45.000 --> 00:04:51.000]   And this is analogous to a variable that exists on the stack and analogous to a simple data type.
+[00:04:51.000 --> 00:04:57.000]   That's how we would store an integer, for instance, in the memory, potentially in on the stack.
+[00:04:58.000 --> 00:05:03.000]   And in this particular case, each of the lockers would have a label.
+[00:05:03.000 --> 00:05:05.000]   That's our variable name.
+[00:05:06.000 --> 00:05:10.000]   So now let's consider a larger data item.
+[00:05:11.000 --> 00:05:19.000]   And for instance, in our online retailer example here, a sofa, that's clearly not going to fit into one of these lockers, is it?
+[00:05:19.000 --> 00:05:26.000]   And having lockers that were large enough to contain even the largest items just would not be practical.
+[00:05:26.000 --> 00:05:29.000]   It wouldn't be efficient on space, would it?
+[00:05:29.000 --> 00:05:40.000]   So what we're proposing in this metaphor, and by the way, this isn't exactly what happens with this particular online retailer, is it?
+[00:05:40.000 --> 00:05:47.000]   But what we're proposing is that rather than actually attempting to put the item into the locker, and it's not going to fit anyway,
+[00:05:47.000 --> 00:05:59.000]   is that the way we would handle this scenario, we'd put a note in the locker that would tell us where to find the item that we want to be delivered.
+[00:05:59.000 --> 00:06:06.000]   And we're suggesting it might be, that would specify the particular warehouse, the particular compartment within the warehouse,
+[00:06:06.000 --> 00:06:09.000]   and the particular shelf within that compartment.
+[00:06:12.000 --> 00:06:25.000]   So what we're proposing here in our metaphor is that if we have one of the complex data types in Python, such as a list or a dictionary,
+[00:06:25.000 --> 00:06:34.000]   and we want to assign that to a variable, we still have a box on our stack here, labelled with the variable name.
+[00:06:34.000 --> 00:06:41.000]   But rather than actually put all the data for that complex data structure into the box, what we're actually going to do is put a reference.
+[00:06:41.000 --> 00:06:45.000]   to that data structure in the box rather than the actual data itself.
+[00:06:45.000 --> 00:06:57.000]   And that reference is a reference to where the data is stored in the other segment of memory that we call the heap.
+[00:06:57.000 --> 00:07:04.000]   So moving away from our metaphor now, let's consider how the different Python data types utilise the memory,
+[00:07:04.000 --> 00:07:09.000]   and in particular, how they use the stack and the heap.
+[00:07:09.000 --> 00:07:18.000]   So let's recall that when we define a variable, for instance, A or B, in the memory, we get a box.
+[00:07:18.000 --> 00:07:23.000]   And that is a box that's allocated on the stack.
+[00:07:23.000 --> 00:07:33.000]   Now, how we store those variables in that box differs depending on the data type of the variable.
+[00:07:33.000 --> 00:07:44.000]   So let's first of all consider the simple data types.
+[00:07:44.000 --> 00:07:49.000]   And in some of the resources, you might find those called the lighter data types.
+[00:07:49.000 --> 00:07:52.000]   These are different terms for the same thing.
+[00:07:52.000 --> 00:07:57.000]   They're essentially the integers, the strings, floats, characters and booleans.
+[00:07:57.000 --> 00:08:00.000]   Now, those values are actually stored on the stack themselves.
+[00:08:00.000 --> 00:08:06.000]   So we have a box on the stack with a label, with the variable name, and those values are actually stored on the stack.
+[00:08:06.000 --> 00:08:07.000]   So they're simple.
+[00:08:07.000 --> 00:08:18.000]   And then the more complex data types, or as some of the resources call them, the heavier data types,
+[00:08:18.000 --> 00:08:20.000]   they're actually stored on the heap.
+[00:08:20.000 --> 00:08:25.000]   And this is analogous to, in our metaphor, the warehouse.
+[00:08:25.000 --> 00:08:32.000]   So what we're doing here, if we have a list, for instance, and we assign that list to a variable A,
+[00:08:32.000 --> 00:08:35.000]   we'll create a box on the stack with the variable A.
+[00:08:35.000 --> 00:08:42.000]   But rather than actually putting the list into that box, we put a reference to that list.
+[00:08:42.000 --> 00:08:44.000]   And that reference points to the heap.
+[00:08:44.000 --> 00:08:57.000]   Now, at this point, we need to make it clear that the way we're classifying the different data types is specific to the Python programming language.
+[00:08:57.000 --> 00:09:06.000]   The principles carry across into lots of other programming languages like C++ and Java, but the details might be different.
+[00:09:06.000 --> 00:09:14.000]   And it's also possible that for different versions of the same language, you might have different classifications of data types.
+[00:09:14.000 --> 00:09:27.000]   But for the Python programming language, the way the data types are stored in memory is defined by the language specification.
+[00:09:27.000 --> 00:09:37.000]   So let's have a quick demo now of how this works in practice using the Code Visualizer within Codeio or, as we talked about in Topic 2,
+[00:09:37.000 --> 00:09:44.000]   this is actually Python Tutor if you want to run it outside of the Codeio environment.
+[00:09:44.000 --> 00:09:56.000]   And what we're going to do in this little demo is look at how the memory is utilized when we declare and initialize four variables A, B, C and D.
+[00:09:56.000 --> 00:10:12.000]   Now, variable A is a string, variable B is a list of strings, variable C is an integer, and variable D is a dictionary where the keys are strings and the values are integers.
+[00:10:12.000 --> 00:10:17.000]   Now, variable C is an integer, variable C is an integer, and variable C is an integer, and variable C is an integer.
+[00:10:17.000 --> 00:10:18.000]   So you'll find this demo under Topic 4, Demo Problems.
+[00:10:18.000 --> 00:10:23.000]   So we're going to run this in the Codeio Visualizer here.
+[00:10:23.000 --> 00:10:37.000]   So we've got our four variables A, B and C, C and D, and remember the red arrow here is indicating the next line to execute in our Visualizer environment.
+[00:10:37.000 --> 00:10:44.000]   Visualizer just gives us a really nice graphical way, graphical interpretation of the way our data is stored in memory.
+[00:10:44.000 --> 00:10:56.000]   So this is just perfect for showing how your Python programs, how the different variables and the different data types use either the heap or the stack or a combination of the two.
+[00:10:56.000 --> 00:11:02.000]   So let's click on next and see what happens in the first line.
+[00:11:02.000 --> 00:11:08.000]   Well, this is a string, and this is an example of a simple data type.
+[00:11:08.000 --> 00:11:20.000]   So what's going to happen over here in our Visualizer, a bit of terminology here, you can consider where it says frames in the Visualizer for this to be the stack and where it says objects for this to be the heap.
+[00:11:20.000 --> 00:11:27.000]   So nothing's been created on the heap here, and it doesn't and nothing needs to be created on the heap because this is a simple data type.
+[00:11:27.000 --> 00:11:36.000]   So we can just put the data straight into onto the stack corresponding to the box or variable that we've called A.
+[00:11:36.000 --> 00:11:48.000]   So just at this point, I mentioned earlier that different languages will handle these sorts of, handle the different data types in different ways.
+[00:11:48.000 --> 00:12:04.000]   But those of you who are going on to do Java later on during this program, you should be, you should, I'll just make you aware at this stage that Java considers a string as an object and will essentially create your string on the heap rather than the stack.
+[00:12:04.000 --> 00:12:11.000]   And that's a key difference between Java and Python, but we're considering Python on this module.
+[00:12:11.000 --> 00:12:16.000]   So a string is a simple data type as far as Python is concerned.
+[00:12:16.000 --> 00:12:21.000]   So let's go on to the next line of code now that is creating a list of strings.
+[00:12:21.000 --> 00:12:22.000]   So what's happened here?
+[00:12:22.000 --> 00:12:33.000]   A list is a complex or heavyweight data type.
+[00:12:33.000 --> 00:12:40.000]   And so rather than actually putting our list onto the stack, it's actually created what we call a reference.
+[00:12:40.000 --> 00:12:49.000]   And it's a point, what that is, is a pointer to our object, our list object that is created on the heap.
+[00:12:50.000 --> 00:12:53.000]   And so you've got your element 0, 1 and 2.
+[00:12:53.000 --> 00:13:01.000]   Strings are lightweight data types, so they're actually stored in the heap as part of elements 0, 1 and 2.
+[00:13:01.000 --> 00:13:14.000]   And we'll, later on in this, in this topic, we'll look at more complex data structures where you've got lists where the elements are actually complex data types themselves.
+[00:13:14.000 --> 00:13:17.000]   So let's move on to the next line.
+[00:13:17.000 --> 00:13:23.000]   We're creating a variable C, so we're creating a box on the stack called C, simple data type.
+[00:13:23.000 --> 00:13:25.000]   So that doesn't create a reference.
+[00:13:25.000 --> 00:13:31.000]   It actually stores the value itself on the stack, the value 20 there as an integer.
+[00:13:31.000 --> 00:13:44.000]   So final one, final example in this demo is variable D, which is a dictionary where the keys are strings and the values are integers.
+[00:13:44.000 --> 00:13:46.000]   Complex data type, a dictionary.
+[00:13:46.000 --> 00:13:56.000]   And so it creates a reference and the actual data for the dictionary itself goes onto the heap where it says objects here.
+[00:13:56.000 --> 00:14:04.000]   And it's stored, the keys and the values are both simple data types, so they're stored on the heap in this way.
+[00:14:04.000 --> 00:14:08.000]   So a key followed by a value for each of the elements.
+[00:14:08.000 --> 00:14:11.000]   So this is element, the first element, the second element and the third element.
+[00:14:13.000 --> 00:14:19.000]   Now, notice there's no index in the visualizer here for the dictionaries.
+[00:14:19.000 --> 00:14:26.000]   And we talked about this during the last topic when we talked about dictionaries, that you can't really index into dictionaries.
+[00:14:26.000 --> 00:14:31.000]   Earlier versions of Python, the order was not actually significant in the more recent versions.
+[00:14:31.000 --> 00:14:35.000]   And since it's Python 3.6, the order is defined.
+[00:14:35.000 --> 00:14:40.000]   But for the purpose of the visualizer, we're going to assume they don't have indexes.
+[00:14:44.000 --> 00:14:48.000]   So during this lecture, we've discussed data types and memory.
+[00:14:48.000 --> 00:14:51.000]   We've introduced the concepts of this heap and the stack.
+[00:14:51.000 --> 00:14:57.000]   We talked about the simple data types and the complex data types, sometimes called the lightweight and heavyweight data types,
+[00:14:57.000 --> 00:15:02.000]   and how they utilize those two types of memory.
+[00:15:02.000 --> 00:15:04.000]   Thank you.
+[00:15:04.000 --> 00:15:04.720]   Thank you.

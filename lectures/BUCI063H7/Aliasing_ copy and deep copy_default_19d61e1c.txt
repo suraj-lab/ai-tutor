@@ -1,0 +1,113 @@
+
+[00:00:00.000 --> 00:00:09.340]   In the last lecture, we looked at how the Python programming language utilizes the memory, and in particular the stack and the heap.
+[00:00:09.980 --> 00:00:13.740]   In this lecture, we're going to explore this in a little bit more detail.
+[00:00:14.580 --> 00:00:21.400]   We're in particular going to look at aliasing and what happens when you assign one variable to another.
+[00:00:22.140 --> 00:00:29.520]   For programmers new to the Python programming language, this is a common source of errors and bugs.
+[00:00:30.000 --> 00:00:47.860]   We'll also look in detail at when you reassign one variable to another, when you need to explicitly tell the Python programming language to copy or deep copy the data structures that are assigned to that variable.
+[00:00:48.860 --> 00:00:50.720]   So let's consider aliasing.
+[00:00:51.400 --> 00:01:04.100]   Aliasing is just reassigning one variable to another, but we need to understand what's happening at the memory level in order to make sure that our programs behave in the way that we want them to.
+[00:01:05.500 --> 00:01:12.860]   So let's consider a very straightforward example of aliasing using just simple data types or the lightweight data types.
+[00:01:13.260 --> 00:01:21.620]   So remember, there's no referencing going on here, so the actual values corresponding to these variables will be placed onto the stack.
+[00:01:21.620 --> 00:01:35.560]   So in the first line here, we're declaring a variable called B, which will be on the stack, and we're initializing it to an integer 10, which will go into the memory locations corresponding to that variable B.
+[00:01:39.800 --> 00:01:42.600]   Next line of code, we're going to declare a new variable C.
+[00:01:43.160 --> 00:01:49.660]   Again, that's going to have a corresponding set of memory locations on the stack, and we're going to assign that to variable B.
+[00:01:50.020 --> 00:01:51.660]   So what's actually happening in memory here?
+[00:01:52.000 --> 00:02:07.380]   What's actually happening is going to look at the value in B, which is an integer 10, and it's going to create a copy of this integer 10 and place it into the location on the stack that corresponds to variable C.
+[00:02:08.140 --> 00:02:10.320]   So this is all pretty intuitive at the moment.
+[00:02:10.320 --> 00:02:15.560]   So what happens when we decide to change the value of B?
+[00:02:15.960 --> 00:02:19.220]   So it was 10, and we're going to change it to the value 5.
+[00:02:19.800 --> 00:02:26.240]   So what we're going to do, we're going to change the corresponding memory locations on the stack for variable B from 10 to 5.
+[00:02:27.280 --> 00:02:38.120]   And the important thing to note here is that C has its own copy of the value 10 here, so the contents of variable C is not going to change as a result of this.
+[00:02:38.840 --> 00:02:41.460]   Reassignment of B in the third line here.
+[00:02:41.460 --> 00:02:45.060]   So when we print out C, we get the value 10.
+[00:02:49.920 --> 00:03:03.800]   So now let's look at aliasing with the complex or heavy data types, and we're actually going to use a list of strings to illustrate this.
+[00:03:04.340 --> 00:03:14.720]   Now this is where things get a little bit more complicated, and for people learning to program, what's happening here may not be immediately intuitive.
+[00:03:15.260 --> 00:03:25.440]   So we have to think in terms of how the heavy or complex data types access the stack and the heap in order to understand what's going on here.
+[00:03:25.440 --> 00:03:34.440]   So let's go into Codio and look at topic 4 demo 2 on aliasing to understand what's happening in this particular example.
+[00:03:36.920 --> 00:03:47.560]   So in this first line of code, this is fairly straightforward, we've covered this in previous lectures, we're declaring a variable B and assigning to it a list of strings.
+[00:03:48.080 --> 00:03:51.420]   So let's click next on here to see what's happening in the memory.
+[00:03:56.080 --> 00:04:01.220]   So we're declaring a variable B on our stack.
+[00:04:01.220 --> 00:04:04.640]   Remember the stack's on the left-hand side, the heap's on the right-hand side here.
+[00:04:04.780 --> 00:04:18.280]   And rather than actually putting the list onto the stack itself, we've created a reference or a link to the list, and the list has three elements, and each of those contains a simple data type, which is a string.
+[00:04:21.720 --> 00:04:34.120]   So in the next line of code, we're creating a new variable C on the stack, and assigning to it the value of B, which is the list of strings.
+[00:04:34.120 --> 00:04:36.480]   So something interesting has happened here.
+[00:04:37.180 --> 00:04:54.360]   So in the previous example, where B and C were just integers, we had two copies of the integers for B and C, but in this example, now we're using the complex or heavyweight data types, it's actually creating a reference to the same list.
+[00:04:54.360 --> 00:05:00.960]   So both B and C are now pointing to the same list of data here, list of strings.
+[00:05:03.460 --> 00:05:17.020]   So now what happens when we change the first element in B, you can see element zero changes here.
+[00:05:17.020 --> 00:05:26.740]   Now what's counterintuitive is that we've actually changed the element zero for both the lists B and C.
+[00:05:28.020 --> 00:05:39.820]   Because when we reassigned C, it hasn't made a copy of B, which is what was happening in the previous example when we were using simple data types, it's created a pointer to the same data.
+[00:05:39.960 --> 00:05:46.140]   And so when we've changed the data that these two variables that these two variables are referencing, both B and C have changed.
+[00:05:46.140 --> 00:05:58.420]   So when we do a print C, you can see that we're picking up the modified version of the list where element zero has changed.
+[00:06:01.420 --> 00:06:14.380]   So let's just reiterate here, fundamental difference when you're doing reassignment or aliasing between simple and complex data types that you need to consider very carefully when you're writing your programs.
+[00:06:14.980 --> 00:06:29.740]   And with simple data types where you've done this reassignment here, it takes a copy of the variable that you've reassigned it to so that when you modify the original variable here, the variable C, the new variable we've created, hasn't been changed.
+[00:06:33.980 --> 00:06:41.600]   So now when we consider the same scenario, but using a complex or heavyweight data type, something different has happened.
+[00:06:41.960 --> 00:06:48.680]   We've done a reassignment here, but when we modify variable B, variable C also changes as well.
+[00:06:49.460 --> 00:06:52.820]   So initially, this may seem counterintuitive.
+[00:06:54.000 --> 00:07:00.380]   And you need to consider very carefully when you're writing your programs with complex data structures, whether this is what you want or not.
+[00:07:00.380 --> 00:07:05.840]   And it will depend on the programming problem and your particular implementation.
+[00:07:10.160 --> 00:07:23.620]   So if we decide when we reassign a list to another variable or assign a list to another variable that we actually want a copy of the object and we've consciously made that design decision that that's what we want to happen.
+[00:07:24.920 --> 00:07:28.460]   Then there are a couple of ways we can do that in the Python programming language.
+[00:07:28.460 --> 00:07:32.900]   The first is to use the slicing operator here when we do the assignment.
+[00:07:33.380 --> 00:07:48.100]   So when we assign the variable B to C, we explicitly put in the square brackets and the colon and no parameters either side of the colon, meaning it's going to copy the entire string.
+[00:07:51.100 --> 00:08:08.800]   So let's look on Codio, how the way the memory is utilized changes when we've modified line two here to use the slicing, which forces the Python interpreter to copy the variable rather than create just a copy of the reference.
+[00:08:09.840 --> 00:08:19.600]   So let's run the code same way as before, we've got a variable B on the stack that references a list on the heap there.
+[00:08:20.260 --> 00:08:29.040]   And now the next line of code when we create our variable C, remember before when we created variable C, it was just a reference or a pointer to the same list.
+[00:08:29.040 --> 00:08:32.900]   But this time it creates a second copy of this list on the heap.
+[00:08:32.900 --> 00:08:49.900]   So now when we modify element zero of our list here that's referenced by variable B, it hasn't changed the list that is referenced from variable C.
+[00:08:49.900 --> 00:09:01.660]   So when we print out C, it prints out this unchanged version of the list.
+[00:09:05.380 --> 00:09:16.920]   So in Python, there's actually an alternative way of achieving the same thing, and that's using a standard library or a module, and we'll be covering the concept of modules in a future topic.
+[00:09:17.720 --> 00:09:31.580]   And we can import that particular module and some useful functionality that we can use a method on, a copy method that we can apply to any object, and it will create a copy of it.
+[00:09:31.580 --> 00:09:39.140]   So it'll achieve the same thing that we were doing by this line of code here, using this list slicing.
+[00:09:39.780 --> 00:09:43.300]   We're just going to call the copy method instead.
+[00:09:43.500 --> 00:09:45.280]   So let's see how that works on code here.
+[00:09:47.000 --> 00:10:03.140]   So in the first line of code, we import our copy module that contains all sorts of useful methods for copying objects, and we'll declare and initialize our variable B as before, which is a list of strings.
+[00:10:03.600 --> 00:10:17.780]   And then rather than using that slicing trick to copy variable B when we're creating a new variable C and assigning B to it, we call this copy method.
+[00:10:17.920 --> 00:10:23.660]   So what we're specifying here is the module name, which is the copy, and then we're calling a copy method.
+[00:10:24.140 --> 00:10:38.260]   You can look up in the Python documentation, or the details of what methods are available in this module, and we parse it, the variable B, and it will create a copy of variable B and assign it to variable C.
+[00:10:39.040 --> 00:10:49.460]   So this is achieved exactly the same thing as the previous example, but this is a more generic way of doing this because this will work with any object.
+[00:10:49.780 --> 00:10:59.020]   Whereas that previous approach really only worked with lists because that particular technique utilised the slicing.
+[00:11:01.240 --> 00:11:06.880]   So for that reason, I would suggest this is the preferable way of achieving this copy.
+[00:11:07.620 --> 00:11:10.380]   And so let's just do the same couple of lines as before.
+[00:11:10.640 --> 00:11:20.040]   We're going to change element 0 in variable B, and it's only changed the list that's referenced by B, not the list that's referenced by C.
+[00:11:20.160 --> 00:11:26.980]   So when we print out C, we get the original list of strings.
+[00:11:29.380 --> 00:11:34.620]   Okay, now let's consider what happens when we use nested data structures.
+[00:11:37.080 --> 00:11:43.020]   So remember, a nested data structure is where we're referencing one data structure from another.
+[00:11:43.480 --> 00:11:51.740]   So let's create, once again, a list of strings and assign that to a variable B.
+[00:11:53.940 --> 00:12:02.140]   Then we're going to create a new variable C, which is going to be a list with two elements.
+[00:12:02.140 --> 00:12:08.540]   But the first element is a reference to the list that we've created and assigned to B.
+[00:12:08.540 --> 00:12:28.440]   So rather than copying, rather than copying this list into this element here, you can see that C is referencing a list with two elements and element 0 of our new list here is referencing the list B.
+[00:12:28.440 --> 00:12:47.340]   So now let's look at the nested data type that we've created in the last topic, that's lists of lists, which we can use to represent a matrix.
+[00:12:47.340 --> 00:12:51.180]   So let's consider the following piece of code.
+[00:12:51.180 --> 00:13:03.280]   We're going to initialize a list of lists representing a matrix here and we're going to assign that to the to the variable M, which is on the stack.
+[00:13:03.280 --> 00:13:14.180]   And so that's a reference to a list of three elements and each of those elements is in turn, a reference to a list of four elements.
+[00:13:14.640 --> 00:13:23.040]   So not particularly obvious from the visualization here, but bear in mind that each of these elements here is a reference to another list.
+[00:13:23.740 --> 00:13:38.780]   So now what happens when we try to essentially copy the matrix M to a new variable N and you can see it hasn't copied anything at all.
+[00:13:38.960 --> 00:13:46.480]   All it's done is create a new variable on the stack called N and it's a reference to the same list of lists.
+[00:13:47.560 --> 00:14:00.360]   So if we decided for our particular programming problem that we wanted a copy of this matrix, this list of lists, you might think we can just use that copy method that we used in the previous examples.
+[00:14:01.280 --> 00:14:02.780]   So let's have a go at that.
+[00:14:03.100 --> 00:14:09.860]   So it's created a new variable N on our stack and sure enough, it's created a new list.
+[00:14:10.380 --> 00:14:13.020]   But what it hasn't done is create a new list of lists.
+[00:14:13.340 --> 00:14:17.280]   It's only copied the outermost level of the nesting here.
+[00:14:17.380 --> 00:14:22.220]   So it's created a new element 0, a new element 1 and a new element 2.
+[00:14:22.900 --> 00:14:28.600]   But each of those elements is still referencing this list here.
+[00:14:29.920 --> 00:14:34.360]   1, 2, 3 and 4, 5, 6, 7 and 8, 9, 10 and 11 and 12.
+[00:14:35.080 --> 00:14:41.800]   So it's only copied at the outermost level of the nesting of our data structures.
+[00:14:43.760 --> 00:14:51.900]   So if we want to create a complete copy of our matrix, i.e. a list of lists, we have to use what's called a deep copy.
+[00:14:52.600 --> 00:14:55.520]   So let's execute that and see what happens.
+[00:14:55.980 --> 00:15:00.380]   And you can now see that it's created two independent lists of lists.
+[00:15:00.600 --> 00:15:05.540]   So M and N are now referencing a completely different set of data structures.
+[00:15:05.540 --> 00:15:09.320]   There's no arrows between the two anymore.
+[00:15:10.320 --> 00:15:14.840]   So what deep copy does, it actually recurses down through the levels of nesting.
+[00:15:15.840 --> 00:15:32.100]   And if you've got very complex data structures with multiple levels of nesting, which is quite common in more complex programming problems, if you want to create a completely independent copy, you use this deep copy method.
+[00:15:32.100 --> 00:15:36.400]   But you don't want to be doing that unless you have to, because it's actually very inefficient.
+[00:15:36.740 --> 00:15:46.440]   If you've got complex data structures with 10 levels of nesting and you've got very large amounts of data, this is going to be very inefficient from two perspectives.
+[00:15:47.080 --> 00:15:49.080]   Firstly, your utilisation of memory.
+[00:15:49.760 --> 00:15:53.720]   And secondly, the speed at which your code is going to execute.
+[00:15:54.460 --> 00:15:59.420]   So think very carefully when you're analysing your programming problems.
+[00:16:00.280 --> 00:16:01.600]   Do you need a copy of the data?
+[00:16:01.800 --> 00:16:03.920]   If not, don't create one.
+[00:16:04.380 --> 00:16:08.460]   If you do need a copy of the data, maybe you only need a copy at the outermost nesting.
+[00:16:09.220 --> 00:16:11.940]   But if you need a complete copy, use the deep copy.
+[00:16:16.140 --> 00:16:20.160]   So that brings us to the end of our lecture on aliasing copy and deep copy.
+[00:16:20.160 --> 00:16:32.400]   So we've explored in a lot more depth how the complex data structures, lists, collections and so on, how they utilise the stack and the heap.
+[00:16:33.680 --> 00:16:34.280]   Thank you.

@@ -1,2 +1,5 @@
 # Lecture video files (too large for GitHub; copy separately)
 *.mp4
+
+# Compiled python
+__pycache__/

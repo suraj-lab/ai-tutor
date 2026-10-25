@@ -7,6 +7,11 @@ teaching arc and each explanation around it. Edit freely — it's yours.
 
 ## Style
 
+- **Use only the lessons so far — no extra material.** Every solution uses only what the module has taught by that point: the lecturers' own methods and `range`/`for`/`if`/`int`/`split`/`append`/`sort` as they appear in the transcripts. **No constructs from outside the module** (generator expressions, `join`, `find`/`rfind`, list comprehensions, `break` where a problem forbids it) unless I ask for them. Never add a "shorter variant" I did not ask for.
+- **Keep the answer short.** No padding, no variants, no alternatives unless I ask. If the code is 12 lines, the explanation is a few lines — not an essay.
+- **Give the code first, explain after.** For each new exercise: give the complete working solution, then explain it line by line. Don't withhold it behind hints or questions.
+- **Every solution goes in a runnable `.py` file** I can open in VS Code: `~/Projects/ai-tutor/codio-solutions/<N>_<problem_name>.py`. **No comments in the code** — only a short docstring holding the problem, the input/output example and the test command. All explanation goes in the topic note.
+- **Recap each solution in the topic note** (`Learning/Principles of Programming/`): **the question verbatim** in a `> [!question] The question` callout, the file path, the code, a line-by-line table, and the mistakes worth remembering. Never summarise the question — paste it as given.
 - One step at a time; don't skip ahead.
 - Concrete example first, then the abstraction.
 - Split an expression into its parts, one function or argument per step, then put the pieces back together.

@@ -1,0 +1,96 @@
+
+[00:00:00.960 --> 00:00:05.520]   In this final lecture for Topic 4 we're going to look at how functions utilise
+[00:00:05.520 --> 00:00:11.360]   the memory in the Python programming language. Now we've already covered some of the preliminaries
+[00:00:12.000 --> 00:00:18.320]   for this in Topic 2 when we talked about how arguments were passed to functions and how
+[00:00:18.320 --> 00:00:23.440]   arguments were returned to functions. We specifically looked at how the memory was
+[00:00:23.440 --> 00:00:29.760]   utilised and specifically how the stack was utilised when we pass the simple or lightweight
+[00:00:29.760 --> 00:00:35.200]   data types. In this lecture we're going to extend that discussion to see what happens
+[00:00:35.200 --> 00:00:41.840]   when we use the complex or heavyweight data types such as lists, collections, sets.
+[00:00:44.000 --> 00:00:50.880]   So let's first consider an example of a function that has an argument that is a simple data type.
+[00:00:51.600 --> 00:00:59.520]   In this particular case an integer and the example we've got here returns no value
+[00:00:59.520 --> 00:01:08.400]   so it's what we term a non-fruitful function. So the function is really pretty simple. It's called
+[00:01:08.400 --> 00:01:15.440]   reduce_by_1. It takes a single parameter n which is an integer and it subtracts 1 from that value.
+[00:01:16.640 --> 00:01:22.000]   Then we've got three lines of code here that test our function. So we've got a declaring a variable a
+[00:01:22.000 --> 00:01:29.680]   which we initialised to the integer 5 and we call our function here and pass that variable a to that
+[00:01:29.680 --> 00:01:37.520]   function and then we print the result. So what does this actually print out where we run the code?
+[00:01:37.520 --> 00:01:44.880]   I recommend you try this if you're not sure. We've got three possible options here. Is it 4, is it 5 or is it
+[00:01:44.880 --> 00:01:50.240]   the string toilet paper? Hopefully nobody thinks it's c and on the basis of our discussions in topic 2
+[00:01:50.800 --> 00:01:56.720]   I'm hoping most people will be able to work out whether it's 4 or whether it's 5. So the question
+[00:01:56.720 --> 00:02:06.560]   we're really asking here is when we modify n in our function are we modifying the variable a in our code
+[00:02:06.560 --> 00:02:13.760]   outside of the function? Now you remember we talked about scope of variables n has scope only within the
+[00:02:13.760 --> 00:02:24.240]   function but a the variable a has global scope so we can access and use the variable a both outside and
+[00:02:24.240 --> 00:02:30.240]   inside the function. Okay so let's have a look in the Codio visualiser or python tutor to see what
+[00:02:30.240 --> 00:02:38.880]   actually happens in terms of the stack with this snippet of code. So we execute the first line of code
+[00:02:38.880 --> 00:02:46.560]   here which is it skips over the function so it's actually defined the function for us and so we've
+[00:02:46.560 --> 00:02:51.760]   got on our global frame here remember that's the stack the objects of the heap our function is sitting
+[00:02:51.760 --> 00:02:58.640]   on here and it's pointing to the function and so we declare a variable a and we initialize that to the
+[00:02:58.640 --> 00:03:07.760]   integer 5. Simple data type therefore the actual value is on the stack. Then we call our function reduce
+[00:03:08.480 --> 00:03:20.320]   underscore by underscore one and so the next line of code is the function itself and we're passing our
+[00:03:20.320 --> 00:03:29.680]   integer 5 to the function so we create a new copy of the integer 5 and we assign that to the variable n
+[00:03:30.480 --> 00:03:36.560]   which is only in scope during this function for the duration that this function is running
+[00:03:39.280 --> 00:03:44.080]   and so we subtract 1 from that value it's 4. There's no return
+[00:03:44.720 --> 00:03:48.400]   return statement in this particular function so it's a non fruitful function
+[00:03:49.120 --> 00:03:55.440]   and then we come out of the function so this this stack frame is going to completely disappear
+[00:03:56.880 --> 00:04:03.920]   n is no longer in scope we haven't changed the value of a so when we print out a it's still going to be 5.
+[00:04:07.840 --> 00:04:16.800]   So now let's extend our discussion to a function where we have a complex or heavyweight data type in
+[00:04:16.800 --> 00:04:24.000]   this particular case a list being passed to it so again our function is non fruitful so what we've got
+[00:04:24.000 --> 00:04:29.200]   here we've got a function with the same name reduce underscore by underscore one but this time we're
+[00:04:29.200 --> 00:04:37.520]   taking a list of two elements and we're subtracting one from each of the elements then we've got a little
+[00:04:37.520 --> 00:04:43.280]   bit of code here to test our function we're initializing a variable a to a list with two elements
+[00:04:43.280 --> 00:04:48.640]   five and twenty we're calling reduced by one and passing it our list with two elements and then
+[00:04:48.640 --> 00:04:55.360]   we're printing out the result and so what we're asking here is uh in the in the last example you'll
+[00:04:55.360 --> 00:05:04.080]   recall with the simple data type the the variable passed to our function was not changed
+[00:05:05.120 --> 00:05:11.520]   so in this case particular case we passed five although they subtracted one in a local variable
+[00:05:12.080 --> 00:05:17.920]   the result that was printed was still five so is that going to be the case here so we've got three
+[00:05:17.920 --> 00:05:26.960]   possible options for you to consider here um option b is uh where uh where the variable a has not been
+[00:05:26.960 --> 00:05:33.840]   changed again option a is where we have changed the variable and subtracted one from each of the
+[00:05:33.840 --> 00:05:39.760]   elements and option c well hopefully most of you would have have disregarded option c by now uh because
+[00:05:39.760 --> 00:05:44.320]   this would be a bit weird if if if this was correct because this um would have changed one element but
+[00:05:44.320 --> 00:05:51.120]   not the other so the question is is the correct answer a or b so let's go into codeo and have a look
+[00:05:53.840 --> 00:06:00.720]   so the first line of code will be line five and we're going to declare a variable a and we're going to
+[00:06:00.720 --> 00:06:06.560]   initialize it to a list with two elements so you remember what happens here uh rather than actually
+[00:06:06.560 --> 00:06:14.160]   creating the list on the stack the list is created on the heap and there is a reference from the variable
+[00:06:14.160 --> 00:06:20.560]   a on the stack to the list on the heap so that's the key difference here so what we're doing here it's
+[00:06:20.560 --> 00:06:26.640]   actually no different than what was happening in aliasing when we're doing assignment and reassignment
+[00:06:26.640 --> 00:06:30.480]   of the heavyweight or complex data types such as lists
+[00:06:33.600 --> 00:06:36.400]   so now when we call our function reduced by one
+[00:06:38.720 --> 00:06:45.760]   two lines of code here it's going to subtract one let's just bring the code into view here subtract one
+[00:06:45.760 --> 00:06:53.520]   from the first element and subtract one from the second element so now when we return from our function
+[00:06:53.520 --> 00:07:00.000]   non-fruitful function again we're going to print the list that's referenced from our variable a which
+[00:07:00.000 --> 00:07:05.280]   is on the stack but because that is pointing to the heap we've actually modified the version of the list
+[00:07:05.280 --> 00:07:11.200]   on the heap so this is very different from when we were handling the simple data types just now
+[00:07:12.080 --> 00:07:18.000]   so when we print a we will see the version of the list that's been modified by our function
+[00:07:19.200 --> 00:07:28.160]   there we go four and nineteen so you will see at this point from these two examples that the way the
+[00:07:28.160 --> 00:07:36.000]   function operates depends on whether we're passing to it a simple or a complex data type a lightweight or
+[00:07:36.000 --> 00:07:42.720]   heavyweight data type there and it actually has quite a dramatic effect on the execution of the code so
+[00:07:42.720 --> 00:07:48.560]   that's why we need to understand fully how functions utilize the stack and the heap
+[00:07:49.200 --> 00:07:55.440]   and it's all analogous to what we were doing earlier with aliasing and assignment
+[00:07:59.040 --> 00:08:03.760]   so let's now summarize what happens when we pass arguments to functions
+[00:08:05.600 --> 00:08:13.200]   if we've got any function that we'll call fun here and we pass pass a parameter which we've called n
+[00:08:13.760 --> 00:08:20.560]   which is local to the function for any variable a a new variable n is created on the stack
+[00:08:22.160 --> 00:08:32.000]   the stack content of a is copied to the stack content of n therefore if it's a lighter data type or a
+[00:08:32.000 --> 00:08:39.280]   simple data type such as an integer the value itself is copied to n but if it's a complex or heavier
+[00:08:39.280 --> 00:08:46.320]   heavyweight data type it's a reference that is copied to n rather than the actual value itself
+[00:08:48.080 --> 00:08:56.000]   so we've got two mechanisms here for the simple data types the mechanism is called passing arguments
+[00:08:56.000 --> 00:09:03.200]   by value and for the second mechanism for the heavyweight or complex data types like lists and sets
+[00:09:03.760 --> 00:09:11.920]   this is called call by reference and you'll see this in the context of most modern programming languages
+[00:09:11.920 --> 00:09:18.640]   such as c plus plus and java now the details might vary on what data types are passed by value and which
+[00:09:18.640 --> 00:09:24.800]   ones are passed by reference depending on the language but the principle is the same so in python
+[00:09:26.400 --> 00:09:36.080]   we call by value for the simple data types and that's integers floats booleans and strings and call by
+[00:09:36.080 --> 00:09:44.000]   reference for the complex data types like uh like the collection data types that's um lists sets um and so
+[00:09:44.000 --> 00:09:49.520]   on now i mentioned a few times that it's easy to get confused with strings because sometimes we consider
+[00:09:49.520 --> 00:09:56.160]   those a simple data type and sometimes we consider those a complex or collection data type for the purpose
+[00:09:56.160 --> 00:10:00.960]   of calling functions a string caused by value in python
+[00:10:03.680 --> 00:10:08.560]   so the examples we've given have been non-fruitful functions but the principle also applies
+[00:10:09.200 --> 00:10:13.760]   to returning variables from fruitful functions
+[00:10:17.200 --> 00:10:24.880]   so if r is a variable that is returned from our function fun if it's a lighter data type
+[00:10:26.000 --> 00:10:32.400]   then the value of r is copied to the variable that we've assigned the function to
+[00:10:33.920 --> 00:10:37.520]   if it's a heavier data type then it's a reference to the value
+[00:10:41.120 --> 00:10:44.960]   well that brings us to the end of our discussion on functions and memory and how
+[00:10:44.960 --> 00:10:50.000]   functions utilize the stack and the heap and also to the end of topic four where we've had a
+[00:10:51.040 --> 00:10:54.960]   a wide-reaching discussion on how the different data types
+[00:10:55.760 --> 00:10:59.120]   utilize the memory in the python programming language
+[00:11:02.480 --> 00:11:08.160]   our understanding of how how the memory is utilized will help us to write efficient code
+[00:11:09.040 --> 00:11:13.760]   and also to avoid some of the common pitfalls and some of the bugs
+[00:11:13.760 --> 00:11:16.960]   that people new to the python programming language often make
+[00:11:18.000 --> 00:11:25.040]   in the codio examples and programming problems for this this topic you'll get to explore this in more depth
