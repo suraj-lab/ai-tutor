@@ -31,6 +31,7 @@ Each video has a timestamped transcript `<video>.txt` beside it (`scripts/transc
 - 1.1 vectors (+ slides `11-vectors.pdf`), 1.2 geometry, 1.3 matrices
 - 2.1 systems of linear equations, 2.2 Gauss–Jordan, 2.3 eigenvectors
 - 3.1 matrix multiplication and inverses, 3.2 eigendecomposition, 3.3 singular value decomposition (no slides PDFs yet; key slides were read from video frames)
+- 4.1 logic (propositions, connectives, truth tables), 4.2 Boolean algebra (laws, De Morgan, DNF). No 4.3 in the downloads yet.
 
 **BUCI063H7** — Python. Filenames carry no numbers; topics inferred from what the lecturer says.
 - Topic 1: simple data types, arithmetic & Boolean expressions → variables, assignments, input & output → programming with conditions
