@@ -1,0 +1,308 @@
+
+[00:00:00.000 --> 00:00:06.320]   welcome to session 4.2 of analytic foundations of data science today we're going to deal with
+[00:00:06.320 --> 00:00:13.680]   boolean algebra and after a motivational example we will look specifically at the different laws of
+[00:00:13.680 --> 00:00:20.160]   boolean algebra and afterwards we look at systems of proposition which are a little bit like systems
+[00:00:20.160 --> 00:00:26.320]   of linear equations the learning goals for today are that you recall the various simplification
+[00:00:26.320 --> 00:00:31.680]   rules of boolean algebra that we're going to go through should be able to simplify a given formula
+[00:00:31.680 --> 00:00:36.960]   using double negation de morgan's rules and the distributive law and you should be able to apply
+[00:00:36.960 --> 00:00:46.640]   the simplification rules to transform a proposition into dnf form so let's begin with the motivation
+[00:00:46.640 --> 00:00:52.080]   the motivation in the other video was a little bit of a joke about baking pancakes just to get started
+[00:00:52.080 --> 00:00:58.400]   but here is maybe the proper motivation for us data scientists and that is that boolean logic and
+[00:00:58.400 --> 00:01:05.600]   abstract logic is a way to abstract away from concrete scenarios and then treat something as
+[00:01:05.600 --> 00:01:12.080]   pure logic and apply the rules that we'll see in the sequel to boolean propositions and maybe simplify
+[00:01:12.080 --> 00:01:18.560]   them or solve them and so on and as an example i have here three snippets of code the first one is
+[00:01:18.560 --> 00:01:24.800]   some basic python code where we have some branching logic that assigns a variable depending on certain conditions
+[00:01:25.600 --> 00:01:33.600]   the second one is a sql statement for sql databases where we again have a selection process that is tied to some
+[00:01:33.600 --> 00:01:45.760]   boolean conditions on certain subfields of that table and the final example is a python code that is using pandas and it's doing some indexing
+[00:01:45.760 --> 00:01:51.920]   essentially simulating something similar where we are selecting certain things at a certain indices
+[00:01:51.920 --> 00:01:59.360]   and then combine them together here in the last line with some logical statements if you're not familiar with any of these things don't worry about it
+[00:02:00.240 --> 00:02:07.840]   the main point is that the underlying logic that we're seeing here can all be described as the following simple boolean proposition
+[00:02:07.840 --> 00:02:13.920]   we have three variables or three sub propositions x y and z and the logic that is applied here is that
+[00:02:13.920 --> 00:02:20.720]   either x and y are true or z is true so even though these three examples look very different the underlying
+[00:02:20.720 --> 00:02:26.960]   logic is the same and everything that only relates to the logic we could describe in terms of boolean algebra
+[00:02:27.760 --> 00:02:35.600]   and the useful thing here is that we can take a boolean formula a boolean proposition and manipulate it
+[00:02:35.600 --> 00:02:42.800]   similar to how we can manipulate formulas involving variables that represent numbers so let us go through
+[00:02:42.800 --> 00:02:51.040]   various relatively simple laws about boolean algebra as a reminder all of the uppercase letters are variables
+[00:02:51.040 --> 00:02:58.560]   and zero stands for false and one stands for true and these laws here or these equations can be applied in both
+[00:02:58.560 --> 00:03:03.200]   directions of course because the equalities usually one direction is more useful than the other
+[00:03:03.760 --> 00:03:12.800]   so for example the annulment laws here allow us to simplify either an or or an and proposition if it involves
+[00:03:12.800 --> 00:03:20.720]   a constant symbol so either true or false so a or one a or true if you think about that of course that is
+[00:03:20.720 --> 00:03:28.320]   always going to be true no matter what a is so we can eliminate a from this expression and similar for
+[00:03:28.320 --> 00:03:36.400]   the end connector we have a and 0 a and false always will be false already because remember one of the
+[00:03:36.400 --> 00:03:43.840]   two variables is false the end connector already evaluates to false so that is very simple but quite
+[00:03:43.840 --> 00:03:52.480]   useful now we have certain identity laws against involving constant symbols so if we have a or false
+[00:03:52.480 --> 00:03:58.080]   then we can simplify this to a because the truth value of the whole expression now only depends on a
+[00:03:58.080 --> 00:04:05.200]   and similar kind of symmetrically a and true a and one here the truth value again only depends on a if a
+[00:04:05.200 --> 00:04:13.920]   is true then we have true and true if a is false then we have false and true events to false so we can
+[00:04:13.920 --> 00:04:20.320]   simplify both of these expressions as well which means that whenever we find an expression that contains
+[00:04:20.320 --> 00:04:26.400]   a constant symbol so false or true and it's an ended of course then in every one of these cases we can
+[00:04:26.400 --> 00:04:33.680]   immediately apply some simplification the next laws are called the idempotent laws are very simple
+[00:04:35.280 --> 00:04:42.560]   if we have a or a the truth value of that is just going to be a and the same will be with a and a so
+[00:04:42.560 --> 00:04:50.560]   we can simplify that to a while this might seem somewhat trivial here note that a here does not
+[00:04:50.560 --> 00:04:56.640]   necessarily have to be a variable it can be a longer expression so we might have some very long boolean
+[00:04:56.640 --> 00:05:03.520]   expression and then and and then the same expression all over so maybe this is some expression phi this
+[00:05:03.520 --> 00:05:10.960]   one is as well in this case also we can simplify this to only the expression fine that is maybe not as
+[00:05:10.960 --> 00:05:18.880]   obvious as when we're dealing with uh single variables here next are the commutative laws we know commuting
+[00:05:18.880 --> 00:05:23.680]   operations of course from vector and matrices when we're looking at the addition and we also know
+[00:05:23.680 --> 00:05:31.120]   non-commuting operations like the multiplication of matrices the end of the operator both commute so we can
+[00:05:31.120 --> 00:05:40.480]   swap expressions like a or b is the same as b or a and the same with and then we have associative laws we
+[00:05:40.480 --> 00:05:46.800]   also saw some of these when talking about matrix algebra and that simply means that the order of
+[00:05:46.800 --> 00:05:54.640]   operation for a sequence of or connectives or and connectives doesn't matter it matters when they're
+[00:05:54.640 --> 00:06:05.200]   mixed but if i have only or connectives like here then i can either evaluate this first or this first
+[00:06:05.200 --> 00:06:13.440]   right so a or b or c i can choose whether i first evaluate b or c and then evaluate a or this expression
+[00:06:14.400 --> 00:06:22.240]   or whether i evaluate a or b first resolve that and then take that and or that together with c and the
+[00:06:22.240 --> 00:06:30.320]   same of course is also true for the and operator so these are kind of the things that we somewhat expect
+[00:06:30.320 --> 00:06:36.480]   from algebras but now we have some things involving negations and of course that doesn't have a simple
+[00:06:36.480 --> 00:06:44.320]   analogy in the other algebras that we've seen so far so we have the complement laws so if we take
+[00:06:44.400 --> 00:06:51.680]   a and its complement if we connect them by an or then this will always evaluate to one because one of
+[00:06:51.680 --> 00:06:58.720]   these two will always be true if a is true the whole expression is true if a is false and not a is true
+[00:06:58.720 --> 00:07:04.080]   so one of these two will always be true therefore the proposition with this or always evaluates to true
+[00:07:05.040 --> 00:07:12.240]   if we take and on the other hand we have a similar situation that always either a or not a is true but
+[00:07:12.240 --> 00:07:20.240]   also one of those two is always false so in total this will evaluate to false and then finally we have
+[00:07:20.240 --> 00:07:26.320]   the double negation law which i hope is very intuitive to everyone if i take a negation of a negation
+[00:07:26.880 --> 00:07:34.320]   that essentially just cancels out so not not a can be replaced by a and you won't find this on its own
+[00:07:34.320 --> 00:07:40.720]   in in a proposition usually but this case often arises while we apply other simplification rules
+[00:07:41.920 --> 00:07:47.440]   and as i already pointed out in the case of the edempotent laws but this is true everywhere this
+[00:07:47.440 --> 00:07:54.640]   is not just true when i have variables a or a and b all of these laws also hold if we have whole
+[00:07:54.640 --> 00:08:01.280]   sub-expressions sub-formulas so sometimes that these laws are applicable isn't as obvious because we might have
+[00:08:01.280 --> 00:08:07.760]   very long expressions that involve these patterns but for simplicity in the following i will simply
+[00:08:07.760 --> 00:08:12.320]   express these laws in terms of variables and not expressions but understand that this will be true
+[00:08:12.320 --> 00:08:14.240]   for everything we'll do in the following
+[00:08:16.480 --> 00:08:23.680]   now let's very briefly convince ourselves of these laws and here it makes sense to simply go by the
+[00:08:23.680 --> 00:08:30.240]   operator so now we'll first look at the or operator and we can always refer to our trusty truth table
+[00:08:30.240 --> 00:08:37.600]   over here which gives us the truth values for the expression a or b if we have a or one then of course
+[00:08:38.160 --> 00:08:49.360]   so this law here then of course we are in this area because b is simply equal to one therefore no matter what
+[00:08:49.360 --> 00:08:58.240]   what value a has we will always have a value of one or two for the identity law we are here
+[00:08:59.680 --> 00:09:06.080]   yeah b is equal to zero and then notice simply that the truth value of the whole proposition is
+[00:09:06.080 --> 00:09:11.440]   exactly the same as the truth value of a so this is why we replace the whole expression by a
+[00:09:13.280 --> 00:09:22.080]   when we're looking at the idempotent law we have a or a which means that we find ourselves in this area so
+[00:09:22.080 --> 00:09:28.160]   either we have both values are zero or both values are one and again you can see that these two values
+[00:09:28.160 --> 00:09:36.880]   are exactly the values that we have up here so again we can replace the whole expression by a i think the
+[00:09:36.880 --> 00:09:46.560]   commutative law is clear and for the complement law we can look at if a is equal to zero then we have to
+[00:09:46.560 --> 00:09:54.080]   have that b is equal to one right so we're down here whereas if a is equal to one then b must be zero
+[00:09:54.720 --> 00:10:01.280]   so in either case will be in this area we'll get these values which are all ones which means the
+[00:10:01.280 --> 00:10:08.160]   complement law holds let's not do the same for the end proposition again we have our truth table on the
+[00:10:08.160 --> 00:10:16.560]   right here if we look at the annulment law if the second operand is simply zero then we know we are
+[00:10:18.320 --> 00:10:23.920]   this area of the truth table which is all zeros therefore we can replace the proposition by the constant
+[00:10:23.920 --> 00:10:29.200]   zero for the identity law we're down here
+[00:10:30.800 --> 00:10:36.880]   and again we see that the truth values are exactly as the values for a so we can replace the whole
+[00:10:36.880 --> 00:10:47.440]   expression by a for the idempotent law again we find ourselves in either this or this if either have
+[00:10:47.440 --> 00:10:53.760]   this or this value because either we are in zero zero or in one one and again this is exactly the same
+[00:10:53.760 --> 00:10:58.320]   truth values as the same truth values as the value of a itself so we can replace the whole expression by a
+[00:11:00.240 --> 00:11:07.920]   the commutative law should be clear and for the complement law again we either have that we are in zero
+[00:11:07.920 --> 00:11:18.320]   one or zero one so we either here or here and you can see all values that we can get are equal to false
+[00:11:18.320 --> 00:11:22.160]   equal to zero therefore the complement law holds as well
+[00:11:24.560 --> 00:11:30.640]   now those were all rather simple rules and somewhat reminiscent of the type of rules that we've seen
+[00:11:30.640 --> 00:11:36.720]   in other algebras but now we get to the slightly more complicated laws and some of them which are
+[00:11:36.720 --> 00:11:44.960]   quite unique to boolean algebra the first one is similar to what we've seen before to distributive laws
+[00:11:45.600 --> 00:11:54.080]   with one exception so we've seen distributive laws of the form a b plus c is equal to a b
+[00:11:54.080 --> 00:12:02.320]   plus b c yeah and here we have of course two operations we have the multiplication and we have the addition but note that
+[00:12:02.320 --> 00:12:12.000]   um the distributive law doesn't work the other way around if we have a plus b times c of course that is not the same
+[00:12:13.120 --> 00:12:15.920]   as distributing this to a plus b
+[00:12:17.760 --> 00:12:26.640]   times a plus c so this this would be true if the distributive law would also work with the operations reversed
+[00:12:26.640 --> 00:12:34.560]   in boolean algebra the and and and the or often are very symmetric and this is what we find here we have two distributive laws
+[00:12:35.440 --> 00:12:42.000]   we have one law where we distribute the or operator over the and operator so a or b and c
+[00:12:42.800 --> 00:12:50.480]   can be distributed to a or b and a or c but then we have the same law but in reverse so we can just
+[00:12:50.480 --> 00:13:00.880]   distribute the and operation over the operation so a and b or c becomes a and b or a and c next we have
+[00:13:00.880 --> 00:13:06.800]   two laws which are also quite unique to boolean algebra these are called the absorptive flaws and
+[00:13:06.800 --> 00:13:14.080]   in the homework exercises we will look at why these uh laws hold because it's maybe not as obvious at
+[00:13:14.080 --> 00:13:19.040]   first glance so i'll just briefly mention them here if we have a or a and b
+[00:13:21.760 --> 00:13:29.440]   so similar situation as in the distributive law up here but instead of three variables we only have
+[00:13:29.440 --> 00:13:38.880]   two variables so a appears twice then in this case this simply evaluates to a so the truth value of b
+[00:13:38.880 --> 00:13:47.920]   doesn't matter at all and you can think about it as follows so when does the truth value of b matter
+[00:13:47.920 --> 00:13:56.320]   only if it's false because if this is if this was true if b was true this is a and true and it simplifies
+[00:13:56.320 --> 00:14:06.640]   to a or a and that's just a so let's say b is false so a and false will always evaluate to false
+[00:14:06.640 --> 00:14:13.840]   but then we have a or false which simplifies of course to just a and a similar logic applies down here
+[00:14:14.560 --> 00:14:21.440]   if the operands are reverse a and a or b is equal to a i will leave it to you to think about that for
+[00:14:21.440 --> 00:14:29.200]   yourselves finally we have these very very important rules which are distributive law for the negation
+[00:14:29.200 --> 00:14:37.760]   over both and and or and then known as the morgan's rules if you have the negation of a or b then you
+[00:14:37.760 --> 00:14:46.400]   can rewrite that as not a and not b so you can distribute the negation onto the variables but notice
+[00:14:46.400 --> 00:14:57.200]   that the operation here flips i'm going from or to and and the same holds with the operators reversed so if we have not a and b
+[00:14:57.200 --> 00:15:06.240]   we can distribute the not onto the variables so we have not a or not b again the operator reverses the
+[00:15:06.240 --> 00:15:12.080]   simplest way to understand the wrong rules is to look at the truth table for variables a and b and to
+[00:15:12.080 --> 00:15:17.520]   convince yourself that these two expressions are the same i highly recommend that you do that in your own time
+[00:15:18.640 --> 00:15:28.800]   so let's look at how we can use these various laws of boolean algebra to simplify a formula so this is
+[00:15:28.800 --> 00:15:35.600]   the given formula we have a negation of some larger expression here and these are the laws that i want
+[00:15:35.600 --> 00:15:41.760]   to apply in the following the first one if i look at this expression the outermost expression here is of
+[00:15:41.760 --> 00:15:49.200]   course a big negation so the first thing that we want to do is we want to use the morgan's law not
+[00:15:49.200 --> 00:15:54.960]   this one but the other way around sorry i put the wrong one here but you know how it works if i have
+[00:15:54.960 --> 00:16:02.720]   an or here then this becomes an and so if i distribute the negation onto these expressions
+[00:16:05.200 --> 00:16:12.320]   i get this now importantly i have an and here
+[00:16:15.680 --> 00:16:24.240]   and here i again have two negations over some expressions so i can push these negations inwards
+[00:16:24.240 --> 00:16:30.320]   again using the morgan's laws so here i have an or so this will become an and
+[00:16:33.360 --> 00:16:38.640]   and here we already see these are exactly the cases where we get double negations
+[00:16:45.680 --> 00:16:55.760]   okay so let's resolve all of the i'm sorry that should have been an or let's resolve all of these double
+[00:16:55.760 --> 00:17:12.480]   negations so we're using this simplification now we have x or not y and y or x now what we can do next
+[00:17:12.480 --> 00:17:22.240]   here is look notice that this x appears in both expressions so we can use the distributive law in reverse
+[00:17:24.160 --> 00:17:33.840]   so we can kind of factor out this x and it will come with an or so it will be x or not y
+[00:17:36.240 --> 00:17:44.080]   and y so importantly this is the operation the outermost operation this will be the operation between the
+[00:17:44.080 --> 00:17:50.160]   variables after factoring out notice that kind of implicitly maybe you could argue that we've also used
+[00:17:50.160 --> 00:18:00.480]   that the commutative law holds that we swapped x and y here but let's not do this in too much of detail so
+[00:18:00.480 --> 00:18:12.240]   here notice that we have not y and y so we can use this complement law so a and not a is equal to zero so
+[00:18:12.240 --> 00:18:21.040]   this whole expression will simplify to zero so now we have x or zero or x or x or x or false
+[00:18:22.000 --> 00:18:29.040]   and now we can use the last simplification here if we have an or between a variable and the constant
+[00:18:29.040 --> 00:18:37.120]   symbol false then we can simplify it to the variable itself so x or false is simply x so this whole expression
+[00:18:37.120 --> 00:18:43.360]   that we had up here in actuality simplifies to just this simple proposition x
+[00:18:45.760 --> 00:18:52.800]   so now why are we doing this well first of all i guess the first motivation is simply you can take
+[00:18:52.800 --> 00:18:59.680]   any piece of logic if you express it as a boolean proposition now you have some tools to work with
+[00:18:59.680 --> 00:19:05.120]   this proposition to simplify it maybe find out that some part of your logic some of your propositions were
+[00:19:05.120 --> 00:19:11.360]   redundant we just saw a larger proposition where one variable just vanished which means this variable
+[00:19:11.360 --> 00:19:15.760]   doesn't play any role in the result of this proposition and so maybe you can cut something
+[00:19:15.760 --> 00:19:21.840]   out maybe something in your database query isn't actually necessary or something in some big branching
+[00:19:21.840 --> 00:19:26.800]   statements in your python code isn't necessary so this would be one way of finding out that that is the
+[00:19:26.800 --> 00:19:34.080]   case the other motivation is if we look at something analogous to system of linear equations because of
+[00:19:34.080 --> 00:19:41.760]   course we can also construct systems of boolean propositions where the goal is that we have several
+[00:19:41.760 --> 00:19:47.040]   propositions and we want to satisfy all of them meaning we want to find some assignment of the variables
+[00:19:47.040 --> 00:19:54.240]   that make all of these propositions true and similar to the language that we use in linear algebra we can
+[00:19:54.240 --> 00:20:01.360]   call such a system consistent if there is a satisfying assignment and inconsistent otherwise for systems of
+[00:20:01.360 --> 00:20:08.000]   boolean formulas if we care about consistency instead of having a system of boolean formulas we can now
+[00:20:08.000 --> 00:20:15.440]   have a single boolean formula simply by connecting all of these formulas with ants because we care about
+[00:20:15.440 --> 00:20:20.880]   can we satisfy all of these formulas at once so instead we can just ask can we take this single
+[00:20:20.880 --> 00:20:27.920]   big formula with all of these ants and satisfy that and if we do it means we satisfied every one of these
+[00:20:27.920 --> 00:20:34.720]   single sub formulas which of course means that we satisfied everything in our system note that often
+[00:20:34.720 --> 00:20:41.840]   we will find notation like this here this is very similar to the big sum symbol that we used a lot
+[00:20:43.280 --> 00:20:49.600]   but this is a big and so it means that all of these variables here with the index i will be
+[00:20:50.160 --> 00:20:57.760]   connected by ants of course an analogous symbol also exists for the or but we don't need that here
+[00:20:57.920 --> 00:21:06.320]   so the point is that instead of solving systems of boolean propositions we can just solve a single
+[00:21:06.320 --> 00:21:12.320]   formula instead a single proposition instead which is why you don't find that much literature on these
+[00:21:12.320 --> 00:21:18.320]   systems because if we care only about the consistency of the system if you only want to find a satisfying
+[00:21:18.320 --> 00:21:25.280]   assignment we might as well work with a single boolean formula so if we find some kind of method to
+[00:21:25.840 --> 00:21:32.720]   find a satisfying assignment for a single formula which is one of the common tasks then we also have
+[00:21:32.720 --> 00:21:40.720]   a system that lets us solve a bunch of boolean propositions at once so let's look at an example
+[00:21:40.720 --> 00:21:46.640]   so in the last video we looked at the following system this was the pancake example we had different
+[00:21:46.640 --> 00:21:54.320]   ingredients expressed by boolean choices so we had plain flour or self-rising flour this is the pf variable we had
+[00:21:54.320 --> 00:22:00.160]   using baking powder or not whether to use honey or sugar those were the three variables and we had three
+[00:22:00.160 --> 00:22:06.080]   friends giving us three different pieces of advice which we can now qualify in this system of boolean
+[00:22:06.080 --> 00:22:11.760]   propositions and as we said instead of solving the system in some way instead we can just look at this
+[00:22:11.760 --> 00:22:22.240]   long boolean proposition where we connect all three propositions by ants and now instead of doing a the truth table
+[00:22:22.240 --> 00:22:28.400]   approach that we did last time to find some satisfying assignment let us simply work with this as an
+[00:22:28.400 --> 00:22:35.840]   algebraic system let's look at the different rules that we have to transform this formula into an equivalent
+[00:22:35.840 --> 00:22:43.120]   formula where maybe finding the solution is a bit simpler so the first thing that we're going to do
+[00:22:43.120 --> 00:22:50.800]   is get rid of all of the symbols that are not and or and not these implications and remember whenever we
+[00:22:50.800 --> 00:23:01.280]   have an implication x implies y we can instead write not x or y so that's what we did here now not here's a
+[00:23:01.840 --> 00:23:12.960]   double negation that we can get rid of here we simply swapped using commutativity these two symbols you'll see in a minute
+[00:23:13.120 --> 00:23:21.760]   so that's why and we didn't do anything here and now note that in these two these two expressions
+[00:23:21.760 --> 00:23:31.360]   we have a common factor so this whole expression we can factor out the not h and instead we obtain
+[00:23:36.160 --> 00:23:44.160]   not b p and p and p f or not h so if you factor that in you get this expression up there but between the
+[00:23:44.160 --> 00:23:53.520]   reverse we're kind of factoring out the not h and the reason we're doing this is that we start to notice
+[00:23:53.520 --> 00:24:01.120]   that this expression looks somewhat similar to this expression it has the same variables it has a different
+[00:24:01.120 --> 00:24:10.240]   connector and different negations but that always screams demorgan so let us do a demorgan in reverse
+[00:24:10.240 --> 00:24:16.000]   here so that's a little bit weird but we should be open to that so if we factor out the not here so if
+[00:24:16.000 --> 00:24:26.320]   we do demorgan in reverse what happens well the connector changes from or to and and of course the negations
+[00:24:26.320 --> 00:24:34.720]   we take away negations or we add negations so imagine maybe adding a superfluous negation to both variables
+[00:24:37.600 --> 00:24:42.720]   sorry should be three here so you put double negations in front of both variables which is
+[00:24:42.720 --> 00:24:48.240]   the same as maintaining the variables then we're factoring out one of these knots and here we're resolving
+[00:24:48.240 --> 00:24:54.880]   the double not double negation so this is what we're left with and now we can see that this expression
+[00:24:54.880 --> 00:25:03.040]   expression is exactly the same as this expression now we see that this expression is almost the same as
+[00:25:03.040 --> 00:25:09.600]   this expression if we just uh you know flip these two variables around so let's do that so now we really
+[00:25:09.600 --> 00:25:18.160]   have that this expression is exactly the same as this expression this is just where we at right now and to
+[00:25:18.160 --> 00:25:24.640]   look at this expression a bit closer it's worthwhile to do a little bit of simplification for us
+[00:25:25.840 --> 00:25:32.720]   so let us substitute this whole big expression for a single variable x because then we can see the
+[00:25:32.720 --> 00:25:38.880]   actual shape of this whole expression a bit better we have not x so remember this is x here
+[00:25:41.600 --> 00:25:50.320]   and x or not h one way to simplify this now is to use the distributive law because we can already sense
+[00:25:50.320 --> 00:25:57.360]   well here's an x here's an x one is negated the others not negated but if we bring them together then
+[00:25:57.360 --> 00:26:03.760]   probably nice things will happen so if we distribute x over the other two variables here over this expression
+[00:26:04.320 --> 00:26:13.920]   then we get not x and x that already looks quite good or not x and not h not x and x of course we know that
+[00:26:13.920 --> 00:26:20.560]   this always evaluates to false and now we have false or some expression but we know that
+[00:26:24.560 --> 00:26:31.680]   not or some expression is just some expression so we simplify so this is all that's left so if we
+[00:26:31.680 --> 00:26:40.560]   now reverse our substitution again we know that this whole expression can actually be written as not x again
+[00:26:40.560 --> 00:26:49.840]   this was our x in the substitution not x and not h and now we apply the morgan again so we pull the negation
+[00:26:49.840 --> 00:26:58.480]   in you can see that the operator flipped here going from and to r and then we have negations here and here
+[00:26:59.120 --> 00:27:04.800]   there were double negations here and they vanished and finally and this step is maybe a little bit weird
+[00:27:04.800 --> 00:27:12.320]   but we'll see why we're doing this if we distribute the not h here we get this final expression so we get
+[00:27:12.320 --> 00:27:21.040]   baking powder and not honey or not plain flour and not honey and this is going to help us a lot in
+[00:27:21.040 --> 00:27:28.320]   analyzing the situation so now let us compare this formula that we arrived at through our simplification
+[00:27:28.320 --> 00:27:34.960]   with the truth table that we saw last week so the truth table gave us that the only ways in which we can
+[00:27:34.960 --> 00:27:42.960]   satisfy all three formulas all three propositions were these three cases and if we look at the formula
+[00:27:42.960 --> 00:27:48.640]   that we just derived a bit closer it will give us the same information and why is that well look at
+[00:27:48.640 --> 00:27:56.160]   the shape of the shape of this formula it tells us the outermost expression is an or and in each of these
+[00:27:56.160 --> 00:28:03.440]   parentheses we have only and statements so the only way to satisfy us is to either make this true
+[00:28:04.400 --> 00:28:10.960]   or this true or of course both at the same time and because there are end statements in here they tell
+[00:28:10.960 --> 00:28:19.200]   us exactly what we have to do in order to make this true we have to set bp the baking powder variable
+[00:28:19.200 --> 00:28:26.720]   to true and the honey variable to false because of the negation here so where does that happen at the
+[00:28:26.720 --> 00:28:32.560]   same time because it's connected by an end so if we look at the truth table where do we have exactly the
+[00:28:32.560 --> 00:28:45.840]   situation well it's here baking powder is true and honey is false and we get it down here and nowhere else
+[00:28:47.040 --> 00:28:53.840]   and if we look at the second clause as they're called the second expression in parentheses well we
+[00:28:53.840 --> 00:29:01.680]   have to set plain flower to false and we have to set honey to false so where are the entries where that
+[00:29:01.680 --> 00:29:10.560]   happens well it's up here where we have two zeros and then down here
+[00:29:14.240 --> 00:29:14.480]   yeah
+[00:29:17.280 --> 00:29:25.840]   if you now look at which rows actually evaluate to true for the whole formula it is exactly the three
+[00:29:25.840 --> 00:29:35.200]   assignments that we identified earlier with the truth table so this type of formula where we have an or
+[00:29:35.200 --> 00:29:41.920]   between different expressions and these expressions are simply just variables connected by ends gives us
+[00:29:41.920 --> 00:29:47.840]   the same information as the truth table because it tells us exactly the assignments under which our formula
+[00:29:47.840 --> 00:29:55.600]   is going to be true and this type of formula turns out to be so useful that this form that a formula can take
+[00:29:55.840 --> 00:30:03.040]   as a special name it's called the disjunctive normal form disjunctive simply is a different word for or
+[00:30:03.600 --> 00:30:10.560]   and it gets its name because the whole expression is a big or of ants by which we mean the outermost
+[00:30:10.560 --> 00:30:18.000]   expressions are ores and what they connect these parts which are also called clauses
+[00:30:22.560 --> 00:30:29.440]   inside of the clauses we only find ants and we don't have any nested parentheses so the clauses are clearly
+[00:30:29.440 --> 00:30:36.400]   identified we're allowed to have negations on the individual variables like here or here or here but
+[00:30:36.400 --> 00:30:43.360]   we're not allowed to have any negations for example outside of a clause or around the whole expression that
+[00:30:43.360 --> 00:30:51.440]   is all not allowed and as we saw in the example somehow these clauses directly correspond to entries in the truth table
+[00:30:51.440 --> 00:30:58.320]   where the expression is true and we find the same thing here so if we look at the truth table here for this proposition
+[00:30:58.320 --> 00:31:07.520]   psi we have three entries where psi evaluates to true and each of them correspond to exactly one of these three clauses
+[00:31:08.560 --> 00:31:17.040]   so if we look at this clause here not x1 and x2 and x3 because the ant is so restrictive we know exactly
+[00:31:17.040 --> 00:31:23.840]   what assignment of variables will make this true and there's exactly one we have to set x1 to 0 we have
+[00:31:23.840 --> 00:31:30.480]   to set x2 to 1 and x3 to 1 and of course that is precisely the assignment that we have here
+[00:31:31.280 --> 00:31:38.720]   for the next clause we have that x1 has to be true x2 has to be false and x3 has to be true so again that is
+[00:31:38.720 --> 00:31:48.560]   exactly this assignment here and the third clause will find that x1 has to be true x2 has to be true and x3 has
+[00:31:48.560 --> 00:31:55.680]   to be false so there's a one-to-one correspondence between the assignments that make this variable true
+[00:31:56.240 --> 00:32:03.040]   and the clauses essentially every clause describes precisely one assignment that makes this formula true
+[00:32:05.760 --> 00:32:11.840]   and it turns out that you can convert any boolean expression into this form into dnf
+[00:32:12.560 --> 00:32:19.680]   by using only the following replacement rules which of course correspond to some of the laws that we saw
+[00:32:19.680 --> 00:32:26.240]   earlier so we have the double negation if we find a double negation we remove it we use the de morgan rules
+[00:32:27.360 --> 00:32:35.600]   here and always in one direction so we always pull in the negation into the expression and distribute it
+[00:32:36.160 --> 00:32:47.040]   and we also apply the distributive law but only if we're distributing an and over ors and these are just
+[00:32:47.040 --> 00:32:54.240]   two ways in which this can happen of course because the and is commutative this is essentially the same
+[00:32:54.240 --> 00:33:00.640]   expression but in terms of rewriting rules it's nicer to write it like this so whenever we find an and
+[00:33:00.640 --> 00:33:08.400]   where one of the propositions is not simple and contains an or then we apply the distribution law
+[00:33:08.400 --> 00:33:15.200]   and you can see why because at the end we want to have an or of ends and this brings us one step closer
+[00:33:15.200 --> 00:33:21.920]   right we push the ends into clauses and we have the operation in the middle here and it turns out that
+[00:33:21.920 --> 00:33:27.920]   this is enough if you just apply these rules until you can't apply them anymore uh you will end up with
+[00:33:27.920 --> 00:33:35.920]   a dnf formula and as we saw a dnf formula you can read off the solutions immediately the one drawback
+[00:33:35.920 --> 00:33:42.720]   that this method has because of course this in some sense solves your formula it directly gives you all
+[00:33:42.720 --> 00:33:48.400]   of the assignments that make this formula true or not the problem is that this formula can blow up a
+[00:33:48.400 --> 00:33:54.640]   lot so a formula with n variables can have up to two to the n clauses because there are two to the n
+[00:33:54.640 --> 00:34:00.240]   different assignments that you can have and every assignment can be encoded in the dnf as a clause then
+[00:34:00.240 --> 00:34:06.880]   you get two to the n clauses which is a lot obviously however in some formulas this doesn't happen
+[00:34:06.880 --> 00:34:12.800]   because remember that the dnf only lists those or those assignments that make your formula true
+[00:34:12.800 --> 00:34:19.840]   so if your formula has a very few assignments under which it is true then you can hope for a small dnf
+[00:34:19.840 --> 00:34:28.400]   formula so let's look at an example we have the replacement rules to obtain a dnf formula here on the
+[00:34:28.400 --> 00:34:34.560]   right and i want to show you kind of how to work with the formula to arrive at a dnf form so if you look
+[00:34:34.560 --> 00:34:41.520]   at our formula here the first thing that we need to do is replace anything that is not an and or or not
+[00:34:41.520 --> 00:34:47.920]   and we know that this is always possible so here we are replacing our implication
+[00:34:51.680 --> 00:34:54.400]   as usual
+[00:34:58.400 --> 00:35:04.880]   the next task as well we have the outermost operator here is a knot so we have to apply
+[00:35:04.880 --> 00:35:12.240]   the morgan's rules so in our case this would be this rule here so we're distributing that not onto
+[00:35:12.960 --> 00:35:23.760]   the sub-propositions we're flipping the all to an and and continue and now again these negations are
+[00:35:23.760 --> 00:35:30.240]   outside of some expressions so we push them further in using the morgan here we have an or here we have
+[00:35:30.240 --> 00:35:37.760]   an and so we're using both of these now so we get not not a and i will already apply this rule here
+[00:35:37.760 --> 00:35:51.280]   not not a of course is just a so we get a and not b and here we get not a or not not b and i'll just write b here
+[00:35:51.920 --> 00:36:00.480]   and maybe it's not immediately clear here but now we can apply this distributive law notice that the
+[00:36:00.480 --> 00:36:06.720]   expression x here is actually a larger clause but of course the distributive law also works with that
+[00:36:06.720 --> 00:36:18.720]   so we're distributing this and over this or so we will get this expression and not a
+[00:36:19.520 --> 00:36:24.960]   so we can apply this expression or the same expression again
+[00:36:30.720 --> 00:36:38.480]   and b so this is looking quite good already our outermost expression is an or but we still have nest
+[00:36:38.480 --> 00:36:46.480]   expressions but notice that this nesting is actually not necessary by associativity because these are all and
+[00:36:46.480 --> 00:37:02.960]   expressions so we can simply write a and not b and not a or a and not b and b and technically this is already
+[00:37:02.960 --> 00:37:09.840]   an expression in dnf but of course we should simplify this a little bit further because we see here we have
+[00:37:09.840 --> 00:37:20.240]   the expression not b and b not b and b of course evaluates to false so let me just mark this here we
+[00:37:20.240 --> 00:37:27.920]   already have dnf and everything after this is just us applying some simplifications but notice also here we
+[00:37:27.920 --> 00:37:43.360]   we have a and not a so this is actually going to be not b and false or a and false and these expressions we can also simplify further
+[00:37:43.360 --> 00:37:51.840]   so not b and false is of course going to be false a and false is going to be false
+[00:37:51.840 --> 00:37:59.040]   so actually we find out after simplifying to dnf and then simplifying a little bit further
+[00:37:59.600 --> 00:38:03.040]   that the whole expression is simply false
+[00:38:05.360 --> 00:38:09.600]   now to summarize the situation if you want to find a satisfying assignment formula
+[00:38:10.640 --> 00:38:17.680]   the good news is that checking a small formula is easy either using truth tables or transform it to dnf
+[00:38:17.680 --> 00:38:24.400]   the bad news that this problem in general so given an arbitrarily boolean formula and trying to find
+[00:38:24.400 --> 00:38:30.720]   a satisfying assignment is np hard which means there's probably no efficient algorithm to solve it
+[00:38:30.720 --> 00:38:35.840]   which means that any algorithm that you can come up with in all likelihood is going to take something
+[00:38:35.840 --> 00:38:42.080]   like exponential time in the number of variables which sounds dire and it kind of is but in practice
+[00:38:42.080 --> 00:38:48.800]   it also isn't because the good news is that in practice there are a lot of tricks similar to what we
+[00:38:49.360 --> 00:38:56.000]   saw these types of boolean rewriting tricks to make a formula simpler and also much more advanced
+[00:38:56.000 --> 00:39:02.080]   tricks can be used to relatively quickly figure out a satisfying assignment and there's a bunch of
+[00:39:02.080 --> 00:39:07.680]   software tools out there called sat solvers which are really really good in practice even for formulas
+[00:39:07.680 --> 00:39:14.000]   with maybe like 10 000 variables or something like that and this concludes our lecture on boolean algebra
+[00:39:14.000 --> 00:39:20.560]   and of logic i hope this gave you a good overview and some basics on the topic i highly recommend to
+[00:39:20.560 --> 00:39:26.960]   look deeper into this maybe find a nice book on this topic it's very interesting and it's something that
+[00:39:26.960 --> 00:39:32.160]   in data science is maybe a bit neglected but it's one of those topics if you know a little bit more
+[00:39:32.160 --> 00:39:36.080]   about it it can really give you an edge in your future career

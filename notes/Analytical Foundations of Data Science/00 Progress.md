@@ -18,6 +18,8 @@
 | 08 | [[08 Eigendecomposition]] | 3.2: decomposing a vector, $A = PDP^{-1}$, spectral, powers, compression | ✅ | ❌ not started |
 | 09 | [[09 Singular value decomposition]] | 3.3: singular vectors, Gram matrix, $A = U\Sigma V^T$, PCA | ✅ | ❌ not started |
 | 10 | [[10 Week 3 teaching prep]] | plan for the week 3 session: probe, dependency graph, 22-step arc | ✅ prepared | ❌ not started |
+| 11 | [[11 Logic]] | 4.1: propositions, $\wedge \vee \neg \to \oplus$, truth tables, the pancake system | ✅ | ❌ not started |
+| 12 | [[12 Boolean algebra]] | 4.2: the laws, De Morgan, simplifying, systems, DNF | ✅ | ❌ not started |
 
 ## Things to check against the slides
 - **[[06 Eigenvectors and eigenvalues]]:** the transcript says 15 and 5 seeds, but only 1.5 and 0.5 give a steady state (an eigenvalue 1). I used 1.5 and 0.5.
@@ -28,13 +30,27 @@
 - **[[08 Eigendecomposition]]:** no numeric diagonalization in the lecture; the numbers are mine. The plant-matrix power example uses the matrix reconstructed in note 06.
 - **[[09 Singular value decomposition]]:** slide 9 prints $\sigma_2 = 0.81$, true value $0.802$. The lecture says "$v$ is the left singular vector" at 00:02:50 (it's the right one) and "positive" eigenvalues of the Gram matrix (non-negative).
 - **Week 3 PDF slides** aren't in the project; if you have them, put them beside the videos.
+- **[[11 Logic]]:** the eight-row pancake truth table is recomputed in the note and checked in Python; the lecture's slide table is never shown legibly in the audio, so the row order follows the lecturer's stated pattern ($H$ alternating, $BP$ in twos, $PF$ in fours).
+- **[[12 Boolean algebra]]:** the audio loses the symbols in both worked examples, so the two starting formulas are reconstructed from the lecturer's steps and verified by brute force — `¬(¬(X ∨ ¬Y) ∨ ¬(Y ∨ X)) = X`, and the 4.2 example `¬(¬(a → b) ∨ ¬(a ∧ ¬b)) = 0`. The algebra chains in Parts 5 and 7 are mine, matching the lecture's stated end points. Worth confirming against the slides.
+- **[[12 Boolean algebra]]:** the lecturer's 00:23:30–00:27:12 narration swaps which literal is factored out and which side of the substitution is negated; my written chain reaches the lecture's own final formula, checked on all 8 rows.
 
 ## Weak spots so far (from the SLEs sessions)
 - Writing answers with labels: "x = 7, y = 3".
 - Chaining the 6 substitution steps without help.
 - The dot product: not started.
 
+## Weak spots to watch in topic 4
+- **A false premise makes an implication true.** Not practised yet; practice 5, 9 and 12 of [[11 Logic]] test exactly this.
+- **De Morgan without flipping the operator.** The single most likely error in [[12 Boolean algebra]].
+- **Filling an implication column by hand.** Use the lecturer's rule: mark every row where the left side is false as 1, then check only the rest.
+- **Reading $\vee$ as exclusive.** Same confusion as `and`/`or` in Python, which is already logged in [[Principles of Programming/00 Progress]].
+
 ## Next session
+**Topic 4 (Logic) is transcribed and noted: 11 and 12, in that order.** They need no new mathematics — every truth table is a small arithmetic table — so they can be done before the week 3 linear algebra backlog.
+1. Start with [[11 Logic]]: the connectives (Parts 3–8), then the 8-row table in Part 9 written out by hand.
+2. Then [[12 Boolean algebra]]: the law card, then the two longer simplifications in Parts 5 and 7.
+3. The place to spend real effort is the **equivalence habit** — prove a law by truth table once, and prove De Morgan once (practice 3).
+
 **Week 3 (new):** run [[10 Week 3 teaching prep]]. Start with the probe. The dot product, matrix-times-vector, Gauss-Jordan and eigenvectors are all still ❌ in practice, and week 3 builds on them.
 
 **Week 1–2 catch-up (from before):**
