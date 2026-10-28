@@ -19,7 +19,7 @@ lecture: "Lists and sets (07), Loops (04), Dictionaries, tuples and strings (08)
 
 **The answer in one line:** exploit the sorted order — duplicates sit **next to each other**, so count `1` for the first element and add one whenever an element differs from the one before it.
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/16_distinct_elements.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/16_distinct_elements.py`
 
 > [!tip] The one idea
 > Sorting is what makes this problem easy. In a sorted list a value appears in **one unbroken block**, so "is this a new value?" needs only a look at the **immediate previous** element — not a search of the whole list. The ban on sets is the hint pushing you towards that.

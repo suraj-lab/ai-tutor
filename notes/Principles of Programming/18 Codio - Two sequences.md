@@ -22,7 +22,7 @@ Codio's hint: *use the `sort()` method of lists.*
 
 **The answer in one line:** read two lines into two lists, convert both to numbers, collect the survivors of `x not in seq2`, then sort that collected list and print it.
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/18_two_sequences.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/18_two_sequences.py`
 
 > [!tip] The one idea
 > "In the first but not the second" is a **membership** question, not a **position** question. `seq1[i] != seq2[i]` compares position 0 with position 0, position 1 with position 1 — a different question, and one that crashes when the lists have different lengths. `x not in seq2` asks *"does this value appear anywhere in there?"* and doesn't care how long either list is.

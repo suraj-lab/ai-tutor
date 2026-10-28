@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 2.2, Gauss-Jordan elimination
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/22-gaussjordan_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/22-gaussjordan_default.txt"
 ---
 # Gauss-Jordan elimination
 

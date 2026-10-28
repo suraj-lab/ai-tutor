@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra week 3 (3.1 to 3.3), teaching session prep
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/ (31-matrixmult, 32-eigendecomp, 33-svd)"
+lecture: "~/ai-tutor/lectures/BUCI091H7/ (31-matrixmult, 32-eigendecomp, 33-svd)"
 ---
 # Week 3: teaching session prep
 

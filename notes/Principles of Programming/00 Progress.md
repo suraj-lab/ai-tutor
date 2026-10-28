@@ -1,6 +1,6 @@
 # Principles of Programming (BUCI063H7), progress log
 
-**Lectures:** `~/Projects/ai-tutor/lectures/BUCI063H7/` (Python; transcripts beside the videos)
+**Lectures:** `~/ai-tutor/lectures/BUCI063H7/` (Python; transcripts beside the videos)
 **Exercises:** Codio Parsons problems (drag and drop; indentation matters; no `??` left in)
 **How the notes work:** each lecture note has the lecture's timestamps, a worked example under each idea, common slips, and practice questions with a click-to-reveal answer.
 
@@ -78,7 +78,7 @@
 **Strengths shown so far:** you spot structure yourself (the empty dictionary before the loop; whether a `for` was really needed), you work out the next step from a hint, and your final programs are correct and tidy.
 
 ## Queued to learn later
-- **Vector map (`u = M v`)** - saved example: `~/Projects/ai-tutor/codio-solutions/27_vector_map.py`. Two versions of the same loop: fruitful `vector_map(M, v, n)` returns a new list `u`; non-fruitful `vector_map_update(M, v, n)` overwrites `v` in place and returns `None`. The idea to drill: the update version needs `copy_vector = v[:]` first, because writing `v[0]` corrupts `v[0]` for every later row (aliasing, [[25 Aliasing, copy and deep copy]]). Pairs with [[26 Functions and memory]]: only the non-fruitful one can change the caller's list.
+- **Vector map (`u = M v`)** - saved example: `~/ai-tutor/codio-solutions/27_vector_map.py`. Two versions of the same loop: fruitful `vector_map(M, v, n)` returns a new list `u`; non-fruitful `vector_map_update(M, v, n)` overwrites `v` in place and returns `None`. The idea to drill: the update version needs `copy_vector = v[:]` first, because writing `v[0]` corrupts `v[0]` for every later row (aliasing, [[25 Aliasing, copy and deep copy]]). Pairs with [[26 Functions and memory]]: only the non-fruitful one can change the caller's list.
 
 ## Next session
 1. **Topic 4 is transcribed and noted (24–26), but not taught yet.** Start with [[24 Data types and memory]], then 25, then 26 — they build strictly in that order.

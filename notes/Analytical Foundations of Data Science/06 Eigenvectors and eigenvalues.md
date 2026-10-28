@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 2.3, eigenvectors
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/23-eigenvectors_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/23-eigenvectors_default.txt"
 ---
 # Eigenvectors and eigenvalues
 

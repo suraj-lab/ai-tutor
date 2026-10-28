@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Logic 4.2, Boolean algebra and DNF
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/42-Boolean-Audio_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/42-Boolean-Audio_default.txt"
 ---
 # Boolean algebra
 

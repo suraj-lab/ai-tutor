@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 1, programming with conditions
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Programming with conditions_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Programming with conditions_default.txt"
 ---
 # Programming with conditions: `if`, `elif`, `else`
 

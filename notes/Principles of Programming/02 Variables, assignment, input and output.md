@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 1, variables, assignment, input and output
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Variables_ assignments_ input and output_default_0ceedf57.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Variables_ assignments_ input and output_default_0ceedf57.txt"
 ---
 # Variables, assignment, input and output
 

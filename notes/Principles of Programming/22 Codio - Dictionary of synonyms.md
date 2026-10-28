@@ -15,7 +15,7 @@ lecture: "Dictionaries, tuples and strings (08), Loops (04)"
 |---|---|
 | `3`<br>`water liquid`<br>`fire heat`<br>`python java`<br>`fire` | `heat` |
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/22_dictionary_of_synonyms.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/22_dictionary_of_synonyms.py`
 
 > [!tip] The one idea
 > "Every word is a synonym **of the other** word in its pair" means the lookup must work **both ways**. So each pair goes into the dictionary twice — `d[a] = b` and `d[b] = a`. Store only one direction and half the possible questions fail.

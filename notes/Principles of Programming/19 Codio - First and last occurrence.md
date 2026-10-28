@@ -11,7 +11,7 @@ lecture: "Dictionaries, tuples and strings (08), Lists and sets (07)"
 |---|---|
 | `fearful`<br>`f` | `0 4` |
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/19_first_last_occurrence.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/19_first_last_occurrence.py`
 
 > [!tip] The one idea
 > `first` is written **only while it is still `-1`**, so it keeps the earliest match. `last` is written on **every** match, so it ends on the final one. One pass, no second loop — and `first == last` at the end means the letter appeared exactly once.

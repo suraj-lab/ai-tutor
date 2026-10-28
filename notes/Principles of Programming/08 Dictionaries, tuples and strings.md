@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 3.3, dictionaries, tuples and strings
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Dictionaries_ tuples and strings_default_aadc7447.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Dictionaries_ tuples and strings_default_aadc7447.txt"
 ---
 # Dictionaries, tuples and strings
 

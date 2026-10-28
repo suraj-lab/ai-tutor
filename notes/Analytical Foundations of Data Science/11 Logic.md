@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Logic 4.1, propositions and Boolean connectives
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/41-Logic-audio_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/41-Logic-audio_default.txt"
 ---
 # Logic
 

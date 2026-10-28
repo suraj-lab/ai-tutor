@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 3.1, objects, methods and mutation
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Objects_ methods and mutation_default_cf129c14.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Objects_ methods and mutation_default_cf129c14.txt"
 ---
 # Objects, methods and mutation
 

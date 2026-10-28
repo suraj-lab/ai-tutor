@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 1.2, vectors and geometry
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/12-geometry_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/12-geometry_default.txt"
 ---
 # Vectors and geometry
 

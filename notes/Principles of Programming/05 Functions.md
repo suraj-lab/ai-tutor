@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 2, functions
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Functions_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Functions_default.txt"
 ---
 # Functions
 

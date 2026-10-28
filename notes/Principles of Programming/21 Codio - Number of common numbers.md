@@ -15,7 +15,7 @@ lecture: "Lists and sets (07)"
 |---|---|
 | `5 3 3 10 40`<br>`40 3 3 40 1 2` | `2` |
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/21_number_of_common_numbers.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/21_number_of_common_numbers.py`
 
 > [!tip] The one idea
 > "In both, counting repeats once" is the definition of set **intersection**. `set()` kills the duplicates on each side, `&` keeps only the values in both, `len` counts them.

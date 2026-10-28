@@ -21,7 +21,7 @@ Hint given by Codio: *Use `s.split()`, where `s` is a string, to obtain a list o
 
 **The answer in one line:** split the line into a list, loop over the **positions** with `range(len(...))`, keep the ones where `i % 2 == 0`, and print with `end=" "`.
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/14_even_positions.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/14_even_positions.py`
 
 > [!tip] The one idea
 > `input()` gives you **one string**, including the spaces. `split()` turns it into a **list**, one item per number. Then *position* is a list index — and list indexes start at **0**, so the "even positions" are indexes `0, 2, 4, …`, not `1, 3, 5, …`.

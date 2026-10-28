@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 1, simple data types, arithmetic and Boolean expressions
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Simple data types_ arithmetic and Boolean expressions_default_97e5e4c7.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Simple data types_ arithmetic and Boolean expressions_default_97e5e4c7.txt"
 ---
 # Simple data types, arithmetic and Boolean expressions
 

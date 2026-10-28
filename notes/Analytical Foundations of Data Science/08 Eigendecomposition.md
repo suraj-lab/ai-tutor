@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 3.2, eigendecomposition and spectral decomposition
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/32-eigendecomp_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/32-eigendecomp_default.txt"
 ---
 # Eigendecomposition and spectral decomposition
 

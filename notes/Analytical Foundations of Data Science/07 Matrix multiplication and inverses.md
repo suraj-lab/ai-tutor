@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 3.1, matrix multiplication and inverses
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/31-matrixmult_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/31-matrixmult_default.txt"
 ---
 # Matrix multiplication and inverses
 

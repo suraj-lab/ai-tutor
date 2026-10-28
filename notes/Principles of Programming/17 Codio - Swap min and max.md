@@ -17,7 +17,7 @@ lecture: "Lists and sets (07), Objects, methods and mutation (06)"
 
 **The answer in one line:** track the **index** of the smallest and the index of the largest, then swap the two slots with one tuple assignment.
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/17_swap_min_max.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/17_swap_min_max.py`
 
 > [!tip] The one idea
 > You are not swapping the *numbers*, you are swapping the *slots they sit in*. That is why you track **indices** (`min_i`, `max_i`) rather than the values — a value tells you what to swap but not **where** to put it.

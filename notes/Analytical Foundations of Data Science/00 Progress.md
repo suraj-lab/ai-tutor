@@ -1,6 +1,6 @@
 # Analytical Foundations of Data Science (BUCI091H7), progress log
 
-**Lectures:** `~/Projects/ai-tutor/lectures/BUCI091H7/` (linear algebra part; transcripts beside the videos)
+**Lectures:** `~/ai-tutor/lectures/BUCI091H7/` (linear algebra part; transcripts beside the videos)
 **Slides:** only `11-vectors.pdf` is in the project, and its minus signs are lost in the text. The transcripts are the source. For week 3 I also read the key slides from video frames.
 **How the notes work:** each lecture note has the lecture's timestamps, worked examples, common slips, and practice questions with a click-to-reveal answer. Where a transcript was garbled, the note says what I reconstructed and checked.
 **Earlier tutoring on the same lectures:** [[SLEs/00 Progress]] (the algebra prerequisites for 2.1).
@@ -20,6 +20,7 @@
 | 10 | [[10 Week 3 teaching prep]] | plan for the week 3 session: probe, dependency graph, 22-step arc | ✅ prepared | ❌ not started |
 | 11 | [[11 Logic]] | 4.1: propositions, $\wedge \vee \neg \to \oplus$, truth tables, the pancake system | ✅ | ❌ not started |
 | 12 | [[12 Boolean algebra]] | 4.2: the laws, De Morgan, simplifying, systems, DNF | ✅ | ❌ not started |
+| 13 | [[13 Logic teaching prep]] | plan for the topic 4 session: prerequisites, dependency graph, 12-question probe, 27-step arc | ✅ prepared | ❌ not started |
 
 ## Things to check against the slides
 - **[[06 Eigenvectors and eigenvalues]]:** the transcript says 15 and 5 seeds, but only 1.5 and 0.5 give a steady state (an eigenvalue 1). I used 1.5 and 0.5.
@@ -46,10 +47,11 @@
 - **Reading $\vee$ as exclusive.** Same confusion as `and`/`or` in Python, which is already logged in [[Principles of Programming/00 Progress]].
 
 ## Next session
-**Topic 4 (Logic) is transcribed and noted: 11 and 12, in that order.** They need no new mathematics — every truth table is a small arithmetic table — so they can be done before the week 3 linear algebra backlog.
-1. Start with [[11 Logic]]: the connectives (Parts 3–8), then the 8-row table in Part 9 written out by hand.
-2. Then [[12 Boolean algebra]]: the law card, then the two longer simplifications in Parts 5 and 7.
-3. The place to spend real effort is the **equivalence habit** — prove a law by truth table once, and prove De Morgan once (practice 3).
+**Topic 4 (Logic) is transcribed and noted: 11, 12, and 13 is the session plan.** [[13 Logic teaching prep]] opens with a 12-question probe — run that before teaching anything, because the probe decides how much of [[11 Logic]] Part 1 can be skipped. Then Session A (steps 1–13) and Session B (steps 14–27).
+1. Start with the probe (section 3 of note 13). Watch P1 and P4 in particular: Python precedence, and vacuous truth.
+2. Then Session A, then the 13-question Practice in [[11 Logic]].
+3. Then Session B, then the 13-question Practice in [[12 Boolean algebra]]. Don't start B's steps 20–22 unless the pancake table was clean.
+4. The place to spend real effort is the **equivalence habit** — prove De Morgan once by truth table, and prove absorption once by cases.
 
 **Week 3 (new):** run [[10 Week 3 teaching prep]]. Start with the probe. The dot product, matrix-times-vector, Gauss-Jordan and eigenvectors are all still ❌ in practice, and week 3 builds on them.
 

@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 2.1, systems of linear equations
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/21-SLEs_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/21-SLEs_default.txt"
 ---
 # Systems of linear equations
 

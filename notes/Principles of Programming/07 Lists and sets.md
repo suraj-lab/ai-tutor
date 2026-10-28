@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 3.2, lists and sets
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Lists and sets_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Lists and sets_default.txt"
 ---
 # Lists and sets
 

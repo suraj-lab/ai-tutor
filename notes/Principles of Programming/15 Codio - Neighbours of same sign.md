@@ -17,7 +17,7 @@ lecture: "Lists and sets (07), Programming with conditions (03), Loops (04)"
 
 **The answer in one line:** walk the list comparing each element with the one after it, stop printing after the first match, and use a **flag** to remember whether a match was ever found (no `break` allowed).
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/15_neighbours_same_sign.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/15_neighbours_same_sign.py`
 
 > [!tip] The one idea
 > "Adjacent pair" means `nums[i]` and `nums[i+1]` — **one index apart**. That single fact forces two design decisions: the loop must stop **one short** of the end (there is no `i+1` at the last index), and the pair is compared **numerically**, so `int()` comes before `<` or `>`.

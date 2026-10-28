@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 1.3, matrices
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/13-matrices_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI091H7/13-matrices_default.txt"
 ---
 # Matrices
 

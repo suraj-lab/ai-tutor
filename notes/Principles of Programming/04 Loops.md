@@ -1,6 +1,6 @@
 ---
 topic: Principles of Programming (BUCI063H7), Topic 2, loops and iteration
-lecture: "~/Projects/ai-tutor/lectures/BUCI063H7/Loops_default.txt"
+lecture: "~/ai-tutor/lectures/BUCI063H7/Loops_default.txt"
 ---
 # Loops and iteration: `while`, `for`, `range`
 

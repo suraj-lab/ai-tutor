@@ -15,7 +15,7 @@ lecture: "Lists and sets (07)"
 |---|---|
 | `5 3 2 3 2 4` | `4` |
 
-**Runnable file:** `~/Projects/ai-tutor/codio-solutions/20_number_of_distinct_numbers.py`
+**Runnable file:** `~/ai-tutor/codio-solutions/20_number_of_distinct_numbers.py`
 
 > [!tip] The one idea
 > A set **cannot hold duplicates** — building one from a list silently throws the repeats away. So counting distinct values is `len(set(...))`, with no loop and no comparison.

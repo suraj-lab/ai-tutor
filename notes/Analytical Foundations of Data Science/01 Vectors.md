@@ -1,6 +1,6 @@
 ---
 topic: Analytical Foundations of Data Science (BUCI091H7), Linear algebra 1.1, vectors
-lecture: "~/Projects/ai-tutor/lectures/BUCI091H7/11-vectors_default.txt (slides: 11-vectors.pdf)"
+lecture: "~/ai-tutor/lectures/BUCI091H7/11-vectors_default.txt (slides: 11-vectors.pdf)"
 ---
 # Vectors
 
