@@ -64,7 +64,7 @@ There are **no quotes** around `True` and `False`: they're "reserved words". The
 
 | Operator | Name | Meaning | `40` and `3` give | Type of result |
 |---|---|---|---|---|
-| `+` `-` `*` | add, subtract, multiply | usual | | `int` if both are `int` |
+| `+` `-` `*` | add, subtract, multiply | usual | `43` | `int` if both are `int` |
 | `/` | division | normal division | `13.333...` | always `float` |
 | `//` | floor division | divide and **throw away the remainder** | `13` | `int` |
 | `%` | modulus | divide and **keep only the remainder** | `1` | `int` |

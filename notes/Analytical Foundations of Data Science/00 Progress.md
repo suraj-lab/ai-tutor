@@ -18,9 +18,9 @@
 | 08 | [[08 Eigendecomposition]] | 3.2: decomposing a vector, $A = PDP^{-1}$, spectral, powers, compression | ✅ | ❌ not started |
 | 09 | [[09 Singular value decomposition]] | 3.3: singular vectors, Gram matrix, $A = U\Sigma V^T$, PCA | ✅ | ❌ not started |
 | 10 | [[10 Week 3 teaching prep]] | plan for the week 3 session: probe, dependency graph, 22-step arc | ✅ prepared | ❌ not started |
-| 11 | [[11 Logic]] | 4.1: propositions, $\wedge \vee \neg \to \oplus$, truth tables, the pancake system | ✅ | ❌ not started |
-| 12 | [[12 Boolean algebra]] | 4.2: the laws, De Morgan, simplifying, systems, DNF | ✅ | ❌ not started |
-| 13 | [[13 Logic teaching prep]] | plan for the topic 4 session: prerequisites, dependency graph, 12-question probe, 27-step arc | ✅ prepared | ❌ not started |
+| 11 | [[11 Logic]] | 4.1: propositions, $\wedge \vee \neg \to \oplus$, truth tables, the pancake system | ✅ | 🟡 28/10: implication rows and the rewrite landed; De Morgan flip still not retrieved unaided |
+| 12 | [[12 Boolean algebra]] | 4.2: the laws, De Morgan, simplifying, systems, DNF | ✅ | 🟡 28/10: reached De Morgan by law; the fixed laws and DNF not taught yet |
+| 13 | [[13 Logic teaching prep]] | plan for the topic 4 session: prerequisites, dependency graph, 12-question probe, 27-step arc | ✅ prepared | 🟡 28/10: steps 1–5, 9 and 19 used; the rest queued |
 
 ## Things to check against the slides
 - **[[06 Eigenvectors and eigenvalues]]:** the transcript says 15 and 5 seeds, but only 1.5 and 0.5 give a steady state (an eigenvalue 1). I used 1.5 and 0.5.
@@ -46,12 +46,19 @@
 - **Filling an implication column by hand.** Use the lecturer's rule: mark every row where the left side is false as 1, then check only the rest.
 - **Reading $\vee$ as exclusive.** Same confusion as `and`/`or` in Python, which is already logged in [[Principles of Programming/00 Progress]].
 
+### From the live session on 28/10
+- **De Morgan's operator flip does not come unprompted.** Four misses, every one of them negating both sides and keeping the operator; correct only when the stem forced the row procedure. Understanding closed, retrieval open. The learner has said they won't draw truth tables during practice, so the drill has to run on sentences alone: *neither/nor* $\to \wedge$, *not both* $\to \vee$.
+- **"If $A$ then $B$" was being read as "$A$ and $B$"** ("if the file exists it can be deleted" $\to E \wedge D$). A structural miss, repaired in-session with the vase-cost argument — the conjunction would demand you break the vase — and verified once on the alarm case. Re-test it unannounced; one clean answer is not settled.
+- **The instrument that worked: the count signature.** 3 true rows ↔ OR of negations, 1 true row ↔ AND of negations. It produced the right answer whenever the stem asked for a row count, so the drill is to make it the first move rather than the fallback.
+- **What landed:** the single false row of an implication with its reason attached, the rewrite $A \to B \equiv \neg A \vee B$ (file, alarm and vase cases), a formula read as a whole column rather than one value, and "every row where the premise fails reads 1".
+
 ## Next session
-**Topic 4 (Logic) is transcribed and noted: 11, 12, and 13 is the session plan.** [[13 Logic teaching prep]] opens with a 12-question probe — run that before teaching anything, because the probe decides how much of [[11 Logic]] Part 1 can be skipped. Then Session A (steps 1–13) and Session B (steps 14–27).
-1. Start with the probe (section 3 of note 13). Watch P1 and P4 in particular: Python precedence, and vacuous truth.
-2. Then Session A, then the 13-question Practice in [[11 Logic]].
-3. Then Session B, then the 13-question Practice in [[12 Boolean algebra]]. Don't start B's steps 20–22 unless the pancake table was clean.
-4. The place to spend real effort is the **equivalence habit** — prove De Morgan once by truth table, and prove absorption once by cases.
+**Topic 4 (Logic) session 1 ran on 28/10.** The probe was cut short because the first three questions were enough to place the edge; Session A steps 1–5 and the De Morgan step were taught. One capability is still open — the flip, taught but not retrievable.
+1. **Open with the flip drill:** six or so sentences, no truth tables, interleaved with implication rewrites so the target is never the active one. Stop when it comes unprompted twice in a row.
+2. **Then the fixed laws** (annulment, identity, idempotent, complement, absorption) — untouched so far.
+3. **Then DNF** (steps 23–27 of [[13 Logic teaching prep]]) — untouched.
+4. **Re-test unannounced:** "if $A$ then $B$" read as a conjunction. One correct answer last session is not enough.
+5. The Python tie-in still stands: `not (a and b)` is `not a or not b`, and brackets after `not`.
 
 **Week 3 (new):** run [[10 Week 3 teaching prep]]. Start with the probe. The dot product, matrix-times-vector, Gauss-Jordan and eigenvectors are all still ❌ in practice, and week 3 builds on them.
 

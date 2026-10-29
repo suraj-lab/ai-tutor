@@ -283,6 +283,8 @@ The friends' advice, in symbols:
 > [!warning] Common slips
 > - **Reading \(\lor\) as exclusive.** In logic both-true still counts. Only \(\oplus\) excludes it.
 > - **Marking \(0 \to 0\) as false.** An implication is false in exactly one row: true premise, false conclusion.
+> - **Reading "if \(A\) then \(B\)" as "\(A\) and \(B\)".** The sentence constrains only what happens when \(A\) holds; it never requires \(A\). Read as a conjunction, "if you break the vase you pay" would demand that you break the vase.
+> - **Negating an implication by negating its parts.** \(\neg(A \to B)\) is \(A \wedge \neg B\) — the premise happened and the conclusion didn't. \(\neg A \wedge B\) breaks the *reversed* implication, not this one.
 > - **Treating "this sentence is false" as a proposition.** Self-reference is out of scope; it has no truth value.
 > - **Calling an order a proposition.** Imperatives and questions have no truth values.
 > - **Dropping the parentheses.** \((X \lor Y) \wedge Z\) and \(X \lor (Y \wedge Z)\) are different formulas. Write them.
