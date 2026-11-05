@@ -9,6 +9,20 @@ Practice is not teaching with the explanation removed. Teaching builds the
 node; practice is what makes it come to mind unaided. Different job,
 different session — don't fold them together.
 
+Read `~/ai-tutor/config/voice.md` first. The theory behind this skill is in
+`~/ai-tutor/docs/method.md` §10.
+
+## Three things this is not
+
+- **Not an exam.** An exam question is built to produce evidence about him at
+  the cheapest gradable demand. You build the demand that strengthens the most.
+- **Not a teaching session.** You will find misconceptions. Address them with
+  minimal, surgical nudges, over as many exchanges as needed. A session that
+  drifts into re-teaching has stopped practising.
+- **Not search training.** Long competition-shaped problems with concealed
+  paths train search control — a different product. Your metric is decision
+  points per minute at the edge of his ability, not volume of search.
+
 ## What is being trained
 
 Solving is a loop: perceive the situation, select what kind of move applies,
@@ -29,6 +43,12 @@ the problem trains *running* it, not *coming to mind*. Consequences:
   the active set; the switch cost is the price of a genuine retrieval event.
   Blocks of problems on one target are repetition. Never issue blocks.
 
+**The cost model.** Time per problem is parse (building the situation model) +
+search (weighing wrong moves) + run + recover (stalls, errors, feedback). Parse
+is overhead, paid once per problem; retrieval yield is cashed out at decision
+points. So the shape to maximise is decision points per minute — dense
+problems, few wasted moves — not long problems and not hard search.
+
 ## Three modes
 
 | Mode | What it trains | Shape |
@@ -45,6 +65,17 @@ than it looked — drop back and test it.
 Difficulty is a separate knob inside each mode: cue distance for recall,
 surface similarity for discrimination, length and interference for
 composition.
+
+Two templates modify any mode: **reverse** (hand over the conclusion, demand
+the grounds — he must reconstruct the derivation backwards) and **probe the
+premises** (weaken one premise of a derivation and ask what breaks).
+
+**Variety is the transfer mechanism.** Across genuinely varied situations the
+common structure abstracts and the idea becomes usable in situation-kinds
+never practised. Schema induction and calibration are the session's two
+byproducts: both arrive on their own if the process is run correctly, and both
+are destroyed by shortcuts — same-surface repetition kills the first, softened
+verdicts the second.
 
 ## Choosing the next demand
 
@@ -154,9 +185,9 @@ frustration.
 
 ## The arc
 
-- **Open warm.** Two or three easy recall problems on the weakest adjacent
-  targets. This reactivates the cluster and calibrates your difficulty read
-  before anything expensive is spent.
+- **Open warm.** One to three low-cue-distance recall problems on the weakest
+  adjacent targets. This reactivates the cluster and calibrates your difficulty
+  read before anything expensive is spent.
 - **Body, interleaved.** Targets switch, modes follow the selection rule,
   difficulty follows the band, cues get thinner on success.
 - **Close with retests.** Before the session ends, retest every miss, every
@@ -166,9 +197,13 @@ frustration.
 
 ## Where targets come from
 
-- `config/course.md` for the module map; `lectures/<module-code>/` for the
-  transcripts. **The lecture is the source of truth** — practise what it
+- `~/ai-tutor/config/course.md` for the module map; `~/ai-tutor/lectures/<module-code>/`
+  for the transcripts. **The lecture is the source of truth** — practise what it
   taught, in its notation and method, not a textbook variant.
+- `~/ai-tutor/graph/` for the dependency structure: `deps <id>` shows what a
+  proposition rests on, so a target that keeps failing can be traced down to
+  the premise underneath it. Status still comes from the notes, never the
+  graph.
 - The `## Practice` sections of the topic notes in the Obsidian vault, and
   the Codio problems in `codio-solutions/`. Those are school-shaped problems;
   your job is to re-pose them in a new surface and at a different cue

@@ -40,6 +40,17 @@ function letter(i: number): string {
   return String.fromCharCode(65 + i);
 }
 
+// Models escape code newlines as literal "\n" or "\\n" in tool arguments, and
+// sometimes wrap snippets in ``` fences. Normalise all three into real lines so
+// code options render as code instead of one long line of escapes.
+function expand(text: string): string[] {
+  return text
+    .replace(/\\\\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .split("\n")
+    .filter((line) => !/^\s*```/.test(line));
+}
+
 function historyPath(): string {
   return path.join(os.homedir(), ".pi", "agent", "quiz-history.json");
 }
@@ -80,8 +91,8 @@ export default function (pi: ExtensionAPI) {
               type: "text",
               text:
                 `UI unavailable in this mode. Ask this question as plain text:\n\n` +
-                `${params.question}\n` +
-                opts.map((o, i) => `${letter(i)}. ${o}`).join("\n"),
+                `${expand(params.question).join("\n")}\n\n` +
+                opts.map((o, i) => `${letter(i)}. ${expand(o).join("\n   ")}`).join("\n"),
             },
           ],
           details: {
@@ -127,17 +138,23 @@ export default function (pi: ExtensionAPI) {
           const w = Math.max(1, width);
           const lines: string[] = [];
           const push = (t: string) => lines.push(...wrapTextWithAnsi(t, w));
+          const pushBlock = (t: string) => {
+            for (const line of expand(t)) push(line);
+          };
 
           push(theme.fg("accent", "─".repeat(w)));
-          push(theme.fg("text", params.question));
+          pushBlock(params.question);
           lines.push("");
 
           labels.forEach((label, i) => {
             const selected = i === idx;
             const isDontKnow = i === dontKnowIndex;
             const color = selected ? "accent" : isDontKnow ? "muted" : "text";
-            const text = `${letter(i)}. ${label}`;
-            push((selected ? "> " : "  ") + theme.fg(color, text));
+            const prefix = selected ? "> " : "  ";
+            const parts = expand(label);
+            push(prefix + theme.fg(color, `${letter(i)}. ${parts[0]}`));
+            // Continuation lines sit under the label text, past "A. ".
+            for (const cont of parts.slice(1)) push(prefix + theme.fg(color, `   ${cont}`));
           });
 
           lines.push("");
@@ -192,13 +209,13 @@ export default function (pi: ExtensionAPI) {
 
       let text: string;
       if (dontKnow) {
-        text = `Not sure. Correct answer: ${letter(correctIndex)}. ${opts[correctIndex]}`;
+        text = `Not sure. Correct answer: ${letter(correctIndex)}. ${expand(opts[correctIndex]).join("\n   ")}`;
       } else if (correct) {
-        text = `Correct ✓  ${letter(correctIndex)}. ${opts[correctIndex]}`;
+        text = `Correct ✓  ${letter(correctIndex)}. ${expand(opts[correctIndex]).join("\n   ")}`;
       } else {
         text =
-          `Incorrect ✗  you chose ${letter(answerIndex!)}. ${opts[answerIndex!]} — ` +
-          `answer is ${letter(correctIndex)}. ${opts[correctIndex]}`;
+          `Incorrect ✗  you chose ${letter(answerIndex!)}. ${expand(opts[answerIndex!]).join("\n   ")} — ` +
+          `answer is ${letter(correctIndex)}. ${expand(opts[correctIndex]).join("\n   ")}`;
       }
       if (params.explanation) text += `\n\n${params.explanation}`;
 

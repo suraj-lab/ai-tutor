@@ -15,9 +15,15 @@ extensions/quiz.ts            Graded MCQ tool + score tracking
 agents/diagram.md             SVG-generator subagent
 agents/diagram-check.md       SVG render-and-verify subagent
 config/learning-philosophy.md How *you* learn — the tutor reads this
-notes/template.md             Obsidian note template
+config/voice.md               Register rules, referenced by every skill
+docs/method.md                The theory layer all three skills compress
+graph/propositions.jsonl      What depends on what (structure only)
+scripts/graph.mjs             add / list / deps over the graph
 DESIGN.md                     Full design sketch
 ```
+
+Notes are not in this repo. They live in the Obsidian vault `Learning`, at
+`~/Documents/Obsidian Vault/Learning/<Module>/`, one folder per module.
 
 ## Setup
 
@@ -46,7 +52,7 @@ Restart Pi so it discovers the new skills, extension, and agents.
 
 ## Use
 
-1. Open a note in Obsidian (copy `notes/template.md`).
+1. Open a note in Obsidian (copy `~/Documents/Obsidian Vault/Learning/template.md`).
 2. Link it: `/link-md "~/Documents/Obsidian Vault/Learning/differential-forms.md"`
 3. Start: `/skill:teach — I want a solid introduction to differential forms`
 4. Once a strand is taught: `/skill:practice` — drill it with the idea never
@@ -57,6 +63,11 @@ whole session renders in Obsidian with LaTeX and Mermaid.
 
 ## Notes
 
+- **One record per fact.** `graph/` holds structure — what depends on what.
+  `<vault>/Learning/*/00 Progress.md` holds status — taught, practised, shaky. The graph
+  never records status, so the two can't drift. `node ~/ai-tutor/scripts/graph.mjs
+  deps <id>` answers "what does this rest on?"; `node --test ~/ai-tutor/scripts/`
+  runs the graph's checks.
 - **Model matters.** Teaching quality tracks model intelligence. Your default
   is `deepseek-v4-pro`; a stronger reasoning model (e.g. Kimi) teaches better.
   Switch per-session or in `~/.pi/agent/settings.json`.

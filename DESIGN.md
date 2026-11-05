@@ -58,15 +58,20 @@ is what locks it in.
 | LaTeX rendering | native in Pi | ✅ |
 | Mermaid rendering | Pi (recent releases) + Obsidian fallback | ✅ |
 | learning philosophy config | `config/learning-philosophy.md` | **built** (this project) |
-| Obsidian UI | `~/Documents/Obsidian Vault/` + `notes/template.md` | ✅ vault present |
+| theory layer | `docs/method.md` | **built** — ported 2026-10-31 |
+| voice | `config/voice.md` | **built** — ported 2026-10-31 |
+| proposition graph | `graph/` + `scripts/graph.mjs` | **built** — structure only |
+| Obsidian UI | `~/Documents/Obsidian Vault/Learning/` + `template.md` | ✅ vault present |
 
 ## Where this diverges from upstream
 
 `amosblomqvist/learnharness` no longer looks like this repo. It is now a
-signed desktop app (Electron + Next.js, AGPL-3.0, v0.3.9) with its own agent
-runtime — it replaces Pi rather than extending it — a BYOK stack over 30+
-providers, and a local JSON/JSONL store with a knowledge graph of
-propositions and reasoning chains.
+signed desktop app (Electron + Next.js, AGPL-3.0, **v0.4.0**, released
+2026-10-29) with its own agent runtime — it replaces Pi rather than extending
+it — a BYOK stack over 30+ providers, and a local JSON/JSONL store with a
+knowledge graph of propositions and reasoning chains. v0.4.0 added folder
+imports, source deletion with graph cleanup and notes extraction — all app-side,
+nothing we consume.
 
 We stay Pi-native on purpose. Upstream's app would replace the parts that are
 actually ours: lecture transcripts as the source of truth, the Birkbeck course
@@ -86,12 +91,49 @@ map, Obsidian as the record, `codio-solutions/`.
   constraint, recall → discrimination → composition, interleaving, and the
   R0–R5 hint ladder.
 
+**Round 2, 2026-10-31** — read their v0.4.0 prompt set against ours and took
+only what was genuinely absent:
+
+- `docs/method.md` — their `docs/teaching-methodology.md` is the canonical
+  theory their prompts compress. We had no equivalent, so our skills had no
+  higher authority to be wrong against. Their two-knowledge-states framing,
+  the click, foundations-vs-derivation, the two optimizations (effort
+  proportion, minimal tree), and the six demands on the implementation are all
+  in it; the GUI-specific sections (live DAG window, `nodeId` position
+  semantics, button-gated checks, percentage confidence) are not.
+- **The plan is a hypothesis** — their doctrine that the map is a guess about
+  the learner, that their expressed understanding outranks it, that rewriting
+  mid-lesson is normal, and that a detour gets repaired one verified step at a
+  time rather than "covered" in a wall of text. Ours only said "present the
+  plan, wait for approval", which reads as: the plan is fixed once approved.
+- **Audit the roots** — is this foundational node an unconditional truth *for
+  him*, or a disguised theorem that derives from something simpler? Ours
+  confirmed the foundation with the learner but never audited what we'd chosen
+  to treat as foundational.
+- **The minimal tree** as an explicit pruning rule: nothing held re-taught,
+  nothing off the path taught however interesting.
+- **Mid-lesson re-bracketing** — if an answer leaves the edge unclear, bracket
+  again before choosing the next step, instead of guessing.
+- **Option craft** — bare claims with no reasoning in them, correct claim
+  written first and mutated into each distractor, no asymmetric bolding,
+  regenerate if a cold reader can spot the answer. Ours had only "each wrong
+  option is the answer under a specific wrong model".
+- **`config/voice.md`** — their delete-the-defaults list (no praise, no
+  agreement bias, no performed profundity, no false precision, no moralising).
+  Referenced from all three skills rather than copied into each.
+- **What practice is not** — not an exam, not a teaching session, not search
+  training — plus the parse/search/run/recover cost model (decision points per
+  minute), schema induction as the reason variety is not optional, and the
+  reverse / probe-the-premises demand templates.
+
 **Deliberately not ported:**
 
-- The **knowledge graph** (propositions, reasoning chains, extraction). It is
-  their answer to carrying knowledge across sessions; ours is the Obsidian
-  vault plus `00 Progress.md`, and `rg` over the vault covers most of the
-  querying. Building an extractor is weeks of work for a marginal gain.
+- The **knowledge graph as they ship it** — extraction pipeline, proposition
+  ids threaded through every tool, graph UI. What we took instead is the
+  structure-only core: `graph/` (JSONL) with `add`, `list` and `deps`, written
+  by the teach skill at the end of a strand. No extractor (weeks of work for a
+  gain `rg` mostly covers), no status in the graph (that stays in
+  `00 Progress.md`, or the two records drift), no ids in the quiz tool.
 - Their `skills/learnharness/` skill — it is a read-only reader for the app's
   data folder, which we don't have.
 - Dictation, background jobs, demo builder, PDF/visual subagents beyond
@@ -99,7 +141,9 @@ map, Obsidian as the record, `codio-solutions/`.
 - **A confidence field in `quiz.ts`.** Their UI has one; a second modal after
   every question fights the one-step-at-a-time pacing. The teach and quiz
   skills ask in prose instead — in-session calibration works, only
-  `/quiz-stats` misses it.
+  `/quiz-stats` misses it. Their `shared/25-confidence.md` did sharpen the
+  reading (wrong + sure is a committed misconception and outranks the queue),
+  and that one line was taken.
 
 ## What's deliberately skipped
 
