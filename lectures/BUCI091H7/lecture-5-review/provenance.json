@@ -1,0 +1,42 @@
+{
+  "transcription": {
+    "engine": "whisper.cpp",
+    "model": "ggml-large-v3-turbo.bin",
+    "audio": "16 kHz mono PCM WAV extracted with ffmpeg",
+    "command_template": "whisper-cli -m MODEL -f WAV -t 8 > OUTPUT.txt (stdout timestamped segments; stderr separate)",
+    "gpu": "AMD Radeon RX 9070 XT, Vulkan; GPU access observed in transcription smoke test"
+  },
+  "visual_review": {
+    "decode": "ffmpeg -hwaccel vulkan",
+    "sampling": "fps=1/30; scale=640:-1; tile=4x3",
+    "inspected_tiles": [
+      0,
+      5,
+      10
+    ],
+    "coverage": "Selected tiles on each contact sheet; not continuous viewing. End-of-sheet black tiles are padding. Time labels are approximate."
+  },
+  "sources": [
+    {
+      "file": "/home/suraj/Downloads/Lecture 5 Part 1_default.mp4",
+      "sha256": "d3b16936fabf1b47790a31ac8efef676d414e053c9863591e2d47382554e9ea0",
+      "transcript": "lectures/BUCI091H7/Lecture 5 Part 1_default.txt",
+      "transcript_sha256": "fa3455d59d0e7b94c953a1052de74b7ff016d6bc71f011153d594e70f7218fc6",
+      "segments": 201
+    },
+    {
+      "file": "/home/suraj/Downloads/Lecture 5 Part 2_default.mp4",
+      "sha256": "71117e1bbcc6412f18bd4a54d55e516a9a86fa4ac168c15ba56149578fc76282",
+      "transcript": "lectures/BUCI091H7/Lecture 5 Part 2_default.txt",
+      "transcript_sha256": "e2d8c577568f28414b27ebd6ee6f80652f70e1e311c9658d4ac092830d21add4",
+      "segments": 164
+    },
+    {
+      "file": "/home/suraj/Downloads/Lecture 5 Part 3_default.mp4",
+      "sha256": "52ed604c96554c076be10e0c99141daf36ff47b172a805d608df12ae4d29a987",
+      "transcript": "lectures/BUCI091H7/Lecture 5 Part 3_default.txt",
+      "transcript_sha256": "35c7b0b8be4c15538c801b31f2bfe53da121f95d25b4769cf4a0dc49a55b907e",
+      "segments": 145
+    }
+  ]
+}
