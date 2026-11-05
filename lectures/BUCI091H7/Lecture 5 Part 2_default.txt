@@ -1,0 +1,164 @@
+[00:00:00.000 --> 00:00:06.920]   In this lecture we're going to look at how negative numbers and fractional
+[00:00:06.920 --> 00:00:12.200]   numbers can be stored in binary.
+[00:00:16.760 --> 00:00:24.320]   So the simplest idea, at least for whole numbers, how to represent a plus or a
+[00:00:24.320 --> 00:00:30.560]   minus, is to basically attach it to the very end of your number and have another
+[00:00:30.560 --> 00:00:37.560]   binary value to represent that. So zero can represent plus, one can represent minus.
+[00:00:37.560 --> 00:00:48.200]   So here's an example of a 32-bit number, which is 18 in decimal. Recall that the
+[00:00:48.200 --> 00:00:54.440]   subscript means which base it's in. This is 18 in decimal. It's equivalent to this
+[00:00:54.440 --> 00:01:02.360]   whole number in 32-bit representation in base 2. This bit pattern here
+[00:01:02.360 --> 00:01:08.200]   corresponds to 18. I'll leave you to verify that for yourself. And we'll just say
+[00:01:08.200 --> 00:01:14.060]   1 minus 18 is just, we'll just flip this last bit, the 32nd bit, we'll just make
+[00:01:14.060 --> 00:01:20.300]   that assumption this will be our representation of 1. So this is, this is the
+[00:01:20.300 --> 00:01:25.180]   sign and the remaining part is the magnitude of the actual value.
+[00:01:25.180 --> 00:01:29.500]   And this wasn't used in early machines, but it does have some problems. The first
+[00:01:29.500 --> 00:01:35.100]   is there are two versions of zero. If all the bit pattern is zero, that corresponds to
+[00:01:35.100 --> 00:01:38.140]   zero. If you just flip that most significant bit
+[00:01:38.140 --> 00:01:43.260]   to one, that's also zero in magnitude. It's just now negative. So we get a plus and a minus
+[00:01:43.260 --> 00:01:50.380]   zero, which is probably not the best thing. Also, the arithmetic doesn't work in the
+[00:01:50.380 --> 00:01:57.180]   way we've seen in the previous lecture, where we could just use simple and long addition.
+[00:01:58.300 --> 00:02:04.460]   Here, if we add these two numbers together, 18 plus minus 18 should be zero. But if we add
+[00:02:04.460 --> 00:02:10.460]   these bit patterns together, well, we'll be adding 18 to 18, which will get the bit pattern for 36.
+[00:02:10.460 --> 00:02:16.700]   And this final one will just be zero plus one just leaves you as one. So it'd be minus 36 really in
+[00:02:16.700 --> 00:02:22.700]   this kind of representation. So that means you can't use the standard method for doing addition.
+[00:02:22.700 --> 00:02:27.100]   You need other algorithms to do it. So it's not ideal.
+[00:02:30.460 --> 00:02:35.260]   Nevertheless, we'll look at this a little bit more because we would like to get some idea of how this
+[00:02:35.900 --> 00:02:43.660]   mapping looks. And then we'll look at more sophisticated and ones which actually do resolve
+[00:02:43.660 --> 00:02:50.060]   the objections we just spoke about earlier. So if we think about a four bit number, not 32 now,
+[00:02:50.060 --> 00:02:55.580]   just a four, just a four bit number. There are two to the power of four possible combinations
+[00:02:55.580 --> 00:03:00.060]   of zeros and ones. This is what we can see all the way around here. That means there's 16 of them.
+[00:03:01.020 --> 00:03:07.020]   And the mapping, what we've just said about just leaving the very last bit, the most significant
+[00:03:07.020 --> 00:03:13.420]   bit to be either zero meaning positive and one meaning negative, actually works out to be this pattern
+[00:03:13.420 --> 00:03:18.620]   here. Zero, one, two, three, four, five, six, seven, then minus zero all the way to minus seven.
+[00:03:19.820 --> 00:03:27.260]   Okay, this is the kind of an abstract version of the same pattern but for n bits. What we'll see here,
+[00:03:27.260 --> 00:03:33.820]   we start with, here we've got four bits, here we'll have n of these here, zeros, then at this level,
+[00:03:35.020 --> 00:03:40.940]   let's say two to the n minus two, and remember there's 16, so there's two to the n, in this case there's 16,
+[00:03:42.060 --> 00:03:48.940]   two to the n minus two, in that case would be four, but here we have zero, one remaining zero,
+[00:03:48.940 --> 00:03:52.620]   so there should be a whole bunch more zeros. At the end here would be at this location,
+[00:03:52.620 --> 00:03:59.980]   this is halfway around, and that corresponds to minus zero, so that's kind of how the pattern works.
+[00:04:02.940 --> 00:04:09.660]   Now, to resolve the objection of that, if you can just add these two bit patterns together using long
+[00:04:09.660 --> 00:04:15.420]   addition, you want it to be equal to zero, one thing you can do is what's so-called invert the bits, so if we
+[00:04:15.420 --> 00:04:25.100]   assume that this is our representation for plus 18, so this means we have 31 bits to store 18 in,
+[00:04:25.100 --> 00:04:29.740]   as you would normally do, and then we put a zero up there at the front, meaning it's plus. If we just
+[00:04:29.740 --> 00:04:34.620]   invert all the bits, which means every time you see a zero, you place it, put a one in the corresponding
+[00:04:34.620 --> 00:04:41.500]   location, so starting at the right least significant bit, here's zero, we replace that with a one,
+[00:04:41.500 --> 00:04:45.580]   here's a one, we replace it with a zero, here's a zero, place it with a one, zero with a one,
+[00:04:45.580 --> 00:04:48.700]   one, zero, and so forth. We get this nice pattern here.
+[00:04:50.540 --> 00:04:57.580]   And if we were to add them together, what will occur? Well, there's always, if there's a zero in
+[00:04:57.580 --> 00:05:02.860]   one of the values, this would be a corresponding one in the other one, therefore when we add them,
+[00:05:05.100 --> 00:05:11.500]   we just end up with a one. So one plus zero is one, zero plus one is one, zero is one, or we get all
+[00:05:11.500 --> 00:05:19.900]   the way along our whole sequence of ones. It's just the bit pattern for all ones. So if we know that
+[00:05:19.900 --> 00:05:26.380]   inverting the bits is all we need to do to make the negation, well, inverting the bits of all ones
+[00:05:26.380 --> 00:05:34.700]   is all zero. So basically adding any number to its negation ends up being equal to minus zero. We still
+[00:05:34.700 --> 00:05:38.380]   have the two zeros problem here, but this will now be minus zero. So there's a little bit of an
+[00:05:38.380 --> 00:05:43.660]   improvement on the previous one. Something does add up to at least to give that that part correctly.
+[00:05:43.660 --> 00:05:49.180]   However, we won't go any further on this, actual additions and subtractions can go wrong if you
+[00:05:49.180 --> 00:05:55.820]   try to use a long addition, long subtraction on this. So the actual, this is just a stepping stone
+[00:05:55.820 --> 00:06:04.220]   into the actual version, which is called two's complement. And the mapping of how the numbers are
+[00:06:04.220 --> 00:06:07.420]   arranged is shown here, at least for the four-bit version.
+[00:06:10.060 --> 00:06:15.660]   Again, we can see there's 16 possible values that can be represented, and the positive numbers are
+[00:06:15.660 --> 00:06:21.580]   still the same as the one we saw for the sine-magnetal version. However, now look at the negative side.
+[00:06:21.580 --> 00:06:29.340]   This is now, goes kind of in the opposite direction, kind of is a reflection. And we don't have two zeros.
+[00:06:29.340 --> 00:06:36.540]   So the range is slightly different. The range goes from minus eight to plus seven. So there's 16 possible
+[00:06:36.540 --> 00:06:43.820]   values. And in the sense one more on the minus sign to compensate for the zero, which may be we kind
+[00:06:43.820 --> 00:06:51.100]   of align with the positives. So what happens when we add two numbers together? Well, or at least of the
+[00:06:51.100 --> 00:06:57.580]   same, the same number with different signs. So take two plus, add it to minus two. So what happens here?
+[00:06:57.580 --> 00:07:02.940]   We get two, which is zero, zero, one, zero. And we add it to minus two, which is one, one,
+[00:07:03.580 --> 00:07:10.140]   in this representation, one, one, one, zero. Well, what happens? Well, zero plus zero is zero.
+[00:07:11.020 --> 00:07:18.380]   One plus one is two, that's zero, carry one, gives a carry. Then you have one plus zero is one, plus the
+[00:07:18.380 --> 00:07:24.780]   carry gives you two again, plus a zero with another carry. One plus zero is one, plus the carry is
+[00:07:24.780 --> 00:07:29.580]   again two, that's another zero. And then we have another one, which is left at the end here, that
+[00:07:29.580 --> 00:07:36.460]   there's a carry at the very end. Now, what to notice is that the four bits we can represent, all zero, we
+[00:07:36.460 --> 00:07:42.620]   still have this one extra carry, which we put here. And what we just do is just ignore it, you know, just dump
+[00:07:42.620 --> 00:07:49.100]   it, we don't, we don't need it. So in that, that regards, adding one number to its negation will always
+[00:07:49.100 --> 00:07:53.420]   give you zero, if you ignore the carry at the very end, which is what we'll need to do.
+[00:07:59.180 --> 00:08:03.740]   But in general, if you've got n bits, strictly what you'll end up with is, if you take a number and add
+[00:08:03.740 --> 00:08:07.580]   it to its negation, you end up with two to the n, because if we don't actually get as far as two to
+[00:08:07.580 --> 00:08:15.340]   the n in the actual range, that's the value we get to. But how do we actually compute this, this
+[00:08:15.340 --> 00:08:21.500]   particular mapping? Well, it is actually pretty simple, it's just a small tweak to the one's
+[00:08:21.500 --> 00:08:26.380]   complement. So to compute the negation, we do that in inverting all the bits as we've done before,
+[00:08:27.180 --> 00:08:31.260]   but we assume it's a positive number at that point, and then simply add one to it. And that's all we do,
+[00:08:31.260 --> 00:08:41.260]   we just add one. So here's an example. This is what two looks like in this, in this mapping.
+[00:08:42.700 --> 00:08:45.660]   And remember, it's the same mapping as you would have
+[00:08:47.900 --> 00:08:53.340]   with just positive numbers are just still the same as you would normally do when you convert a
+[00:08:53.340 --> 00:09:02.460]   decimal to a binary, except we just put this zero at the front here and say it's positive. Then what
+[00:09:02.460 --> 00:09:07.100]   we do, we invert the bits, which means for every zero, we replace it with a one, for every one,
+[00:09:07.100 --> 00:09:13.020]   we replace it with a zero and so forth. We get this pattern here, then we add one to it. So one plus one
+[00:09:13.020 --> 00:09:20.460]   is zero, carry one, zero plus, well there's a zero that implied, is zero, add the carry as one. So we just
+[00:09:20.460 --> 00:09:26.700]   get this bit pattern here. And this what we claim is minus two. So if you add this, leave it as an exercise,
+[00:09:26.700 --> 00:09:37.020]   add this to this value, you'll end up with basically two to power of 32. One with 32 zeros after it would be the actual result.
+[00:09:37.020 --> 00:09:43.180]   Now, what about going back the other way? If you've got minus two, how do we negate that to get us back to
+[00:09:43.180 --> 00:09:50.380]   plus two? We use the same method. We flip the bits again, so zero goes into one, all the remaining ones are,
+[00:09:50.380 --> 00:09:57.900]   all the remaining zeros turn into ones, add one to that, one plus one is two zero plus a carry all one,
+[00:09:57.900 --> 00:10:02.780]   and that one goes here. So we end up back to where we started from. So it's a very simple technique,
+[00:10:03.340 --> 00:10:11.500]   so simple indeed that we don't even need to have our own subtraction algorithm. What we do,
+[00:10:11.500 --> 00:10:16.940]   if we want to subtract, so if we want to subtract y from x, what we do is we negate y to make it minus,
+[00:10:16.940 --> 00:10:21.900]   and then we add it. So we only need to have long addition, basically, built into the system.
+[00:10:23.020 --> 00:10:30.220]   Now, there are algorithms for multiplication and division, and I mentioned in the last lecture that
+[00:10:30.220 --> 00:10:36.700]   those can be done by long multiplication, long division, but they are quite inefficient. There's
+[00:10:36.700 --> 00:10:41.820]   nothing, anything more efficient than standard long addition, but multiplication and division has been
+[00:10:41.820 --> 00:10:46.220]   a lot of research on, and they are rather more sophisticated techniques for those which are
+[00:10:46.220 --> 00:10:49.980]   implemented in the hardware. But we won't look into those.
+[00:10:54.860 --> 00:10:59.260]   One issue though, if you have a finite number of bits to represent a number that we've already seen,
+[00:10:59.260 --> 00:11:06.380]   that we lose, losing the carry number was fine for us, makes the whole mechanism work for two's
+[00:11:06.380 --> 00:11:11.180]   complement. But we still have a situation where we can add two numbers and end up with a number
+[00:11:11.180 --> 00:11:17.340]   which we can't represent. So recall our four bit representation, which is a nice simple one to think
+[00:11:17.340 --> 00:11:22.460]   about, we can only represent the numbers between minus eight to seven. So if we add, for example,
+[00:11:23.020 --> 00:11:30.300]   five in decimal, which would be this bit pattern in two's complement, and add it to four, which would
+[00:11:30.300 --> 00:11:36.940]   be this pattern, that strictly would add up to nine, which is not in our range. So what will happen
+[00:11:36.940 --> 00:11:41.500]   if you do that? We get this bit pattern, which actually strictly is the bit pattern for nine. If you
+[00:11:41.500 --> 00:11:48.220]   ignore the whole two's complement thing, the positive numbers always seem to work the same way as we've
+[00:11:48.220 --> 00:11:56.300]   seen in the first lecture. However, this now is a different interpretation. This leading one,
+[00:11:56.300 --> 00:11:59.980]   it means it's minus. It actually turns into what's called minus. This is now minus seven.
+[00:12:03.180 --> 00:12:11.820]   Um, or if you take minus seven and subtract minus six from it, you know, we get minus 13. But here we
+[00:12:11.820 --> 00:12:20.300]   we get an even bigger number, and we've got another overflow part here, and we get the value three. So
+[00:12:22.540 --> 00:12:29.260]   so there are problems. So long as the numbers, the result of the calculation is within the range,
+[00:12:29.260 --> 00:12:34.300]   there's no problems. But if it does go out the range, it will fail. Um, but there is a very simple technique
+[00:12:34.300 --> 00:12:41.660]   to identify. If you're adding two numbers at the same sign, say two positive numbers, the result should
+[00:12:41.660 --> 00:12:46.540]   be positive. Three plus four can't be minus, you know, cannot be better. Any positive numbers to get
+[00:12:46.540 --> 00:12:51.980]   added together can always be positive. Combining two negative numbers together has to be negative still.
+[00:12:51.980 --> 00:12:59.900]   But we see here the most significant bit in this case is zero. Which means it's now, uh, so this is now
+[00:12:59.900 --> 00:13:04.860]   positive. So we've added two negative numbers, we've got a positive. Interestingly enough, uh, if you add
+[00:13:04.860 --> 00:13:09.820]   a positive to negative, it would always be in the same range, uh, one negative to a positive. It can never
+[00:13:09.820 --> 00:13:14.540]   be outside of the range. So it's only in those two cases. So it's a very simple technique, but if the sign
+[00:13:14.540 --> 00:13:21.420]   changes, you know, something's happened. Um, some computing languages don't even care to tell you.
+[00:13:21.420 --> 00:13:26.620]   So there are situations where you can keep adding for an integer, keep adding up and up until you hit
+[00:13:26.620 --> 00:13:33.100]   the largest possible value. And it will just suddenly wrap around and suddenly be, uh, uh, a very large
+[00:13:33.100 --> 00:13:38.300]   negative number instead without warning you. So that, that, that can happen though. Languages like Python
+[00:13:38.300 --> 00:13:45.020]   don't do that to you. I'm talking about C if you, if you want to know what my thoughts are on that.
+[00:13:46.780 --> 00:13:55.660]   Okay. One final thing to look at now is fractions. So we've done, uh, whole numbers, we've done, uh,
+[00:13:55.660 --> 00:14:01.260]   negative numbers and how to represent a negative number in such a way that we can just, in a sense,
+[00:14:01.260 --> 00:14:06.860]   ignore, don't have to have a special character for, for plus or minus. It just, it's just another bit
+[00:14:06.860 --> 00:14:12.220]   that we just treat us in a sense, like another number and it all, the long addition all works
+[00:14:12.780 --> 00:14:21.420]   and multiplication division all works. Now for binary fractions. Well, for this part, we're going to need
+[00:14:21.420 --> 00:14:27.340]   our negative exponentials. If you want to look back at that in the last lecture, please do. Um,
+[00:14:27.340 --> 00:14:35.260]   but ultimately what we do in this case is that we basically split the number into the whole part,
+[00:14:35.260 --> 00:14:40.220]   which we know already how to do, how to convert 16 into a binary. Then we look at the fractional
+[00:14:40.220 --> 00:14:47.580]   part and we do that in a, in a similar fashion to what, how we did it with the, uh, the, the whole part.
+[00:14:47.580 --> 00:14:56.620]   So looking at 16.625 in base 10, that literally can be written as 1 times 10, so there's a 10 there,
+[00:14:56.620 --> 00:15:04.140]   plus 6 times 10 to 0, which is 6, plus 0.6, which is 6 times 10 to the minus 1, this is 6 tenths,
+[00:15:04.140 --> 00:15:10.860]   plus 2 times 10 to minus 2 is 2 hundredths, and 5 times 10 to the minus 3, 5, 10 thousandths. So we can
+[00:15:10.860 --> 00:15:15.740]   see that there's a pattern forming here that when you go up here to the right of the decimal point,
+[00:15:15.740 --> 00:15:21.340]   we just subtract one from our exponents. Uh, so rather than just adding, as you go to left,
+[00:15:21.340 --> 00:15:26.780]   we subtract going to the right. And so it's, it's all very consistent with what we saw, uh, in the
+[00:15:26.780 --> 00:15:34.620]   previous lecture. So we can split it into base two, you know, what is 16.625? Well, it's 1 times 2 to the
+[00:15:34.620 --> 00:15:43.980]   power 4, which is 16. None of these ones, 2 to 3, 2 to 2, 2 to 1, uh, or 2 to 0, but 1 times 2 to the
+[00:15:43.980 --> 00:15:51.820]   minus 1, which is a half, and plus an eighth. Basically, if we add those together, we end up with 16.625.
+[00:15:52.540 --> 00:16:03.340]   And so the bit pattern, if you follow it, is 1, 0, 0, 0, uh, up to here, then it's 0.101. So where we start
+[00:16:03.340 --> 00:16:07.820]   on the negative, that's where the point becomes. So how can we do that final calculation?
+[00:16:09.500 --> 00:16:18.460]   Well, to convert a decimal to an integer, um, uh, to just the decimal part into a binary, um,
+[00:16:20.540 --> 00:16:28.700]   we can do it by kind of almost a flip of what we've seen, uh, from last, last lecture. We start with our
+[00:16:29.580 --> 00:16:36.140]   fractional part, we multiply it by 2, and then we take the whole part. In this case, here's a 1,
+[00:16:36.140 --> 00:16:41.180]   that's going to be our integer part. Then we remember what the fractional part is, and we
+[00:16:41.180 --> 00:16:46.620]   record that, multiply that by 2. In this case, it gives you 0.75. The integer part is 0, it gives us
+[00:16:46.620 --> 00:16:53.580]   that. Then we take the 0.75, multiply by that by 2, it gives us 1.5. We get another integer part of 1,
+[00:16:53.580 --> 00:17:01.500]   which we record, and that leaves a fractional part of 0.5. 0.5 times 2 is just 1. There's, and it's all
+[00:17:01.500 --> 00:17:06.140]   zeros left over for the fractional part. There's no fractional part from this point on. So this is,
+[00:17:06.140 --> 00:17:13.100]   that means it's 0. So the, the inches are red now in the opposite direction to one before. It's, it's
+[00:17:13.100 --> 00:17:23.260]   really top down. So we get the value 0.6875, and base 10 is 0.1011. Now, you could keep going. We've
+[00:17:23.260 --> 00:17:32.620]   got 0 as our fractional part. 0 times 2 equals 0, uh, with 0, uh, for integer and 0, uh, fractional part. So just,
+[00:17:32.620 --> 00:17:37.100]   we'll just keep putting zeros at the end if you wanted to, but they don't count. Anything,
+[00:17:37.100 --> 00:17:43.100]   any zeros to the right do not matter. So I can tell you how to do a fractional part. So if you've
+[00:17:43.100 --> 00:17:54.140]   got a number like 16.65, what you do is you just take the inch to part, 16, convert that into binary,
+[00:17:54.140 --> 00:17:59.100]   and that's going to be to the left of your decimal point. Then you go and take the six, here, the
+[00:17:59.100 --> 00:18:04.860]   fraction point, the 0.65, convert that to binary with this other technique, the thing we've just seen,
+[00:18:04.860 --> 00:18:16.700]   and add them together and that gives you your result.

@@ -1,0 +1,201 @@
+[00:00:00.000 --> 00:00:07.280]   In this lecture we're going to look at how computers represent numbers and how
+[00:00:07.280 --> 00:00:14.680]   they perform arithmetic. Now why do we need to know this? Well there's a very
+[00:00:14.680 --> 00:00:20.700]   basic error that can occur with typing in a very simple computation. So if we
+[00:00:20.700 --> 00:00:27.480]   take 101.1 subtract 101.2 from it that should leave you minus 0.1. Adding 0.1
+[00:00:27.480 --> 00:00:33.220]   that should give you 0. But if you do this in Excel as I've done here you'll get
+[00:00:33.220 --> 00:00:41.720]   the number minus 8.52096 e minus 15. Okay so that's definitely not 0. So part of
+[00:00:41.720 --> 00:00:45.660]   what we're trying to do today is to figure out why this occurs. Now just to be
+[00:00:45.660 --> 00:00:50.940]   clear this isn't a Microsoft problem specifically. Here's Python, the same thing.
+[00:00:50.940 --> 00:01:02.980]   I've typed into the console. I don't know if you can see it here. 101.1 minus 101.2 plus 0.1.
+[00:01:02.980 --> 00:01:09.020]   This gives you a value of similar number just with more significant figures and you
+[00:01:09.020 --> 00:01:12.900]   might notice that the ye is now lowercase rather than uppercase but it's basically the
+[00:01:12.900 --> 00:01:18.640]   same answer. Okay this is to do with how numbers are represented and it's basically a rounding error.
+[00:01:18.640 --> 00:01:25.300]   So we're going to be looking at today firstly we're going to look at how numbers are stored in
+[00:01:25.300 --> 00:01:29.440]   binary and how we do simple computations from there and then we'll look at the real
+[00:01:29.440 --> 00:01:34.960]   what's called so-called floating point representation where this issue arises.
+[00:01:34.960 --> 00:01:41.840]   But first we're going to look at some mathematical concepts and we'll do that first.
+[00:01:41.840 --> 00:01:48.160]   Okay so what are numbers? Basically our numbers are abstract mathematical objects for use for
+[00:01:48.160 --> 00:01:51.920]   counting and measuring things and they're basically several types depending what we need them for.
+[00:01:52.880 --> 00:01:58.080]   Most fundamental one are basically the counting numbers 0, 1, 2, 3 and upwards.
+[00:01:59.120 --> 00:02:01.840]   We then have integers where we include negative numbers.
+[00:02:02.880 --> 00:02:09.840]   If we divide one integer by another we get fractional values which are called the rational numbers
+[00:02:09.840 --> 00:02:14.720]   and there happens to be other numbers which can't be represented as in a form of a rational number
+[00:02:14.720 --> 00:02:19.520]   like the square root of 2. Again all these different types of numbers we would like to
+[00:02:19.520 --> 00:02:24.080]   be able to represent them and be able to use them and how do we do that.
+[00:02:26.480 --> 00:02:31.040]   So before we start we need to have some ideas of some of the tools we're going to use for this
+[00:02:31.840 --> 00:02:37.200]   lecture and one is exponentiation so 2 to the power of 3.
+[00:02:38.800 --> 00:02:46.080]   This is how it's written uh is pronounced it's a 2 with a 3 as a superscript and basically this
+[00:02:46.080 --> 00:02:51.040]   means multiply 2 by itself three times we've got 2 times 2 times 2 equals 8.
+[00:02:52.720 --> 00:02:59.120]   Similarly 10 to the power of 4 raising 10 to the power of 4 is 10 times 10 which is 100 times another 10
+[00:02:59.120 --> 00:03:01.600]   which is 10 times 1 more 10 is 10,000.
+[00:03:03.600 --> 00:03:12.160]   Now there's a special case when if you raise any number to power 0 that by definition is deemed to be the
+[00:03:12.160 --> 00:03:17.760]   value of 1 except for 0. If you put 0 to power 0 that's an undefined value but everyone and everything
+[00:03:17.760 --> 00:03:24.000]   else it to the power of 0 is going to be 1 minus 1 to power 0 is 1. 37 to power 0 is also 1.
+[00:03:24.560 --> 00:03:29.280]   So here's some examples and some tables here 10 to power 0 is 1, 10 to the power of 1 is just 10 because
+[00:03:29.280 --> 00:03:38.160]   10 times by by itself that 10 multiplied only once is just 10. 10 multiplied by itself is is 100. 10 multiplied
+[00:03:38.160 --> 00:03:44.800]   by itself then multiplied again is a thousand. And it's similar with negative numbers minus 10 to the power
+[00:03:44.800 --> 00:03:53.840]   of 0 is 1. Minus 10 multiplied just on its own basically is just minus 10. Minus 10 multiplied by
+[00:03:53.840 --> 00:04:00.320]   minus 10 is 100 because two negatives multiply together give you a positive. Minus 10 times minus 10 times
+[00:04:00.320 --> 00:04:12.560]   minus 10 gives you a minus a thousand. So this is where we get this pattern here of pluses and minuses there.
+[00:04:16.240 --> 00:04:24.000]   When we have a negative exponent well what this means here the 2 to the power minus 3 this is just
+[00:04:24.000 --> 00:04:30.240]   basically reciprocal 1 over 2 to the power 3. So if 2 to the power 3 is 8, 2 to the power minus 3 is
+[00:04:30.240 --> 00:04:36.640]   1/8. So this allows you to represent and so it's fractional numbers that way with with exponents.
+[00:04:36.640 --> 00:04:45.520]   So 10 to the power 0 again is just 1. 10 to the power minus 1 is a 10th. 10 to the minus 2 is 100. 10 to the minus 3 is 1,000.
+[00:04:45.520 --> 00:04:50.240]   So it's just the uh the decimal points going in the in the different direction as well.
+[00:04:54.160 --> 00:05:00.160]   Now scientific notation is what we'll need to have when we actually look at the IEEE 754 form
+[00:05:00.160 --> 00:05:05.280]   format and also we've already experienced scientific notation when we looked at the output from both
+[00:05:05.280 --> 00:05:12.560]   Excel and Python so we just need to explain it here. So the standardization is that we take the most
+[00:05:12.560 --> 00:05:18.800]   leading digit and put a point directly after it and that basically what we need to scale that number
+[00:05:18.800 --> 00:05:28.320]   by to get us back to our original value. So 1,234 which converted to 1.234 would need to multiply it by
+[00:05:29.040 --> 00:05:34.240]   a thousand to get us up to that value. So we multiply by 10 and we put it in the exponential
+[00:05:34.240 --> 00:05:38.400]   in this notation 10 to the power 3. So it's actually quite easier to read this way.
+[00:05:38.960 --> 00:05:45.520]   For example the next one 5.6 million it's very hard to read because there's so many zeros but it's actually
+[00:05:45.520 --> 00:05:51.440]   much easier with 5.6 times 10 to the power 6. We just see the 6 here which kind of automatically means
+[00:05:51.440 --> 00:05:58.400]   it's in the millions. 0.0 is over 4. We want to move this on the decimal point basically directly
+[00:05:59.280 --> 00:06:06.880]   off to the right of that 4. We have to move it 1, 2, 3 positions so it's 4.0 times 10 to the minus 3.
+[00:06:06.880 --> 00:06:12.960]   In this case we want to move it to the right and we have a similar negative number 85 million
+[00:06:12.960 --> 00:06:20.560]   is 8.5 times 10 to the 7 and another very small number minus which is negative and we get a negative
+[00:06:20.560 --> 00:06:28.800]   to the power of minus 5 because it's much uh it's a fractional value. Now for uh many
+[00:06:28.800 --> 00:06:33.920]   computing languages when they will display things in scientific notation they'll they will replace
+[00:06:33.920 --> 00:06:38.160]   the 10 with an e because it looks would look rather confusing if they typed the 10 in there
+[00:06:38.160 --> 00:06:49.040]   into the into the console. So 1234 would could be written as 1.234 e3. So if we go back to our
+[00:06:54.560 --> 00:07:03.040]   go back to our original example here we can now understand what's been written here it's a negative
+[00:07:03.040 --> 00:07:12.320]   number minus 8.52096 times 10 to the minus 15. 10 to minus 10 is absolutely minute. So this is actually
+[00:07:12.320 --> 00:07:17.600]   really close to zero but it actually isn't zero. I think that's the the concern here.
+[00:07:21.440 --> 00:07:31.120]   Okay so binary representation. Why do we need it? Essentially uh the computer storage is effective
+[00:07:31.120 --> 00:07:35.360]   of a whole lot of switches which can be either on or off. There's only two possible states.
+[00:07:35.360 --> 00:07:41.440]   So the natural language for the uh the computer then is an alphabet with only two characters in it which
+[00:07:41.440 --> 00:07:47.200]   we typically uh use as one and zero and this is determined called binary and each one of these
+[00:07:47.200 --> 00:07:57.040]   switches we would call a bit. Now um we often group these bits together and if you've got a 64-bit
+[00:07:57.040 --> 00:08:02.480]   architecture machine it actually groups all your memory into blocks of 64. So it always reads
+[00:08:03.120 --> 00:08:09.440]   a whole 64 bunch of bits together in one go rather than reading them individually and working in
+[00:08:09.440 --> 00:08:14.320]   parallel with all 64. And similarly with a 32-bit machine we'll only be looking at 32 bits together.
+[00:08:15.120 --> 00:08:22.640]   Um and as it's an alphabet of zero one if you combine these these letters together in a sense you get a
+[00:08:22.640 --> 00:08:26.640]   word. So we talk about when you have groups of bits together we can call them words. So it's a
+[00:08:26.640 --> 00:08:31.440]   so we've got an example at the bottom here of a 32-bit word. Basically there's 32 bits together.
+[00:08:32.480 --> 00:08:38.880]   Often um bits can be grouped into groups of eight and that's called a byte. So we've got four bytes
+[00:08:38.880 --> 00:08:46.640]   making a 32-bit word. For the most part we'll be looking at 32-bit words um although most computers
+[00:08:46.640 --> 00:08:52.880]   today are 64-bit. The reason being is just uh it doesn't really give us any more uh information just
+[00:08:53.920 --> 00:08:59.280]   we just have too many digits or too many bits on the on the screen in one go and it makes it harder to read.
+[00:09:01.120 --> 00:09:07.600]   So how do binary numbers actually work? Well they work in exactly the same way as uh decimal numbers
+[00:09:07.600 --> 00:09:15.440]   in the in the patterns they form. So with decimal we have uh 10 different digits um and when we count
+[00:09:15.440 --> 00:09:21.200]   them up 0 1 2 3 4 5 6 7 8 9. Once you've reached the top we start again but put one into the left of it.
+[00:09:21.200 --> 00:09:28.480]   So we get 10 11 12 13 14 15 16 17 19 we exhaust we put a 2 in front and so forth. And it does the same
+[00:09:28.480 --> 00:09:33.040]   with binary just the frequency of this actually occurs much faster because there's only two characters.
+[00:09:33.040 --> 00:09:38.560]   So we have 0 1 we've exhausted the number of characters we put a 1 in front we've got 1 0 1 1.
+[00:09:38.560 --> 00:09:45.120]   Then we run exhaust the game put another one in front and we start again 0 0 0 1 then be 0 1 1 0 and so
+[00:09:45.120 --> 00:09:50.720]   forth it'll go from there. And this gives shows you the correspondence of what binary looks like in decimal.
+[00:09:52.480 --> 00:09:58.480]   So how do we actually compute that? How do we actually if you're given a binary number or a decimal
+[00:09:58.480 --> 00:10:03.200]   number how do you convert between them? Firstly just notice that when we think about a decimal number
+[00:10:03.200 --> 00:10:12.240]   like 257 we can automatically decompose it into into parts. We can say it's 7 plus 50 plus 200
+[00:10:12.400 --> 00:10:19.840]   which is 7 times 1 5 times 10 2 times 100. We can see a sort of a pattern forming here.
+[00:10:19.840 --> 00:10:26.080]   Now as an aside because we'll be talking often with binary numbers and decimal numbers it can be ambiguous
+[00:10:26.080 --> 00:10:30.320]   which format we're talking about. So if we see a
+[00:10:32.880 --> 00:10:38.560]   subscript like this 10 this means that it's a decimal number also called base 10. If you see a 2
+[00:10:39.360 --> 00:10:45.680]   uh this will mean it's a base 2 number. So because this is then means 101 actually this means
+[00:10:46.320 --> 00:10:54.800]   5 you know in in decimal. Okay but how do we get there? 101 in in um would be we can decompose it into
+[00:10:55.440 --> 00:11:05.040]   1 times 10. Well 1 times 1 which is 10 to the power 0. 0 times 10 which is 10 to power 1 and 1 times 100
+[00:11:05.040 --> 00:11:08.960]   which is 10 to power 2. Now we can see another pattern forming here. It's the number of unique
+[00:11:09.680 --> 00:11:16.240]   letters in your alphabet and it's the location starting with a 0 starting point. So 0, 1,
+[00:11:16.880 --> 00:11:22.480]   0th location first second and that's how you would actually compute it. It's the same for this example
+[00:11:22.480 --> 00:11:32.160]   here and we do the same thing for binary. So we have two possible characters and what we do is the same
+[00:11:32.160 --> 00:11:40.160]   idea. It's um the first digit to the right is that value times 2 to the power 0, 2 to the power 1 for the
+[00:11:40.160 --> 00:11:50.160]   second digit and 2 to the power 2 to the third digit and 1 times 4, 0 times 2, 1 times 1 and add them up and
+[00:11:50.160 --> 00:12:00.160]   that gives you your 5 and it's as simple as that. How do we do um well we're going to assume then as i
+[00:12:00.160 --> 00:12:09.680]   mentioned before we're going to look at 32 bit uh long uh representations and well how many possible unique
+[00:12:09.680 --> 00:12:17.520]   values could we represent with 32 bits. Well it's 2 to the power 32 and because we start from 0
+[00:12:18.640 --> 00:12:25.040]   we'll have 0 to 2 to power 32 minus 1 possibilities. So each digit that gives you doubles the amount of
+[00:12:25.040 --> 00:12:31.520]   numbers you can represent. So we have and here they are basically some of them written out here's
+[00:12:31.520 --> 00:12:38.880]   starting on 0 although all the digits are 0 here this to the power this is base 2 and that's 0 and base 10.
+[00:12:40.080 --> 00:12:46.480]   This is 1 in base 10 and 2 and would be this represented in binary.
+[00:12:47.840 --> 00:12:54.240]   Going to the very end this is 2 to power 32 minus 1 it's all ones basically and it's a very large jumper
+[00:12:54.240 --> 00:13:01.600]   very large jumper but not that large you know so it isn't uh huge and um 64 bit numbers would be much
+[00:13:01.600 --> 00:13:08.800]   much larger than that. So in a slightly more abstract way but this is how you might consider a notation if
+[00:13:08.800 --> 00:13:16.160]   we've got a 32 bit number and we put placeholders we say a 0 is the first rightmost value a 1 is the
+[00:13:16.160 --> 00:13:22.960]   second most rightmost value and so forth it becomes a very simple formula a is that whatever the value of a 0 is
+[00:13:22.960 --> 00:13:29.280]   we multiply that by 2 to the 1 is we multiply that by 2 to the 1. Remember these a 1's and a 0's and so
+[00:13:29.280 --> 00:13:36.400]   forth can either be 0 and 1. So it becomes a very simple formula for computing from the binary to
+[00:13:36.480 --> 00:13:47.360]   um to the decimal. But how do we do the conversion from decimal to binary um and it follows from what
+[00:13:47.360 --> 00:13:52.320]   we've just seen but there's a very simple formula which which is just effectively just repeatedly
+[00:13:52.320 --> 00:13:58.000]   divide by 2 keep and keeping track of the remainder so what does that mean well we divide by 2 and see
+[00:13:58.720 --> 00:14:07.280]   um what the um how many times that 2 divides into it we remember that but also uh we need to know what
+[00:14:07.280 --> 00:14:14.720]   the remainder is so 123 divided by 2 we say how many times does 2 go to 123 where it's actually 61 times
+[00:14:15.360 --> 00:14:22.000]   um and the remainder is 1. So 123 is 61 times 2 plus 1 that's what i mean for that
+[00:14:22.800 --> 00:14:28.880]   remember the 1. Now we've got 61 i'll divide that by 2 how many times does 2 go into that well 30 times
+[00:14:28.880 --> 00:14:39.520]   with a remainder 1. 30 divided by 2 is 15 times no remainder that case 15 divided 2 7 7 2's uh 14
+[00:14:39.520 --> 00:14:49.040]   and remainder 1 7 divided by 2 or 2 goes into it uh 3 times remainder 1 3 divided by 2 uh goes in once
+[00:14:49.040 --> 00:14:55.760]   remainder 1 finally once it becomes a bit lower than 2 2 going into 1 it's 0 times remainder 1 and that's
+[00:14:55.760 --> 00:15:03.600]   where you terminate the whole procedure once you get down to zero we get these zeros and ones along here
+[00:15:03.600 --> 00:15:09.360]   uh as a remainder and we read them bottom up so you start this is the largest value and this is the second
+[00:15:09.360 --> 00:15:16.720]   largest and so forth so we end up with 1 1 1 1 1 0 1 1 is 123 so this is how it corresponds going up
+[00:15:17.440 --> 00:15:23.360]   now if you want to do this in excel you just need two functions to do that um the mod modulus will give
+[00:15:23.360 --> 00:15:30.240]   you the remainder after division so 123 divided by 2 gives you will give you a value of 1 that means
+[00:15:30.240 --> 00:15:35.520]   that that's the remainder quotient will give the other one how many times the value uh divide into
+[00:15:35.520 --> 00:15:42.960]   it an inch number of times so 14 quotient 3 will be how many times the 3 going to 14 it goes in four
+[00:15:42.960 --> 00:15:47.840]   times it's four times i made it two basically for that one so quotient and mod would be the way you'd
+[00:15:47.840 --> 00:15:48.800]   want to do it in excel
+[00:15:52.480 --> 00:16:00.400]   okay so we've already seen how to convert um binary to decimal but just for completeness let's do uh let's do
+[00:16:00.400 --> 00:16:09.440]   the previous example now uh in um and return it back to 123 so we've got i want to convert this number
+[00:16:09.440 --> 00:16:14.560]   here there will be zeros if it's a 32-bit number there'll be a lot more zeros in front of it they
+[00:16:14.560 --> 00:16:21.360]   they don't count because they will all multiply back down to zero so only concerned with the values up to
+[00:16:21.360 --> 00:16:29.520]   the largest most significant one as it's called and this value gets multiplied by two to the zero
+[00:16:29.520 --> 00:16:35.120]   this value gets multiplied by two to the one this value gets multiplied by two to the two and so forth
+[00:16:36.080 --> 00:16:43.680]   and what they work out to be two to zero is one two to one is two four eight 16 32 64. so this is
+[00:16:43.680 --> 00:16:51.680]   what the computation looks like and we just add them all up and we end up with 123 that's that's that's it
+[00:16:55.760 --> 00:17:05.440]   so just to reiterate again what's going on the kind of circle when we think of numbers in base 10
+[00:17:07.280 --> 00:17:14.160]   when we get to 10 to zero or every time we go up uh on the exponent by one the number of digits
+[00:17:14.160 --> 00:17:18.800]   increases we've got 10 to zero we've got up to 10 to one we've got one digit as soon as you get to 10 to
+[00:17:18.800 --> 00:17:24.640]   one it comes 10 we've got two digits 10 to 2 would be is 100 which is three digits that's the the point
+[00:17:24.640 --> 00:17:29.680]   at which the number of digits increases by one and it's the same with with uh powers of two as well
+[00:17:29.680 --> 00:17:35.520]   two to zero is one two to one is two which is one zero two to two is one zero zero and we can
+[00:17:35.520 --> 00:17:40.400]   notice that that there's three digits all the way up to when it gets two to three which gives itself four
+[00:17:40.400 --> 00:17:46.560]   digits and so forth and we can just see how the pattern goes just more frequently than it does in
+[00:17:46.560 --> 00:17:52.800]   base 10 basically what's going on there and it's very easy if you see a number which is a binary number
+[00:17:52.800 --> 00:17:58.640]   which is just one digit and all one one and all the rest of zeros just count the number of zeros
+[00:17:58.640 --> 00:18:03.920]   that gives you the power you need so one with four zeros is two to the power of four basically
+[00:18:03.920 --> 00:18:06.320]   so it makes another easier way to to compute it
+[00:18:09.760 --> 00:18:15.680]   so finally um just how do does computer do computers do addition subtraction
+[00:18:15.680 --> 00:18:19.920]   well they just follow long addition long subtractions you learn from school
+[00:18:20.560 --> 00:18:25.520]   for multiplication division you can they could follow the procedures of long multiplication long
+[00:18:25.520 --> 00:18:30.320]   division however there are actually more efficient ways to do it than that and we won't be looking into
+[00:18:30.320 --> 00:18:37.680]   those i mean that's beyond uh the uh the aims for this this module um and it gets rather technical those
+[00:18:37.680 --> 00:18:45.280]   techniques but keeping it simple and just giving the field what's going on we will uh just do a long
+[00:18:45.280 --> 00:18:52.160]   addition and long subtraction so just remind us of how that would work we're going to look at a simple
+[00:18:52.160 --> 00:18:57.920]   example here of zero one one in base two plus one zero one in base two so what does that mean well
+[00:18:58.720 --> 00:19:05.520]   that is three plus five which should equal eight basically so we write them down let's ignore the
+[00:19:05.520 --> 00:19:10.640]   carrying for the minute just see we've got zero one one plus one zero one we've got the columns all
+[00:19:10.640 --> 00:19:17.520]   nicely aligned and we add them now remember when you do long addition to say you have
+[00:19:18.480 --> 00:19:25.840]   seven plus uh three you'll end up with a zero in the column carry one only if the numbers when they're
+[00:19:25.840 --> 00:19:30.960]   added up leave you with one digit do you write it down if it becomes two digits you carry the value
+[00:19:30.960 --> 00:19:36.960]   over and it's the same here so we've got right off the bat we've got one plus one one plus one equals
+[00:19:37.600 --> 00:19:41.520]   two two and in binary is one zero so you end up with a zero
+[00:19:44.160 --> 00:19:49.600]   and a carry of one okay so this is what this means here if you if you have a column which is one plus
+[00:19:49.600 --> 00:19:55.680]   one actually the output strictly is two so what how we write it down is for the zero and you carry one
+[00:19:56.560 --> 00:20:01.760]   and the next column we've actually got one plus zero to begin with one plus here is just one so that's
+[00:20:01.760 --> 00:20:06.720]   going to be output one with a carry of zero but we have the carry now to add in so now we've got one
+[00:20:06.720 --> 00:20:09.840]   plus one we've got to the same positions we had before
+[00:20:10.480 --> 00:20:15.920]   it's now one plus one which we now have a the over summation is now zero with another carry
+[00:20:16.480 --> 00:20:22.400]   here we've got zero plus one zero plus one is just one so there's no carry involved that zero plus
+[00:20:22.400 --> 00:20:27.840]   one gives you one but we have to add the carry into it that means one plus one again one plus one gives
+[00:20:27.840 --> 00:20:34.000]   you a sum of the column of zero and another carry the last column here there's nothing there that's just
+[00:20:34.000 --> 00:20:39.680]   effectively zero plus zero which is zero but without the carry zero plus one just gives you one and
+[00:20:39.680 --> 00:20:44.240]   there's no carry there so that gives you one zero zero zero which is actually eight that's two to the
+[00:20:44.240 --> 00:20:46.720]   power three which is eight so we've got our answer back
+[00:20:49.600 --> 00:20:54.960]   subtraction same idea now we do borrowing if we are uh when we want to write down
+[00:20:55.920 --> 00:21:02.880]   eight eight minus five we should actually end up being called the three um we write down our eight
+[00:21:02.880 --> 00:21:08.640]   one zero zero zero zero minus one zero one which is our five and we have a similar idea if we have
+[00:21:08.640 --> 00:21:15.200]   the number is smaller the one you want to subtract from you need to borrow so zero minus one doesn't work
+[00:21:15.200 --> 00:21:21.680]   we need to borrow we need to borrow a one which actually means you get one zero which is two so basically
+[00:21:21.680 --> 00:21:31.440]   this is two minus one which gives you your one here and we've borrowed one now we've got zero minus zero
+[00:21:31.440 --> 00:21:36.560]   which is just zero but we've borrowed one so we need to subtract again so that's zero minus one so we need
+[00:21:36.560 --> 00:21:45.600]   to borrow another one um and um and we have another one here
+[00:21:48.560 --> 00:21:58.160]   so we end up with um zero mine minus one which gives you a one on the column here and we have
+[00:21:58.160 --> 00:22:04.080]   another another borrow um the same thing uh now we've got a one on this side we've got zero minus
+[00:22:04.080 --> 00:22:09.600]   sorry um i think i made that wrong let's do that one more time let's start again um
+[00:22:13.120 --> 00:22:20.240]   zero minus one gives us uh a result of one with a borrow from next column gives us one here zero minus
+[00:22:20.240 --> 00:22:25.520]   zero is just zero but we have then we have to subtract one from there that gives us another borrow we have
+[00:22:25.520 --> 00:22:30.000]   to do because you've got zero minus one so you have to put a one here and another borrow and that gives
+[00:22:30.000 --> 00:22:38.960]   us a one again zero minus one is another um borrow um and from here to give us a one but now we have to
+[00:22:38.960 --> 00:22:44.400]   subtract another one from it which gives you a zero and now we've got one minus one which gives us a zero
+[00:22:44.400 --> 00:22:50.080]   okay got there that's the final time should be straightforward uh it is straightforward and
+[00:22:50.080 --> 00:23:00.720]   that's all we need to say for this uh part of the lecture today

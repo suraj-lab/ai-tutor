@@ -1,0 +1,145 @@
+[00:00:00.000 --> 00:00:15.180]   In this final lecture we will discuss IEEE 754, which is the way to represent a
+[00:00:15.180 --> 00:00:21.780]   wide range of numbers. And the key method here is that the numbers are
+[00:00:21.780 --> 00:00:27.920]   represented in a form of scientific notation. So we have an exponent part and
+[00:00:27.920 --> 00:00:33.080]   a sort of fractional part to allow us to get a wider range, wider than you would
+[00:00:33.080 --> 00:00:39.920]   consider you could get without a finite small number of bits. So to review, let's
+[00:00:39.920 --> 00:00:47.540]   look at a number we've seen before, 5.73 million, which is
+[00:00:47.540 --> 00:00:53.000]   represented as 5.17 times 10 to the 6. The 6 bit here, as we know, exponential, it's
+[00:00:53.000 --> 00:00:58.160]   exponent part. The 0.73 is the fractional part. Well we're actually going to be
+[00:00:58.160 --> 00:01:07.640]   interested in this part really for a reason we'll come to in a moment. We can
+[00:01:07.640 --> 00:01:14.360]   write binary in a similar form. Here's a number in binary. And we can just shift
+[00:01:14.360 --> 00:01:23.060]   the decimal point as well to where the greatest 1 is. And that means you have to
+[00:01:23.060 --> 00:01:31.520]   multiply by 2 to the power of 4 to get the result. 2 to the power of 4 itself is 4 is
+[00:01:31.520 --> 00:01:39.080]   100 in a sense in binary. And so this is the notation we'll be interested in. Now the key
+[00:01:39.080 --> 00:01:46.760]   point here to notice is that when we shift the decimal point, or it won't be, it's a binary point
+[00:01:46.760 --> 00:01:53.640]   really there, we also need to have a 1 as the whole number and the rest of the fraction. Now
+[00:01:54.920 --> 00:02:00.840]   there's only two choices, either a 0 or 1. It cannot be 0 because we'd want to move it to another
+[00:02:00.840 --> 00:02:09.320]   location of 1. So it can only ever be a 1 as the whole part just purely because the case we're using
+[00:02:10.040 --> 00:02:15.080]   binary numbers. There's only one situation where that's not true when you actually have 0 itself,
+[00:02:15.080 --> 00:02:20.520]   where all the bits are 0. But if there's at least one 1 in the whole bit string,
+[00:02:21.560 --> 00:02:25.720]   then that will be the 1 which is going to be the whole number. So in a sense we can actually ignore it.
+[00:02:26.280 --> 00:02:30.520]   We're going to ignore, at the moment we just ignore zeros completely, so just assume that we
+[00:02:30.520 --> 00:02:35.400]   will deal with that later. But for every other number all we can do is, if we just store just the
+[00:02:35.400 --> 00:02:45.400]   fractional part and the exponential part, that's, and one more part which is the, the sign of it,
+[00:02:45.400 --> 00:02:53.560]   that's the whole thing. That's what we need to use. So the design then for this particular
+[00:02:53.560 --> 00:03:01.160]   format is the most significant bit, as we've had before, is the sign, and as the same as before.
+[00:03:02.840 --> 00:03:07.800]   Then we have the exponent. I say it's what's called a biased exponent, which we'll come to in a minute,
+[00:03:07.800 --> 00:03:13.000]   but that's the exponent part, 8 bits for that in single position, which is a 32-bit version,
+[00:03:13.000 --> 00:03:19.080]   and then a whole 23 bits for the ring of the fraction. Double position is in 64 bits, and we
+[00:03:19.080 --> 00:03:23.720]   can see that there's a little bit more space for the exponent, but a lot more for the fraction.
+[00:03:25.640 --> 00:03:30.280]   So in 64, well, depending on the computer language you're using, you can actually choose
+[00:03:30.280 --> 00:03:38.600]   between whether you want a single or double position data type. So, sign as, as before,
+[00:03:38.600 --> 00:03:43.640]   value of one means it's negative, zero, it's positive. The exponent, so this number here would
+[00:03:43.640 --> 00:03:48.920]   be negative. The exponent part though, we need to have a range of really small numbers up to really
+[00:03:48.920 --> 00:03:53.080]   large numbers. So we'd like to have an exponent which goes very negative and very positive. So,
+[00:03:53.880 --> 00:04:01.880]   in the single position version we have 8 bits, so we can go, we can have 256 possible, 2 to power 8,
+[00:04:01.880 --> 00:04:08.760]   which is 256 possible values. We're going to go from minus 127 all the way up to 128. But in order
+[00:04:08.760 --> 00:04:17.480]   to ignore the whole negative issue, what actually gets stored is the exponent plus 127. So basically
+[00:04:17.480 --> 00:04:25.080]   it only runs from 0 to 255, but the actual hardware will automatically subtract the 127 from it in
+[00:04:25.080 --> 00:04:31.000]   order to get you the actual proper exponent. So we store that instead, which is this bias value.
+[00:04:31.000 --> 00:04:40.200]   This has another useful part to it, which we'll come to shortly. And then we have just the fraction part,
+[00:04:40.200 --> 00:04:47.400]   and for that part, that's the fraction. And what we need to do is, we have to basically add a value of
+[00:04:47.400 --> 00:04:55.560]   1 to that. Remember this is all less than 1. This is a value which is between 0 and 1. And that will
+[00:04:55.560 --> 00:05:02.200]   give you the actual full scientific notation. So in this case then, what number does this represent? Well,
+[00:05:02.200 --> 00:05:10.120]   we've got, first bit is a 1, so it's negative, so we know it's a negative number. The next bit here is,
+[00:05:10.120 --> 00:05:19.240]   this part here is the exponent, which works out to be 129. But as we said, we've really added 127 to it,
+[00:05:19.240 --> 00:05:26.600]   so we need to subtract that. So strictly, what this actually represents is an exponent of 2. So this is
+[00:05:26.600 --> 00:05:35.640]   whatever, whatever this value then is squared. The fraction part is basically 0.01, all the zeros,
+[00:05:35.640 --> 00:05:41.080]   and then we need to add 1 to that. So, which is a quarter actually, and we need to add 1 to that,
+[00:05:41.080 --> 00:05:49.080]   gives us 1 and a quarter. So the answer is 1 and a quarter times 2 to the power of 2, which we learned
+[00:05:49.080 --> 00:05:55.880]   here, and negate all, which gives you minus 5. So that's all that's represented here. Now, notice that
+[00:05:56.440 --> 00:06:03.560]   we actually still have, if you put zeros in for the whole of the fractional part. Oh, let's talk
+[00:06:03.560 --> 00:06:13.960]   about zero shortly, in a moment. Computing then, the other way, how to get a number like 3 minus 3/4 and
+[00:06:13.960 --> 00:06:26.280]   base 10 into our notation. Well, it's negative, so we know that the S part is 1. Convert the value of 3/4 into binary, which we won't do
+[00:06:26.280 --> 00:06:33.640]   here, what we've seen from the last lecture, this is what we get as our result, 0.11 in base 2. Scientific
+[00:06:33.640 --> 00:06:41.480]   notation, we need the first one to be a whole number, so you've got 1.1. So we had to shift the dot by one
+[00:06:41.480 --> 00:06:48.760]   location, so it's times 2 to the minus 1. Now, the general representation is how you compute the actual
+[00:06:48.760 --> 00:06:56.120]   value. Notice what I've done here. Minus 1 to the power S. Now, it's a nice little way of writing, whether it's positive or negative. If
+[00:06:56.680 --> 00:07:03.880]   S is 0, minus 1 to the power 0 is always going to be 1, so that's positive. If S is 1,
+[00:07:04.520 --> 00:07:11.400]   minus 1 to the power 1 is minus 1. So it's a convenient way to actually encapsulate the idea of
+[00:07:11.400 --> 00:07:17.160]   how S relates to positive and negative numbers. We've got the fraction, we add 1 to it, then we multiply by
+[00:07:17.160 --> 00:07:23.640]   2 to the power of our exponent, which is the actual unbiased version. So in our case, then we've got S
+[00:07:23.640 --> 00:07:32.360]   equals 1. The fraction is 0.1. It's only this part here, because we're going to add that. The exponent is
+[00:07:32.360 --> 00:07:41.560]   minus 1. So what we store is we have to add 127 to that, so we get 126. And converting that into 126 will give us
+[00:07:41.560 --> 00:07:46.200]   this bit pattern here. And so we get the whole representation like that, okay.
+[00:07:49.080 --> 00:07:57.080]   Now, there's one extra rule, which is to do with when the biased exponent is 0. So biased exponent
+[00:07:57.080 --> 00:08:07.960]   0 means that we would subtract 127 from that, so it's minus 127. These are the smallest numbers
+[00:08:07.960 --> 00:08:12.760]   possible. These are the ones that are as close as possible to 0. So in that case, we just do one
+[00:08:12.760 --> 00:08:18.920]   extra rule. We don't add 1 to the fractions because we want to be, in the case where the biased exponent
+[00:08:18.920 --> 00:08:22.840]   has all 0s in it, we're going to have a very different rule and say we're only concerned with
+[00:08:22.840 --> 00:08:29.240]   numbers close to 0. So there we don't add 1. So only in that circumstance. So it allows us to have a
+[00:08:29.240 --> 00:08:35.720]   whole bunch of numbers very close to 0, which is often very important to have. And these numbers,
+[00:08:35.720 --> 00:08:41.080]   which don't have this added 1, are called denormalized numbers. The ones which we add 1 to are normalized.
+[00:08:43.160 --> 00:08:48.360]   Now, in addition to those numbers and those representations, there's some extra representations
+[00:08:48.360 --> 00:08:56.360]   added in. So just jump down. Firstly, infinity. Sometimes you can have a computation like 1 divided
+[00:08:56.360 --> 00:09:02.840]   by 0. It will give you infinity as a result. How we represent that? There's a special pattern for that.
+[00:09:02.840 --> 00:09:11.160]   So when the exponent is all 255, which is actually all 8 bits are 1s, and the fraction is all 0s,
+[00:09:11.160 --> 00:09:19.480]   that corresponds to infinity. And the sign will give you either plus or minus infinity. So this would be
+[00:09:19.480 --> 00:09:27.720]   plus infinity and 1 divided by 0. If the exponent is all 1s and the fraction is non-zero, then it's
+[00:09:27.720 --> 00:09:33.960]   what's called a not a number. So this is when it's an undefined value. 0 divided by 0 is 1, or 0 to the
+[00:09:33.960 --> 00:09:40.440]   power 0 would be another one. And there are also extra rules about what to do. If you have a computation
+[00:09:40.440 --> 00:09:44.280]   which results in a not a number, then you want to add more things to it. The result is always going to be
+[00:09:44.280 --> 00:09:51.640]   not a number. So the hardware actually has involved what to do when you do any computation with a
+[00:09:51.640 --> 00:09:58.680]   not a number or with an infinity. Now, just to note that our 0, after all the work we did with our
+[00:09:58.680 --> 00:10:06.520]   integer versions of 2's complement, where we only wanted one 0, this version still has the issue of a
+[00:10:06.520 --> 00:10:12.280]   plus or minus 0. It's one of the things that just is as a compromise, it's still there.
+[00:10:19.560 --> 00:10:24.520]   So to give you an idea of the scales and the numbers, we don't need to go too far into this,
+[00:10:24.520 --> 00:10:30.520]   unless you wish to verify this for yourself. But the absolute smallest number where it's denormalized,
+[00:10:30.520 --> 00:10:35.480]   isn't it, as close to 0 as you can get, is 10 to the minus 45, very tiny. And the largest of these
+[00:10:35.480 --> 00:10:41.320]   denormalized, where we say, where the exponent is 0 is at 10 to the minus 38. But that's on the
+[00:10:41.320 --> 00:10:46.360]   positive side, it's also on the negative side too. Of the normalized ones, where we actually add the 1,
+[00:10:47.240 --> 00:10:54.200]   the smallest value is in 10 to the minus 38. It's just slightly bigger than the largest denormalized
+[00:10:54.200 --> 00:11:00.120]   one. So they kind of fit nicely together. And the very largest number you can get to is around 10 to 38.
+[00:11:00.120 --> 00:11:03.320]   This is for the single precision. Double precision is much, much larger than that.
+[00:11:07.080 --> 00:11:15.160]   And just to be clear of what the patterns look for. For 0, everything is 0 apart from our sine,
+[00:11:15.800 --> 00:11:23.160]   infinity, the exponent is all ones, and the values of the fraction of 0 is infinity, plus or minus,
+[00:11:23.160 --> 00:11:28.440]   depending on plus or minus, where this is a 0 or 1. So plus 1 minus here really means it's 0 or 1 here.
+[00:11:29.080 --> 00:11:34.520]   And not a number, any of these would be, have a value, a 1, any of these would be a 1, would actually
+[00:11:34.520 --> 00:11:41.320]   correspond to not a number. Now, this last one here, a third, why are we even bothering that? Well,
+[00:11:42.120 --> 00:11:48.360]   we'll find out in the next slide that a third can't be represented in this format exactly. And there's
+[00:11:48.360 --> 00:11:54.920]   a rounding error which comes into play. And this is actually important for the example we gave right
+[00:11:54.920 --> 00:12:02.440]   at the very beginning of the lectures where we saw a simple computation involving tenths failing to give
+[00:12:02.440 --> 00:12:07.000]   a result of 0. And that's to do with rounding errors, which is the last thing we're going to talk about.
+[00:12:07.000 --> 00:12:17.320]   Okay, so the basic idea is that, you know, the definition of IEEE 754, which defines the model,
+[00:12:17.320 --> 00:12:24.360]   defines the representation, has a finite number of bits. And for numbers, the real number line,
+[00:12:24.360 --> 00:12:28.280]   there's an infinite number. So you can't represent them all, basically. But we're,
+[00:12:28.280 --> 00:12:32.200]   but by doing the method the way we've just described, we can get a nice spread of numbers
+[00:12:33.480 --> 00:12:39.960]   all around the number line. And with a 64-bit version, you can get even in larger scales than that.
+[00:12:41.080 --> 00:12:45.480]   But there will be holes, there are gaps, and the gaps everywhere. And what happens is there are rules
+[00:12:45.480 --> 00:12:55.240]   about how to round the number to a, to a legitimate 754 number. Sometimes it might go to the closest,
+[00:12:55.240 --> 00:12:59.480]   sometimes it might always round up. There's certain scenarios where that would happen. But let's have a
+[00:12:59.480 --> 00:13:08.520]   look at what happens to one third. Now, recall that a third can't be written in a finite number of digits
+[00:13:08.520 --> 00:13:16.520]   in decimal. It's a recurring decimal repeating. It's 0.33333 forevermore. Now, if we try to convert that
+[00:13:16.520 --> 00:13:22.840]   into binary, and following the technique we saw in the last lecture, well, we take the number of a third,
+[00:13:22.840 --> 00:13:30.840]   multiply it by 2, we get 2/3. The integer part is 0, the partial part is 2/3, we get 2/3, multiply it by
+[00:13:30.840 --> 00:13:37.880]   2, we get 1.333, 1 and 1/3. 1 is our integer part, which is what we're going to remember. The
+[00:13:37.880 --> 00:13:42.360]   partial part is back to a third again. So we're actually back to step 3 is back to the same as
+[00:13:42.360 --> 00:13:50.280]   step 1. And we'll just keep repeating. We'll get 0, 1, 0, 1 forever. So a third in binary is just
+[00:13:50.280 --> 00:13:55.480]   repeating pattern 0, 1, 0, 1, 0, 1 forever. So if you've got a finite number of bits, you're going to
+[00:13:55.480 --> 00:13:59.720]   have to cut it at some point, and you're going to have to decide what you're going to do with the
+[00:13:59.720 --> 00:14:05.800]   remaining part. Do you round up, round it down. In the case of 1/3, I think there's a rounding up.
+[00:14:06.520 --> 00:14:16.280]   So there's a slight error induced by that. And if you have, if you have these also called round
+[00:14:16.280 --> 00:14:20.920]   of errors, and you have many of them added together, you can get a real problem because they start to
+[00:14:20.920 --> 00:14:27.640]   amplify. So feel free to click on the link here to have an example of that happening. There's also
+[00:14:27.640 --> 00:14:32.600]   another version where you have two numbers which are very large, and you subtract them, but they're very
+[00:14:32.600 --> 00:14:36.920]   similar. They can also end up with what's called catastrophic cancellation, that the difference,
+[00:14:37.640 --> 00:14:44.760]   the rounding in the two values, their differences will actually end up being proportionally quite
+[00:14:44.760 --> 00:14:52.120]   large in comparison to the absolute value of the subtraction. Subtraction will be close to zero,
+[00:14:52.120 --> 00:14:56.600]   and the, the result will be, the error will be quite large.
+[00:14:59.400 --> 00:15:03.640]   Now, you have to remember then that floating point numbers, which are the brain and butt of
+[00:15:03.640 --> 00:15:09.480]   most systems, are simply approximations. And going back to the very first part of the first lecture,
+[00:15:09.480 --> 00:15:17.240]   we saw, where we saw values involving a one-tenth. One-tenth can't be represented in a finite number of
+[00:15:17.240 --> 00:15:22.120]   of bits, either, similar to a third. So there's always going to be rounding errors there. So
+[00:15:22.680 --> 00:15:29.000]   the choice there was to have two fairly large numbers in the hundreds, but with a 0.1 difference,
+[00:15:29.000 --> 00:15:34.280]   so there's, there's, there's a very small difference between them, which involves values which actually
+[00:15:34.280 --> 00:15:40.840]   have a rounding error. So the, the accumulation of those errors, then we did a bit of cancellation,
+[00:15:40.840 --> 00:15:46.520]   that then we added a bit more of a, of another point went on to it to accumulate. We ended up with
+[00:15:46.520 --> 00:15:50.680]   not zero, but something very close to zero. So what's to be done with that? Well,
+[00:15:53.160 --> 00:15:59.800]   there are other systems to other libraries, which, which can do arbitrary precision arithmetic.
+[00:15:59.800 --> 00:16:06.520]   They're a lot slower, and they take up a lot more memory. The issue with a tenth can also have,
+[00:16:06.520 --> 00:16:12.280]   have problems when you're talking about money. And so there are actual genuine decimal
+[00:16:12.840 --> 00:16:20.200]   packages to do if you were going to work with money instead. So those exist. There's also an
+[00:16:20.200 --> 00:16:24.360]   awareness that if you're going to do a very big computation and you expect it to be zero,
+[00:16:24.360 --> 00:16:28.040]   if you're writing a computer program and you say, well, what's computation? If it equals zero,
+[00:16:28.040 --> 00:16:33.240]   then do something. It may not end up being zero because of a rounding error. So you need to
+[00:16:33.240 --> 00:16:44.680]   factor that in, into your code to actually facilitate that.
