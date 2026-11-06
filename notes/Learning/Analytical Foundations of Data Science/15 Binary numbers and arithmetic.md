@@ -11,7 +11,7 @@ status: prepared, not yet taught or assessed
 > [!tip] The one idea
 > A bit has value because of **where it sits**, not just whether it is 0 or 1.
 
-Sources below refer to **Part 1** of Lecture 5. [[13 Number representation]] records the transcription and sampled-slide-review limits. The lesson sequence is [[17 Number representation teaching prep]].
+Sources below refer to **Part 1** of Lecture 5. [[14 Number representation]] records the transcription and sampled-slide-review limits. The lesson sequence is [[18 Number representation teaching prep]].
 
 > [!note] Not from the lecture
 > Python checks and new practice questions below are study aids, not a reconstruction of the lecturer’s exact code. The conversion methods and main worked numbers follow the recording.
@@ -30,7 +30,7 @@ Output on the Python environment used to check these notes:
 -8.520961713998076e-15
 ```
 
-In exact arithmetic the result is zero. That tiny nonzero result is the problem we will explain in [[16 Floating-point numbers and rounding]], not something to memorise now.
+In exact arithmetic the result is zero. That tiny nonzero result is the problem we will explain in [[17 Floating-point numbers and rounding]], not something to memorise now.
 
 First distinguish the **mathematical number** from the **symbols used to represent it**:
 
@@ -261,4 +261,4 @@ Attempt each question before opening its answer. These are newly written questio
 
 ## Next
 
-[[15 Signed integers and binary fractions]] asks how the same limited bit patterns can include negative values and fractions. To study with the tutor, use Lesson 1 in [[17 Number representation teaching prep]]; do not assume this note has already been mastered.
+[[16 Signed integers and binary fractions]] asks how the same limited bit patterns can include negative values and fractions. To study with the tutor, use Lesson 1 in [[18 Number representation teaching prep]]; do not assume this note has already been mastered.

@@ -11,7 +11,7 @@ status: prepared, not yet taught or assessed
 > [!tip] The one idea
 > A bit pattern is not a number until you know its **interpretation and width**. `1110` means 14 unsigned, but −2 in four-bit two’s complement.
 
-Prerequisite: [[14 Binary numbers and arithmetic]]. Timestamps below refer to **Part 2** of Lecture 5. Review limits are in [[13 Number representation]].
+Prerequisite: [[15 Binary numbers and arithmetic]]. Timestamps below refer to **Part 2** of Lecture 5. Review limits are in [[14 Number representation]].
 
 > [!note] Not from the lecture
 > Short Python checks and the practice questions are added study aids. Four-bit examples shorten the lecturer’s 32-bit negation examples without changing the method.
@@ -283,4 +283,4 @@ These are added exercises. State the representation and width before working wit
 
 ## Next
 
-[[16 Floating-point numbers and rounding]] combines a sign, a binary fraction and a power of two into a fixed-width storage format. Lessons 3 and 4 in [[17 Number representation teaching prep]] cover this note one step at a time.
+[[17 Floating-point numbers and rounding]] combines a sign, a binary fraction and a power of two into a fixed-width storage format. Lessons 3 and 4 in [[18 Number representation teaching prep]] cover this note one step at a time.

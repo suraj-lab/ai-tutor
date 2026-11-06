@@ -39,8 +39,8 @@ Ask these individually and record the learner’s reasoning. Do not assume that 
 
 | Prompt | What it checks | If it is shaky |
 |---|---|---|
-| What are 2³ and 2⁻³? Explain the difference. | Powers and reciprocal notation | Note 14, Part 2 |
-| Why is 305 equal to 3×100 + 0×10 + 5? | Positional value | Note 14, Part 3 |
+| What are 2³ and 2⁻³? Explain the difference. | Powers and reciprocal notation | Note 15, Part 2 |
+| Why is 305 equal to 3×100 + 0×10 + 5? | Positional value | Note 15, Part 3 |
 | What does the subscript in `101₂` tell you? Then find its value. | Base versus written digits | Lesson 1 |
 | In three unsigned bits, is 8 available? Why? | Pattern count versus maximum | Lessons 1–2 |
 | What is 1/2 + 1/8? | Fraction prerequisite | Before Lesson 4 |
@@ -51,7 +51,7 @@ Ask these individually and record the learner’s reasoning. Do not assume that 
 
 ## Part 3 — Lesson 1: discover binary place value
 
-**Source:** Part 1, 00:02:26–00:18:03. **Read:** [[14 Binary numbers and arithmetic]], Parts 2–4.
+**Source:** Part 1, 00:02:26–00:18:03. **Read:** [[15 Binary numbers and arithmetic]], Parts 2–4.
 
 **Goal:** decode a new bit string, convert an integer with division, and justify the unsigned range.
 
@@ -74,11 +74,11 @@ Teach as separate steps:
 > [!success]- Tutor reference
 > A: 16 + 8 + 2 = 26. B suggests all weights were shifted down one place; C ignores the base; D misassigns the second 1’s weight.
 
-**Exit evidence:** correctly convert a different integer, explain remainder order, and distinguish pattern count from maximum. Use note 14 practice 3–5, one at a time.
+**Exit evidence:** correctly convert a different integer, explain remainder order, and distinguish pattern count from maximum. Use note 15 practice 3–5, one at a time.
 
 ## Part 4 — Lesson 2: carrying, borrowing and width
 
-**Source:** Part 1, 00:18:09–00:22:50. **Read:** note 14, Parts 5–6.
+**Source:** Part 1, 00:18:09–00:22:50. **Read:** note 15, Parts 5–6.
 
 **Goal:** perform binary addition/subtraction and identify an unsigned result requiring more bits.
 
@@ -101,11 +101,11 @@ Teach separately:
 > [!success]- Tutor reference
 > A. The twos column must include a carry, and the result fits four unsigned bits. If the answer is wrong, ask for each column’s incoming carry rather than repeating the full calculation.
 
-**Exit evidence:** a correct addition, a subtraction through zeros, and an explanation of why an exact sum may need a fifth bit. Use note 14 practice 6, 7 and 9 separately.
+**Exit evidence:** a correct addition, a subtraction through zeros, and an explanation of why an exact sum may need a fifth bit. Use note 15 practice 6, 7 and 9 separately.
 
 ## Part 5 — Lesson 3: why two’s complement works
 
-**Source:** Part 2, 00:00:16–00:13:38. **Read:** [[15 Signed integers and binary fractions]], Parts 1–4.
+**Source:** Part 2, 00:00:16–00:13:38. **Read:** [[16 Signed integers and binary fractions]], Parts 1–4.
 
 **Goal:** negate a fixed-width integer, subtract by adding, and distinguish carry out from signed overflow.
 
@@ -133,7 +133,7 @@ Teach separately:
 
 ## Part 6 — Lesson 4: fractions are more place values
 
-**Source:** Part 2, 00:13:46–00:18:04. **Read:** note 15, Parts 5–6.
+**Source:** Part 2, 00:13:46–00:18:04. **Read:** note 16, Parts 5–6.
 
 **Goal:** decode fractional bits and convert a terminating decimal fraction using multiplication by two.
 
@@ -156,11 +156,11 @@ Teach separately:
 > [!success]- Tutor reference
 > A: 1/2 + 1/4 + 1/16 = 0.8125. B is 0.6875; C is 0.4375; D is 0.75. Ask for the weights if the bits are being guessed.
 
-**Exit evidence:** convert 0.375 and then 6.375; explain the two different reading directions. Use note 15 practice 8–10.
+**Exit evidence:** convert 0.375 and then 6.375; explain the two different reading directions. Use note 16 practice 8–10.
 
 ## Part 7 — Lesson 5: build and read a floating-point value
 
-**Source:** Part 3, 00:00:00–00:11:34. **Read:** [[16 Floating-point numbers and rounding]], Parts 1–4.
+**Source:** Part 3, 00:00:00–00:11:34. **Read:** [[17 Floating-point numbers and rounding]], Parts 1–4.
 
 **Goal:** encode/decode simple normal binary32 values and classify the reserved exponent patterns before using a formula.
 
@@ -188,7 +188,7 @@ Teach separately:
 
 ## Part 8 — Lesson 6: explain the error we started with
 
-**Source:** Part 3, 00:11:34–00:16:44, returning to Part 1’s opening. **Read:** note 16, Parts 5–6.
+**Source:** Part 3, 00:11:34–00:16:44, returning to Part 1’s opening. **Read:** note 17, Parts 5–6.
 
 **Goal:** explain why a representation error appears, why cancellation can make it important, and why exact-zero comparisons need care.
 
@@ -199,7 +199,7 @@ Teach separately:
 1. Convert 1/3 until the remainder repeats. A repeating state produces repeating bits.
 2. Contrast the infinite expansion with a finite fraction field. Explain why a representable approximation must be chosen.
 3. Compare an exact binary fraction such as 1/8 with the repeating 1/10. Avoid teaching that every float is inaccurate.
-4. Distinguish accumulated rounding from cancellation exposing a small difference. Use the toy decimal example in note 16, clearly labelled as an added illustration.
+4. Distinguish accumulated rounding from cancellation exposing a small difference. Use the toy decimal example in note 17, clearly labelled as an added illustration.
 5. Return to `101.1 - 101.2 + 0.1`. Have the learner explain the cause before running the example. Discuss the lecture’s warning about exact-zero tests without inventing a universal tolerance.
 
 **Transfer check:** which explanation is best?

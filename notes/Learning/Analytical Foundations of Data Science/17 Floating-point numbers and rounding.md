@@ -11,7 +11,7 @@ status: prepared, not yet taught or assessed
 > [!tip] The one idea
 > Floating point buys **range**, not exactness for every value. Before decoding a pattern, classify its exponent field: normal, subnormal/zero, or infinity/NaN.
 
-Prerequisites: [[14 Binary numbers and arithmetic]] and [[15 Signed integers and binary fractions]]. Timestamps below refer to **Part 3**. [[13 Number representation]] records source-review limits.
+Prerequisites: [[15 Binary numbers and arithmetic]] and [[16 Signed integers and binary fractions]]. Timestamps below refer to **Part 3**. [[14 Number representation]] records source-review limits.
 
 > [!note] Not from the lecture
 > Executable checks, new practice questions and the diagrams are study aids. Accuracy clarifications are labelled separately; the main conversions follow the recording.
@@ -274,4 +274,4 @@ These added questions use the lecture’s representations. Reveal answers only a
 
 ## Next
 
-[[17 Number representation teaching prep]] turns these three notes into six short lessons with prerequisite checks, prediction prompts and transfer questions. No material has been marked as learned merely because these notes exist.
+[[18 Number representation teaching prep]] turns these three notes into six short lessons with prerequisite checks, prediction prompts and transfer questions. No material has been marked as learned merely because these notes exist.

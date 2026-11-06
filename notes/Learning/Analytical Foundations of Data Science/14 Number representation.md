@@ -10,11 +10,11 @@ status: source review, not a record of material taught or mastered
 
 | Recording | Detailed note |
 |---|---|
-| Part 1 | [[14 Binary numbers and arithmetic]] |
-| Part 2 | [[15 Signed integers and binary fractions]] |
-| Part 3 | [[16 Floating-point numbers and rounding]] |
+| Part 1 | [[15 Binary numbers and arithmetic]] |
+| Part 2 | [[16 Signed integers and binary fractions]] |
+| Part 3 | [[17 Floating-point numbers and rounding]] |
 
-Start a tutor-led or self-study session with [[17 Number representation teaching prep]]: six lessons, a prerequisite diagnostic, prediction prompts and transfer checks. Each topic note has practice questions with collapsed answers. Preparing this material does not mark it as taught or mastered.
+Start a tutor-led or self-study session with [[18 Number representation teaching prep]]: six lessons, a prerequisite diagnostic, prediction prompts and transfer checks. Each topic note has practice questions with collapsed answers. Preparing this material does not mark it as taught or mastered.
 
 ## Sources and review coverage
 
