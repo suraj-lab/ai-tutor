@@ -8,8 +8,8 @@
 ## Lecture notes
 | # | Note | Lecture | Notes written | Practised with the tutor |
 |---|---|---|---|---|
-| 01 | [[01 Vectors]] | 1.1: vector operations, dot product | ✅ | ❌ dot product not started |
-| 02 | [[02 Vectors and geometry]] | 1.2: arrows, length, angles, dot product meaning | ✅ | ❌ not started |
+| 01 | [[01 Vectors]] | 1.1: vector operations, dot product | ✅ | 🟡 7/11: dot product computed by hand (component products, signs). Sign and zero rule landed via axis examples. Resume at the 45° check. |
+| 02 | [[02 Vectors and geometry]] | 1.2: arrows, length, angles, dot product meaning | ✅ | 🟡 7/11: sign ↔ angle (positive < 90°, zero = 90°, negative > 90°) landed. Length via Pythagoras and cos θ = (u·v)/(‖u‖‖v‖) begun. Not yet: cos θ → exact angle for u=(1,0), v=(1,1), where the answer is 45°. |
 | 03 | [[03 Matrices]] | 1.3: matrix operations, matrix times vector | ✅ | ❌ not started |
 | 04 | [[04 Systems of linear equations]] | 2.1: linear equations, three cases, back substitution, triangular form | ✅ | 🟡 session 1: elimination, three cases, parametrised sets, operations (slips on division and sign). session 2: triangular form, removing $x_1$ with the ratio multiplier (ratio missed 3 times). Resume at the $3\times3$ reduction. Records: [[04 Systems of linear equations]] |
 
@@ -44,7 +44,7 @@
 ## Weak spots so far (from the SLEs sessions)
 - Writing answers with labels: "x = 7, y = 3".
 - Chaining the 6 substitution steps without help.
-- The dot product: not started.
+- Dot product, 7/11: `√2` read as `1` (confused the root with the number under it). Thought no number squares to 2 ("nothing?"). Wrote 1²+2² for v = (1,1). Fixed each in-session, but re-test unannounced. Also: a sign flip for angle sizes ("positive means > 90°") until the axis examples were used. Quiz widget logged "Not sure" on two answers that may not have registered. Confidence never rated on the dot product.
 
 ## Weak spots to watch in topic 4
 - **A false premise makes an implication true.** Not practised yet; practice 5, 9 and 12 of [[11 Logic]] test exactly this.
@@ -72,7 +72,7 @@
 
 **Week 1–2 catch-up (from before):**
 1. Warm-up from [[SLEs/00 Progress]]: one try-pairs table, answer with labels.
-2. Start the dot product: [[01 Vectors]] Part 8 and practice 6, then [[02 Vectors and geometry]] Part 6.
+2. Resume the dot product (7/11, stopped early): first the 45° check for u = (1, 0), v = (1, 1) (cos θ = 1/√2 → 45°, derived from the isosceles right triangle, no calculator needed). Then practice 6 in [[01 Vectors]] and [[02 Vectors and geometry]] Part 6. Re-test the root and sign slips from above, unannounced.
 3. ✅ Elimination and the three cases: [[04 Systems of linear equations]] Part 4, practice 3–5 — taught live session; arithmetic slips on division/sign noted.
 4. Triangular form: resume at the $3\times3$ reduction in the session 2 record of [[04 Systems of linear equations]]. Pick the multiplier as the ratio of the $x_1$ coefficients, not the coefficient of equation 1.
 5. Then [[05 Gauss-Jordan elimination]] (the same algorithm, shorter notation).
