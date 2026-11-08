@@ -162,3 +162,18 @@ I also updated `AGENTS.md` to describe both setups. Your vault has no Obsidian S
 
 ---
 ---
+
+
+I committed and pushed `f091c85` to `origin/main`, and your working tree is clean. It includes all four files: `AGENTS.md`, `learning-philosophy.md`, `scripts/link-vault-linux.sh` and the worksheet. The script is saved as executable, so it will run directly on arch.
+
+**When the desktop is on:**
+```bash
+cd ~/ai-tutor && git pull && scripts/link-vault-linux.sh
+cd ~/.pi && git pull        # brings the link_md tool
+```
+Then run `/reload` in pi.
+
+The 3×3 is still paused at Step 2. To carry on, multiply E3 (2, 3, 1, 7) by 3 and send me the new row.
+
+---
+---
