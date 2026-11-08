@@ -63,3 +63,22 @@ $x_3 = ?$, $x_2 = ?$, $x_1 = ?$
 
 > [!success]- Answer (open only after Step 5)
 > $x_1 = 1$, $x_2 = 2$, $x_3 = -1$. R3 is $7x_2 - x_3 = 15$. R2 divided by $-3$ is $x_2 + x_3 = 1$. Adding them gives $8x_2 = 16$.
+
+
+The worksheet is linked. In Obsidian, open **Learning → Analytical Foundations of Data Science → Worksheet 3x3 elimination**. My replies will appear there too.
+
+Here's the system again:
+
+| | $x_1$ | $x_2$ | $x_3$ | $=$ |
+|---|---|---|---|---|
+| E1 | 3 | 1 | 2 | 3 |
+| E3 | 2 | 3 | 1 | 7 |
+
+We're removing $x_1$ from E3, and we'll stay with whole numbers. The $x_1$ numbers are 3 and 2, and both can become 6. E3 becomes 6 if you multiply it by 3, and E1 becomes 6 if you multiply it by 2.
+
+**First piece:** multiply every number in E3 by 3. What do you get for $x_1$, $x_2$, $x_3$ and $=$?
+
+You can fill in the "3 × E3" row in the worksheet and send it with `/sd`, or just type the four numbers here.
+
+---
+---

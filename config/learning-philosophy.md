@@ -18,7 +18,14 @@ teaching arc and each explanation around it. Edit freely — it's yours.
 
 ## During a session
 
-- **I read the chat, not the notes.** For any problem with several steps, use a linked Obsidian worksheet (`/link-md`) with the problem pinned at the top and `?` cells for me to fill in. I send my work with `/sd`.
+**Start of every session (do this without being asked):**
+1. Ask which topic I want today. I may pick a different topic or module each session. Offer the "Next session" items from each module's `00 Progress.md` as options.
+2. Find that topic's worksheet: `Learning/<Module>/Worksheet <topic>.md`. If there isn't one, create it with the problem pinned at the top and `?` cells for me to fill in.
+3. Link it yourself with the `link_md` tool, and tell me which note to open in Obsidian.
+4. If I switch topic mid-session, link the new topic's worksheet (linking replaces the old link).
+5. At the end, record results in that module's `00 Progress.md`, and name the worksheet under "Next session".
+
+- **I read the chat, not the notes.** Any problem with several steps goes in the linked worksheet. I send my work with `/sd`.
 - **Repeat the current state in chat** (the rows or equations we're working on) every time you ask me something. Don't make me scroll up.
 - **Keep messages short, one question per message.** Confirm I understood before moving on.
 - **Practise first, then check:** don't show the answer in chat before I've tried.
