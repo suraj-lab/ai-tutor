@@ -1,0 +1,133 @@
+# Principles of Programming (BUCI063H7), progress log
+
+**Lectures:** `~/ai-tutor/lectures/BUCI063H7/` (Python; transcripts beside the videos)
+**Exercises:** Codio Parsons problems (drag and drop; indentation matters; no `??` left in)
+**How the notes work:** each lecture note has the lecture's timestamps, a worked example under each idea, common slips, and practice questions with a click-to-reveal answer.
+
+## Lecture notes
+| # | Note | Lecture | Notes written | Practised with the tutor |
+|---|---|---|---|---|
+| 01 | [[01 Simple data types]] | Topic 1: types, arithmetic, Boolean expressions | ✅ | 🟡 `and` / `or` needed a worked example |
+| 02 | [[02 Variables, assignment, input and output]] | Topic 1 | ✅ | 🟡 08/11: first prediction `7,2` (read `b` as changed). After tracing line by line, `b` stays 5 and the output is `7 5`. Comma slip (`print` uses a space). `input()` is text: `31` first, then `'1'` vs `1` clarified, `int(x) + 1` right. Worksheet: [[Worksheet 02 variables]]. |
+| 03 | [[03 Conditions]] | Topic 1: `if`, `elif`, `else` | ✅ | 🟡 08/11: [[Worksheet 03 conditions]]. Single `if`: the unindented `print` runs even when the body doesn't (first answer dropped it). `if`/`else` and `if`/`elif`/`else` predicted right for 0 and -2. `==` vs `=` explained back correctly. `=>` was used once (Python: `>=`). Not yet: writing an `if` yourself, nested tests. |
+| 04 | [[04 Loops]] | Topic 2: `while`, `for`, `range` | ✅ | 🟡 `range` with a negative step missed once, then right |
+| 05 | [[05 Functions]] | Topic 2 | ✅ | ❌ not started |
+| 06 | [[06 Objects, methods and mutation]] | Topic 3.1 | ✅ | ✅ refreshed |
+| 07 | [[07 Lists and sets]] | Topic 3.2 | ✅ | ✅ refreshed |
+| 08 | [[08 Dictionaries, tuples and strings]] | Topic 3.3 | ✅ | 🟡 tuple check (`t[0] = 5` vs `t[1].append(4)`) not answered by me yet |
+| 24 | [[24 Data types and memory]] | Topic 4.1: stack vs heap | ✅ | 🟡 31/10 taught — the reference model landed only through the diagram; the *reason* (fixed-size vs growable) was never stated back |
+| 25 | [[25 Aliasing, copy and deep copy]] | Topic 4.2: aliasing, shallow vs deep copy | ✅ | 🟡 31/10 taught — the depth rule holds one step at a time, and inverted twice when two changes were judged together |
+| 26 | [[26 Functions and memory]] | Topic 4.3: call by value vs call by reference | ✅ | ❌ not started |
+
+## Codio problems
+| # | Problem | Status |
+|---|---|---|
+| 09 | [[09 Codio - rev]] | ✅ all three implementations accepted. Edge cases `[]` and `[9]` checked in Python. |
+| 10 | [[10 Codio - cross_check]] | 🟡 first implementation: fix the indentation. Second implementation: the `and` blank was worked out together. Not yet re-submitted in Codio. |
+| 11 | [[11 Codio - restricted_included]] | 🟡 worked out together (`set()` placement, `el not in`). Not yet submitted in Codio. |
+| 12 | [[12 Codio - Sort some sums]] | ✅ the lecturer's solution (nested loops, `int(a) + int(b) == 10`) is written up and explained line by line. 🟡 Not yet typed and run by you in Codio. |
+| 13 | [[13 Codio - Seat allocation]] | ✅ solved with the tutor: your final program (`d[name] = passenger`, `print("\n".join(d.values()))`) gives the expected output on the example and edge cases. 🟡 Not yet submitted in Codio. |
+| 14 | [[14 Codio - Even positions]] | ✅ solved with the tutor (`i % 2 == 0`, `print(x, end=" ")`). 🟡 Not yet submitted in Codio. |
+| 15 | [[15 Codio - Neighbours of same sign]] | ✅ solved with the tutor, **Check 1 failed once** on the missing parentheses around the sign test; the fixed version passes. 🟡 Not yet submitted in Codio. |
+| 16 | [[16 Codio - Number of distinct elements]] | ✅ solved with the tutor (`count = 1`, `range(1, len(nums))`, `nums[i] != nums[i-1]`). 🟡 Not yet submitted in Codio. |
+| 17 | [[17 Codio - Swap min and max]] | ✅ solved with the tutor (track `min_i`/`max_i`, tuple swap). 🟡 Not yet submitted in Codio. |
+| 18 | [[18 Codio - Two sequences]] | ✅ solved with the tutor after several rewrites; `not in`, `append`, `sort()` after conversion. 🟡 Not yet submitted in Codio. |
+| 19 | [[19 Codio - First and last occurrence]] | ✅ solved with the tutor: `first`/`last` sentinels, one pass, three-branch output. 🟡 Not yet submitted in Codio. |
+| 20 | [[20 Codio - Number of distinct numbers]] | ✅ `len(set(nums))`, three lines. 🟡 Not yet submitted in Codio. |
+| 21 | [[21 Codio - Number of common numbers]] | ✅ `len(set(seq1) & set(seq2))` — first exercise to use set intersection. 🟡 Not yet submitted in Codio. |
+| 22 | [[22 Codio - Dictionary of synonyms]] | ✅ bidirectional dictionary (`d[a] = b` **and** `d[b] = a`), `int(input())` for the count. 🟡 Not yet submitted in Codio. |
+
+**Synthesis lesson for topic 3:** [[23 Topic 3 lesson - Collections in practice]] — the two decisions (which type, which loop) plus the eleven rules that follow from them. Read this before any new topic 3 problem.
+
+## Diagnostic sweep — 31/10 (unaided, 8 questions)
+
+First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not escalated.
+
+| Strand | Held | Breaks |
+|---|---|---|
+| 1 Types and expressions | `and`/`or` in conditions, inclusive bounds | `or` returns an **operand** — `x or y` with `x = 0` gives `7`, not `True` |
+| 2 Control flow | — untested below the miss | `range(5, 0, -2)` declined, not answered |
+| 3 Functions | signature, calling, parameters | **where `return` goes**: an `else` inside the loop fired on the first element |
+| 4 Collections | list/set/dict choice | `sort()` / `append()` / `add` return **`None`** |
+| 5 Loops | write-back needs positions, `range(len(nums))` | not escalated — the top held |
+| 6 Memory | `a[:]` makes an independent list | **mutation propagates, rebinding doesn't** |
+
+**The theme is one question, not four:** *what does this statement or name actually produce?* `or` yields a value, `sort()` yields `None`, `return` leaves the function there, `nums = [9]` rebinds a local name and never reaches the caller. That is topic 4, which is why the misses cluster there.
+
+**What this revises in the tables above.** The Codio ✅ column was earned *with* the tutor, so it measures recognition-in-context, not recall:
+
+- [[05 Functions]] → **❌** — return placement failed unaided.
+- [[08 Dictionaries, tuples and strings]] → **❌** — the `None` return failed unaided.
+- [[04 Loops]] → stays 🟡 — the negative step was declined, not proved.
+- [[25 Aliasing, copy and deep copy]] → **part-held** — slice copy right, the alias case untested.
+- [[26 Functions and memory]] → **confirmed ceiling** — mutation vs rebinding.
+
+**The order this sets:** [[24 Data types and memory]] → [[25 Aliasing, copy and deep copy]] → [[26 Functions and memory]], because the ceiling sits at 4.3 and 4.1–4.2 are what it stands on. Then drill the two invariants (return after the loop; methods that return `None`) and the negative step as *practice*, never as re-teaching.
+
+## Weak spots so far
+
+**From the 31/10 lesson (4.1–4.2)** — one rule, four appearances
+
+- **Where a variable is created.** Anything holding **one row's worth** goes inside the loop over rows; anything holding **all rows** stays outside. `out` / `N` outside; `total`, `count`, `best`, `row` inside. Three failures on the same matrix, `[[5, 1], [2, 3]]`:
+
+| `best = 0` placed | output | symptom |
+|---|---|---|
+| outside the outer loop | `[5, 5]` | carries the previous row's value |
+| inside the inner loop | `[1, 3]` | resets per entry, so it keeps the last one |
+| inside the outer loop | `[5, 3]` | correct |
+
+- **Copy depth.** `M[:]` and `copy.copy(M)` copy the outer container only — the rows stay shared. A write with two indices (`M[0][0] = 99`) is seen through both names; one index (`M[1] = [7, 8]`) is not. Only `copy.deepcopy` recurses. Copy only where something writes, and no deeper than the write reaches.
+- **A copy reads its source.** I ruled out `deepcopy` on a "which one changes the caller's list" question because it touches the list. Reading is not changing: nothing that copies can damage the original.
+- **Options are not evidence.** The placement rule was missed from multiple choice three times, then produced correctly in prose. If a question can be answered by elimination, a right answer says nothing.
+
+**From the Python lectures and earlier Codio problems**
+- `range(start, stop, step)` with a negative step: the stop is never included.
+- `and` vs `or` in a condition.
+- Where `return True` goes: **after** the loop.
+- Whether a variable is created **before** the loop (`lst1 = []`, `s = set()`, `d = dict()`).
+- `append`, `sort`, `add` return `None`: don't assign them.
+
+**From [[13 Codio - Seat allocation]]** (see the table in that note)
+- **Quotes on text:** `END` vs `"END"` (no quotes means a variable name).
+- **Brackets:** `split(-1)` vs `words[-1]`, and `dict{}` vs `{}`. `( )` holds arguments, `[ ]` an index or key, `{ }` makes a dict or set.
+- **Storing a value you read:** a bare `input()` throws it away. Write `passenger = input()`.
+- **List or dictionary?** Ask: does a repeat **add** or **replace**?
+- **What dictionary methods return:** `values()` is values only, `items()` the pairs, and looping over `d` gives the keys. `d.append` doesn't exist.
+- **Checking your own input** before changing correct code (an odd `66` output was most likely a missing `C` in the typed input; not confirmed).
+
+**From the five Codio problems of 25/10** ([[14 Codio - Even positions|14]]–[[18 Codio - Two sequences|18]]) — the biggest theme by far
+- **Which loop shape?** The single most repeated error. **Values** loop (`for x in nums`) when you only *read* an element; **positions** loop (`for i in range(len(nums))`) when you need the position or write back into the slot. Typed `range(...)` for read-only loops more than once.
+- **`and` binds tighter than `or`.** Cost a failed Codio check on [[15 Codio - Neighbours of same sign|15]]: `not found and (A) or (B)` guards only `A`. Wrap the whole condition.
+- **Strings sort character by character.** `'20' < '4'` is `True`, so `sort()` before `int()` gives the wrong order ([[18 Codio - Two sequences|18]]). Convert **first**, sort **last**.
+- **`int()` takes one value, not a list.** `int(seq1)` gives `TypeError`; use a loop over positions.
+- **Method vs function:** `seq1.sort()`, never `sort(seq1)`. And `sort()`/`append()` return `None` — don't assign them.
+- **Call vs reference:** `num2 = (input)` stores the function itself; it must be `num2 = input()`.
+- **`=` vs `append`:** `new_seq = [x]` destroys the list each pass and stores the index. `append` grows it.
+- **Don't nest independent loops:** converting `seq2` inside the `seq1` loop did 20 writes for 4 elements.
+- **`range(len(...) - 1)`** whenever the body uses `i+1`, or you get `IndexError` on the last pass.
+- **`if` is a branch, not a loop** — and it only belongs where there is genuinely a condition to test (not around an unconditional conversion).
+
+**Strengths shown in the 25/10 session:** you caught that `" ".join(str(x) for x in ...)` uses a construct the lectures never taught and refused to use it — that instinct is worth keeping. You also got the min/max tracking and the sorted-neighbour counting largely yourself, and you asked *why* each thing worked rather than just accepting it.
+
+**From the sets/dicts problems ([[19 Codio - First and last occurrence|19]]–[[22 Codio - Dictionary of synonyms|22]])**
+- **You questioned whether `&` had been taught.** It had — lecture 3.2, 00:27:52, and it is already in [[07 Lists and sets]] practice Q4. Good instinct to check rather than assume, but re-read the note before doubting a tool: the set operators (`|`, `&`, `-`) are all in 3.2.
+- **New pattern worth remembering: `int(input())`.** When the first line is a **count** rather than data, it needs `int()` before `range(...)` can use it ([[22 Codio - Dictionary of synonyms]]).
+- **Bidirectional mapping.** "Every word is a synonym of the other" means two assignments per pair. Storing one direction leaves half the lookups raising `KeyError`.
+- **Same question, different constraint.** [[16 Codio - Number of distinct elements]] banned sets and gave sorted input (loop needed); [[20 Codio - Number of distinct numbers]] suggests sets and drops the ordering (no loop needed). Read the constraint before choosing the tool.
+
+**Strengths shown so far:** you spot structure yourself (the empty dictionary before the loop; whether a `for` was really needed), you work out the next step from a hint, and your final programs are correct and tidy.
+
+## Queued to learn later
+- **Vector map (`u = M v`)** - saved example: `~/ai-tutor/codio-solutions/27_vector_map.py`. Two versions of the same loop: fruitful `vector_map(M, v, n)` returns a new list `u`; non-fruitful `vector_map_update(M, v, n)` overwrites `v` in place and returns `None`. The idea to drill: the update version needs `copy_vector = v[:]` first, because writing `v[0]` corrupts `v[0]` for every later row (aliasing, [[25 Aliasing, copy and deep copy]]). Pairs with [[26 Functions and memory]]: only the non-fruitful one can change the caller's list.
+
+## Next session
+0. **Programming practice now happens in VS Code (from 08/11).** Open the `ai-tutor` folder in VS Code and run `pi` in its terminal. Exercises are in `practice/<exercise>/`: `task.md` holds the question, you write `main.py`, and **Ctrl+Shift+B** runs the Codio-style checks. The tutor reads the results from `practice/.last-check.json`. AI autocomplete is off in this folder. **Start with `practice/03_sign`**: write the `if`/`elif`/`else` yourself, which is the open item from [[03 Conditions]].
+1. **24 and 25 are taught (31/10); 26 is next and untaught.** [[26 Functions and memory]] is the same rule across a function call — and where the 31/10 sweep put the ceiling. After it, practise 24–25 with the idea never named: the 31/10 lesson broke twice on *combinations*, and separate checks don't cover that.
+2. **Loop shape drill.** For each of [[14 Codio - Even positions|14]]–[[18 Codio - Two sequences|18]], cover the code and say aloud: *values or positions, and why?*
+3. **Warm-up, no notes:** [[18 Codio - Two sequences]] practice 1, 3, 4, 5, then [[15 Codio - Neighbours of same sign]] practice 3, 4, 5.
+4. **The sorting trap, from memory:** write out why `'20' < '4'` and what order the conversion/filter/sort steps must go in.
+5. Re-submit [[10 Codio - cross_check]], submit [[11 Codio - restricted_included]], and type [[12 Codio - Sort some sums]] and [[13 Codio - Seat allocation]] into Codio.
+6. Submit [[14 Codio - Even positions|14]]–[[22 Codio - Dictionary of synonyms|22]] in Codio (all nine solved here but not yet submitted).
+7. Re-read the set operators in [[07 Lists and sets]] (00:27:00–00:28:22) before the next sets problem, so `|` / `&` / `-` are not doubted again.
+8. Answer the open tuple check in [[08 Dictionaries, tuples and strings]].
+9. **Basics (08/11):** 02 started in [[Worksheet 02 variables]]: reassignment and `input` are done. 02 is done (`+=` right). 03 is partly done: next is writing an `if`/`elif`/`else` yourself, then 05 Functions. The rest of the list still stands.
