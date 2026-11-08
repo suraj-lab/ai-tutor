@@ -134,3 +134,22 @@ Look at the two pictures. Which entries of $C$ have no partner in $A$?
 
 ---
 ---
+
+
+Addition and scaling are done, and the shape rule is clear now. Your answer is in the worksheet, and the progress note is updated.
+
+- **Shape rule:** matrices can be added or subtracted only when they have the same number of rows and the same number of columns.
+- **Repo:** pushed to `origin/main` at `179ce4a`, and the working tree is clean.
+
+Next is the identity matrix and transformations (03 Matrices, Parts 6–7). Do you want to start now, or stop here?
+
+---
+---
+
+
+Stopping here is fine. Your progress is in `00 Progress.md`, and everything is pushed to `origin/main` at `179ce4a`.
+
+Next time, the "Next session" list starts with the identity matrix and transformations (03 Matrices, Parts 6–7). Charge up, and enjoy the rest of your evening.
+
+---
+---
