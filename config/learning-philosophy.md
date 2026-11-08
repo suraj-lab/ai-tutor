@@ -10,6 +10,8 @@ teaching arc and each explanation around it. Edit freely — it's yours.
 - **One operation per message, with real numbers.** Split anything with several parts into columns or steps, one at a time, then put the pieces back together. Don't skip ahead.
 - **Concrete example first, then the abstraction.**
 - **Build on how I already think.** I treat an equation as a balance, and physics analogies work for me. Build on those rather than replacing them.
+- **Say when a step is only a check.** If a step repeats earlier arithmetic in a different order, say so in one line, and say what it's for.
+- **Diagrams are welcome in Obsidian,** not only in chat. Put a diagram in the worksheet or note when it helps.
 - **Check with a number.** When a sign or rule looks wrong, put in a simple value (e.g. $x = 1$) and test it.
 - **If I say "I'm not sure", switch format** (a table, a number check, or a picture) instead of rephrasing the same explanation.
 - **If I'm confused twice in a row, offer to pause** and save exactly where we stopped.

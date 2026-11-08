@@ -68,7 +68,9 @@ Scale each column, then add the results across each row:
 
 Top row: $8 + 2 = 10$. Middle: $0 + 6 = 6$. Bottom: $4 + (-2) = 2$.
 
-## Step 5: check the other way (combine the columns)
+## Step 5: check by columns (same numbers, grouped differently)
+This is a check, not new arithmetic. If the column way and the row way disagree, there's a slip somewhere.
+
 $A\mathbf{x} = 4\cdot(\text{column 1}) + 2\cdot(\text{column 2})$, where column 1 is $(2, 0, 1)$ and column 2 is $(1, 3, -1)$. Compute both sides and compare with Step 4.
 
 Result: $4(2,0,1) + 2(1,3,-1) = (10, 6, 2)$, the same as Step 4 ✅.
@@ -244,6 +246,22 @@ Here's the picture. The 2 is the second entry of $\mathbf{x}$, and it scales col
 Each entry of the answer is in one row across the two scaled columns, and adding them gives the entry. The top row is $8 + 2 = 10$, the middle is $0 + 6 = 6$, and the bottom is $4 + (-2) = 2$.
 
 Using the first diagram, which column does the 4 scale?
+
+---
+---
+
+
+I've added the two diagrams to **Worksheet matrix times vector**, in a section called "The picture: where the column numbers come from", just above Step 5. It's committed and pushed as `1389b36`.
+
+The question from the diagram is still open: which column does the 4 scale? You can answer it in chat, or in the worksheet with `/sd`.
+
+---
+---
+
+
+Yes, it's the same arithmetic, just grouped by column. Step 5 is a check, not new work. The row way and the column way must give the same vector, so if they don't, you've made a slip somewhere. It's also the first time you've built $A\mathbf{x}$ as a mix of columns, which is the view Gauss-Jordan uses later.
+
+I can rename Step 5 to "Check by columns" and add a line saying it's the same numbers, grouped differently. Should I?
 
 ---
 ---
