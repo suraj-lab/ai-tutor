@@ -46,6 +46,28 @@ $$
 A\mathbf{x} = \begin{pmatrix} 10 \\ 6 \\ 2 \end{pmatrix}
 $$
 
+## The picture: where the column numbers come from
+
+The numbers in Step 5 come from $A$ and $\mathbf{x}$, not from $A\mathbf{x}$. $\mathbf{x}$ says how much of each column to take.
+
+```
+   x                 A's columns
+┌─────┐
+│  4  │ ───────────▶  column 1 = (2, 0, 1)
+│  2  │ ───────────▶  column 2 = (1, 3, −1)
+└─────┘
+```
+
+Scale each column, then add the results across each row:
+
+```
+   4 ×  ( 2 )   +   2 ×  ( 1 )   =   (10)
+        ( 0 )            ( 3 )       ( 6)
+        ( 1 )            (−1 )       ( 2)
+```
+
+Top row: $8 + 2 = 10$. Middle: $0 + 6 = 6$. Bottom: $4 + (-2) = 2$.
+
 ## Step 5: check the other way (combine the columns)
 $A\mathbf{x} = 4\cdot(\text{column 1}) + 2\cdot(\text{column 2})$, where column 1 is $(2, 0, 1)$ and column 2 is $(1, 3, -1)$. Compute both sides and compare with Step 4.
 
@@ -140,6 +162,88 @@ Yes, 10. The second entry: $4 \times 0 + 2 \times 3$?
 
 
 Yes, 6. The third entry: $4 \times 1 + 2 \times (-1)$?
+
+---
+---
+
+
+Matrix times vector is done. $A\mathbf{x} = (10, 6, 2)$, and both methods agree.
+
+- **Row view:** each entry is a dot product of one row of $A$ with $\mathbf{x}$.
+- **Column view:** $4 \times \text{column 1} + 2 \times \text{column 2}$ gives the same vector.
+
+Your slips today were $2 \times 4$ written as 6 (it's 8) and the sign of $(-1) \times 2$, which you got right. The worksheet is saved and the notes are committed and pushed (`78cfe38`).
+
+Next session is 03 Matrices, session 2: addition and scaling, the shape rule, the identity matrix and transformations. The first item in the "Next session" list in `00 Progress.md` says this.
+
+---
+---
+
+
+Yes. Both ways use the same six products. They're just grouped differently.
+
+**The row way** takes each row of $A$ and dots it with $\mathbf{x}$. Row 1 is $2 \cdot 4 + 1 \cdot 2 = 8 + 2$.
+
+**The column way** asks a different question. $x_1$ multiplies the first column, and $x_2$ multiplies the second. So $A\mathbf{x}$ is a recipe: take $x_1$ copies of column 1, $x_2$ copies of column 2, and add them up.
+
+Here is the same calculation grouped by column:
+
+| | row 1 | row 2 | row 3 |
+|---|---|---|---|
+| $x_1$ × column 1 $= 4 \times (2, 0, 1)$ | $4 \times 2 = 8$ | $4 \times 0 = 0$ | $4 \times 1 = 4$ |
+| $x_2$ × column 2 $= 2 \times (1, 3, -1)$ | $2 \times 1 = 2$ | $2 \times 3 = 6$ | $2 \times (-1) = -2$ |
+| Add | $8 + 2 = 10$ | $0 + 6 = 6$ | $4 + (-2) = 2$ |
+
+The 8 in row 1 is the $2 \times 4$ from the row way, so nothing new is being calculated.
+
+**Why it matters:** a system like $A\mathbf{x} = \mathbf{b}$ asks which mix of the columns of $A$ gives $\mathbf{b}$. That's the question Gauss-Jordan answers.
+
+Check it yourself: if $\mathbf{x} = (0, 1)$, which column does $A\mathbf{x}$ pick out? Write the vector it gives.
+
+---
+---
+
+
+The numbers don't come from $A\mathbf{x}$. $A\mathbf{x}$ is the answer we're trying to get, not an input. Every number in the table comes from $A$ and $\mathbf{x}$, which were given:
+
+| Number in the table | Where it comes from |
+|---|---|
+| $4$ | the first entry of $\mathbf{x}$ |
+| $(2, 0, 1)$ | column 1 of $A$, read top to bottom |
+| $2$ | the second entry of $\mathbf{x}$ |
+| $(1, 3, -1)$ | column 2 of $A$, read top to bottom |
+
+The products, such as $4 \times 2 = 8$, are multiplications of those inputs. The last row, $(10, 6, 2)$, is the sum of the two products in each column. So the column way is one way to compute $A\mathbf{x}$, and you can check it against the row way you already did.
+
+Where does the 2 in $2 \times (1, 3, -1)$ come from?
+
+---
+---
+
+
+Here's the picture. The 2 is the second entry of $\mathbf{x}$, and it scales column 2.
+
+**Step 1: $\mathbf{x}$ says how much of each column to take**
+
+```
+   x                 A's columns
+┌─────┐
+│  4  │ ───────────▶  column 1 = (2, 0, 1)
+│  2  │ ───────────▶  column 2 = (1, 3, −1)
+└─────┘
+```
+
+**Step 2: scale each column, then add the results**
+
+```
+   4 ×  ( 2 )   +   2 ×  ( 1 )   =   (10)
+        ( 0 )            ( 3 )       ( 6)
+        ( 1 )            (−1 )       ( 2)
+```
+
+Each entry of the answer is in one row across the two scaled columns, and adding them gives the entry. The top row is $8 + 2 = 10$, the middle is $0 + 6 = 6$, and the bottom is $4 + (-2) = 2$.
+
+Using the first diagram, which column does the 4 scale?
 
 ---
 ---
