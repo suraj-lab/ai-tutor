@@ -265,3 +265,23 @@ I can rename Step 5 to "Check by columns" and add a line saying it's the same nu
 
 ---
 ---
+
+
+Done. Step 5 in **Worksheet matrix times vector** is now "check by columns (same numbers, grouped differently)", with a line saying it's a check and what it's for. Committed as `c19bcc6`.
+
+I also added two rules to `config/learning-philosophy.md`, so future sessions follow them:
+- When a step only repeats earlier arithmetic in a different order, say so in one line and say what it's for.
+- Diagrams go in the Obsidian notes and worksheets too, not just in chat.
+
+Your open question is still there: which column does the 4 scale?
+
+---
+---
+
+
+Yes. The 4 scales column 1, $(2, 0, 1)$, and the 2 scales column 2.
+
+We've finished matrix times vector. The next part of 03 Matrices is addition, scaling and the shape rule. Do you want to start that now, or stop here? Progress is saved either way.
+
+---
+---
