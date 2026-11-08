@@ -295,5 +295,67 @@ $$(x_1, x_2, x_3, x_4) = (3t - 2,\ t - 3,\ 2t + 1,\ t) \qquad t \in \mathbb{R}$$
 
 **Not yet covered:** a full $3 \times 3$ reduction (remove $x_1$ from equations 2 and 3, then $x_2$ from equation 3); the case where the $x_1$ coefficient of equation 1 is zero (needs a row swap); free variables in triangular form beyond the worked example in Part 6.
 
+### Session 3 (full 3×3 reduction, three cases again)
+
+**Taught:** the full $3\times3$ reduction on $2x_1 + x_2 - x_3 = 4$, $x_1 + 2x_2 + x_3 = 5$, $3x_1 - x_2 + 2x_3 = 7$, in a table per step (multiplier, what gets multiplied, result). Back-substitution to $(2, 1, 1)$, checked against all three original equations. Then the three cases again with two-variable systems, and the parametrised answer $(3 - t, t)$ for $x_1 + x_2 = 3$.
+
+**Results:**
+| Item | Result |
+|---|---|
+| Multiplier for eq. 2 (coefficients 1 and 2) | $0.5$, correct first time |
+| Multiplier for eq. 3 (coefficients 3 and 2) | $1/3$, then corrected to $3/2$ after a hint |
+| Multiplier $-5/3$ for $-2.5$ and $1.5$ | Needed the full worked table; then computed $6x_3 = 6$ |
+| Back-substitution to $x_2$, then $x_1$ | Correct, after moving the constant across first |
+| $x_1 + x_2 = 3$, $2x_1 + 2x_2 = 7$ | Said infinite, then $0 = 1$ (no solution) after the contradiction was explained |
+| $x_1 + x_2 = 3$, $2x_1 + 2x_2 = 6$ | $0 = 0$, correct |
+| Why the parameter $t$ | Asked; answered as a label for the one free variable |
+
+**Misconceptions to watch:**
+- Taking the multiplier from the coefficient 2 instead of the ratio of the $x_1$ coefficients (again, after session 2).
+- $0 = 1$ read as infinitely many solutions at first. The rule to use: $0 = \text{non-zero}$ means no solution, $0 = 0$ means infinitely many.
+- Division slip from session 1 ($-5x_2 = 4$) not re-tested yet.
+
+**Open:** $x_1 - x_2 = 4$, $2x_1 - 2x_2 = 8$ gives $0 = 0$ (correct). The parametrised answer is still to write: expected $x_1 = 4 + x_2$, so $(4 + t, t)$.
+
+### Session 4 (unannounced checks)
+
+**Taught:** nothing new. Three quiz items, used as unannounced retrieval.
+
+**Results:**
+| Item | Result |
+|---|---|
+| Parametrised answer for $x_1 - x_2 = 4$ | $(4+t, t)$, correct first time |
+| Remove $x_1$ from $6x_1 + x_2 - x_3 = 7$ using $4x_1 + 2x_2 + x_3 = 11$ | $\tfrac23$ chosen, correct $\tfrac32$ (inverted the ratio) |
+| Remove $x_1$ from $2x_1 + 3x_2 + 2x_3 = 11$ using the same Eq1 | $\tfrac12$, correct with target ÷ pivot |
+
+**Completed reduction** (system $4x_1 + 2x_2 + x_3 = 11$, $6x_1 + x_2 - x_3 = 7$, $2x_1 + 3x_2 + 2x_3 = 11$): after the two row operations, $-2x_2 - 2.5x_3 = -9.5$ and $2x_2 + 1.5x_3 = 5.5$. The learner added the rows to eliminate $x_2$, got $-x_3 = -4$, then $x_3 = 4$, $x_2 = -0.25$, $x_1 = 1.875$. Checked in $6x_1 + x_2 - x_3 = 7$: correct.
+
+**Scaffolding needed:** the learner did not understand "multiply the pivot row by the multiplier, then subtract" until it was broken into three steps. Once split, every step was correct.
+
+**Misconceptions seen:**
+- Using the target coefficient (−2) as the multiplier instead of the ratio (−1).
+- Subtracting the multiplier from the coefficient without multiplying the pivot coefficient ($-2 - (-1)$ instead of $-2 - (-1)\cdot 2$).
+- Sign slip: $-x_3 = -4$ read as $x_3 = -3$, fixed with "multiply both sides by $-1$".
+- Inverting the ratio (target ÷ pivot becomes pivot ÷ target) in the unannounced check.
+
+### Session 5 (paused, unannounced $3\times3$)
+
+System: $3x_1 + x_2 + 2x_3 = 3$, $6x_1 - x_2 + x_3 = 3$, $2x_1 + 3x_2 + x_3 = 7$. Expected solution $(1, 2, -1)$ (not shown to the learner).
+
+| Step | Result |
+|---|---|
+| Eq2 multiplier | $0.5$ (inverted, $3 \div 6$), corrected to $2$ after a prompt |
+| Eq2 $-\,2\times$Eq1 | $x_2$: $-x_2 - 2x_2$ read as $2x_2$, then $-3x_2$; $x_3$ and RHS correct, giving $-3x_2 - 3x_3 = -3$ |
+| Eq3 multiplier | $2 \div 3$ correct, given as $0.6666$; the fraction was later given as $\tfrac23$ |
+| Eq3 $-\,\tfrac23\times$Eq1, $x_2$ column | Not finished. $3 - \tfrac23 = \tfrac73$ was explained but not confirmed |
+
+**Why paused:** the learner found the fraction step confusing and asked to stop. Two of my prompts were unclear ("target coefficient", "x1 with coefficient 2"). Use plain labels ("the number in front of $x_1$") and avoid the word "target".
+
+**Misconceptions seen:** the ratio inverted again ($3 \div 6$); the sign of the subtracted term ($-x_2 - 2x_2$ treated as $+2x_2$), fixed by a number check.
+
 ### Next session
-- Resume at the $3 \times 3$ reduction above, then [[05 Gauss-Jordan elimination]]: triangular form formalised with matrix notation, row operations on augmented matrices.
+- Resume in [[Worksheet 3x3 elimination]] (link it with `/link-md`). Step 2 there uses whole numbers, 3×E3 − 2×E1, instead of $\tfrac23$.
+- Then finish the 3×3 (labelled answer, check against all three equations), and compare with the expected $(1, 2, -1)$.
+- Then [[03 Matrices]] (matrix-times-vector) before [[05 Gauss-Jordan elimination]].
+- Then [[03 Matrices]] (matrix-times-vector) before [[05 Gauss-Jordan elimination]].
+- Then [[05 Gauss-Jordan elimination]]: triangular form formalised with matrix notation, row operations on augmented matrices.
