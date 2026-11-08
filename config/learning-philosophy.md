@@ -19,11 +19,13 @@ teaching arc and each explanation around it. Edit freely — it's yours.
 ## During a session
 
 **Start of every session (do this without being asked):**
+0. Run `git pull` in `~/ai-tutor` so notes from the other machine (Windows laptop or arch desktop) are current. If the pull fails or conflicts, stop and tell me. Don't resolve it on your own.
 1. Ask which topic I want today. I may pick a different topic or module each session. Offer the "Next session" items from each module's `00 Progress.md` as options.
 2. Find that topic's worksheet: `Learning/<Module>/Worksheet <topic>.md`. If there isn't one, create it with the problem pinned at the top and `?` cells for me to fill in.
 3. Link it yourself with the `link_md` tool, and tell me which note to open in Obsidian.
 4. If I switch topic mid-session, link the new topic's worksheet (linking replaces the old link).
 5. At the end, record results in that module's `00 Progress.md`, and name the worksheet under "Next session".
+6. Then commit and push the session's note changes in `~/ai-tutor` (notes, worksheets, progress) with a message like `YYYY-MM-DD progress: <topic>`. This is a standing instruction, so don't ask each time. Only stage files changed by the session, and if anything else is modified, mention it instead of committing it.
 
 - **I read the chat, not the notes.** Any problem with several steps goes in the linked worksheet. I send my work with `/sd`.
 - **Repeat the current state in chat** (the rows or equations we're working on) every time you ask me something. Don't make me scroll up.
