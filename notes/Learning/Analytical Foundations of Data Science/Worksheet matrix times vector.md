@@ -49,6 +49,8 @@ $$
 ## Step 5: check the other way (combine the columns)
 $A\mathbf{x} = 4\cdot(\text{column 1}) + 2\cdot(\text{column 2})$, where column 1 is $(2, 0, 1)$ and column 2 is $(1, 3, -1)$. Compute both sides and compare with Step 4.
 
+Result: $4(2,0,1) + 2(1,3,-1) = (10, 6, 2)$, the same as Step 4 ✅.
+
 > [!success]- Answer (open only after Step 5)
 > $A\mathbf{x} = (10, 6, 2)$. Column view: $4(2,0,1) + 2(1,3,-1) = (8,0,4) + (2,6,-2) = (10,6,2)$.
 
