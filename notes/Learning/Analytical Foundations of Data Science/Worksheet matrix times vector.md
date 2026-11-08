@@ -285,3 +285,13 @@ We've finished matrix times vector. The next part of 03 Matrices is addition, sc
 
 ---
 ---
+
+
+Pushed. `ai-tutor` is clean and in sync with `origin/main` at `17975f8`.
+
+The last commit added the chat replies that the link tool appends to the worksheet. The worksheet's contents are otherwise unchanged.
+
+Whenever you're ready, we can start the addition and scaling part of 03 Matrices.
+
+---
+---
