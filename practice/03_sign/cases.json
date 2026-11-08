@@ -1,0 +1,7 @@
+[
+  {"name": "a positive number", "input": "5\n", "expected": "positive\n"},
+  {"name": "zero", "input": "0\n", "expected": "zero\n"},
+  {"name": "a negative number", "input": "-3\n", "expected": "negative\n"},
+  {"name": "one above zero", "input": "1\n", "expected": "positive\n"},
+  {"name": "one below zero", "input": "-1\n", "expected": "negative\n"}
+]

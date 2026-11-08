@@ -7,3 +7,6 @@ __pycache__/
 # Local transcription setup (this machine only, not shared)
 scripts/transcribe.sh
 lectures/transcribe.log
+
+# Practice checker results (local, read by the tutor)
+practice/.last-check.json
