@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430" font-family="sans-serif">
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="20" y="34" font-size="22" font-weight="bold">8 − 3(2 − y)   with y = 1</text>
+
+  <!-- Row A: start with 8 -->
+  <text x="20" y="74" font-size="18">① Start with 8</text>
+  <g stroke="#222" stroke-width="2" fill="#9cc3f0">
+    <rect x="20" y="86" width="60" height="50"/><rect x="80" y="86" width="60" height="50"/>
+    <rect x="140" y="86" width="60" height="50"/><rect x="200" y="86" width="60" height="50"/>
+    <rect x="260" y="86" width="60" height="50"/><rect x="320" y="86" width="60" height="50"/>
+    <rect x="380" y="86" width="60" height="50"/><rect x="440" y="86" width="60" height="50"/>
+  </g>
+  <text x="520" y="119" font-size="20" font-weight="bold">8</text>
+
+  <!-- Row B: take away 6 -->
+  <text x="20" y="180" font-size="18">② Take away 3 whole lots of 2  (3 × 2 = 6)</text>
+  <g stroke="#222" stroke-width="2" fill="#9cc3f0">
+    <rect x="20" y="192" width="60" height="50"/><rect x="80" y="192" width="60" height="50"/>
+  </g>
+  <g stroke="#999" stroke-width="2" stroke-dasharray="5,4" fill="#eee">
+    <rect x="140" y="192" width="60" height="50"/><rect x="200" y="192" width="60" height="50"/>
+    <rect x="260" y="192" width="60" height="50"/><rect x="320" y="192" width="60" height="50"/>
+    <rect x="380" y="192" width="60" height="50"/><rect x="440" y="192" width="60" height="50"/>
+  </g>
+  <line x1="140" y1="192" x2="500" y2="242" stroke="#d33" stroke-width="3"/>
+  <line x1="140" y1="242" x2="500" y2="192" stroke="#d33" stroke-width="3"/>
+  <text x="520" y="225" font-size="20" font-weight="bold">8 − 6 = 2</text>
+
+  <!-- Row C: give back 3y -->
+  <text x="20" y="286" font-size="18">③ Too much! Each lot was y short of 2, so give back 3 × y = 3</text>
+  <g stroke="#222" stroke-width="2" fill="#9cc3f0">
+    <rect x="20" y="298" width="60" height="50"/><rect x="80" y="298" width="60" height="50"/>
+  </g>
+  <g stroke="#222" stroke-width="2" fill="#8fd18f">
+    <rect x="140" y="298" width="60" height="50"/><rect x="200" y="298" width="60" height="50"/>
+    <rect x="260" y="298" width="60" height="50"/>
+  </g>
+  <g font-size="18" text-anchor="middle" font-weight="bold" fill="#1d5e1d">
+    <text x="170" y="329">y</text><text x="230" y="329">y</text><text x="290" y="329">y</text>
+  </g>
+  <text x="520" y="331" font-size="20" font-weight="bold">2 + 3 = 5</text>
+
+  <text x="20" y="400" font-size="22" font-weight="bold">8 − 3(2 − y) = 8 − 6 + 3y = 2 + 3y</text>
+</svg>
