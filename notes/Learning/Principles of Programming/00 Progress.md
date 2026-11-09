@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | 01 | [[01 Simple data types]] | Topic 1: types, arithmetic, Boolean expressions | ✅ | 🟡 `and` / `or` needed a worked example |
 | 02 | [[02 Variables, assignment, input and output]] | Topic 1 | ✅ | 🟡 08/11: first prediction `7,2` (read `b` as changed). After tracing line by line, `b` stays 5 and the output is `7 5`. Comma slip (`print` uses a space). `input()` is text: `31` first, then `'1'` vs `1` clarified, `int(x) + 1` right. Worksheet: [[Worksheet 02 variables]]. |
-| 03 | [[03 Conditions]] | Topic 1: `if`, `elif`, `else` | ✅ | 🟡 08/11: [[Worksheet 03 conditions]]. Single `if`: the unindented `print` runs even when the body doesn't (first answer dropped it). `if`/`else` and `if`/`elif`/`else` predicted right for 0 and -2. `==` vs `=` explained back correctly. `=>` was used once (Python: `>=`). Not yet: writing an `if` yourself, nested tests. |
+| 03 | [[03 Conditions]] | Topic 1: `if`, `elif`, `else` | ✅ | 🟡 08/11: [[Worksheet 03 conditions]]. Single `if`: the unindented `print` runs even when the body doesn't (first answer dropped it). `if`/`else` and `if`/`elif`/`else` predicted right for 0 and -2. `==` vs `=` explained back correctly. `=>` was used once (Python: `>=`). Writing an `if`/`elif`/`else` yourself: `practice/03_sign` passed 5/5 in VS Code (08/11). Not yet: nested tests. |
 | 04 | [[04 Loops]] | Topic 2: `while`, `for`, `range` | ✅ | 🟡 `range` with a negative step missed once, then right |
 | 05 | [[05 Functions]] | Topic 2 | ✅ | ❌ not started |
 | 06 | [[06 Objects, methods and mutation]] | Topic 3.1 | ✅ | ✅ refreshed |
@@ -17,7 +17,7 @@
 | 08 | [[08 Dictionaries, tuples and strings]] | Topic 3.3 | ✅ | 🟡 tuple check (`t[0] = 5` vs `t[1].append(4)`) not answered by me yet |
 | 24 | [[24 Data types and memory]] | Topic 4.1: stack vs heap | ✅ | 🟡 31/10 taught — the reference model landed only through the diagram; the *reason* (fixed-size vs growable) was never stated back |
 | 25 | [[25 Aliasing, copy and deep copy]] | Topic 4.2: aliasing, shallow vs deep copy | ✅ | 🟡 31/10 taught — the depth rule holds one step at a time, and inverted twice when two changes were judged together |
-| 26 | [[26 Functions and memory]] | Topic 4.3: call by value vs call by reference | ✅ | ❌ not started |
+| 26 | [[26 Functions and memory]] | Topic 4.3: call by value vs call by reference | ✅ | 🟡 08/11: [[Worksheet 26 functions and memory]]. Int and string calls (by value), list argument (by reference) and returned list all right. Rebinding (`lst = [...]`) wrong first, right once drawn as boxes. No unaided check yet. |
 
 ## Codio problems
 | # | Problem | Status |
@@ -80,6 +80,8 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 - **A copy reads its source.** I ruled out `deepcopy` on a "which one changes the caller's list" question because it touches the list. Reading is not changing: nothing that copies can damage the original.
 - **Options are not evidence.** The placement rule was missed from multiple choice three times, then produced correctly in prose. If a question can be answered by elimination, a right answer says nothing.
 
+- **Rebinding vs mutation (08/11).** `lst = [...]` inside a function moves the local name `lst` to a new list and leaves the caller's list alone. `lst[i] = ...` or `append` changes the shared list. Missed first ("new"), right once drawn as boxes. Ask: which box changes?
+
 **From the Python lectures and earlier Codio problems**
 - `range(start, stop, step)` with a negative step: the stop is never included.
 - `and` vs `or` in a condition.
@@ -121,8 +123,8 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 - **Vector map (`u = M v`)** - saved example: `~/ai-tutor/codio-solutions/27_vector_map.py`. Two versions of the same loop: fruitful `vector_map(M, v, n)` returns a new list `u`; non-fruitful `vector_map_update(M, v, n)` overwrites `v` in place and returns `None`. The idea to drill: the update version needs `copy_vector = v[:]` first, because writing `v[0]` corrupts `v[0]` for every later row (aliasing, [[25 Aliasing, copy and deep copy]]). Pairs with [[26 Functions and memory]]: only the non-fruitful one can change the caller's list.
 
 ## Next session
-0. **Programming practice now happens in VS Code (from 08/11).** Open the `ai-tutor` folder in VS Code and run `pi` in its terminal. Exercises are in `practice/<exercise>/`: `task.md` holds the question, you write `main.py`, and **Ctrl+Shift+B** runs the Codio-style checks. The tutor reads the results from `practice/.last-check.json`. AI autocomplete is off in this folder. **Start with `practice/03_sign`**: write the `if`/`elif`/`else` yourself, which is the open item from [[03 Conditions]].
-1. **24 and 25 are taught (31/10); 26 is next and untaught.** [[26 Functions and memory]] is the same rule across a function call — and where the 31/10 sweep put the ceiling. After it, practise 24–25 with the idea never named: the 31/10 lesson broke twice on *combinations*, and separate checks don't cover that.
+0. **Programming practice now happens in VS Code (from 08/11).** Open the `ai-tutor` folder in VS Code and run `pi` in its terminal. Exercises are in `practice/<exercise>/`: `task.md` holds the question, you write `main.py`, and **Ctrl+Shift+B** runs the Codio-style checks. The tutor reads the results from `practice/.last-check.json`. AI autocomplete is off in this folder. `practice/03_sign` passed 5/5 on 08/11, so that item is closed. The next practice exercise has not been created yet.
+1. **24, 25 and 26 are taught (31/10 and 08/11).** [[26 Functions and memory]] is 🟡: re-check the rebinding case unaided. Then 05 Functions (❌), the return-placement drill. After that, practise 24–25 with the idea never named: the 31/10 lesson broke twice on *combinations*, and separate checks don't cover that.
 2. **Loop shape drill.** For each of [[14 Codio - Even positions|14]]–[[18 Codio - Two sequences|18]], cover the code and say aloud: *values or positions, and why?*
 3. **Warm-up, no notes:** [[18 Codio - Two sequences]] practice 1, 3, 4, 5, then [[15 Codio - Neighbours of same sign]] practice 3, 4, 5.
 4. **The sorting trap, from memory:** write out why `'20' < '4'` and what order the conversion/filter/sort steps must go in.
@@ -130,4 +132,4 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 6. Submit [[14 Codio - Even positions|14]]–[[22 Codio - Dictionary of synonyms|22]] in Codio (all nine solved here but not yet submitted).
 7. Re-read the set operators in [[07 Lists and sets]] (00:27:00–00:28:22) before the next sets problem, so `|` / `&` / `-` are not doubted again.
 8. Answer the open tuple check in [[08 Dictionaries, tuples and strings]].
-9. **Basics (08/11):** 02 started in [[Worksheet 02 variables]]: reassignment and `input` are done. 02 is done (`+=` right). 03 is partly done: next is writing an `if`/`elif`/`else` yourself, then 05 Functions. The rest of the list still stands.
+9. **Basics (08/11):** 02 started in [[Worksheet 02 variables]]: reassignment and `input` are done. 02 is done (`+=` right). 03 is done (`if`/`elif`/`else` written and checked in `practice/03_sign`). Next is 05 Functions. The rest of the list still stands.
