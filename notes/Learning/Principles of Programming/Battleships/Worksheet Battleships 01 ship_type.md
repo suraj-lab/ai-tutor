@@ -119,6 +119,8 @@ The three checks show that the saved function returned the expected strings for 
 - Help needed: placing the return expression in the function body, removing the example calls, and finding the correct file.
 - Understanding still to check: explain in your own words how the caller's tuple becomes `ship` and how the result returns to the caller. Passing the code checks alone does not establish that explanation.
 - Next step: stay on this lesson until the call-and-return trace makes sense.
+- Stopped 2026-11-09 at the learner's request; resume tomorrow. The next teaching step is one concrete caller → parameter → returned result diagram, followed by a fresh prediction. Do not restart ship-type identification or advance to rotation.
+- New lecture notes and worksheets are prepared separately, not yet taught. Project teaching should draw on the whole course so far, using familiar methods rather than forcing links to the newest recordings.
 
 ## Next
 
@@ -424,6 +426,29 @@ Your request for **hints rather than solutions** takes precedence here over the 
 The better next step is to stay with `ship_type`: trace **one supplied tuple into the function and one returned value back out**, using a small diagram. Then you explain or predict a different example before we move on.
 
 I checked your philosophy and recorded progress, not every previous lecture. I shouldn’t mark this function as understood yet.
+
+---
+---
+
+
+Updated the Battleships overview and all ten worksheets to draw on **the whole course**, without forcing links to the newest lectures.
+
+Also completed the three new lecture notes and worksheets. Verified 24 code examples and 13 additional checks.
+
+**Everything in the repository is pushed**, including your existing SLE notes.
+
+Your separate Battleships Python file was unchanged and isn’t part of this repository. Full-game and `mypy` checks weren’t run.
+
+---
+---
+
+
+Yes—committed and pushed both:
+
+- `b52bad0`: existing SLE notes and diagrams.
+- `14731ed`: Battleships updates, lecture notes and worksheets.
+
+Nothing remains unpushed from those commits.
 
 ---
 ---
