@@ -1,0 +1,67 @@
+[00:00:02.790 --> 00:00:07.990] In this lecture, we're going to discuss a relatively new feature in Python,
+[00:00:07.990 --> 00:00:17.610] and it's only been in Python since version three point five and it's called Type Hints in an earlier lecture.
+[00:00:17.610 --> 00:00:23.430] We discussed how Python is what we term a dynamically typed language.
+[00:00:23.430 --> 00:00:30.510] When we declare a variable, we don't actually tell the interpreter what day to type it is.
+[00:00:30.510 --> 00:00:41.790] It determines the data type via a strict set of rules that that is defined in the language definition.
+[00:00:41.790 --> 00:00:50.190] We already know that because Python is a dynamically typed language, it makes it a very easy language to learn.
+[00:00:50.190 --> 00:01:00.850] But we know one of the disadvantages of that is that it can lead to bugs, which are very difficult to find in our code.
+[00:01:00.850 --> 00:01:11.980] Type are an extension to the Python syntax, where we suggest or hint what the data type should be.
+[00:01:11.980 --> 00:01:17.980] It's important to understand that type points are actually completely ignored by the Python interpreter.
+[00:01:17.980 --> 00:01:25.450] So regardless of whether you have type or not, it's not going to make any difference as to how your code runs,
+[00:01:25.450 --> 00:01:30.490] what errors you're going to get when you run it, whether you get exceptions and so on.
+[00:01:30.490 --> 00:01:34.720] So you might ask the question, why put type points in?
+[00:01:34.720 --> 00:01:40.220] It's all. Well,
+[00:01:40.220 --> 00:01:45.620] the answer to that question is that we can use development tools that may be
+[00:01:45.620 --> 00:01:50.210] part of an integrated development environment or it may be a separate tool that
+[00:01:50.210 --> 00:01:57.380] you can run your code through prior to running it to identify potential problems
+[00:01:57.380 --> 00:02:03.140] and inconsistencies in the way that you're using variables and data types.
+[00:02:03.140 --> 00:02:06.950] That's one of the reasons why we classify type hints as metadata.
+[00:02:06.950 --> 00:02:13.370] It's not actually part of the code because the Python interpreter ignores them completely.
+[00:02:13.370 --> 00:02:18.080] So let's look at how type hints work in practise by first of all,
+[00:02:18.080 --> 00:02:24.710] considering the basic data types, the simple data types, for instance, integers and strings.
+[00:02:24.710 --> 00:02:34.640] So if we had a very simple code, bit of code that inputs a name and an age for a person.
+[00:02:34.640 --> 00:02:48.220] Now you'll remember that the input function returns a string. And so that will be assigned to a name and therefore name will be of type string.
+[00:02:48.220 --> 00:02:58.380] And if we want to input an age and represent it as an integer.
+[00:02:58.380 --> 00:03:15.480] You'll remember we're going to have to cost this to an integer explicitly, we've got to convert the string to an integer and we can just print out.
+[00:03:15.480 --> 00:03:38.330] And. So let's run that coat and see how it works.
+[00:03:38.330 --> 00:03:43.700] And one hundred and that works as you might expect it to,
+[00:03:43.700 --> 00:03:52.100] but what would happen if we ran it and put some values that don't correspond to the data types that we're expecting?
+[00:03:52.100 --> 00:04:08.300] So if I just run that bit of code again and if I put my name as 45 and my age as Richard, for instance, so you'll see we get an exception.
+[00:04:08.300 --> 00:04:20.310] So you see this this discussion leads on a little bit to our discussion during the last lecture on how we handle errors in our code.
+[00:04:20.310 --> 00:04:33.600] So how can we introduce type things into our code here? We know that we're expecting a name to be a string and the way we denote a type for a
+[00:04:33.600 --> 00:04:42.360] variable is with a colon and then the date data type that we want it to be and age,
+[00:04:42.360 --> 00:04:47.700] we're expecting that to be an integer. That's going to affect how the code runs, as I say, as I say.
+[00:04:47.700 --> 00:04:56.340] But the what would happen if we left out?
+[00:04:56.340 --> 00:05:12.030] And. The cost to an insurer here.
+[00:05:12.030 --> 00:05:22.680] Well, nothing very much in this case, because we've been able to we've been able to represent age as a string,
+[00:05:22.680 --> 00:05:41.210] but if we were to say here age equal to age plus one, let's see what would happen now.
+[00:05:41.210 --> 00:05:49.820] We get an error because age is a string and you can't you can't add plus one to a string here.
+[00:05:49.820 --> 00:05:54.260] So how does type work with this particular scenario?
+[00:05:54.260 --> 00:06:02.260] To utilise these type points, we have to run a tool that checks our data types that we're using with our topin.
+[00:06:02.260 --> 00:06:10.520] So let's run up a terminal and there's a tool called Mapai that is used to do this.
+[00:06:10.520 --> 00:06:11.840] There are other tools available.
+[00:06:11.840 --> 00:06:23.540] Some environments have this functionality built in Kodjo doesn't and we pass it on fullname zero p y and it flags in red.
+[00:06:23.540 --> 00:06:36.850] The incompatible data types is telling us at line five the expression has a type string string sorry and the variable has a type integer.
+[00:06:36.850 --> 00:06:43.240] So it knows that input returns a string and it knows from our type hint that age is
+[00:06:43.240 --> 00:06:49.990] an integer and so it's able to flag up that there's a problem with the code here.
+[00:06:49.990 --> 00:07:04.820] Now, if I didn't have that type range in there. We got a different era now at line seven.
+[00:07:04.820 --> 00:07:17.690] Now it's flagging that age is equal to age plus one, because we know input returns a string that we can't add one to a string.
+[00:07:17.690 --> 00:07:25.430] So now let's look at how tight pants work with functions and in particular the return types from functions.
+[00:07:25.430 --> 00:07:36.590] Now, you remember in the previous lecture we implemented a function called my Underscore Factorial, and I put a type in for the input parameter.
+[00:07:36.590 --> 00:07:48.770] We know that's got to be an integer and we know that the function fruitful function returns any integer and we're able to compute our factories here.
+[00:07:48.770 --> 00:08:00.980] Do you remember we had that scenario where we pass our factorial function a string and we handled that scenario with an exception before.
+[00:08:00.980 --> 00:08:06.620] But we can use type hints as well to identify these sorts of errors.
+[00:08:06.620 --> 00:08:16.310] So if I were to put a string in here, we know that that's going to if we run that code, it's going to give an exception here.
+[00:08:16.310 --> 00:08:20.150] But we could identify such errors using type hints.
+[00:08:20.150 --> 00:08:35.860] So if I were to go to our terminal and run my PI, this time on our Fibonacci function, which is called Tip-Top Y.
+[00:08:35.860 --> 00:08:42.430] You can see it's identified that the first argument to manufacture oil has an incompatible dated site.
+[00:08:42.430 --> 00:08:47.050] So we're passing a string to a function that expects an integer.
+[00:08:47.050 --> 00:08:50.320] So that's another example of type points.
+[00:08:50.320 --> 00:09:03.100] And if we try to process the return value as if it were a string, we'd also be able to use type points to identify that kind of error.
+[00:09:03.100 --> 00:09:16.193] But remember, this is static checking, no checking at runtime. So we have to run these separate tools in order to look for these inconsistencies.
+[00:09:16.193 --> 00:09:23.363] So that completes our discussion of some of the type hints that you can use with your code when you come to the coursework,
+[00:09:23.363 --> 00:09:32.903] you'll find we use Tiepin extensively to help define that the code that you need to rate, the functions that you need to write.
+[00:09:32.903 --> 00:09:42.443] You can find a full reference of all the type hints that are available at this link here on the standard Python documentation websites.
+[00:09:42.443 --> 00:09:51.203] And we'll also be introducing type hints as we introduce further, further python programming features such as high order functions,
+[00:09:51.203 --> 00:09:55.443] iterators and object oriented programming later on in the module.
+[00:09:55.443 --> 00:09:59.747] So look out for those. Thank you.

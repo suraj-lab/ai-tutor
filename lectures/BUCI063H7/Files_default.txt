@@ -1,0 +1,227 @@
+[00:00:01.500 --> 00:00:08.460] In this lecture, we're going to be talking about input and output from files on your computer.
+[00:00:08.460 --> 00:03:20.075] Now we've come across input and output in previous topics, specifically, we've been inputting from the keyboard and outputting to the screen.
+[00:03:20.075 --> 00:03:26.695] So let us now consider how the Python programming language accesses files now.
+[00:03:26.695 --> 00:03:36.955] The Python interpreter, when we open a file, it has this concept of a cursor, and that's where we're looking at in the file at any particular time,
+[00:03:36.955 --> 00:03:47.235] and the cursor, when you first open a file, would be set to position zero, i.e., just before the first character of the file.
+[00:03:47.235 --> 00:03:55.335] In Python, we commonly consider a file as either being a binary file or text phone, if we take the example of a binary file,
+[00:03:55.335 --> 00:04:01.125] some of the operations we might want to perform on that file is to read the next four bytes from the file,
+[00:04:01.125 --> 00:04:13.095] from the current position of the cursor, store them in a list of integers and then move the cursor on by four bytes.
+[00:04:13.095 --> 00:04:18.975] And similarly, from rights operations, we might want to write for bites into the phone,
+[00:04:18.975 --> 00:04:28.095] we might want to move our cursor around within our file as well. So the next reading rights will be from a different position in the file.
+[00:04:28.095 --> 00:04:38.895] Alternatively, when the file is a text file where the points are encoded using ASCII or Unicode, as we just described,
+[00:04:38.895 --> 00:04:46.545] we might want to write a string to the text file and then we want to move the cursor on by the length of the string
+[00:04:46.545 --> 00:04:52.845] and the python programming language or the methods and the functions and the objects that we use to do this.
+[00:04:52.845 --> 00:05:02.505] We'll do that calculation for you so you don't need to work out the length of the string yourself.
+[00:05:02.505 --> 00:05:11.205] If your father is a text file, you might want to read a sequence of symbols from the text file that corresponds to a line of text,
+[00:05:11.205 --> 00:05:18.885] and remember, the line of text is going to have a new line character at the end.
+[00:05:18.885 --> 00:05:28.725] Now, in a python string, a new line character is represented as backslash in this backslash is what we call an escape sequence
+[00:05:28.725 --> 00:05:35.445] that allows us to store these special characters in our string backslash and is a new line.
+[00:05:35.445 --> 00:05:42.415] There are other ones as well. For instance, Backslash T is a tab.
+[00:05:42.415 --> 00:05:51.805] So let's now consider how files are actually implemented into Python programming language, no file is represented as an object in Python,
+[00:05:51.805 --> 00:06:01.945] just like list objects and set objects and dictionary objects that we came across in topic for.
+[00:06:01.945 --> 00:06:08.725] We can then call lots of useful methods on file objects in the same way we could with lists and dictionaries and so on.
+[00:06:08.725 --> 00:06:22.245] So remember, our method is a function that is specific to a particular object type, in this particular case, a file.
+[00:06:22.245 --> 00:06:26.055] So when we want to create a file object,
+[00:06:26.055 --> 00:06:38.415] what we do is use the open function that opens a particular file and this first argument here and our opening function is the name of the file.
+[00:06:38.415 --> 00:06:45.795] And you can specify full part names to your file, which may be specific to your operating system.
+[00:06:45.795 --> 00:06:52.545] And then it takes a second optional parameter and it defaults to Read-Only.
+[00:06:52.545 --> 00:06:57.375] And this means in this particular case, that it's going to be a read only file.
+[00:06:57.375 --> 00:06:59.115] So we're not going to be writing to it.
+[00:06:59.115 --> 00:07:11.025] And we can optionally also tell the Python Python open function that the file is a binary file by specifying or be in this optional parameter here.
+[00:07:11.025 --> 00:07:22.305] And then what's returned from the open function is a file object, and we're going to assign that in this particular case to the variable in file.
+[00:07:22.305 --> 00:07:29.865] So let's go into Kodjoe and see how this works in practise. I've created a text file here in Arcadio Environments.
+[00:07:29.865 --> 00:07:38.245] Just call it sample text text using the standard convention of putting text on the end of a plain text file.
+[00:07:38.245 --> 00:07:48.055] Got a little bit of Shakespeare in here to play around with. So let's let's go to our Python interpreter and let's open open this file.
+[00:07:48.055 --> 00:07:55.095] So I'm going to assign this to a very well called info, which is going to be of type file.
+[00:07:55.095 --> 00:08:05.775] And we're going to call the open function. And the file is called sample text text.
+[00:08:05.775 --> 00:08:10.125] And we're going to pass. It's an optional parameter.
+[00:08:10.125 --> 00:08:15.555] It defaults to they. So you don't have to put this in. We're going to open it as a read-only file so we won't be able to write to it.
+[00:08:15.555 --> 00:08:20.795] And what we're then going to do is.
+[00:08:20.795 --> 00:08:37.085] Read the first 10 counties here using the right method on our final object that we just created, which is called info and let's print strength.
+[00:08:37.085 --> 00:08:43.035] And you can see that's the first 10 characters of all of our text file here.
+[00:08:43.035 --> 00:08:48.705] Let's have a look at the file types, all the data types that we're using here.
+[00:08:48.705 --> 00:08:56.765] Still, let's check that it is a type string. Yes, it is. And what is the type of info?
+[00:08:56.765 --> 00:09:09.985] Say, it says, I text Rappa, and that is the data type that's assigned to a file, you can consider this as being a file object here.
+[00:09:09.985 --> 00:09:18.865] So that was an example of reading a text file and using the Reid method here, if this had been a binary file,
+[00:09:18.865 --> 00:09:27.025] it's worth noting that rather than returning a string, it would return a list, in fact, a list of bytes.
+[00:09:27.025 --> 00:09:31.525] So in the case here involved Dr. Reid and we passed an argument 10.
+[00:09:31.525 --> 00:09:42.925] We ended up with a list with 10 elements in. So we discussed we can also read an entire line from a text file,
+[00:09:42.925 --> 00:09:49.015] so let's have a go at doing that in Korean, so let's try reading a complete line of text.
+[00:09:49.015 --> 00:09:55.555] And remember, this is a sequence of characters until we see that new line character in our text file.
+[00:09:55.555 --> 00:10:00.235] And although we can't see the new line characters when we view our text file encoded,
+[00:10:00.235 --> 00:10:04.765] there is a new line character hidden at the end of each of these lines.
+[00:10:04.765 --> 00:10:10.555] And that's how when you're displaying a text file, it knows to move on to the next line here.
+[00:10:10.555 --> 00:10:14.305] And Cardio is giving us some line numbers here to help us there.
+[00:10:14.305 --> 00:10:19.695] But they're not actually in the text file. So let's have a go at that.
+[00:10:19.695 --> 00:10:28.515] So let's declare a new variable called line, and that's going to be a type string.
+[00:10:28.515 --> 00:10:43.385] And we're going to call the red line method now, which takes no parameters in this particular case, and let's see what we get back.
+[00:10:43.385 --> 00:10:55.835] Now, this is interesting because remember this concept of the cursor, when we read the first 10 characters, it moved the cursor to.
+[00:10:55.835 --> 00:11:04.865] Just after all there and so the cursor is actually pointing here after that first read method and say what's happening here?
+[00:11:04.865 --> 00:11:12.445] It's going to return in a string, the rest of that line up until it sees the new line.
+[00:11:12.445 --> 00:11:27.715] And so if we were to repeat. Those lines of code red line and print line, it gives us the second line and so on.
+[00:11:27.715 --> 00:11:33.385] And we can carry on calling that red line method as many times as we like returning,
+[00:11:33.385 --> 00:11:43.495] returning the next line in a text file until we get to the end of the file and we'll look at how we handle that scenario in a moment.
+[00:11:43.495 --> 00:11:46.825] So let's do that once more. I've done that a few times in the meantime,
+[00:11:46.825 --> 00:11:56.345] so let's do a red line and a print line and you'll notice that there's a blank line here after we printed the line.
+[00:11:56.345 --> 00:12:02.725] That's a little bit of a clue that when we call the red line method as well as the line of characters,
+[00:12:02.725 --> 00:12:08.755] it's actually actually included the new line character at the end or the back slash in.
+[00:12:08.755 --> 00:12:18.055] And if we were to print the length of our line, for example, it's 37 characters long.
+[00:12:18.055 --> 00:12:23.965] You could count these up and you'll notice that there's a there's actually only 36 characters in this particular string,
+[00:12:23.965 --> 00:12:32.015] but it's actually 37 when we print the length of that line because it's added the new line character on the end.
+[00:12:32.015 --> 00:12:39.155] Now, when we're processing all kinds of input from a file, we might not actually want that new line on the end.
+[00:12:39.155 --> 00:12:43.475] So what we can do is call a use for a useful method on the string.
+[00:12:43.475 --> 00:12:49.715] Remember when we looked at String's, I talked about that rich library of methods that you can call on strings.
+[00:12:49.715 --> 00:12:57.095] And if I'm going to point you at a couple of useful methods here that you'll probably need when you're looking at the Kodjo programming problems,
+[00:12:57.095 --> 00:13:04.335] one of them is Aastrom. And what that does, it takes off the backs, backslash N or the new line character at the end of the string.
+[00:13:04.335 --> 00:13:12.715] So how we call that. Let's call that.
+[00:13:12.715 --> 00:13:21.475] Strict line is equal to line don't on the strip.
+[00:13:21.475 --> 00:13:37.375] So if we then were to print. Strict line or the clue is here, there's no blank line at the end, it looks as though it stripped the backslash off.
+[00:13:37.375 --> 00:13:43.825] Just check that by looking at the length of that string.
+[00:13:43.825 --> 00:13:49.315] And you can see now it's 36 characters rather than 37. So that's a very useful method.
+[00:13:49.315 --> 00:13:55.455] It will strip out that backslash and at the end it takes some actual parameters.
+[00:13:55.455 --> 00:14:02.995] This particular method here, you can look that up in the standard Python documentation, if you like, but used without any parameters.
+[00:14:02.995 --> 00:14:09.145] What it'll do, it'll strip out those backslash items or newlines.
+[00:14:09.145 --> 00:14:13.015] So let's now consider another very useful method that we can call on a string
+[00:14:13.015 --> 00:14:17.725] that's really useful when we're processing input in this particular case,
+[00:14:17.725 --> 00:14:22.045] it's input from a follow up and is equally relevant when we're inputting from the keyboard.
+[00:14:22.045 --> 00:14:29.425] And you may find this method very useful on some of the coding programming examples.
+[00:14:29.425 --> 00:14:36.025] There are many scenarios where we might want to process each word in the string one at a time,
+[00:14:36.025 --> 00:14:43.435] and in this particular case it would be really useful if we could convert the string here that makes calamity of so long life.
+[00:14:43.435 --> 00:14:49.285] If we can convert that into a list of strings where each element is a word from the string,
+[00:14:49.285 --> 00:14:59.605] say the first or the zeroth elements of our of our list is that our first element is makes and our second element is calamity and so on.
+[00:14:59.605 --> 00:15:04.045] And it's a very useful method that we can call our strings that does that for us.
+[00:15:04.045 --> 00:15:14.125] And it's called the Split's method. So let's just from that word is equal to strict line.
+[00:15:14.125 --> 00:15:29.445] Don't split. And there you see, we've now got a list of strings that each element in here represents a word from the original string,
+[00:15:29.445 --> 00:15:36.625] so that's a really useful method to bear in mind. When we finished with our father that we've been reading,
+[00:15:36.625 --> 00:15:44.425] it's important that we close the file and so we call a close method on the infa, which is our final object.
+[00:15:44.425 --> 00:15:52.285] This is important because when you open a file in Python, the the python interpreter will allocate some resources.
+[00:15:52.285 --> 00:15:56.755] It'll create an object to keep track of that particular object.
+[00:15:56.755 --> 00:16:04.255] And it's important that we release those resources in order to make sure that we're writing efficient code.
+[00:16:04.255 --> 00:16:15.245] So now let's consider writing to Fyles, so let's create a variable out from.
+[00:16:15.245 --> 00:16:28.315] And again, we're going to open use the open function here and let's call a foul test DOT 60.
+[00:16:28.315 --> 00:16:41.525] And this time, the optional second argument here to the open function, we're going to pass it at W. to indicate that we want to write to the file.
+[00:16:41.525 --> 00:16:49.355] We could also put so we're going to assume this is a text file here, unless we put WB to signify that it's a binary file for the moment,
+[00:16:49.355 --> 00:16:57.845] we're just going to look at a look at text files and how do we output to to that to that far.
+[00:16:57.845 --> 00:17:04.805] Let's create a string. Hello, world.
+[00:17:04.805 --> 00:17:21.815] And then. We're going to call the right method on our file file object and we're going to posit that string.
+[00:17:21.815 --> 00:17:29.435] And you'll see over on in the foreground over here, a focal.
+[00:17:29.435 --> 00:17:34.315] Test of text has been created, but there's nothing in it.
+[00:17:34.315 --> 00:17:39.265] So why is that and the reason for that is that we actually haven't closed the file,
+[00:17:39.265 --> 00:17:45.775] and this is why closing files is really much more important when you're writing files than it is for reading files,
+[00:17:45.775 --> 00:17:50.815] because when you call the rights method on your out file.
+[00:17:50.815 --> 00:17:55.885] It hasn't necessarily been written to disk because writing to disk every time is really inefficient.
+[00:17:55.885 --> 00:18:05.515] So the operating system maintains a buffer and it will only actually write to the to the to the
+[00:18:05.515 --> 00:18:12.385] file that we've created when the buffer becomes full or we explicitly call the closed method.
+[00:18:12.385 --> 00:18:24.485] So let's call our closed method. And go back to look at our test text and now you can see that the string is in there.
+[00:18:24.485 --> 00:18:29.825] So if ever you're writing to followers and you're confused as to why, why,
+[00:18:29.825 --> 00:18:33.845] what you've written hasn't actually appeared in the fall, it's because of the buffering.
+[00:18:33.845 --> 00:18:46.635] And you need to make sure that you explicitly call the closed method when you've finished writing to that phone.
+[00:18:46.635 --> 00:18:52.545] We're not going to talk very briefly about something called formatted strings or f strings in Python.
+[00:18:52.545 --> 00:19:04.835] Now we're doing this in the files because it turns out that these F strings are really useful when we're reading and writing from the files.
+[00:19:04.835 --> 00:19:10.055] So let's go into Korea and look at some examples of strings or formatted strings.
+[00:19:10.055 --> 00:19:13.025] Now, these are really useful when you want to create strings,
+[00:19:13.025 --> 00:19:19.625] particularly for outputting to find where where you've got some values of variables that you want to output and you want them in a particular format.
+[00:19:19.625 --> 00:19:23.615] For instance, you want tables of values where they're nicely lined up.
+[00:19:23.615 --> 00:19:32.255] And we're looking at a full example of this in a moment. Now, this particular way of formatting strings is fairly new to Python.
+[00:19:32.255 --> 00:19:39.695] And in fact, it's only been in Python since version three point six, which was about 2015.
+[00:19:39.695 --> 00:19:43.325] I think there was another way of formatting strings before then,
+[00:19:43.325 --> 00:19:54.605] using the percent sign that if any of you have done C and C++ before or even Java is a little bit similar to the print statement,
+[00:19:54.605 --> 00:20:02.865] but this is the preferred way of formatting strings now in Python since version three point six.
+[00:20:02.865 --> 00:20:07.425] So let's look at some examples of Formenti strengths in Kodjoe.
+[00:20:07.425 --> 00:20:15.045] Let's declare a variable and an associate, an integer 42 so N will be a data type insha.
+[00:20:15.045 --> 00:20:22.245] And if we want to just a printout to the screen I have spotted in camels where and is the value of the variable.
+[00:20:22.245 --> 00:20:28.995] And then up until now we would have simply.
+[00:20:28.995 --> 00:20:35.085] Charred print I spotted.
+[00:20:35.085 --> 00:20:43.915] In. Kamal's.
+[00:20:43.915 --> 00:20:51.515] So. That's fine, but how would we do that using a formatted string, so let's just rewrite that code using a formatted string.
+[00:20:51.515 --> 00:21:04.085] We have a single string here and which we prefix with an F and we embed our variable into our string using code parentheses,
+[00:21:04.085 --> 00:21:19.665] say, right, the cutey parentheses. It'll interpret what's in the parentheses as a variable that we want to output.
+[00:21:19.665 --> 00:21:25.695] And you could see that prince at exactly the same thing, so you may well be saying at this point, well, why?
+[00:21:25.695 --> 00:21:33.315] What is the advantage of using a formatted string? Well, the advantages that as part of the syntax here of a formatted string,
+[00:21:33.315 --> 00:21:40.725] we have a lot of control over how the variable end is actually formatted into the string.
+[00:21:40.725 --> 00:21:52.675] And look at a specific example of that now. OK, let's look at a slightly more interesting example that demonstrates the power of the string.
+[00:21:52.675 --> 00:22:07.525] Let's define a variable pi and initialise it to PI to a certain number of decimal places, one five nine two six five three five nine, for example.
+[00:22:07.525 --> 00:22:16.935] Previously, we could just print print that out, print it out at the number of decimal places there that we declared it.
+[00:22:16.935 --> 00:22:26.755] If we wanted to use a formatted string, we got a lot of power over how we display that particular variable.
+[00:22:26.755 --> 00:22:41.465] So let's look at some examples of this prefix with without any formatting, we can translate it to a formatted string as follows.
+[00:22:41.465 --> 00:22:48.235] Now, let's look at how the formatting options work, we can take this line of code here and after the variable name,
+[00:22:48.235 --> 00:22:55.955] but inside the curly parentheses we put a colon and we can specify some parameters that are
+[00:22:55.955 --> 00:23:00.425] specific to the particular data type of the variable that they're going to operate on.
+[00:23:00.425 --> 00:23:04.385] So in this particular case, a float and in this particular case,
+[00:23:04.385 --> 00:23:12.725] we could specify what we call sometimes called a filled with or the number of characters it's going to be displayed at using on the screen.
+[00:23:12.725 --> 00:23:14.915] So if we put 15 there,
+[00:23:14.915 --> 00:23:25.085] you'll see that the it's used 15 characters to display this variable and it's putting it out on the left hand side here with spaces.
+[00:23:25.085 --> 00:23:35.905] Now, if we want to display it to. Decimal places, we can point to F in here.
+[00:23:35.905 --> 00:23:43.315] Now, notice what's happened here, it's only put it out to two decimal places, it's still used 15 counties to print,
+[00:23:43.315 --> 00:23:51.385] print, print it out with, and it's aligned it to the right hand side of the 15 characters that it's used to display.
+[00:23:51.385 --> 00:23:55.555] Now, this is really useful when we're going to display tables of values.
+[00:23:55.555 --> 00:24:04.345] Now you can look up in the standard Python documentation, all the all the details of the of the way you can format different variables.
+[00:24:04.345 --> 00:24:08.725] There are different options for aligning to the left and aligning to the right and so on.
+[00:24:08.725 --> 00:24:18.575] We don't have time to cover that in this lecture. But this gives you a little bit of a flavour of the sort of power that formatted strings give you.
+[00:24:18.575 --> 00:24:27.665] So to bring everything together that we've covered in this lecture, I'm reading and writing files and strings, let's consider the following example.
+[00:24:27.665 --> 00:24:38.005] The programme is going to prompt the user for the name of an input file, and the input file is going to contain these values here.
+[00:24:38.005 --> 00:24:48.565] And then our programme is going to calculate the total and the average of these numbers and display the results nicely formatted as shown here.
+[00:24:48.565 --> 00:24:52.675] So notice how the input values are all going to be displayed and they're all
+[00:24:52.675 --> 00:24:58.285] going to be lined up so that the decimal points all aligned vertically here.
+[00:24:58.285 --> 00:25:07.925] And then we're going to print the total on average again with the decimal points nicely lined up with the input values.
+[00:25:07.925 --> 00:25:17.195] It's going to Kodjo, I've created in our kogyo environment, you can see it on the on the file browser, on the left hand side here, the fall tree.
+[00:25:17.195 --> 00:25:25.845] I've created a file called File Demo Texte with the values that we're going to input into our programme.
+[00:25:25.845 --> 00:25:29.745] So this is the quote from the slides that we're going through, going to run.
+[00:25:29.745 --> 00:25:36.055] So let's go through this line this time and understand what's going on here.
+[00:25:36.055 --> 00:25:39.835] So first, two lines, well, hopefully we understand what those are doing,
+[00:25:39.835 --> 00:25:47.035] all we're doing is inputting from the keyboard at this point, the input phone and the output phone name.
+[00:25:47.035 --> 00:25:57.695] So in this particular programme, we're going to be doing input for both the keyboard and a file and we're going to be outputting just to a file.
+[00:25:57.695 --> 00:26:06.515] So once we've got these two strings, the phone and the output filename, we can open the relevant files in the file system.
+[00:26:06.515 --> 00:26:10.115] So we're going to open the file, which we've already got here.
+[00:26:10.115 --> 00:26:19.935] We've already created the info. So we're creating. So we're opening that for Reid Read-Only input here and then we're creating a file for writing.
+[00:26:19.935 --> 00:26:27.455] Now, that phone doesn't exist yet. And since it doesn't exist, this this call here to the open function will create that file.
+[00:26:27.455 --> 00:26:32.495] But remember, it won't necessarily get actually written out to the phone system until you close the file.
+[00:26:32.495 --> 00:26:37.585] Very important to be aware of that. OK,
+[00:26:37.585 --> 00:26:42.535] so now we're going to right the main loop for each line of the input and we're going to be using
+[00:26:42.535 --> 00:26:50.485] the red line method on our input file to achieve that would declare two new variables here,
+[00:26:50.485 --> 00:26:56.815] total in count count as an integer. That's the number of items that we're that we're inputting.
+[00:26:56.815 --> 00:27:06.985] And total is the sum. And you'll recall earlier we talked about we need to handle the scenario when there were no more lines of input.
+[00:27:06.985 --> 00:27:11.915] And this is how we do it in a while, loop the condition that we put in here.
+[00:27:11.915 --> 00:27:19.315] So each time we read a line from the input, we check to see whether it is the empty string when it's the empty string,
+[00:27:19.315 --> 00:27:28.985] which we denote by an open and close quotes like this, we know that we've come to the end of the final.
+[00:27:28.985 --> 00:27:31.475] So each time around the loop,
+[00:27:31.475 --> 00:27:41.585] we're going to output the value using a formatted string using this same fifteen point two F formating quantifier on our variable value here.
+[00:27:41.585 --> 00:27:47.975] So remember, that's a filled with all the number of casualties we're going to use to display display this value.
+[00:27:47.975 --> 00:27:54.465] It's going to be 15 counties wide and two decimal places and a new line on the end.
+[00:27:54.465 --> 00:28:05.435] So each time round the loop, we update total and count and then we read the next line of input from the from the file.
+[00:28:05.435 --> 00:28:13.975] So this loop will iterates for every line of inputs in the input from.
+[00:28:13.975 --> 00:28:20.695] And then once we've reached the end of the file, it's just a matter of outputting, the outputting,
+[00:28:20.695 --> 00:28:29.125] the values of total and average for using formatted strings here and then remembering to close those files to make sure that
+[00:28:29.125 --> 00:28:40.555] the output actually gets written to the file that we've specified from the keyboard and that is assigned to the string LFR.
+[00:28:40.555 --> 00:28:52.485] So now let's run this and see if it works. So we're specifying the input file name, which is final demo input, dot,
+[00:28:52.485 --> 00:29:02.835] text file, demo input, dot, and then we can write out whatever filename we like.
+[00:29:02.835 --> 00:29:10.555] Let's just call it output. So text.
+[00:29:10.555 --> 00:29:16.855] And you can see on the fall tree, on the left hand side here, output dot text has been created.
+[00:29:16.855 --> 00:29:20.785] Just click on that. And this is the output that the programmes created.
+[00:29:20.785 --> 00:29:27.595] And we can go back and look at the slides to make sure that it's printing what we expect it to.
+[00:29:27.595 --> 00:29:33.535] And I think looking back at the slide and you can check on this,
+[00:29:33.535 --> 00:29:51.435] that it is actually creating the output exactly as specified in the in the problem that we were sent here.
+[00:29:51.435 --> 00:29:58.515] So we've seen in the example that how we read a text file line at a time using the red line
+[00:29:58.515 --> 00:30:07.375] method and using a wallet and checking for an empty string as the condition in our wallet.
+[00:30:07.375 --> 00:30:14.325] What we can also read the whole file at once, if we liked and instead of using the red line,
+[00:30:14.325 --> 00:30:19.165] the method, we use the red lines method in order to do that.
+[00:30:19.165 --> 00:30:30.385] And that will, rather than return a string with a line of text and it'll return a list of strings if we call that on a text file.
+[00:30:30.385 --> 00:30:33.985] And then we can because the list is iterable.
+[00:30:33.985 --> 00:30:47.505] We can use a follow in the normal way as we covered in topic four for iterating over a list and we can process the text lines of text in a falling.
+[00:30:47.505 --> 00:30:51.855] So you need to consider carefully here, which is the best approach,
+[00:30:51.855 --> 00:30:59.625] and it really depends on the problem and the data that you're going to be reading from your file.
+[00:30:59.625 --> 00:31:01.455] For instance, the example we've got here,
+[00:31:01.455 --> 00:31:11.295] if the text represented the configuration of a chess board and had eight lines of text in it to represent each row in the chess board,
+[00:31:11.295 --> 00:31:21.165] then you might choose to use to read the whole file at once and to process to process the lines in a for loop.
+[00:31:21.165 --> 00:31:28.095] But if you've got a huge database, for instance, where each line in your text file represents an employee,
+[00:31:28.095 --> 00:31:35.205] comma, comma, separated values, for instance, and you had thousands of employees and an enormous file,
+[00:31:35.205 --> 00:31:39.045] for instance, in this particular example, a 500 megabyte file,
+[00:31:39.045 --> 00:31:45.495] you might choose at that point that reading the entire file is not going to be a very good idea.
+[00:31:45.495 --> 00:31:50.625] It's not going to be very efficient and it's going to use a lot of memory.
+[00:31:50.625 --> 00:31:54.135] And your what might happen at the operating system level,
+[00:31:54.135 --> 00:32:00.045] you might find memory being swapped in and out and your programme is going to become very inefficient.
+[00:32:00.045 --> 00:32:12.555] So two approaches here to reading files. Read it all at once or read it line at a time really depends on the problem and the size of the data.
+[00:32:12.555 --> 00:32:17.205] So that brings us to the end of the lecture on files where we've learnt how to read and
+[00:32:17.205 --> 00:32:22.365] write in Python and we've talked a little bit in the context of reading and writing.
+[00:32:22.365 --> 00:32:31.765] It follows how we how we handle text files in particular and formatted strings and strings thinking.
+[00:32:31.765 --> 00:32:32.907] There are lots of examples of of devices that we can input and output to, for instance,

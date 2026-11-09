@@ -1,0 +1,153 @@
+[00:00:00.420 --> 00:00:08.040] In this lecture, we're going to look at two more features of the Python programming language, specifically modules and exceptions.
+[00:00:08.040 --> 00:00:18.090] So let's start off with modules. Now, we've already come across modules in some previous topics where we're importing, for instance, the copy module.
+[00:00:18.090 --> 00:00:30.740] So what is a module? All it is, is a file containing python code, which maybe functions, contains statements and definitions.
+[00:00:30.740 --> 00:00:36.260] Up until now, we've been creating all our code in single files,
+[00:00:36.260 --> 00:00:50.000] what modules allow us to do is to create small and manageable files and to import functionality, i.e. functions and code from other files very easily.
+[00:00:50.000 --> 00:00:57.860] Modules are often referred to as libraries, and in the context of Python, these terms are fairly interchangeable.
+[00:00:57.860 --> 00:01:02.930] Now, the concept of a library is that of being able to reuse our code.
+[00:01:02.930 --> 00:01:15.230] So we create libraries of usually functions that we can import into our own code and reuse the code that other people have written in their libraries.
+[00:01:15.230 --> 00:01:26.220] Or we can create libraries of our own. So let's go into Kodjoe and look at an example where we're going to use the maths library,
+[00:01:26.220 --> 00:01:35.310] which is one of the Python standard libraries that comes with the standard python distribution that contains lots of useful maths functions.
+[00:01:35.310 --> 00:01:40.860] So we're going to write a very straightforward programme that computes the square root of a number,
+[00:01:40.860 --> 00:01:46.140] and rather than implement that ourselves and the implementation is actually non-trivial,
+[00:01:46.140 --> 00:02:00.430] we're going to use the Python standard library called maths, and we're going to import that library and use the square root function in that library.
+[00:02:00.430 --> 00:02:13.140] So to import our module, our maths standard library, it's just import maths and then we're going to do is input from the keyboard.
+[00:02:13.140 --> 00:02:29.870] Afloat, so we're going to cost an input to a float and we'll have a prompt into a number.
+[00:02:29.870 --> 00:02:33.710] And then the way we access a function within the library,
+[00:02:33.710 --> 00:02:41.300] we specify the library or module that we've imported, which is maths, and use the DOT syntax.
+[00:02:41.300 --> 00:02:44.750] It's like accessing a method in that library.
+[00:02:44.750 --> 00:02:53.330] And we specify the name of that function, which is square root, and we pass it the parameter that's specified in the documentation.
+[00:02:53.330 --> 00:03:00.650] You can look up the documentation for the maths standard library in the standard Python documentation at Python dot org,
+[00:03:00.650 --> 00:03:07.520] and we'll assign that to a variable called an M.
+[00:03:07.520 --> 00:03:20.930] And then all we need to do is to print our result. Square root of this number is.
+[00:03:20.930 --> 00:03:35.020] And pass the parameter M to our print statement. Let's run our code.
+[00:03:35.020 --> 00:03:43.740] We put in nine. I see that the result is three is expected for him to run that again.
+[00:03:43.740 --> 00:03:53.750] And in an eight point seven, for instance, we can say that the square root of eight point seven is this number here.
+[00:03:53.750 --> 00:04:02.810] So going back to our code, there's two other ways that we can access a function from within our library.
+[00:04:02.810 --> 00:04:10.310] What we've done here is an import maths and so we can access all the functions within that library using this notation here.
+[00:04:10.310 --> 00:04:20.720] But alternatively, if we only wanted the square square root function, it would be more optimal to just import that specific function.
+[00:04:20.720 --> 00:04:31.320] And the syntax for that is from Mac. Import square roots, and then we could abbreviate the syntax here.
+[00:04:31.320 --> 00:04:37.380] We don't need the maths here now because it's been defined in our from statement here.
+[00:04:37.380 --> 00:04:48.280] We know that the square root function is coming from the maths function and we can run that.
+[00:04:48.280 --> 00:04:54.650] And you can see that gives the same result. So those two bits of code are equivalent.
+[00:04:54.650 --> 00:04:58.490] There's a third way that we can import the square root function,
+[00:04:58.490 --> 00:05:07.410] and that's by from maths import star and that will import all of the functions from the maths library.
+[00:05:07.410 --> 00:05:14.120] Again, we don't need to specify maths docked here. So there's three equivalent implementations there.
+[00:05:14.120 --> 00:05:16.130] And it really depends which one you want to use.
+[00:05:16.130 --> 00:05:23.870] Really depends how many of the functions from the maths library you want to use if you're going to use a lot of of the maths library functions.
+[00:05:23.870 --> 00:05:31.880] This may be the preferred implementation. You're just using one then the previous implementation.
+[00:05:31.880 --> 00:05:37.100] The second implementation is probably the correct and most efficient one to use.
+[00:05:37.100 --> 00:05:41.550] Now, if you wanted to implement your own module, it's a very straightforward process.
+[00:05:41.550 --> 00:05:51.510] Let's just create a new file and we'll call this test module dot p y.
+[00:05:51.510 --> 00:06:04.070] And let's just define a function, my ad, which takes two numbers and just adds them together.
+[00:06:04.070 --> 00:06:11.120] And returns the value of A plus B.
+[00:06:11.120 --> 00:06:17.850] So the code was written in test module got why is a module that we're going to use in another file, so let's see how that works.
+[00:06:17.850 --> 00:06:29.430] We're going to create a new file, which I'm going to call test, underscore my underscore and don't dopa.
+[00:06:29.430 --> 00:06:40.200] And we're going to from our module, which we call test module, which is just the name of this file here.
+[00:06:40.200 --> 00:06:45.870] We're going to specify the function we're importing.
+[00:06:45.870 --> 00:06:50.280] We can use the other notations, we could import everything from this file if we wanted to,
+[00:06:50.280 --> 00:06:55.620] but we just use this particular syntax to show how this works.
+[00:06:55.620 --> 00:07:02.010] My I'm just glad now we can access this function from this file test.
+[00:07:02.010 --> 00:07:13.320] Underscore my underscore, actually, why I said we can just do a print, my underscore and posit three parameters just to test it out, three and four.
+[00:07:13.320 --> 00:07:20.210] Let's just run that, see if it works. And sure enough, it gives seven.
+[00:07:20.210 --> 00:07:22.490] So finally, in our discussion on Module's,
+[00:07:22.490 --> 00:07:30.020] let's just bring in another example of one of the Python standard libraries that's really quite useful and that's the random library
+[00:07:30.020 --> 00:07:38.840] and go to the Python documentation website and you can see all the all the calls that you can make on this particular library.
+[00:07:38.840 --> 00:07:45.620] I'm just going to highlight one that's actually quite useful sometimes, particularly if you're generating random numbers for games.
+[00:07:45.620 --> 00:07:55.140] For instance, for a board game, you might want to randomly arrange the initial set up and that one useful function call on this is random.
+[00:07:55.140 --> 00:08:04.220] It takes two parameters and B and generates a random integer between A and B. So let's write some code to do that.
+[00:08:04.220 --> 00:08:09.860] I'm just going to comment this line of code out for the moment. So this particular example,
+[00:08:09.860 --> 00:08:19.490] I'm going to input import all of the functions from the random library and I'm going to print now this time
+[00:08:19.490 --> 00:08:24.620] because we're importing all of the functions using just import random when we need to specify random.
+[00:08:24.620 --> 00:08:31.830] And then you've got rounded, checked back to the documentation, make sure that's what it's called.
+[00:08:31.830 --> 00:08:40.170] And will generate a random number advisory, for instance, between one and six.
+[00:08:40.170 --> 00:08:42.570] Let's just run that.
+[00:08:42.570 --> 00:08:49.560] And each generation, Disvalue three, you could put that into a for loop, if you like, and to convince yourself it really is generating random numbers.
+[00:08:49.560 --> 00:08:56.280] But that's another example of how to how to import from one of the Python standard libraries.
+[00:08:56.280 --> 00:09:00.970] If you're importing from other libraries, there's a whole host of libraries out there for Python,
+[00:09:00.970 --> 00:09:04.560] but data science or scientific applications and so on.
+[00:09:04.560 --> 00:09:14.070] And so do have a look around on the Internet for the libraries that are available containing lots of useful functionality.
+[00:09:14.070 --> 00:09:17.220] And it's all about reusability of code.
+[00:09:17.220 --> 00:09:26.860] Don't write code that someone else has already written where there's a library, a library available for doing that.
+[00:09:26.860 --> 00:09:39.420] So that completes our discussion of module's we're not going to talk about exceptions, and this is the mechanism in Python handling error conditions.
+[00:09:39.420 --> 00:09:44.910] And this is all about making your code more resilient and bug free.
+[00:09:44.910 --> 00:09:54.390] For instance, if a user inputs an invalid value into a programme, you don't want it to crash and terminate it.
+[00:09:54.390 --> 00:10:09.210] You want to do something sensible. So to illustrate this, let's go back to our Square Roots programme that we wrote a few minutes ago.
+[00:10:09.210 --> 00:10:18.500] I'm going to run this programme now and. Input some values that are going to cause the programme to crash.
+[00:10:18.500 --> 00:10:23.660] If I were to put a negative number in, for instance.
+[00:10:23.660 --> 00:10:35.190] We get this value error, maths demain error because you cannot compute the square root of a negative number.
+[00:10:35.190 --> 00:10:41.660] That's. Have another go with a different, different input in this example,
+[00:10:41.660 --> 00:10:51.290] we're going to input some letters and obviously you can't compute the square root of a string and let's see what happens when we run that.
+[00:10:51.290 --> 00:10:57.470] It gives a slightly different error. Still, a value error says could not convert string to float.
+[00:10:57.470 --> 00:11:03.860] And this is creating what we call a built in exception in Python, a value error.
+[00:11:03.860 --> 00:11:08.900] But our code is not handling it, so it crashes by crashing.
+[00:11:08.900 --> 00:11:14.000] All we mean is that our programme has aborted abnormally.
+[00:11:14.000 --> 00:11:16.700] This is obviously not very desirable,
+[00:11:16.700 --> 00:11:27.840] and we want to make our code more resilient and write higher quality code that handles these particular scenarios.
+[00:11:27.840 --> 00:11:36.700] So now I'm going to add some code to our square root programme here that handles these exceptions.
+[00:11:36.700 --> 00:11:44.200] And we do this using a tri except block, and this is for handling these built-In exceptions,
+[00:11:44.200 --> 00:11:49.420] these exceptions that the Python interpreter will detect for you.
+[00:11:49.420 --> 00:11:59.480] We do this using what's called a tri block. And the code associated with that is indented.
+[00:11:59.480 --> 00:12:03.200] So there's a body of code here associated with the tri block,
+[00:12:03.200 --> 00:12:13.640] and this is the bit of code that we want to detect an exception in a snippet of code where we think we might get one of these errors.
+[00:12:13.640 --> 00:12:25.130] So to handle the exception. Let's start off by putting an exception and in the body of the accept block here.
+[00:12:25.130 --> 00:12:35.290] We're just print out some sort of error message. Something is wrong.
+[00:12:35.290 --> 00:12:46.050] So let's run our code again. And put in minus five.
+[00:12:46.050 --> 00:12:47.910] Notice how we no longer get an error message.
+[00:12:47.910 --> 00:12:56.730] Our programme has terminated normally, and if there was other code after that final line of code, it would carry on running.
+[00:12:56.730 --> 00:13:05.380] Let's run it again with the other example that we had with a string of characters.
+[00:13:05.380 --> 00:13:12.670] And again, it's handled this condition, we haven't corrected it because we could write some more code that would,
+[00:13:12.670 --> 00:13:18.550] for instance, prompt the user to read the value, and it would be straightforward to do that.
+[00:13:18.550 --> 00:13:27.670] Now, we've now got a mechanism to do that, and that mechanism is the python exemption.
+[00:13:27.670 --> 00:13:30.700] So one thing we've seen in this piece of code readdressed,
+[00:13:30.700 --> 00:13:36.670] written handling an exception here is that it's not really giving us very precise information, is it?
+[00:13:36.670 --> 00:13:44.200] When the code was actually crashing, abnormally, terminating, it was telling us the type of exception, that type of value error.
+[00:13:44.200 --> 00:13:48.910] It was telling us that it couldn't convert a string to a float and so on.
+[00:13:48.910 --> 00:13:53.710] So we can improve this little bit of code to give us that additional information.
+[00:13:53.710 --> 00:14:06.160] And we would do that as follows. We would right here, except exception as E now E is a variable that we're declaring here.
+[00:14:06.160 --> 00:14:18.220] An exception is an object. And this is all handled by the interpreter such that EA will be assigned to information about this exception.
+[00:14:18.220 --> 00:14:27.970] So now in this piece of code, we can write something is wrong or let's let's change this to.
+[00:14:27.970 --> 00:14:40.260] Your number is not correct. Hear more details.
+[00:14:40.260 --> 00:14:53.710] And then we're going to print out. The exception information that comes from this object, this exception object here.
+[00:14:53.710 --> 00:15:05.570] So now let's run our code. Let's put a negative value in again, and here you can see we're getting much more useful information.
+[00:15:05.570 --> 00:15:10.610] The code is not exiting abnormally. It's telling us what the error is.
+[00:15:10.610 --> 00:15:20.360] Maths, demain, error. Why would you run that again with the example of a string?
+[00:15:20.360 --> 00:15:25.550] We get a much more helpful error message could not convert string to float,
+[00:15:25.550 --> 00:15:42.280] but the code is carrying on and we could actually prove that by writing down here, another line of code print programme carries on.
+[00:15:42.280 --> 00:15:48.820] Let's just run that again, talk of a negative evaluation just to show that the programme hasn't aborted,
+[00:15:48.820 --> 00:15:54.010] it's given an error message and then the programme carries on so the programme doesn't crash.
+[00:15:54.010 --> 00:15:59.220] That's the important thing to recognise here.
+[00:15:59.220 --> 00:16:04.050] So we now know how to catch exceptions in our programmes,
+[00:16:04.050 --> 00:16:09.720] but what we were writing our own function and we want to raise our own exceptions
+[00:16:09.720 --> 00:16:15.330] and the raise is terminology we use in Python and many other programming language.
+[00:16:15.330 --> 00:16:25.120] This means that we create an exception conditioned in our programme to respond to some error.
+[00:16:25.120 --> 00:16:31.510] So to illustrate this, I've written a very straightforward function called my underscore factoid that calculates
+[00:16:31.510 --> 00:16:39.610] the factual of an input parameter or integer end and just using a fully and iteration,
+[00:16:39.610 --> 00:16:50.310] let's just run that, make sure it works. And five factual is one hundred and twenty.
+[00:16:50.310 --> 00:17:01.290] But what we know about Victoria is they're not defined, it's not meaningful to have the factorial of a number less than one.
+[00:17:01.290 --> 00:17:12.610] So if we were to add another line of code here, my factorial minus 10, for instance, if we were to run that code.
+[00:17:12.610 --> 00:17:18.700] It will give us the result one, and that's not really correct, is it?
+[00:17:18.700 --> 00:17:22.900] We want it to give some sort of air condition. We don't want it to crash.
+[00:17:22.900 --> 00:17:28.780] We don't want to give it the don't want it to give the wrong answer, but we want it to give some sort of error.
+[00:17:28.780 --> 00:17:38.550] And the way to achieve this in a very elegant way is an exception and to raise an exception within our function.
+[00:17:38.550 --> 00:17:51.020] So this is how we do that. First, we need to detect our air condition and that's where and is less than one.
+[00:17:51.020 --> 00:17:53.960] And we raise an exception like this now,
+[00:17:53.960 --> 00:18:04.010] what I'm going to do is raise one of the builtin exceptions that we've been handling before and I'll try try accept a statement.
+[00:18:04.010 --> 00:18:09.380] So we're going to raise a value error. And you can look up in the module resources.
+[00:18:09.380 --> 00:18:16.880] And on the standard Python documentation website, you can find a list of all the possible built in exemptions that you can raise.
+[00:18:16.880 --> 00:18:23.810] So you need to find one that's relevant or you can create your own exception type to make custom exceptions.
+[00:18:23.810 --> 00:18:28.460] And I'm not going to cover those in this particular lecture. But you can find out how to do that.
+[00:18:28.460 --> 00:18:34.010] Do that in the in the module resources.
+[00:18:34.010 --> 00:18:51.810] So let's just print something meaningful here, as opposed to string to this black soil to find for positive numbers only.
+[00:18:51.810 --> 00:18:59.180] And so now it's right at that line of code back in minus 10.
+[00:18:59.180 --> 00:19:10.920] Let's run this code. So for the first print statement, it's given the correct value of 120 run,
+[00:19:10.920 --> 00:19:23.930] given the incorrect value when we've called it with minus 10, you can see it's now generated this value error exception.
+[00:19:23.930 --> 00:19:32.480] So now when we use my underscore factorial function in the same way that we did with the square root function,
+[00:19:32.480 --> 00:19:37.040] we can put a tri except structure in our code.
+[00:19:37.040 --> 00:19:41.750] I try except block that will look for that particular exception,
+[00:19:41.750 --> 00:19:49.860] that value error and handle it in some sensible way to make sure our code doesn't crash.
+[00:19:49.860 --> 00:19:59.270] So that brings us to the end of our discussion on modules and exceptions, so modules is all about reusability of code,
+[00:19:59.270 --> 00:20:04.140] and I've shown how you can write your own modules and equally important,
+[00:20:04.140 --> 00:20:12.900] how you can use other modules or libraries from the Python Standard Library or from other sources, other third party sources.
+[00:20:12.900 --> 00:20:15.120] We've also discussed exceptions,
+[00:20:15.120 --> 00:20:28.634] which is which concerns how to make your code resilient and to handle error conditions in an elegant way so that your code does not crash abnormally.

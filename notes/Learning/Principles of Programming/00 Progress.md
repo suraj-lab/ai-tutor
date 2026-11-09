@@ -18,6 +18,9 @@
 | 24 | [[24 Data types and memory]] | Topic 4.1: stack vs heap | ✅ | 🟡 31/10 taught — the reference model landed only through the diagram; the *reason* (fixed-size vs growable) was never stated back |
 | 25 | [[25 Aliasing, copy and deep copy]] | Topic 4.2: aliasing, shallow vs deep copy | ✅ | 🟡 31/10 taught — the depth rule holds one step at a time, and inverted twice when two changes were judged together |
 | 26 | [[26 Functions and memory]] | Topic 4.3: call by value vs call by reference | ✅ | 🟡 08/11: [[Worksheet 26 functions and memory]]. Int and string calls (by value), list argument (by reference) and returned list all right. Rebinding (`lst = [...]`) wrong first, right once drawn as boxes. No unaided check yet. |
+| 28 | [[28 Files]] | New recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 28 files]]; embedded subtitles and displayed code reviewed. |
+| 29 | [[29 Modules and exceptions]] | New recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 29 modules and exceptions]]; start with a caller/parameter/return trace. |
+| 30 | [[30 Type hints basics]] | New recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 30 type hints]]; static-checker output comes from the lecture, not a local mypy run. |
 
 ## Codio problems
 | # | Problem | Status |
@@ -120,10 +123,11 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 **Strengths shown so far:** you spot structure yourself (the empty dictionary before the loop; whether a `for` was really needed), you work out the next step from a hint, and your final programs are correct and tidy.
 
 ## Queued to learn later
-- **Battleships Codio project** — 9 functions (tuple ships, rotation/placement, fleet ops, game loop). Worksheet: [[27 Codio - Battleships]]. Files in `/home/suraj/Documents/Project 1/`. Prototype in `prototype_battleships.py`.
+- **Battleships Codio project** — nine helper functions plus `main()`. Active roadmap: [[Battleships lessons]]; corrected overview: [[27 Codio - Battleships]]. Files in `/home/suraj/Documents/Project 1/`. Only `ship_type` has local implementation checks; no independent-understanding claim.
 - **Vector map (`u = M v`)** — saved example: `~/ai-tutor/codio-solutions/27_vector_map.py`. Two versions of the same loop: fruitful `vector_map(M, v, n)` returns a new list `u`; non-fruitful `vector_map_update(M, v, n)` overwrites `v` in place and returns `None`. The idea to drill: the update version needs `copy_vector = v[:]` first, because writing `v[0]` corrupts `v[0]` for every later row (aliasing, [[25 Aliasing, copy and deep copy]]). Pairs with [[26 Functions and memory]]: only the non-fruitful one can change the caller's list.
 
 ## Next session
+- **Current priority: Battleships (09/11).** [[Battleships lessons]] links the corrected overview and ten function worksheets. Teaching should draw on the whole course so far, not force direct links to the newest recordings. Your saved `ship_type` passes three local checks after guided help; understanding is **not yet established**. Resume the caller/parameter/return diagram in [[Worksheet Battleships 01 ship_type]], using the familiar functions-and-memory approach. Do not repeat ship-type identification or jump to rotation. Use one concrete example and boxes; you write the project code. The earlier study queue below is retained.
 0. **Programming practice now happens in VS Code (from 08/11).** Open the `ai-tutor` folder in VS Code and run `pi` in its terminal. Exercises are in `practice/<exercise>/`: `task.md` holds the question, you write `main.py`, and **Ctrl+Shift+B** runs the Codio-style checks. The tutor reads the results from `practice/.last-check.json`. AI autocomplete is off in this folder. `practice/03_sign` passed 5/5 on 08/11, so that item is closed. The next practice exercise has not been created yet.
 1. **24, 25 and 26 are taught (31/10 and 08/11).** [[26 Functions and memory]] is 🟡: re-check the rebinding case unaided. Then 05 Functions (❌), the return-placement drill. After that, practise 24–25 with the idea never named: the 31/10 lesson broke twice on *combinations*, and separate checks don't cover that.
 2. **Loop shape drill.** For each of [[14 Codio - Even positions|14]]–[[18 Codio - Two sequences|18]], cover the code and say aloud: *values or positions, and why?*
