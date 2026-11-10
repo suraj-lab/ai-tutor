@@ -452,3 +452,13 @@ Nothing remains unpushed from those commits.
 
 ---
 ---
+
+
+Stopping point saved, committed and pushed.
+
+Tomorrow we’ll resume `ship_type`: tracing the supplied tuple into the function and the returned value back out, using a diagram.
+
+We haven’t moved to the next function or marked this one as understood yet.
+
+---
+---
