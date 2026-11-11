@@ -202,3 +202,17 @@ I've added the display fix to `ai-tutor/.vscode/settings.json`. VS Code's termin
 
 ---
 ---
+
+
+Your study progress is saved and pushed. The repo is clean and in sync at `a0652e3`.
+
+**What I pushed:**
+- `d84aba7`: the Principles of Programming notes, now in git for the first time. That's all 26 notes, today's two worksheets, and the progress note, which now says programming practice happens in VS Code.
+- `a0652e3`: the VS Code setup. That's the Check loop in `practice/`, the Ctrl+Shift+B task, AI turned off, the pi display fix, and an updated `AGENTS.md` so future sessions know how it works.
+
+**One thing I changed to get there:** before today, only Analytical Foundations was in git. Principles of Programming lived only in the Obsidian vault. I added a junction for it in `notes/Learning/`, the same way Analytical is linked, so nothing in the vault was moved. **SLEs is still vault-only**, and I can link it the same way if you want.
+
+**In VS Code:** open the `ai-tutor` folder, reload the window, open a new terminal and run `pi`. When the session starts, choose Principles of Programming, then open `practice/03_sign/main.py`, write your `if`/`elif`/`else`, and press **Ctrl+Shift+B**. If the display still glitches, tell me what you see, and the next step is VV Pi Agent.
+
+---
+---

@@ -282,3 +282,19 @@ print(a)
 
 ---
 ---
+
+
+Good session. Function calls are clearer now, and the list-rebinding case is the one to re-check next time.
+
+**Results (topic 26, Functions and memory):**
+- **Right first time:** an int argument is passed as a copy, so `a` stays 5. A list argument is passed as a link, so `[4, 19]`. Returning a list gives you the same list, so `[1, 2, 3]`. A string argument behaves like an int, so `hello`.
+- **Needed a picture:** `lst = ["new"]` inside a function only moves the name `lst`. The caller's list stays `['orig']`. The first answer was `new`, and the boxes fixed it.
+- **Status:** 🟡 in the progress note. I haven't tested it without help yet.
+
+**Saved:**
+- Worksheet: **Learning → Principles of Programming → Worksheet 26 functions and memory**. The box diagram is under Step 5, inside the answer callout.
+- `00 Progress.md` is updated, including the next items: re-check rebinding unaided, then 05 Functions (❌).
+- Committed as `e2cd236` and pushed. I didn't include the uncommitted block at the end of `Worksheet 03 conditions.md`, so it's still unstaged. Tell me if you want it kept or removed.
+
+---
+---
