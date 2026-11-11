@@ -1,0 +1,199 @@
+[00:00:02.090 --> 00:00:05.750] Welcome to Week six of Analytic Foundations of Data Science.
+[00:00:06.110 --> 00:00:09.710] We are now moving on to a new topic statistics.
+[00:00:11.620 --> 00:00:17.620] And for this first video, we're going to look at the first two learning objectives,
+[00:00:17.620 --> 00:00:25.010] which are to define what statistics is and get a brief overview of what the remaining parts of the module contain.
+[00:00:25.330 --> 00:00:29.739] Then we're going to look at some basic terminology of describing data on the different types of data types,
+[00:00:29.740 --> 00:00:35.230] which underpin all the data that we'll be looking at. Okay, so what is statistic?
+[00:00:35.240 --> 00:00:41.410] Statistics really is just learning from data effectively and the consequences of that.
+[00:00:41.410 --> 00:00:47.590] So we we the typical definition at the bottom there says that the science of collecting and organising,
+[00:00:47.590 --> 00:00:54.909] analysing, interpreting, then finally presenting data. But ultimately we wish to learn from data, whether it's just purely the dataset.
+[00:00:54.910 --> 00:01:02.920] We have some summaries of that information or to generalise from that particular dataset, which we'll actually talk about in a moment.
+[00:01:03.370 --> 00:01:06.400] So that's what the term statistics means as a discipline.
+[00:01:06.730 --> 00:01:10.690] The word statistic also is used to mean simply a measurement,
+[00:01:10.780 --> 00:01:18.370] so it can be any form of summary, simply numeric that is that is relevant to your dataset.
+[00:01:18.370 --> 00:01:25.060] So we all know the concept of the average. Now there are different types of average of the mean, the median of the mode,
+[00:01:25.750 --> 00:01:31.450] whichever one is useful for you, will be a statistic that is valid for your analysis.
+[00:01:31.450 --> 00:01:34.870] So there could be multiple statistics you'll take.
+[00:01:34.870 --> 00:01:44.139] So the term statistics can be as a discipline as well as also in addition, could be used as multiple measurements of your data.
+[00:01:44.140 --> 00:01:49.930] So any summary which is useful and a lot of these summary statistics which we'll look at
+[00:01:50.590 --> 00:01:56.080] during the next few weeks are some of them are very straightforward and very intuitive,
+[00:01:56.320 --> 00:02:01.600] others not so, but they've been determined to be very powerful, very useful in your analysis.
+[00:02:05.780 --> 00:02:15.130] In addition to these measurements, basically that effectively two types of analysis one does when it comes to these descriptive statistics.
+[00:02:15.410 --> 00:02:19.459] One is purely the dataset. You have an example.
+[00:02:19.460 --> 00:02:28.640] If you have I don't know, you've got some cat food and you fed it to ten cats and eight out of ten cats prefer your one cat food.
+[00:02:28.940 --> 00:02:32.280] That is a description of that specific set of cats.
+[00:02:32.330 --> 00:02:36.290] We know those eight of those ten cats, eight of them like that particular cat food.
+[00:02:36.890 --> 00:02:41.300] Now, the influence to inferential statistics where we kind of generalise.
+[00:02:42.390 --> 00:02:46.710] What is the step to say? Well, what about the entire population of cats in the United Kingdom?
+[00:02:46.920 --> 00:02:50.100] What would they do? Would it be eight out of ten folks now?
+[00:02:50.190 --> 00:03:00.629] 80% of those would like the cat food or not. Well, that is a leap from our original descriptive statistics and how we go from the descriptions which
+[00:03:00.630 --> 00:03:06.840] are true statements about that data to inferences is a lot about what we do in statistics.
+[00:03:10.460 --> 00:03:16.430] The course text then is desired to find into basic two parts.
+[00:03:16.430 --> 00:03:21.140] One where we're talking about facts about our data sets.
+[00:03:21.710 --> 00:03:23.840] We can tell that on the left hand side of this tree,
+[00:03:24.200 --> 00:03:32.090] the other right hand side then is the inconsistencies where we attempt to generalise and the tools we need to go about that.
+[00:03:33.440 --> 00:03:37.100] Now we're not going to look at the whole book. I mean, that's too much for us to look at.
+[00:03:37.970 --> 00:03:45.500] So what we are actually are going to be looking at over the next four weeks is this week exploratory data analysis,
+[00:03:45.500 --> 00:03:52.700] which effectively is summarising the actual data sets we have with a view to seeing if,
+[00:03:52.700 --> 00:03:59.930] you know, if it makes sense and if the data is useful for our analysis.
+[00:04:01.660 --> 00:04:06.160] Next week is going to be probability and conditional probability based theorem,
+[00:04:06.460 --> 00:04:12.850] the basic understanding of probability and how to compute them the week after probably distributions
+[00:04:13.000 --> 00:04:17.560] and the varieties of those specifically the difference in discrete and continuous distributions,
+[00:04:17.740 --> 00:04:21.670] how to estimate them. So this goes into a summation area.
+[00:04:22.000 --> 00:04:25.540] And finally we're looking at hypothesis testing and regression.
+[00:04:28.450 --> 00:04:36.720] So onto the beginning of our section on it and statistics, we just want to define some terms so it's easier.
+[00:04:36.790 --> 00:04:41.410] I just jump to an actual dataset and we have table 2.1 from the course text.
+[00:04:41.710 --> 00:04:46.450] It actually has a typo. This is a new version of the book. The older versions don't make this mistake.
+[00:04:47.980 --> 00:04:54.970] This dataset then has eight observations. We can just see on the left hand column here eight rows.
+[00:04:55.120 --> 00:05:00.519] So each row corresponds to one record, one data item.
+[00:05:00.520 --> 00:05:05.349] This is called an observation. So we have Frieda, who's 45, earns 87,000.
+[00:05:05.350 --> 00:05:10.000] Approximate is a personal director, not a veteran, and has master's education.
+[00:05:10.150 --> 00:05:18.070] So we've got each one is each observation then is a piece of information about one item.
+[00:05:19.550 --> 00:05:27.440] Each column then is referred to as a variable. And what you'll notice each column then has one data type.
+[00:05:27.440 --> 00:05:30.650] So age is a number. Position is some text.
+[00:05:31.310 --> 00:05:35.930] We'll talk a bit more about how that text is typically used.
+[00:05:36.290 --> 00:05:41.060] And this one is effectively boolean. This is that. Yes, no true or false kind of thing.
+[00:05:43.890 --> 00:05:48.660] So we have eight observations. And of course, Texas says it's five variables for the count.
+[00:05:48.670 --> 00:05:55.020] One, two, three, four, five. Well, as six strictly mean as that observation number.
+[00:05:55.020 --> 00:06:01.030] This is basically the wrong number if you are going to use it in your in your analysis, fine.
+[00:06:01.470 --> 00:06:08.160] I would consider that as another variable. But if not, then I would just count that it's like an Excel.
+[00:06:08.160 --> 00:06:11.930] You get the row, the row number on the left hand side, you ignore that as well.
+[00:06:11.940 --> 00:06:15.839] So the columns are being used. One, two, three, four, five, six.
+[00:06:15.840 --> 00:06:20.010] So there's six variables and eight observations in the dataset.
+[00:06:24.610 --> 00:06:31.480] In terminology, you'll find that you might people will say it is univariate.
+[00:06:32.140 --> 00:06:37.330] And that means there's only one column basically, um age or it could be.
+[00:06:39.040 --> 00:06:42.100] That wouldn't be particularly useful. It could be, I don't know.
+[00:06:42.340 --> 00:06:49.810] Sales. The amount of sales done per month would be an example of a univariate dataset.
+[00:06:50.410 --> 00:06:55.320] Bivariate Data sets end up to variables, and that's when we can have a bit more information.
+[00:06:55.330 --> 00:06:59.290] It could be a name and age, could be something like that,
+[00:06:59.290 --> 00:07:04.300] or or age and salary might be quite interesting If you wanted to investigate
+[00:07:04.930 --> 00:07:09.850] how the correlation between the age of a person and amounts they get paid.
+[00:07:11.020 --> 00:07:13.840] And then we have multivariate data that has more than two variables.
+[00:07:14.020 --> 00:07:20.440] We don't say try varied datasets or what any other terminology, just simply univariate bivariate, multivariate.
+[00:07:20.440 --> 00:07:32.530] And that's all what we tend to consider. So he isn't just we'll talk about in another video.
+[00:07:33.900 --> 00:07:37.310] What type of things would do with those type of data sets will come back to that.
+[00:07:39.510 --> 00:07:48.480] Okay. So when it comes to the types of data, so I'm seeing that we had some of the variables were values were values like age.
+[00:07:48.810 --> 00:07:52.860] Some of them were numeric amounts like pay,
+[00:07:52.860 --> 00:07:58.830] and some of them were discrete things like the the degree that happened for a masters degree and undergraduate degree.
+[00:07:59.190 --> 00:08:08.490] So one big broad category then or how we split data types into is is this categorical or numeric?
+[00:08:08.850 --> 00:08:16.469] So categorical means as qualitative, you can't do any simple mathematical operations on it.
+[00:08:16.470 --> 00:08:23.370] You don't you can't add a master's degree, plus an undergraduate degree doesn't actually add to anything.
+[00:08:23.730 --> 00:08:30.460] So we the categorical end is simply has no numeric classifying.
+[00:08:30.630 --> 00:08:39.210] All we can do is basically count them on the numeric side, though, we've got effectively two broad categories where it is discrete.
+[00:08:39.600 --> 00:08:42.810] So it is countable. One, two, three, four.
+[00:08:42.990 --> 00:08:53.160] Or if it's continuous with various intervals, that distinction is useful to get to look at property distributions and that will come back to later.
+[00:08:53.310 --> 00:08:56.670] This is a broad split, numerical, categorical.
+[00:09:00.170 --> 00:09:09.980] As far as data is concerned, then certainly when you're looking at a business data times, this data comes up a lot and tons of data is very specific.
+[00:09:10.070 --> 00:09:14.450] It has to be observations that are made at regular intervals.
+[00:09:14.840 --> 00:09:17.900] So it isn't simply just something that happens over time.
+[00:09:18.020 --> 00:09:23.160] It needs to be regular with a certain periodicity to it. So, you know.
+[00:09:24.680 --> 00:09:32.360] Annual annual your annual wage, you know, that would be a total the amount you earned per year would be a genuine time series.
+[00:09:32.750 --> 00:09:43.050] Interesting enough, some things which might be you might think of times aren't exempt would be the closing price of a share.
+[00:09:43.070 --> 00:09:50.479] You know, if you think of at least the closing prices only come Monday, Tuesday, Wednesday, Thursday, Friday, they don't exist on Saturday, Sunday.
+[00:09:50.480 --> 00:09:54.469] So there is there isn't exactly daily data.
+[00:09:54.470 --> 00:10:00.080] There's missing data on that. So in that type of data, it wouldn't be a time to say it directly.
+[00:10:00.080 --> 00:10:04.160] You'd have to do some transformations of that to make it into a time series.
+[00:10:07.320 --> 00:10:11.300] Cross-sectional then is simply a point in time.
+[00:10:11.340 --> 00:10:16.200] Everything that occurs at a point in time it would be considered cross sectional.
+[00:10:16.470 --> 00:10:23.760] So overall, the depressing example from the book is this one, which is shows a time series and a cross section of what on the left hand side,
+[00:10:23.760 --> 00:10:29.760] we've got a Time series data of years consumer bankruptcies between 1995 and 2018.
+[00:10:30.270 --> 00:10:39.719] And we can see on the left hand side here, 1995, that's just under a million, seems to go up to over 2 million in 2005,
+[00:10:39.720 --> 00:10:47.220] goes down and goes sharply down, then it goes back up again and slowly goes down again over up to 2008.
+[00:10:48.090 --> 00:10:52.409] So it's all regular time points as we go on each year.
+[00:10:52.410 --> 00:11:00.649] There's a value. In contrast, this plot on the right hand side corresponds to this 2018 data point here and
+[00:11:00.650 --> 00:11:05.290] now it's taken all the data about bankruptcy and shown it in a different way.
+[00:11:05.300 --> 00:11:09.110] This is a computer. This is just here. This is a complete summation.
+[00:11:09.710 --> 00:11:16.690] This one now shows. On that particular point in time. Spread out over each of the states in America.
+[00:11:17.380 --> 00:11:20.620] How? What was the kind of frequency of bankruptcy?
+[00:11:21.250 --> 00:11:30.070] Bankruptcy per state really? Said how many states had between zero and one bankruptcy per a thousand population.
+[00:11:30.490 --> 00:11:34.030] This is about to housing is about three. Can't quite tell.
+[00:11:35.140 --> 00:11:42.520] And between the most. Most common is between two and one per thousand population bankruptcies.
+[00:11:43.030 --> 00:11:50.620] There's almost there's about 19. And so forth. So you can imagine making a plot like this, which is called Histogram Plot.
+[00:11:51.250 --> 00:11:55.540] For each of these time points, there'll be a separate data set.
+[00:11:55.540 --> 00:11:58.600] So this. So that's the kind of difference between the two of those.
+[00:12:02.430 --> 00:12:07.470] Back to our. Types of data.
+[00:12:08.630 --> 00:12:12.350] So we saw that you could divide it into categorical numeric.
+[00:12:12.620 --> 00:12:22.510] There's a bit more fine grained view of this, which starts with is there an ordering to the data Being numeric isn't enough.
+[00:12:22.610 --> 00:12:31.730] What we're going to say is that there are certain data, variable data types which omit certain types of mathematical operations than others.
+[00:12:32.720 --> 00:12:42.910] So starting with if there's no ordering, then we can't do any kind of mathematical operation of adding or subtracting.
+[00:12:42.920 --> 00:12:48.980] So I think the example given I want to jump straight to an example here.
+[00:12:49.700 --> 00:12:59.300] If we had a numeric to represent example I a computing computer company in an Apple versus Samsung versus Dell,
+[00:12:59.310 --> 00:13:04.820] those HP, I've assigned the value one for Apple, two for Samsung, three the Dell for an HP.
+[00:13:05.810 --> 00:13:12.770] Apple plus Samsung doesn't equal Dell. There's no meaning in that type of calculation.
+[00:13:13.100 --> 00:13:18.170] And it's important to realise that. So that means you can't then compute the mean of it.
+[00:13:18.180 --> 00:13:21.710] You can't add all these values up and divide by the number of entries.
+[00:13:22.550 --> 00:13:29.720] It doesn't make any sense, but other forms of of average might make sense, like the mode, the most popular.
+[00:13:29.720 --> 00:13:39.560] So how many times has the value one appeared in your data? That would mean if one is the most frequently that's the most popular company, you know.
+[00:13:39.560 --> 00:13:44.630] So the so it's important to recognise even if you have numbers in the column,
+[00:13:44.810 --> 00:13:49.440] you need to know what the variable actually represents to know if you can do any of each operations.
+[00:13:49.440 --> 00:13:55.430] So normal nominal data has no, no, no meaning.
+[00:13:56.840 --> 00:14:01.900] They could be interchanged. These values could be the interchange and make no effective difference.
+[00:14:01.920 --> 00:14:08.050] The overall analysis. So no natural ordering.
+[00:14:08.200 --> 00:14:12.850] You can only count them that slim and compute frequencies and nothing else.
+[00:14:13.510 --> 00:14:20.829] If there is an ordering, well, then the first thing is does does the order action difference between elements makes sense.
+[00:14:20.830 --> 00:14:25.360] So is the distance meaningful? So here we have a recording.
+[00:14:25.360 --> 00:14:35.800] So Moody's bond ratings to say how the rating for a particular companies how good they are going to paying their debts.
+[00:14:37.240 --> 00:14:41.470] We have different rankings a triple A, double A and A and a.
+[00:14:42.530 --> 00:14:46.130] Does a A-minus AA equal, a triple-A minus?
+[00:14:46.150 --> 00:14:49.970] I don't know. I mean, in some cases that probably doesn't make any sense.
+[00:14:50.390 --> 00:14:55.610] So if there is a genuine ranking, fine, we can we can work with that.
+[00:14:55.880 --> 00:15:02.600] But we can't do subtractions and we can't add B a plus A equals eight.
+[00:15:02.790 --> 00:15:07.249] It doesn't make any sense. So those are things that matter, but there is a genuine ordering.
+[00:15:07.250 --> 00:15:15.950] So that's the next level up. So now.
+[00:15:17.770 --> 00:15:25.270] An example of example here for ordering, you know, health and use marks on access frequently, sometimes, rarely, never.
+[00:15:26.230 --> 00:15:31.900] For me, that would be never. The issue here is that and the values.
+[00:15:32.200 --> 00:15:38.800] Subtracting does frequent sometimes minus frequently equal, rarely minus, sometimes no, that makes no sense.
+[00:15:38.980 --> 00:15:43.299] So subtracting doesn't make any sense that we can't use other or addition.
+[00:15:43.300 --> 00:15:46.540] Then we again, we can't use things like the mean in these examples.
+[00:15:49.460 --> 00:15:58.100] An interval is old and also it has the ranking makes sense and the differences now make sense.
+[00:15:58.460 --> 00:16:02.930] So that will be called infill data and we can do subtraction and addition.
+[00:16:03.140 --> 00:16:09.200] So the example here would be simple temperature in Fahrenheit or Celsius.
+[00:16:09.200 --> 00:16:19.160] You can do it as well. If the difference between two temperatures, 70 -60 is ten degrees, well, that's the same as 2030 minus 20 minutes.
+[00:16:19.730 --> 00:16:24.650] That difference makes sense. So we can do addition. We can do subtraction with interval data.
+[00:16:25.250 --> 00:16:30.620] Now, as you say, we can't do multiplication. Doubling the temperature.
+[00:16:33.210 --> 00:16:39.600] Doesn't kind of make sense with Fahrenheit. With Celsius would say that they don't they're not commensurate.
+[00:16:40.110 --> 00:16:43.110] If you have 30 degrees and you double it to 60 degrees Fahrenheit.
+[00:16:44.630 --> 00:16:48.800] If you convert those two values into into centigrade, it won't be a doubling.
+[00:16:49.640 --> 00:16:52.660] So that that doesn't work.
+[00:16:52.670 --> 00:17:02.760] So. This only works in when you have a a value which starts from zero.
+[00:17:02.770 --> 00:17:07.420] Actually, the thing that you're measuring the absence of it starts at zero.
+[00:17:07.690 --> 00:17:17.140] Now, with the temperature, that means you'd have to use a Kelvin scale -20 and 73 degrees centigrade is is zero Kelvin.
+[00:17:17.440 --> 00:17:19.330] It's not actually centred at zero.
+[00:17:19.820 --> 00:17:29.200] And this takes us to the idea of what are so-called ratio measurements when when you can use multiplication and division and say,
+[00:17:29.200 --> 00:17:35.200] if I double something. The value when I double the value, the thing that I'm measuring genuinely doubles to.
+[00:17:37.570 --> 00:17:45.320] So let's give an example. And the brilliance it does comes down to two things you need to have.
+[00:17:45.340 --> 00:17:45.610] Plus,
+[00:17:45.610 --> 00:17:57.670] he needs to be ordered and needs to have the the difference is a sensible and the last step is that you say zero has to be the absence of the thing.
+[00:17:58.010 --> 00:18:03.790] And if the zero is in the right place, it all works. Example here is how much did the book weigh?
+[00:18:03.910 --> 00:18:12.970] Well, let's let's look at it in two ways. Much. We have a scale which works perfectly, so nothing on the scale of zero is the scale is zero.
+[00:18:13.870 --> 00:18:17.080] We put a book on it's around two grams. It's like another book, 600 grams.
+[00:18:17.200 --> 00:18:22.750] We put that on six. But we do know that the first book is half the weight of the second book.
+[00:18:23.110 --> 00:18:26.140] Now, they say that's a fact about these two books.
+[00:18:26.170 --> 00:18:30.090] Now, let's say we are a scale is now no longer working.
+[00:18:30.090 --> 00:18:33.100] It always overestimates by 100 grams.
+[00:18:33.370 --> 00:18:36.910] Now, original book was soon two grams. It now weighs 400 by this system.
+[00:18:37.270 --> 00:18:41.469] And the second book now a 700 grams.
+[00:18:41.470 --> 00:18:44.470] Now it's no longer half the weight.
+[00:18:44.470 --> 00:18:50.140] As far as the the measurements. Good we do know is generally half the weight of the other.
+[00:18:50.620 --> 00:18:53.650] But what about new revised values? That's no longer the case.
+[00:18:53.930 --> 00:18:57.219] Differences still work out, but. But divisions don't.
+[00:18:57.220 --> 00:19:03.770] A lot no longer works. Ratio measurements really. It all comes down to does multiplication and division actually make sense?
+[00:19:04.240 --> 00:19:09.219] If it does, you're good to go and you can use more mathematical operations.
+[00:19:09.220 --> 00:19:19.510] And so this is all all about that. So the the this the sort of flowchart here gets leads you through the thinking you
+[00:19:19.510 --> 00:19:25.210] need to go through to determine what can you do with that particular data type.
+[00:19:25.330 --> 00:19:30.850] So, you know, and and the richer it is, the more you can do with it, basically.
+[00:19:35.510 --> 00:19:44.120] Finally, one type of data that happens quite often, certainly if you're going to look at some social sciences, is the like large scale.
+[00:19:44.490 --> 00:19:48.590] Anyway, we have someone asking, you know, do you agree or do you not agree?
+[00:19:48.770 --> 00:19:55.250] These things certainly have a ranking and they typically have, I'd say, between five and seven outcomes.
+[00:19:56.120 --> 00:20:04.090] The. They had designed an in principle limit to be into the limit to be that between.
+[00:20:04.660 --> 00:20:10.150] Neither agree and some agreed the differences between is the same as some agree and strongly agree.
+[00:20:11.920 --> 00:20:15.150] That is the assumption people work with, Whether it's true or not,
+[00:20:15.160 --> 00:20:21.130] I'm not going to say anything more about it, but the assumption is that this is a considered interval.
+[00:20:22.890 --> 00:20:26.190] And interesting, you have different versions of it, but interesting.
+[00:20:27.480 --> 00:20:31.500] If it's an odd number on the scale, you can have the zero.
+[00:20:32.100 --> 00:20:34.560] Sometimes they won't allow that to,
+[00:20:35.120 --> 00:20:44.200] but due to having this sort of neutral position you might have find that if you're at work and they want you to score you on on your your know,
+[00:20:45.120 --> 00:20:52.559] your work over the year, they may not have worked out what averagely they might want to say above average or below average.
+[00:20:52.560 --> 00:20:59.850] It won't actually give you the option of just being that you're not in approval or you're not allowed to be the same.
+[00:20:59.850 --> 00:21:02.520] You either improve or worse, they won't give you that option.
+[00:21:02.910 --> 00:21:13.290] So that's just one type of data which looks like it is simply ordinal but typically is treated as interval.

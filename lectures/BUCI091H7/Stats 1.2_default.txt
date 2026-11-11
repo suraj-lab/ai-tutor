@@ -1,0 +1,320 @@
+[00:00:02.780 --> 00:00:06.680] So for the second video we're going to look at.
+[00:00:09.040 --> 00:00:13.189] Plotting data. To visualise it.
+[00:00:13.190 --> 00:00:19.420] So we're going to look at some of the basic ideas around using histograms and scatter plots and be able to interpret.
+[00:00:20.820 --> 00:00:25.440] Let's move to our section describing data visually.
+[00:00:27.630 --> 00:00:33.540] So when you have a data set and you want to investigate any properties of it,
+[00:00:33.540 --> 00:00:38.610] you can either look at it numerically, compute some statistics, statistics from it,
+[00:00:38.910 --> 00:00:43.410] or you can visualise it, you know, by a look by I am looking by eyes,
+[00:00:43.420 --> 00:00:50.550] offering a very quick and easy way to see, identify any issues and also identify any properties.
+[00:00:52.360 --> 00:01:02.380] So initially, looking at when you have a dataset with multiple columns, multiple values, it's often better just to look at them in the first instance.
+[00:01:03.130 --> 00:01:08.200] Individually, univariate consider them as univariate data and have a look at the spread.
+[00:01:09.220 --> 00:01:13.570] Is there kind of a middle value? How much of a dispersion there is?
+[00:01:13.720 --> 00:01:22.950] The general shape of it, which will come into in a minute. And ultimately what matters also is the data type we need to be able to consider
+[00:01:22.950 --> 00:01:26.769] if it's example in an integer or if it's actually worth even looking at.
+[00:01:26.770 --> 00:01:30.340] It is categorical. We have to use the right type of plot for that.
+[00:01:30.880 --> 00:01:37.900] So here's a simple example I think set containing a 44 price to earnings ratios.
+[00:01:37.900 --> 00:01:41.590] We can look at the textbook to see what that actually means.
+[00:01:41.950 --> 00:01:52.030] The dataset then has multiple values and they in this table here, all this representation here,
+[00:01:52.180 --> 00:02:00.850] we've sorted them into order for convenience so we can see that because of this four tens here, there's a few elevens, it goes from 7 to 59.
+[00:02:01.810 --> 00:02:06.910] But looking at it visually, we might get a better impression of what's going on.
+[00:02:07.360 --> 00:02:13.110] So the very first target is something called a stem leaf plot.
+[00:02:13.360 --> 00:02:22.090] This works if you've got not that much data and there are simple countable numbers.
+[00:02:22.270 --> 00:02:31.419] So what we do here is you just take the most significant digit as the call as the row that we
+[00:02:31.420 --> 00:02:37.870] stick the values on and we place the values with the same by significant digit on the same right.
+[00:02:38.680 --> 00:02:44.499] Let's go back to our data. I'm going to assume there's only two digits.
+[00:02:44.500 --> 00:02:47.860] So 0.70 in front of the nine.
+[00:02:47.950 --> 00:02:52.900] And what we get here is the 070941.
+[00:02:53.050 --> 00:02:58.660] We get what they got. They got all the tens, got this 11, 12, 13 up, too.
+[00:02:59.040 --> 00:03:09.099] So it was all the data up to 19 there we can see them a little place that there's a ten, another ten, another ten, another 10 to 19.
+[00:03:09.100 --> 00:03:20.110] So you can see that it was specifically, as we said it here for three, there's 31, 37, another 37 and a 38.
+[00:03:20.350 --> 00:03:30.129] So you can very quickly see from this plot which can actually be done in a text based window, some some of the characteristics of the data.
+[00:03:30.130 --> 00:03:37.090] And see, there's a there's a central tendency here, There's a grouping there, and we can see how it's dispersed around that,
+[00:03:37.270 --> 00:03:41.320] which is partly not that obvious from looking at directly from here,
+[00:03:41.470 --> 00:03:48.490] and certainly not at all obvious if the data set was unordered, you know, just got it thrown in.
+[00:03:49.450 --> 00:03:52.749] We don't really even need to have these these parts ordered.
+[00:03:52.750 --> 00:03:58.510] We could still see the inherent shape from it, from from from there without it being ordered.
+[00:03:59.200 --> 00:04:02.470] So that's one simple way.
+[00:04:03.580 --> 00:04:07.209] The more generic ways to use a histogram which will come to in a minute.
+[00:04:07.210 --> 00:04:11.230] But this is just if you've got some very small things such as having some values
+[00:04:11.230 --> 00:04:16.910] to them and we can just separate it into maybe like ten categories this way on,
+[00:04:16.990 --> 00:04:20.260] on a maximum digit, great, Just throw it out and you can see what it looks like.
+[00:04:23.810 --> 00:04:27.080] The dot plot is somewhat similar.
+[00:04:28.820 --> 00:04:32.840] Again, these things are easier to explain just by viewing it.
+[00:04:33.320 --> 00:04:36.370] So here we need to specify a scale.
+[00:04:36.440 --> 00:04:45.559] This one, just because it was there to somebody has to cover the range of the data, which we can see is between seven and 59.
+[00:04:45.560 --> 00:04:48.830] So anything less than seven and greater than 59. Perfect.
+[00:04:50.090 --> 00:04:57.530] And all we do then, as it's discrete integer data, we just put a value, put a dot when there's a value.
+[00:04:57.530 --> 00:05:02.780] So this is cosmos two seven corresponds to nine, this corresponds to ten, but there are more ten.
+[00:05:02.780 --> 00:05:09.770] So the more we have of the same number, we just stack them on top of one of us as four tens, three elevens.
+[00:05:10.280 --> 00:05:14.419] 159 Um, and that makes it very simple to see here.
+[00:05:14.420 --> 00:05:24.139] Again, I personally never use this type of plot just showing it to here because the course text does use occasionally, and so it's best just to see.
+[00:05:24.140 --> 00:05:26.270] Well now, so you actually are familiar with it.
+[00:05:26.810 --> 00:05:31.700] It's either it's or the jarring and not quite know what's going on if you see it when you're reading another part of
+[00:05:31.700 --> 00:05:37.730] the text and you just want to focus on that work and rather than trying to figure out what the less this picture mean,
+[00:05:37.940 --> 00:05:41.269] now these pictures are fine. They fail completely.
+[00:05:41.270 --> 00:05:47.479] If you don't have common values, there has to be values which are repeated.
+[00:05:47.480 --> 00:05:50.870] Otherwise you just don't get these little towers of dots, you know.
+[00:05:50.870 --> 00:05:59.779] So if it works, for example, continuous data where there's no every values unique, it just be completely flat and useless to look at.
+[00:05:59.780 --> 00:06:06.739] There'll be nothing you can gain from it. So again, it's very useful for small data sets which are all discrete values,
+[00:06:06.740 --> 00:06:12.200] and you can have a quick look and say and I say the book uses that and in various places.
+[00:06:12.200 --> 00:06:24.150] So that's how it works. And it has it will give it an interpretation as we've got it here.
+[00:06:24.180 --> 00:06:31.110] We can see what the range is. We can see that most of the data is around here.
+[00:06:32.210 --> 00:06:36.700] And look, it said the middle is around here then of the data and it's not symmetric.
+[00:06:36.710 --> 00:06:39.680] Well, we'll talk about these these properties in a minute, what that actually means.
+[00:06:41.460 --> 00:06:50.550] But the more generic way, the more typical way is to build up the scale of frequency distribution and histogram from there.
+[00:06:50.940 --> 00:06:59.070] So rather than reading this now we just go to the histogram, talk it through, then come back to the the actual one.
+[00:06:59.370 --> 00:07:03.900] So the first thing we need to know is we need to sort the data as we've done already.
+[00:07:04.230 --> 00:07:11.370] And find a min max. We don't know what the range is. And ultimately what we end up with is something like this.
+[00:07:11.910 --> 00:07:15.270] It's a six pins. So what do we do? Well, we have a range.
+[00:07:15.270 --> 00:07:21.480] We said between zero and 60. We want to break it into intervals of equal length, typically equal lengths.
+[00:07:22.860 --> 00:07:26.269] And we said, Well. How many are in the range?
+[00:07:26.270 --> 00:07:30.169] Between zero and less than ten. I can't let up.
+[00:07:30.170 --> 00:07:38.150] And that's the value we use for this height. How many are between ten, including ten and less than 20 at the next height?
+[00:07:38.630 --> 00:07:42.140] How many are between 20 and less than 30?
+[00:07:42.140 --> 00:07:49.430] And we get this height now. I've been very careful to say between 20, including 20 and less than 30.
+[00:07:49.610 --> 00:07:59.820] We don't want to have the value 30. And both both pass both bins of krill and we end up with double counting.
+[00:07:59.840 --> 00:08:05.360] You have to be very make a decision about where the actual boundary goes.
+[00:08:05.360 --> 00:08:08.630] Either goes into the always into the left or always goes into right depending.
+[00:08:08.840 --> 00:08:17.710] Some packages work differently, but as long as it's done sensibly, it's fine.
+[00:08:17.720 --> 00:08:23.150] And there's no double counting. That's all there is to it, so there's nothing much more to it.
+[00:08:23.180 --> 00:08:27.290] Let's go back to the technique then. Where were we?
+[00:08:28.040 --> 00:08:32.329] Frequency distribution. A tabulation of end data values into K classes called Bend.
+[00:08:32.330 --> 00:08:37.730] So we just broke up in the example shown to have six intervals.
+[00:08:37.760 --> 00:08:47.270] They're called bins. And the limits then are the cut-off points with the less than or less than or equal to or greater than or equal to positions.
+[00:08:48.350 --> 00:08:51.739] Things generally have equal widths and the limits can offset.
+[00:08:51.740 --> 00:08:54.979] So they have to be disjoint. We can't do any double counting.
+[00:08:54.980 --> 00:08:59.420] That's that's that's the the whole intuition behind most of these constraints.
+[00:08:59.900 --> 00:09:05.000] So the way we do it, we find them in max. We decide on how many bins they want.
+[00:09:05.450 --> 00:09:15.349] We determine where the where those endpoints are between that separate the bins and then count them up between those intervals.
+[00:09:15.350 --> 00:09:18.740] And then we can create a table from that table. We can then draw the picture.
+[00:09:20.270 --> 00:09:22.070] Now, how many business do we want to use?
+[00:09:22.100 --> 00:09:28.940] Well, there's something called Sturges Rule, which says basically the number of bends grows longer rhythmically,
+[00:09:28.940 --> 00:09:34.460] so that we start with, say, 16 data points is five.
+[00:09:35.150 --> 00:09:39.260] We double it, we go to six and double again, go to seven and so forth.
+[00:09:39.260 --> 00:09:45.710] So 2048 will be 12. That's the suggested size doesn't mean you have to use that.
+[00:09:45.860 --> 00:09:51.320] It's just seems that that is sufficient to get some of the overall shape of the data.
+[00:09:53.110 --> 00:09:55.450] And anything less than 16 police, fire, burns.
+[00:09:55.460 --> 00:10:04.090] Maybe in a way it's probably then too small, but perhaps it's not worth building that way at all at that stage.
+[00:10:04.150 --> 00:10:09.370] Okay. So once we have the number of bins, well, what is the width?
+[00:10:09.370 --> 00:10:16.000] The bin? Well, if we know the maximum value was x max, that's going to be 59.
+[00:10:16.900 --> 00:10:22.450] And we know our minimum value, X-Men, which is seven.
+[00:10:24.580 --> 00:10:30.580] That's the whole range we need to carve up into this joint business.
+[00:10:30.580 --> 00:10:35.950] So we divide it by K gives us a length that's really going to be a nice number.
+[00:10:36.190 --> 00:10:44.709] In this case, it's we wanted six of them and we got as a as 4444 values.
+[00:10:44.710 --> 00:10:51.970] We're going to go for six. And that division gives you 8.67 as your length.
+[00:10:52.240 --> 00:11:00.880] You could use that. But when it comes to plotting a histogram, it's gonna look really ugly with these these non integer values.
+[00:11:01.150 --> 00:11:08.590] So putting the last name of rounding up the nearest ten or something that isn't good or some other value here is five,
+[00:11:08.590 --> 00:11:16.960] some are the whole number probably would be very useful to make the display look nice and that will give us our limit.
+[00:11:16.970 --> 00:11:20.320] So have zero ten, 20, 30, 40, 50, 60.
+[00:11:20.710 --> 00:11:26.830] And then we just simply count from zero to less than ten from from ten, less than 20 and so forth.
+[00:11:26.830 --> 00:11:34.710] And we get our values. This is exactly what I've just said about the the boundary effect.
+[00:11:34.800 --> 00:11:38.610] What we need to have, make sure that we have the limits. Right. So here we go.
+[00:11:38.880 --> 00:11:44.880] Bin limit zero. Less than ten. From ten to less than 20.
+[00:11:44.880 --> 00:11:48.020] So we've got two of those. We've got 24 there and so forth.
+[00:11:48.030 --> 00:11:51.030] And this gives you a frequency column.
+[00:11:51.360 --> 00:11:57.540] So this is a fringe. There's 24 in this region, two in this region after 50 greater than 50.
+[00:11:57.540 --> 00:12:00.570] Less than 60. Great. And equal to fit, you should say.
+[00:12:01.380 --> 00:12:06.090] Read them all up as I send you check. I should add up to the number of data points you've got.
+[00:12:06.270 --> 00:12:10.139] If you haven't got the right number of data points, then your range is not correct.
+[00:12:10.140 --> 00:12:13.890] You've got to missed out a chunk of your data. Okay.
+[00:12:13.950 --> 00:12:14.880] So we've got that.
+[00:12:15.150 --> 00:12:22.620] We can standardise that by dividing by the number of data points because sometimes you want to compare maybe two different sets of data,
+[00:12:22.830 --> 00:12:29.069] maybe one is bigger, but you still want to be able to compare them on the same scales.
+[00:12:29.070 --> 00:12:32.430] Dividing by the total gives you the puts.
+[00:12:32.430 --> 00:12:37.499] Make sure they will always adds up to one. Sometimes you can just multiply it by 100.
+[00:12:37.500 --> 00:12:40.950] If you like to turn it into a percentage, you should add up to 100%.
+[00:12:42.180 --> 00:12:48.089] The final column here is accumulative, which we'll actually talk about a bit more later.
+[00:12:48.090 --> 00:12:53.399] And in other lectures, the cumulative is just basically a sum of the frequency.
+[00:12:53.400 --> 00:13:04.550] So the initial one is two. Then we add the next value on to it two plus 24, 26, then we add 11 to that, which is 11 plus 24 plus two,
+[00:13:04.790 --> 00:13:13.610] which is 11 plus 26, which is 37 four, and all those added up together for plus whatever the previous value was 37.
+[00:13:13.730 --> 00:13:18.290] Because you're 41, one plus 41 then is 42.
+[00:13:18.290 --> 00:13:26.600] And so for two plus, which is football. So you should end up with the same total as you have of the total frequency that way.
+[00:13:26.960 --> 00:13:32.860] So this is a non decreasing value. It can potentially stay the same, but it can't go down.
+[00:13:32.870 --> 00:13:42.020] That's the thing about the cumulative is divided by by the total and multiply by 100 you get percentages that and I say it will go up to 100%.
+[00:13:42.410 --> 00:13:48.930] So that's, that's one way of going about that. Once you've got that data, then you can plot it.
+[00:13:48.960 --> 00:13:51.990] Here we go. This with six bends is what it looks like.
+[00:13:52.800 --> 00:13:58.020] If you do change them, bend the issues that you do get a slightly different plot.
+[00:13:58.050 --> 00:14:05.160] You know, there's a slight we kind of get the idea that there's something going on in this region around 15, 16.
+[00:14:05.160 --> 00:14:09.600] We get the idea here, too, but it's not all that clear.
+[00:14:09.600 --> 00:14:15.899] And I'll if you change the locations of the have even more bends,
+[00:14:15.900 --> 00:14:23.730] you can see a bit more of the shape of of least of the at the tail so-called tail at this end here.
+[00:14:24.030 --> 00:14:26.579] So different binning will give you different results.
+[00:14:26.580 --> 00:14:31.379] And if you slightly shift the binned starting point, it will also give you a slightly different result.
+[00:14:31.380 --> 00:14:37.380] So it has to be done the judgement and can also what you want to do with it is basically the problem.
+[00:14:38.340 --> 00:14:41.340] Lots of methods for doing histograms.
+[00:14:41.820 --> 00:14:47.370] Some of the methods will do it automatically for you will automatically make the decisions for you with defaults.
+[00:14:47.610 --> 00:14:51.810] Others you'll have to do on your own. Once you've got them.
+[00:14:51.820 --> 00:14:59.140] Okay, now what can we say? Well, some standard ideas are skew and symmetric, so.
+[00:15:00.350 --> 00:15:02.240] People often get this wrong about the concept of skill.
+[00:15:02.420 --> 00:15:08.900] At least how it's defined statistically skews all about the the tales, the so-called tell us this the end here.
+[00:15:09.170 --> 00:15:13.480] So this is skewing to the left is this this frequency. This is one plot.
+[00:15:14.600 --> 00:15:20.569] Often people think of it is actually the body of the actual. Of the actual data is this is what's concerns you.
+[00:15:20.570 --> 00:15:24.320] But no, it's the tail excuse the left. This is skewing to the right.
+[00:15:24.650 --> 00:15:28.940] And if it's based, there's a centre and it's all based symmetric then obviously this called symmetric.
+[00:15:28.940 --> 00:15:33.470] Naturally, this would be also more no more multimodal.
+[00:15:34.510 --> 00:15:39.450] If you have more than one peek, but it's not noise.
+[00:15:39.460 --> 00:15:44.050] Maybe there's a clear structure to it that would be considered bimodal.
+[00:15:44.260 --> 00:15:51.420] If you have more than two is multimodal. As we said before, we are going to try and not make you stick it to us.
+[00:15:51.940 --> 00:15:55.870] And here we have bimodal and it's skewed as well to left.
+[00:15:55.870 --> 00:16:01.249] We've got this tail here where this one is skewing to the right. Finally, we have the idea of outliers.
+[00:16:01.250 --> 00:16:07.100] So points that data points that don't seem to fit with the rest of the distribution of values you've found.
+[00:16:08.150 --> 00:16:15.440] They can. They're often of interest to look into because they can affect any analysis you do.
+[00:16:15.710 --> 00:16:25.610] They may be errors in the data. They may be generated by some other procedure that some other phenomena has created them.
+[00:16:26.090 --> 00:16:34.020] So they definitely need to be investigated to see if they are relevant and whether or not you should keep them or not.
+[00:16:34.040 --> 00:16:37.370] So parts of this can help. Definitely.
+[00:16:39.250 --> 00:16:43.990] So as you just mentioned, an outlier, it could be caused by something else.
+[00:16:44.830 --> 00:16:52.450] And we'll talk about outliers later as well. But unusual values which don't seem to fit the actual distribution of the data.
+[00:16:52.450 --> 00:17:00.429] You've got. Always good to look at. Often in data sets, real data sets that could be values are being mis key.
+[00:17:00.430 --> 00:17:10.419] They're wrong or something's wrong. The data value in the wrong field, many reasons for why they can they can arise or just simple measurement error.
+[00:17:10.420 --> 00:17:25.680] Some devices won't know. Okay, So for building our own frequency distribution, you know, Sturges rule is just a guide, and it's up to you.
+[00:17:26.340 --> 00:17:30.540] And it is advisable to try a few different buildings just to see what the actual
+[00:17:30.540 --> 00:17:36.149] character is and make sure the limits of the bin are multiple bin widths.
+[00:17:36.150 --> 00:17:42.209] So, you know, it fits properly and there's proper coverage skewed data.
+[00:17:42.210 --> 00:17:49.890] That means that there is actually a genuine tail, probably does need more move,
+[00:17:50.040 --> 00:17:54.870] more bends and more finer granularity to actually see the shape of that.
+[00:17:55.050 --> 00:17:59.220] Otherwise it will get plopped into one big chunk so you won't be able to see it.
+[00:17:59.220 --> 00:18:05.130] So if you have skewed data, you can see it is sensible to increase the number of bins.
+[00:18:06.680 --> 00:18:11.149] Okay. So when you have that, let's just say we've got our histogram.
+[00:18:11.150 --> 00:18:19.400] There are two other kind of variants of it which I personally don't use, but we'll just discuss them here.
+[00:18:19.850 --> 00:18:27.010] The frequency polygon. So. For our version, which had six pins.
+[00:18:27.550 --> 00:18:31.360] The value at ten was two.
+[00:18:31.570 --> 00:18:42.250] So what we do actually, we take the position of each bin and we put the value of that of that histogram, the frequency at that data point.
+[00:18:42.700 --> 00:18:50.550] So this is all six bins and we also place at the beginning and end of the of the ranges zero.
+[00:18:50.560 --> 00:18:56.500] So we get, so we get this end binge of N plus two data points and we get a shape like that.
+[00:18:58.000 --> 00:19:03.610] They're useful if you're going to have more than one histogram and you want to put them on the same plot, they're not obvious.
+[00:19:03.670 --> 00:19:11.229] They can't really see them very well to put on the same broad plot, but you can put a load of them on the same as a simple line graph.
+[00:19:11.230 --> 00:19:14.799] So they, you can easily overlay several of them on the same graph.
+[00:19:14.800 --> 00:19:20.870] So that's one useful that the OJ style, that's a cumulative version of this.
+[00:19:20.870 --> 00:19:23.920] So we've already been to that. We just basically add.
+[00:19:25.030 --> 00:19:31.000] All the values up to that point. So we have has this value is 59.
+[00:19:31.700 --> 00:19:34.870] Uh, well, let's get this right. Zero for the first one.
+[00:19:35.500 --> 00:19:40.840] This is two. Two plus zero is still to. This is then 50 what?
+[00:19:40.840 --> 00:19:45.100] Uh, 55. It say 55, which is about 57.
+[00:19:45.790 --> 00:19:50.830] But it says six. Yes, that's, that's 58, then 58 plus 260.
+[00:19:51.220 --> 00:19:55.870] And so for that and it goes all the way up in this case as this percentage goes up 200%.
+[00:19:55.870 --> 00:19:59.169] So as you can see here, it never decreases.
+[00:19:59.170 --> 00:20:06.220] It always increases, all stays the same, which is basically is a non decreasing, uh, function.
+[00:20:06.730 --> 00:20:11.950] And these have their own cumulative plots of their own relevance and we'll talk about those later.
+[00:20:13.590 --> 00:20:20.159] Go to excel. How do you do it? Well, we're going to you can use lots of other packages, but the simpler you can find,
+[00:20:20.160 --> 00:20:23.550] the more of the insert and you can just select the data from there.
+[00:20:23.880 --> 00:20:28.890] We're not going to put into that other plots, line graphs.
+[00:20:28.890 --> 00:20:36.820] You know, I think these are very straightforward concepts. Especially if you've got time, that will always be on the x axis.
+[00:20:36.820 --> 00:20:40.630] And notice how how nicely this has been labelled.
+[00:20:40.750 --> 00:20:46.150] Actually, Scott, actually this dataset is showing two Thomases on two different scales.
+[00:20:46.430 --> 00:20:48.370] So I personally don't like these.
+[00:20:48.400 --> 00:21:00.010] These are generally slightly confusing, but they have to do usage If you want to see how one follows here the other one times as far as any other.
+[00:21:01.870 --> 00:21:06.910] And but notice that we have the legend explaining which what graph is which.
+[00:21:07.870 --> 00:21:10.570] We have a title. Everything is labelled.
+[00:21:11.350 --> 00:21:18.370] I would say you should have at the bottom, but that's probably being a little bit pedantic, maybe a little bit over cluttered from doing that.
+[00:21:21.080 --> 00:21:26.520] One other thing is sometimes you might wish to change the scale to logarithmic.
+[00:21:26.550 --> 00:21:33.709] So what does that mean? H Tech hair grow, grows by a certain goes up by a certain fixed amount.
+[00:21:33.710 --> 00:21:39.410] This goes up by 500. A tick here doesn't go up by a fixed size.
+[00:21:40.160 --> 00:21:48.709] Added to it is multiplicative. So this this is ten time going up by by this amount increases the value tenfold.
+[00:21:48.710 --> 00:21:54.020] So this is 100 a thousand 10,000 going up again, that would be 100,000 at this point.
+[00:21:55.880 --> 00:22:04.760] This is often useful if you've got compounding data theta, which is increasing with some sort of multiplicative aspect to it.
+[00:22:05.150 --> 00:22:12.820] And it's often, very often in times this analysis you would like to do this to make it now straight to
+[00:22:13.320 --> 00:22:18.890] the the curve in any circumstances is slightly an artefact of how you've plotted it,
+[00:22:19.630 --> 00:22:26.750] some which is a very fixed increment, geometric progression to it would be nice and flat otherwise.
+[00:22:27.260 --> 00:22:32.630] So it gives you some other way of looking at it and certainly for time series analysis, making the data.
+[00:22:33.800 --> 00:22:38.330] Well, the, the other reasons for doing this book to do with variance, I'll leave it that way,
+[00:22:39.050 --> 00:22:44.930] but I might bring this back up later about why we want to do it for other circumstances.
+[00:22:46.130 --> 00:22:49.820] Like a whole bunch of things about what? To make an effective line graph.
+[00:22:50.210 --> 00:22:54.770] Okay, so, you know, time on the x axis, avoid clutter.
+[00:22:55.010 --> 00:23:03.140] I think it's all very straightforward. Different styles of histogram, putting them together, different styles.
+[00:23:03.330 --> 00:23:11.490] We've now we've got legends explaining which one is. And it's nice that you have the actual values but put above the histogram so you can see it.
+[00:23:11.520 --> 00:23:17.240] Otherwise it's very hard to tell you if that is up 24 to go and try to find out very difficult.
+[00:23:17.250 --> 00:23:31.640] So makes the things a lot clearer and easier to look at. Similar style issues with what makes a good bar chart and.
+[00:23:33.240 --> 00:23:37.950] Of course you can do pie charts. I'm not a fan of pie charts. I really can't read them very well.
+[00:23:38.160 --> 00:23:42.570] It's not very certainly 3D version. I mean, I totally lost it.
+[00:23:42.870 --> 00:23:46.020] You definitely have to have the values associated with them.
+[00:23:46.260 --> 00:23:53.490] Otherwise, you can't really tell. This thing here is the same size pattern as this thing here, but they don't look it really so.
+[00:23:54.000 --> 00:24:00.070] And certainly to assess that's three times the size of this one is just not obvious at all.
+[00:24:00.090 --> 00:24:04.680] So I prefer not to do these things that they're designed for people who just
+[00:24:04.680 --> 00:24:08.889] want to look flashy but don't actually want to give any actionable information.
+[00:24:08.890 --> 00:24:15.260] That's my view on those. Okay. Scatter plots. Scatter plots now for 2D data now.
+[00:24:15.270 --> 00:24:24.180] So if we look at bivariate data, so this gives us how one day, one column of one variable relates to another.
+[00:24:25.230 --> 00:24:26.880] So here's a simple example.
+[00:24:28.020 --> 00:24:35.130] Each data point then is so each observation is two values an x value, which is a life expectancy and a Y value, which is the birth rate.
+[00:24:35.580 --> 00:24:42.989] And so this is one observation. This is another observation. And what we'll see is that there's overall there seems to be a trend and it's going down
+[00:24:42.990 --> 00:24:48.120] as you go across life expectancy so that this will be a negatively correlated image.
+[00:24:48.120 --> 00:24:52.229] We can see the greater the life expectancy, the lower the birth rate.
+[00:24:52.230 --> 00:24:58.250] That's what we can finally see from this this dataset. Can't in finding more than that.
+[00:24:58.250 --> 00:25:02.100] And it says above that you can't make any causal link between that.
+[00:25:02.100 --> 00:25:09.120] It's just it is what it is. That's what we can see and see that that correlated with other types of the standard correlations.
+[00:25:09.120 --> 00:25:13.140] You can see what's so-called positive, strong, positive.
+[00:25:13.980 --> 00:25:20.580] That means that for any observation of value of X, there's a very tight range for why he's going to be.
+[00:25:20.580 --> 00:25:26.790] And as X increases Y increases, it could be doesn't have to be a 45 degrees to be positive.
+[00:25:26.790 --> 00:25:29.790] It could be a bit lower down, could be a bit higher up those.
+[00:25:29.820 --> 00:25:36.720] It's going to be flat, straight and very thin in sense that there's fewer values per for value.
+[00:25:37.170 --> 00:25:45.389] No, the value it kind of really constrains. What values are y going to be strongly correlated that strongly positive because that's one increases,
+[00:25:45.390 --> 00:25:51.390] the other one increases as one increases, event decreases, that's negative.
+[00:25:51.390 --> 00:25:56.400] Okay, so that's true. Is it a strong versus negative, weak, positive then and weak negative.
+[00:25:56.400 --> 00:26:00.270] It's just that any particular value of X, there's a very big range of Y.
+[00:26:00.270 --> 00:26:03.899] So it's not if you don't know that much about it.
+[00:26:03.900 --> 00:26:08.100] Finally, no point knowing the value of X doesn't really tell you anything about the value of Y.
+[00:26:08.100 --> 00:26:11.610] That's that's what would come from this type of idea.
+[00:26:12.180 --> 00:26:21.479] Finally, let it go to that nonlinear pattern if there is still this kind of grouping, but it isn't straight, that's a nonlinear pattern.
+[00:26:21.480 --> 00:26:29.010] So certain things like standard correlation measures may fail on data like this, but they're happy with things like this.
+[00:26:29.010 --> 00:26:32.910] So you need to just jump to bet. So we need to be careful of that.
+[00:26:33.330 --> 00:26:36.389] So that could be really important information.
+[00:26:36.390 --> 00:26:41.400] You can say, Oh, I've got a correlation. We'll talk about that later. I have a correlation, but it's weak.
+[00:26:41.640 --> 00:26:45.390] Well, actually, but there's actually something very real going on and you don't want to miss that.
+[00:26:47.180 --> 00:26:53.120] Tables. I'm not gonna talk too much about that, but we can data can summarise data in tablet form.
+[00:26:53.120 --> 00:26:59.360] Fine. And that they're very information dense.
+[00:26:59.630 --> 00:27:03.830] Okay. So just some issues about making clots.
+[00:27:03.830 --> 00:27:06.860] And you know, once you see these things, you can't unsee them.
+[00:27:07.310 --> 00:27:13.170] This one is a good example of the concept of having a zero.
+[00:27:13.190 --> 00:27:21.320] We spoke about that in the previous video that when you have a ratio variable, you need to have a valid zero.
+[00:27:21.920 --> 00:27:25.090] This is an example What can go wrong when you don't use zero?
+[00:27:25.100 --> 00:27:29.710] So look at this. This is the real data. Something is there. This is the average length of cell phone calls.
+[00:27:29.720 --> 00:27:33.440] Okay. We see in 2015 spot here, 20 something. It's gone up a bit.
+[00:27:34.220 --> 00:27:37.500] Now, if you look at this graph here, actually what they've done is cheated about.
+[00:27:37.520 --> 00:27:40.580] They've started at 2.1. So it's really started up here.
+[00:27:41.420 --> 00:27:46.520] And what it looks like is 2015 is about half the size 20, 2017.
+[00:27:46.520 --> 00:27:49.520] So it looks like the number of length of calls is doubled.
+[00:27:49.850 --> 00:27:56.030] They see this issue that if you don't start at zero, you can't do any multiplication or divisions.
+[00:27:56.030 --> 00:28:02.360] You can't look at it in terms of this is twice the size of another thing, but it's very natural to do that when you look at images.
+[00:28:02.360 --> 00:28:11.630] So this is why this type of of a graph, the plot is very confusing and manipulative by people.
+[00:28:12.140 --> 00:28:15.350] I wouldn't trust the graph, but it's on puts a graph in front of my face like this.
+[00:28:17.150 --> 00:28:21.890] Just wouldn't know how to read it really. And it's so different to what's being shown here.
+[00:28:22.460 --> 00:28:27.380] So yes, if you want to cheat, you want to say this, make it look like a much bigger effect than it really is.
+[00:28:27.620 --> 00:28:32.149] Don't put it as zero. And that's that's the the rule. And I so yeah.
+[00:28:32.150 --> 00:28:37.610] And if anyone does it to you that you should you should look with real caution out the actual result.
+[00:28:39.360 --> 00:28:45.719] You can always make plots change the angle of any gradient of any plot by just squashing it.
+[00:28:45.720 --> 00:28:51.900] Or as we've done here, we just squish the x axis down or we can stretch it to make it look lower.
+[00:28:51.990 --> 00:28:55.710] It depends what you want to do. So yeah, the.
+[00:28:56.670 --> 00:29:00.720] I have no real opinion about what to do in that circumstance.
+[00:29:00.730 --> 00:29:04.290] It has to be be consistent with all your graphs. I think that's the only way.
+[00:29:05.370 --> 00:29:09.180] This is fun. Here we go. This is the same problem.
+[00:29:09.870 --> 00:29:17.009] We start at 30,000. This is his application. So which is great because it looks like it's really gone up with his application in medical school.
+[00:29:17.010 --> 00:29:19.260] But if you look here on the real plot,
+[00:29:19.260 --> 00:29:24.600] this is the one which is really sensible and has genuine actionable information that you can see how much has gone up.
+[00:29:24.750 --> 00:29:28.650] It has gone up. I mean, that's true. But no, it isn't.
+[00:29:28.830 --> 00:29:32.160] You wouldn't call that soaring as it's shown in this diagram here.
+[00:29:32.520 --> 00:29:40.559] And we can't tell what the values are either. In 3D plots are awful and any putting any other graphics anywhere that's that's that's not us.
+[00:29:40.560 --> 00:29:42.030] That's not what we should be doing.
+[00:29:42.030 --> 00:29:50.099] We should be giving genuine actionable information in the form or graphical form that people can then go away and reason about.
+[00:29:50.100 --> 00:29:55.110] But this is this is just, just performative. I just have no know, like about all.
+[00:29:56.190 --> 00:30:00.900] Okay, any more things you want to say. Okay.
+[00:30:01.620 --> 00:30:07.110] Vague source of is not exactly an issue of the graph but. Where you've got your data from.
+[00:30:07.130 --> 00:30:14.140] That's important. You need to make it very clear, circumstances reproducible and various clarity.
+[00:30:14.150 --> 00:30:17.990] You need to have good units on the graph and not so.
+[00:30:18.470 --> 00:30:23.870] Um. Okay. It's, it. It's straightforward, really, you know.
+[00:30:25.470 --> 00:30:27.150] If there's too much information on the graph,
+[00:30:27.150 --> 00:30:32.670] it's just too hard to unpick what's going on so you won't have the important message and make it very clear.
+[00:30:34.770 --> 00:30:40.500] Finally, I think this one is just appalling. I can't I can't even begin to understand what's going on here.
+[00:30:41.030 --> 00:30:48.870] How much it vascular is different to anaesthesia. I don't know which one is colour is a better problem to a lot of people are colour-blind.
+[00:30:48.870 --> 00:30:55.169] So it's always good to see what your image looks like in greyscale and you can
+[00:30:55.170 --> 00:30:58.950] actually see whether or not that actually is still legible to other people.
+[00:31:00.600 --> 00:31:06.419] So you don't use colour as special effects. I think the data should should talk for itself.
+[00:31:06.420 --> 00:31:08.520] You don't have to. Finally.
+[00:31:08.880 --> 00:31:16.480] Okay, one other thing this is not really about I guess it's a deceptive goal if you are putting other data in which isn't from my base,
+[00:31:16.620 --> 00:31:19.620] it's forecast files. Maybe it's things with uncertainty.
+[00:31:19.950 --> 00:31:23.879] You have to identify them if they're not part of the real recorded date.
+[00:31:23.880 --> 00:31:27.450] And if these are inferred values, they need to be shown to be different. So.
+[00:31:27.840 --> 00:31:35.040] So don't confuse someone to say that this is fact when in actual fact is it's a guess of some kind of an informed guess, but still a guess.
+[00:31:38.350 --> 00:31:42.530] Final trick because this is a visual issue.
+[00:31:43.030 --> 00:31:48.069] When we look at area more than we look at the height of the histogram is what we're concerned with.
+[00:31:48.070 --> 00:31:55.209] But we need to look at area. So this looks much, much larger than this one, which isn't the case when you look at the real data.
+[00:31:55.210 --> 00:32:05.440] So if you see this is why you don't want to change the widths of the bars or that the width of the actual histograms themselves,
+[00:32:05.800 --> 00:32:10.960] because that is genuinely difficult for a person to read.

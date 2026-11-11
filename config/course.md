@@ -32,6 +32,8 @@ Each video has a timestamped transcript `<video>.txt` beside it (`scripts/transc
 - 2.1 systems of linear equations, 2.2 Gauss–Jordan, 2.3 eigenvectors
 - 3.1 matrix multiplication and inverses, 3.2 eigendecomposition, 3.3 singular value decomposition (no slides PDFs yet; key slides were read from video frames)
 - 4.1 logic (propositions, connectives, truth tables), 4.2 Boolean algebra (laws, De Morgan, DNF). No 4.3 in the downloads yet.
+- Lecture 5 parts 1-3: number representation (binary, signed integers and fractions, floating point).
+- **Week 6 Statistics (downloaded 11/11):** `Stats 1.1` (what statistics is, observations and variables, levels of measurement), `Stats 1.2` (histograms, shape, scatter plots, deceptive graphs), `Stats 1.3` (mean/median/mode, spread, quartiles, correlation, skewness). Embedded subtitles extracted to `Stats 1.x_default.txt` beside the videos; key slides read from video frames. Later weeks (per the lecturer): 7 probability and Bayes, 8 distributions and estimation, 9 hypothesis testing and regression, not downloaded yet. Notes 19-22.
 
 **BUCI063H7** — Python. Filenames carry no numbers; topics inferred from what the lecturer says.
 - Topic 1: simple data types, arithmetic & Boolean expressions → variables, assignments, input & output → programming with conditions

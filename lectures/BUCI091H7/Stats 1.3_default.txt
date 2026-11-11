@@ -1,0 +1,361 @@
+[00:00:03.490 --> 00:00:13.160] Okay for the final. Just this week, we're going to look at a numeric statistics tool to investigate data.
+[00:00:20.490 --> 00:00:30.780] So as in the previous video, we were looking at issues of centrality and how the data was centred,
+[00:00:31.050 --> 00:00:35.010] how much spread there was around the centre and the general shape of it's skewed.
+[00:00:35.010 --> 00:00:42.720] And these are things we're going to look at again now by looking at it in terms of some more quantitative methodologies.
+[00:00:43.260 --> 00:00:54.540] So the dataset we're going to look at is this data regarding cars and their brand car brands and that the number of defects, so per 100 vehicles.
+[00:00:54.540 --> 00:01:02.759] So we can see here that, for example, the Audi has 111 defects per 100 vehicles.
+[00:01:02.760 --> 00:01:06.510] That's more than one defect per vehicle basically on this estimate.
+[00:01:06.510 --> 00:01:11.580] So. So there's. So let's move on.
+[00:01:12.240 --> 00:01:21.270] Sorting the data gives us an idea of which brands are more likely to have defects and others Landrover being the worst for being the best,
+[00:01:22.260 --> 00:01:28.530] at least in this dataset. And my call is per 100 vehicles.
+[00:01:28.530 --> 00:01:32.849] So the number of vehicles on the road doesn't matter.
+[00:01:32.850 --> 00:01:39.180] The total absolute numbers with dividing it by the the number of per 100 vehicles.
+[00:01:39.480 --> 00:01:46.950] Now, because we are doing that, the is what we're looking at, the number the defects have been divided.
+[00:01:46.950 --> 00:01:52.660] So an example that if we had four defects in three vehicles that would have a defect rate of 1.3 today.
+[00:01:52.710 --> 00:02:02.790] So the defect rate itself is a continuous value is not a countable value in the sense of these these counts of all of the raw defects.
+[00:02:04.090 --> 00:02:09.700] In any case, during one of our plots, we can have a quick look at see what's happening.
+[00:02:09.910 --> 00:02:17.620] And as we did in the last lecture or last video, rather, we can see some sort of synergy between see some sort of,
+[00:02:18.070 --> 00:02:26.380] uh, density around this region here and some some bigger big out lies on the sides here.
+[00:02:28.110 --> 00:02:33.540] Doing a histogram plot. We can see a little bit skew there.
+[00:02:33.540 --> 00:02:39.779] Definitely some skew right skew here. Um, but let's have a look at some actual methods.
+[00:02:39.780 --> 00:02:45.509] So quite a few different methods. And I want you to look at this table on your own time.
+[00:02:45.510 --> 00:02:48.899] I'm just going to jump straight in and describe them individually. Okay.
+[00:02:48.900 --> 00:02:53.640] So the mean is, one, we all know, we just take all the values, add them all up.
+[00:02:53.850 --> 00:02:59.420] Divide by the number of values. So let's have a look at what this means and in detail.
+[00:02:59.430 --> 00:03:02.360] So if n is the number of of.
+[00:03:03.470 --> 00:03:14.660] Values we have and we've indexed h x i is one values x one is a value, x two is one, x three is very all up, two x in the segments.
+[00:03:14.660 --> 00:03:20.000] Add them all up I equals one two and we add them all up and we divide by n and that gives me.
+[00:03:20.180 --> 00:03:28.249] Now this is what's called a population definition. So that is if we had generally every single car in the whole of the United Kingdom kingdom
+[00:03:28.250 --> 00:03:32.720] and we actually measured the number of defects and we then calculated our average,
+[00:03:33.080 --> 00:03:36.260] that's what we would use. But in general, we'd never have that data.
+[00:03:36.260 --> 00:03:41.450] We only have a sample. Maybe this a thousand cars have been checked or 10,000 cars being checked.
+[00:03:42.050 --> 00:03:49.670] That will be a sample. And that little end here is going to be much smaller than big in the number of the true mean.
+[00:03:50.300 --> 00:03:54.650] So we're just going to estimate it from a sample. We've taken a sample of of cars.
+[00:03:55.790 --> 00:03:59.599] We've then looked at the data for each one. We each brand we should.
+[00:03:59.600 --> 00:04:07.090] So we've looked at. A sample of of the cars of that brand and we've calculated this this.
+[00:04:08.800 --> 00:04:19.470] This. Estimated this value x, y, and because of that, this is now the put an X bar on top to say this is an estimate of the of the main.
+[00:04:19.470 --> 00:04:23.070] So this thing is an estimate of this thing where that's what we're saying.
+[00:04:24.960 --> 00:04:31.530] Okay, so graphically then this has a nice intuitive meaning using this type of graph.
+[00:04:32.130 --> 00:04:36.360] The main is according to whether the fulcrum would be where if this was actually a fulcrum,
+[00:04:36.360 --> 00:04:43.979] this was a bar on top of it and would balance if if at this location the sufficient
+[00:04:43.980 --> 00:04:47.690] weight on either side due to the if each dot has the same amount of weight.
+[00:04:47.700 --> 00:04:54.870] That's a nice way of looking at the intuition is good because if I move this point a bit further along, it's going to tip the whole thing.
+[00:04:54.870 --> 00:05:01.769] So the actual mean, the standard average of the mean is very sensitive to outliers.
+[00:05:01.770 --> 00:05:06.419] If we replace this, make this a million for example, the main would just shoot up.
+[00:05:06.420 --> 00:05:12.440] So very very sensitive diet lies. The median on the other hand, isn't sensitive.
+[00:05:12.450 --> 00:05:19.350] It is what's called a robust statistic in that regard is because you just saw all the data into order and you take the 50th,
+[00:05:20.310 --> 00:05:28.280] locate the halfway mark, basically, which normally is written as a 50% of percentile, how you divide it into hundreds and you find the 50.
+[00:05:28.290 --> 00:05:31.470] So it's basically the half way. So you have 50% below 50% above.
+[00:05:31.950 --> 00:05:41.040] So how do you compute that? Well, if you have, say, three values, the middle value is just index one, two and three, the middle be the second one.
+[00:05:41.040 --> 00:05:48.090] This is equal numbers on either side. If you've got four values, the middle actually is in between two two numbers.
+[00:05:48.330 --> 00:05:53.760] In the example shown here, we've got four values f four. But I see the median would be somewhere between.
+[00:05:53.760 --> 00:05:57.510] So what we do is we just add the two values together and divide the two.
+[00:05:57.510 --> 00:06:04.079] So basically take the the, the mean of the two values surrounding where we think the median should be.
+[00:06:04.080 --> 00:06:13.780] And that's our estimate. So it's exact if we've got odd numbers of others, it's not exact if there is a set basis.
+[00:06:13.840 --> 00:06:19.470] The interpolation between the two values, if there is an even number, that's that's the definition media.
+[00:06:19.660 --> 00:06:24.460] But it's very robust against outliers because it's all to do with the ranking.
+[00:06:25.210 --> 00:06:28.600] The final value could be up to the WHO to replace it with a huge number. It doesn't matter.
+[00:06:28.600 --> 00:06:36.129] It won't affect the actual value of the median. The mode is just the most frequent number we've seen.
+[00:06:36.130 --> 00:06:43.060] So. Here we see that it's it's in this data.
+[00:06:43.070 --> 00:06:49.280] It's 111. The thing about the mode is that it can be more than one mode as its momentum multimodal.
+[00:06:50.090 --> 00:06:51.950] And there could be situations where there is no mode.
+[00:06:51.950 --> 00:06:58.160] If every single value is unique and effective is not either everything is a mode or none of the models in that case have been done.
+[00:06:59.630 --> 00:07:08.960] And here's an example of a data set where the most popular value is just one that is is ten, and it's this one is ten, 11, 12, 13.
+[00:07:08.970 --> 00:07:15.100] So we've got two modes here. Okay.
+[00:07:15.880 --> 00:07:19.600] So how do they all relate? Well, in this nice little distribution here.
+[00:07:19.960 --> 00:07:27.250] Well, let's start with the symmetric one. If the date is completely symmetric, the mean, the median, the mode all align and agree.
+[00:07:27.610 --> 00:07:30.100] When you start to skew, things start to change.
+[00:07:30.250 --> 00:07:37.240] The mean, The mean starts to move a lot faster than anything else because it gets more affected by these larger values.
+[00:07:37.630 --> 00:07:47.080] So we end up with Mode B legitimated in this sort of shape if is uni modal and in the other direction when when you have the skew going to the left.
+[00:07:47.080 --> 00:07:52.950] So the mean goes in that direction, the skew basically a much more faster than, than the others.
+[00:07:53.410 --> 00:07:58.440] Medium is far more robust in that regard. Okay.
+[00:07:58.470 --> 00:08:03.150] And this is basically the same idea just shown with actual data with histograms.
+[00:08:03.990 --> 00:08:10.680] Okay. An alternative to the mean, which is where you instead of adding the values and dividing by the number,
+[00:08:11.250 --> 00:08:14.610] you multiply all your numbers and you take the root.
+[00:08:15.000 --> 00:08:22.230] So so we had three numbers, six over that two, three and seven ignore the others, the two times three times seven cube root.
+[00:08:23.400 --> 00:08:26.600] And that gives you a slightly different value and has slightly different properties.
+[00:08:26.610 --> 00:08:31.200] Here we have 612, three, four, five, six values.
+[00:08:31.200 --> 00:08:34.889] So we have multiply them all together, gives you a very big number and you cuprates.
+[00:08:34.890 --> 00:08:38.860] So. Fine. And what is it useful for?
+[00:08:38.890 --> 00:08:47.080] Well, it actually is useful for, um, in certain cases when you're doing setting down compound interest and rates of growth.
+[00:08:47.260 --> 00:08:51.280] Here's an example. So here we have an airline.
+[00:08:51.490 --> 00:08:55.960] Its revenue in 2010 is at 4504.
+[00:08:55.990 --> 00:09:01.940] It goes up in 2012. And again. And again. Again. How by how much is it growing per year?
+[00:09:01.980 --> 00:09:05.080] You know, so we can see that the.
+[00:09:06.550 --> 00:09:17.680] Increases 4992 divided by four five days out of four for the 2000 or 2000 level translate into 2012 is 5441 divided by 498.
+[00:09:17.680 --> 00:09:25.070] To the each of these gives you a about it is 40 grown by but to calculate the
+[00:09:25.120 --> 00:09:30.370] as of the average of that we multiply all these together and what we find is
+[00:09:30.370 --> 00:09:35.919] that they all these cancel these new denominators cancel we end up with the
+[00:09:35.920 --> 00:09:44.610] first value 4500 for the final value divided and then to the end and minus one,
+[00:09:44.770 --> 00:09:52.870] how many values we've got. We've got these pairs of values as always, one less and this gives you your average growth rate.
+[00:09:52.870 --> 00:10:02.879] So the growth rate is different each each year, but. But the average of those convicted of using the geometric mean.
+[00:10:02.880 --> 00:10:08.370] So there's a different usefulness way if things are being multiplied, and that's the way it would go.
+[00:10:09.390 --> 00:10:16.290] Taking a log of everything converted into additions and you can work with all the means that way, but we won't discuss that here.
+[00:10:16.740 --> 00:10:19.910] And so we'll leave that as it is.
+[00:10:22.350 --> 00:10:25.670] The mid-range is one of the simplest ones to find the middle point.
+[00:10:25.680 --> 00:10:30.089] You just take the lowest value, the highest value, and find the average of those at the midpoint of that.
+[00:10:30.090 --> 00:10:33.930] So it's it's very simple, but it's very, very sensitive to what those values are.
+[00:10:33.930 --> 00:10:40.229] So if you have one very large value, an outlier, for example, x max is much bigger than the others.
+[00:10:40.230 --> 00:10:44.250] It'll just shift the mid-range, but it's still a reasonable thing to look at.
+[00:10:44.250 --> 00:10:51.810] And it's also very, very intuitive, which I think may be that the geometric mean perhaps isn't so intuitive.
+[00:10:54.040 --> 00:11:00.180] The true man is trying to get the best of both worlds. Just recognise that the mean is sensitive to that line.
+[00:11:00.200 --> 00:11:06.940] So if you just take off a Porsche one end of the high end and also the lower end as well,
+[00:11:07.780 --> 00:11:15.309] that means you've probably got rid of all the outliers and if you shoot made this is fairly symmetric, then this will give you a more robust mean.
+[00:11:15.310 --> 00:11:26.139] So the true mean then is you take an example 85% of the data up off which is to an opposite one end turn ups and the other end and we truncate it.
+[00:11:26.140 --> 00:11:30.700] So there's that little technical issue about rounding that value down to the lowest value to you.
+[00:11:30.970 --> 00:11:34.000] It's 5% or less. What do you do with the rounding?
+[00:11:34.300 --> 00:11:41.200] So we just take our take in this case, just take the smallest and largest one way and we get all the mean.
+[00:11:41.680 --> 00:11:46.329] There are packages did it I mean, and they actually ask you how much you want to trim it by.
+[00:11:46.330 --> 00:11:53.890] So, you know, so there's ways in which you can actually set it so it's more robust against these outliers.
+[00:11:55.700 --> 00:12:03.440] Okay. So on the the data we saw of the of the car defects, a whole bunch of different outcomes.
+[00:12:03.980 --> 00:12:10.000] Which one do you want to use up to you really. And what you're actually trying to achieve.
+[00:12:12.730 --> 00:12:19.720] Okay, so that's finding the centre. Now, if you have an idea, the centre would want to know about how much it's spread.
+[00:12:20.120 --> 00:12:33.229] This is no idea of of. And here we have an examples of three distributions of data where the mean is the same because it's basically symmetric.
+[00:12:33.230 --> 00:12:40.170] We can say the mean is always going to be for. But the spread is very different.
+[00:12:40.220 --> 00:12:45.510] This is very concentrated and it becomes more and more dispersed as we go out.
+[00:12:45.520 --> 00:12:51.400] And this is very dispersed here, too. And in fact, it has no real centre in the sense that this domain is still out for.
+[00:12:53.020 --> 00:12:58.389] We want to be able to capture that. How would we capture that idea? So again, a whole bunch of different ways.
+[00:12:58.390 --> 00:13:02.860] And we said some are more intuitive than others and some are more useful than others.
+[00:13:03.280 --> 00:13:09.010] So the most simplest one is just take the brain, just take the interval, you know, the largest subject,
+[00:13:09.120 --> 00:13:13.750] the smallest, that gives you a range, that tells you how much spread there is there.
+[00:13:16.120 --> 00:13:26.620] That's useful. We've used that before and helping us decide a bidding strategy for for frequency of histogram plots.
+[00:13:27.370 --> 00:13:29.470] So, you know, it's a useful thing.
+[00:13:29.680 --> 00:13:37.930] But again, it's still quite if these were extreme values in some way, the range would change if what that is is dependent on those two.
+[00:13:38.410 --> 00:13:48.340] Only two data points is usually better to make the the statistic dependent on more data to get rid of any kind of possible errors from from outliers.
+[00:13:50.520 --> 00:13:58.100] So. The the next standard approach is what's called a variance.
+[00:13:58.700 --> 00:14:00.830] And let's just ignore the population votes.
+[00:14:00.860 --> 00:14:08.320] We've already discussed the idea that if you have the full true, full dataset, but we have a sample, this is what we would use there.
+[00:14:08.330 --> 00:14:14.840] So we calculate the mean first of our data, then for each data point and see how far away it is from the mean.
+[00:14:15.440 --> 00:14:19.400] Then we square it, square it, and it always makes it a positive number because if the value is less than the mean,
+[00:14:19.610 --> 00:14:21.520] we get negative most greatly positive.
+[00:14:21.560 --> 00:14:26.600] Although we start to add those, it could cancel each other out the square that makes sure that everything is positive.
+[00:14:26.810 --> 00:14:30.410] So everything contributes to a final value.
+[00:14:30.410 --> 00:14:33.710] Where the further is way, the bigger the number is going to be.
+[00:14:34.070 --> 00:14:38.440] And then minus one is a scale factor, which the minus one is.
+[00:14:38.440 --> 00:14:44.569] It should be zero degrees of freedom to do with the fact that we've estimated X bar, but we won't discuss that.
+[00:14:44.570 --> 00:14:48.170] That's that's the standard way of computing up.
+[00:14:48.170 --> 00:14:57.139] This is unbiased. And if you were to replace it just with end, it probably won't make a difference if if the X-ray is very large.
+[00:14:57.140 --> 00:15:05.960] But you know, it's best use the for boomers as they are on buses and get smaller and now bus that it will actually tends towards a true value.
+[00:15:07.650 --> 00:15:13.680] Of of this thing. Okay, So that's the variance.
+[00:15:14.910 --> 00:15:20.610] The variant. So is a value that squares up there. So these distances are all squared and added together.
+[00:15:20.610 --> 00:15:24.479] So it's not actually if you were if I think it was calculated in Colombia,
+[00:15:24.480 --> 00:15:29.100] but much of these are all distances where you have the main is at a certain location and exile.
+[00:15:29.130 --> 00:15:32.340] Maybe these are towns from central London for example.
+[00:15:32.340 --> 00:15:33.390] How far away they are.
+[00:15:33.690 --> 00:15:44.610] This is if we measure all in, say, Miles, where where London is minus the distance to London, Birmingham from London, that will be miles.
+[00:15:44.610 --> 00:15:48.750] But we square. It's a small square, which is, you know, not a particularly useful thing.
+[00:15:49.080 --> 00:15:57.870] If we square root it, we get back to Miles again, which is a nice basis in the same same scale as the metre.
+[00:15:58.350 --> 00:16:01.950] This actually is a real distance when you use a standard deviation.
+[00:16:01.950 --> 00:16:05.830] So this is the formal way.
+[00:16:06.120 --> 00:16:13.590] So this is one we should be using. So based on our estimate and it's say this is actually can be,
+[00:16:13.800 --> 00:16:19.080] you can put the mean and deviation on the same graph, but because of that they are on the same same scale.
+[00:16:21.420 --> 00:16:25.870] On the issue of scale. If you have if I. Computed.
+[00:16:26.860 --> 00:16:31.150] I said, distances and miles from from London.
+[00:16:31.570 --> 00:16:35.979] I can get a spread. If I did it in kilometres, I'll get a different value for the spread.
+[00:16:35.980 --> 00:16:40.120] And that is problematic because you kind of want the idea of the spread to be.
+[00:16:40.180 --> 00:16:43.360] I do want to compare different data sets of different spreads.
+[00:16:43.690 --> 00:16:47.960] You kind of want to make it all on the same scale so they're commensurate.
+[00:16:47.980 --> 00:16:50.080] They can be compared together.
+[00:16:50.440 --> 00:17:00.730] So interesting if you take the, um, the standard deviation and divide it by the mean and say multiple hundred to get it into some sort of percentage.
+[00:17:02.600 --> 00:17:10.130] This thing is now independent of scale. So if he had measured the mean and measured distance in kilometres,
+[00:17:11.090 --> 00:17:16.909] this is then measured in this being kilometres dividing, it just gives you this value.
+[00:17:16.910 --> 00:17:21.319] So it actually turns out that you'll get the same result if you measure things in kilometres.
+[00:17:21.320 --> 00:17:28.700] We've measured it in in metres or in miles you'll get the same idea of spread, which is actually very useful if you're looking at it.
+[00:17:28.700 --> 00:17:32.690] It doesn't matter if you had a difficult one, one dataset with one standard,
+[00:17:32.870 --> 00:17:40.100] one standard deviation you were interested in, but normalising it can be can be very helpful that way.
+[00:17:42.620 --> 00:17:46.650] You don't have to square the data. We you can actually.
+[00:17:46.670 --> 00:17:53.180] The issue with looking at how far that one is from the main, you can just take the absolute positives negatives.
+[00:17:53.180 --> 00:17:57.920] Just ignore the negative. Just make it positive by saying an item that causes a value.
+[00:17:58.760 --> 00:18:03.490] The issue with this and why people prefer a square in the square region,
+[00:18:03.680 --> 00:18:10.310] actually a lot of data science would be to do the fact that calculus, you can differentiate this very easily.
+[00:18:11.180 --> 00:18:17.000] This is not differentiable as it is in a very straightforward fashion.
+[00:18:17.810 --> 00:18:24.799] Squaring is easy and you can differentiate and that helps for countless to find directions to do optimisation.
+[00:18:24.800 --> 00:18:32.270] So this type of thing is kind of avoided. Okay, so.
+[00:18:33.420 --> 00:18:40.770] When it comes to spreads. If you do know that computer domain and authentication, you actually known something about it directly,
+[00:18:40.770 --> 00:18:44.340] you actually know something doesn't matter what the distribution is.
+[00:18:44.610 --> 00:18:47.129] You can say that whatever web the mean is,
+[00:18:47.130 --> 00:19:00.090] plus twice that standard deviation gives you one the larger value and the you mean minus twice as denervation giving a smaller that interval has 75%
+[00:19:00.090 --> 00:19:10.680] of at least 75% of the content of the actual values you that you are in your dataset and three times the standard deviation 88% and four times 93.
+[00:19:10.680 --> 00:19:17.190] So you get an idea of how much of the data is is in that region, which might not be useful.
+[00:19:18.070 --> 00:19:23.920] With I if you can assume further, that is a Gaussian and we're going to be talking about Gaussians in.
+[00:19:24.830 --> 00:19:28.640] Two weeks time. So let's not worry about it too much now. But this is the shape of it.
+[00:19:28.910 --> 00:19:35.059] It has a little bit more, a little tighter bounce to it.
+[00:19:35.060 --> 00:19:46.160] So if you're within two standard deviations of of the mean 95.4, 4% of the data that we can see here, this is this is what the mean is.
+[00:19:47.220 --> 00:19:55.020] One standard deviation plus or minus one standard deviation is this region, is this region here, and that is 68%.
+[00:19:55.350 --> 00:19:59.100] This is 95%. This is 99.73%.
+[00:19:59.800 --> 00:20:04.320] I will be coming back to us and we'll be using these ideas in hypothesis testing later on.
+[00:20:04.590 --> 00:20:11.430] This is a nice way of knowing how relates how the this the the the variability,
+[00:20:11.430 --> 00:20:16.950] how the spread actually relates to how much of the of the data is in that interval.
+[00:20:20.300 --> 00:20:29.240] So here's a practical example. If you have 80 students and we know how many of those and we know that that the scores
+[00:20:29.420 --> 00:20:36.889] of students are as follows a Gaussian typically doesn't often it's very bimodal,
+[00:20:36.890 --> 00:20:40.910] but it's another story and we ought to use that in this.
+[00:20:40.910 --> 00:20:43.790] And people would say that if you would say that,
+[00:20:44.390 --> 00:20:52.549] how many of students how you should just go within two standard deviations of the mean that will be 76 students.
+[00:20:52.550 --> 00:20:57.230] Does 95.44 are within two standard deviation?
+[00:20:57.240 --> 00:21:07.729] Whatever the mean is they'll be 76. And the corollary to that is there will be two students who are below that value and tissues above that.
+[00:21:07.730 --> 00:21:15.470] So they'll be out here. So provided it follows a Gaussian to say that most times the exam results don't follow that.
+[00:21:16.430 --> 00:21:22.310] Okay. If you do have some data and you do know the mean and you've computed your ID,
+[00:21:22.490 --> 00:21:26.750] one thing you can do if you subtract the main, that means then your new dataset.
+[00:21:26.800 --> 00:21:31.760] You've created a new dataset where the mean of this new dataset is zero.
+[00:21:31.850 --> 00:21:38.010] And that's often quite useful Standardises that and dividing it by the standardisation scales it down.
+[00:21:38.030 --> 00:21:44.689] So the stand deviation is now one, and that's another, a way in which you can standardised data to be used in other systems.
+[00:21:44.690 --> 00:21:52.490] And sometimes some programs require data to be pretty standardised, so they know that these are the, the,
+[00:21:53.330 --> 00:21:58.580] the scales of the data involved, you're not going to give it anything which is very large, very, very small values.
+[00:21:58.670 --> 00:22:02.330] They know that this is going to be in that range and that's very useful.
+[00:22:04.900 --> 00:22:10.660] Okay. So when it comes to looking at our data, we've spoken a bit about outliers.
+[00:22:10.660 --> 00:22:16.960] It is sometimes they're just outside of the range, the use of the area that you would expect the data to be.
+[00:22:19.490 --> 00:22:26.160] And there are, know, slightly ad hoc definitions of what it means to be an outlier.
+[00:22:26.180 --> 00:22:33.050] So if you three standard deviations from the main. Something which is to sense what you might want to look at.
+[00:22:33.060 --> 00:22:41.190] But these are these ways of calibrating how far you should be, looking to see if there's something interesting going on.
+[00:22:41.400 --> 00:22:44.820] You don't want to look one standard deviation for that mean that's not going to be an issue.
+[00:22:44.820 --> 00:22:50.100] But this gives you an idea of how far with that dataset you have.
+[00:22:50.310 --> 00:22:56.940] You've computed the standard deviation. Any values which are three or maybe four some deviations away, they they're looking a little bit odd.
+[00:22:56.980 --> 00:23:03.790] You should be investigating further. And.
+[00:23:05.950 --> 00:23:11.429] You can. You estimate this range, if you know,
+[00:23:11.430 --> 00:23:19.979] if you're considering three set deviations to be your cut-off point below the mean minus three standard deviations,
+[00:23:19.980 --> 00:23:26.160] anything less than that, isn't that anything above mean plus reconsiderations above is another outlaw.
+[00:23:26.490 --> 00:23:30.780] We can compute that and we get a range of high minus basically homogenous low.
+[00:23:31.170 --> 00:23:39.260] And so no, if you actually I would say so the way around is for normal distribution the range of values and.
+[00:23:41.110 --> 00:23:45.450] Three said she's going to be pretty much everything and that.
+[00:23:45.460 --> 00:23:52.660] So let's go back to that study. If you go to three standard deviations as 99.73% of the data, I think I said we're considering outflows.
+[00:23:52.840 --> 00:23:57.250] If you take that that that range and if you just take the.
+[00:24:00.110 --> 00:24:12.090] Go back to August of all my entire. If we then know that the lowest value and the highest value, we assume that that's what this means,
+[00:24:12.270 --> 00:24:19.770] that there are no outliers and we're well, that's a good estimate for our Six Sigma that we can estimate.
+[00:24:21.140 --> 00:24:28.560] A very crude estimate of your standard deviation is then just basically the highest value minus last value divided by six is not a great thing.
+[00:24:28.680 --> 00:24:30.809] I don't really recommend doing this,
+[00:24:30.810 --> 00:24:42.840] but it's it's just linking the idea back to the the concept of the intervals of the the amount of data that is still within that that range.
+[00:24:43.110 --> 00:24:46.710] Do it again, going the wrong way again. So we think within that range. Okay.
+[00:24:46.860 --> 00:24:50.190] So though, I don't recommend doing it that way.
+[00:24:52.910 --> 00:25:06.910] Okay. So the idea of of percentile is just to if you have all your data sorted into order and divide it into hundredths 100 groups and.
+[00:25:08.980 --> 00:25:14.650] That's percent. All ranges will be discussed. We'll be talking about those in a few weeks.
+[00:25:15.220 --> 00:25:21.010] Their sales into ten groups quintile one quarter quartiles is very, very useful into four groups.
+[00:25:21.380 --> 00:25:26.830] So we divide into the lowest quarter, the mid quarter up a quarter and the top quarter.
+[00:25:32.180 --> 00:25:33.770] If you are computing a percentile,
+[00:25:33.770 --> 00:25:43.000] it's very rare that the precisely if you have units over 73 items and you want the 95th percentile, what where should that be?
+[00:25:43.010 --> 00:25:48.139] Well, after you sorted the data is 0.95 times 73, which is 69.35.
+[00:25:48.140 --> 00:25:53.299] So that doesn't actually correspond to a specific item for 69.
+[00:25:53.300 --> 00:26:02.120] Then you could use it with a 70, you'd use it. So what you have to take is the 69th and 70th observations and interpolate this .35 of the way
+[00:26:02.120 --> 00:26:06.590] between those two values is a little bit more complicated than what we're doing for the mean.
+[00:26:06.660 --> 00:26:13.040] Well, it's exactly how we did with the median it's just a generalisation for that now is this is just slightly about.
+[00:26:14.120 --> 00:26:18.590] Slightly just over a third of the way between the value, which is at the 69th value and the 73.
+[00:26:18.770 --> 00:26:32.270] Those values are further way between the two. Um, but quartiles actually are very helpful and very useful for, for another type of box.
+[00:26:32.940 --> 00:26:40.230] So with a box plot, we'll be looking at that, um, the quartile as you just, it's very simple,
+[00:26:40.290 --> 00:26:47.030] as low as 25% middle upper and the total third in the upper one is the quarter ranges.
+[00:26:47.580 --> 00:26:55.500] And there's got to be three values for the quartiles because you know, zero to Q1, Q1 to Q2 to Q3, Q3 to the max base.
+[00:26:55.560 --> 00:26:59.340] So we're interested in these three quartile values. Um.
+[00:27:00.580 --> 00:27:05.050] The second quarter is the median because it's it's symmetric.
+[00:27:05.470 --> 00:27:13.480] Half the date is both date is below. So we have the idea of an end to quartile range, which is just basically.
+[00:27:14.870 --> 00:27:24.080] Q1 to Q2, three sets of quarter on either side, and that's that gives you the middle 50% that's used quite often and.
+[00:27:27.100 --> 00:27:32.200] The first quartile is the median of the. Yeah. So basically it's going back to this image here.
+[00:27:32.530 --> 00:27:40.150] The median is here. If we were just to ignore all the data from this side here is we just get to this dataset on its own.
+[00:27:41.050 --> 00:27:46.030] The Q one is the median of this dataset. The low of this low of 50%.
+[00:27:46.300 --> 00:27:52.310] So it's basically there's a median. We treat that as the maximum.
+[00:27:53.700 --> 00:27:57.190] Zero two that Max would take the median there. And that gives you Q one.
+[00:27:57.240 --> 00:28:02.970] If you take that original median as a minimum, go up to max, take the meat of the remaining data we get.
+[00:28:03.060 --> 00:28:07.290] Q Three sets, a median of a median. Basically. That's all we need to discuss that.
+[00:28:10.180 --> 00:28:16.600] And so if you can compute the median, then you can use it in a nested way to compute the the quartiles.
+[00:28:16.600 --> 00:28:21.280] That's that's the the idea between that and that there is a computation for doing it.
+[00:28:22.090 --> 00:28:26.680] Okay. So box plots then. This is what they look at.
+[00:28:26.680 --> 00:28:31.509] We'll show you how it's used, but how what it looks like is we have a data set.
+[00:28:31.510 --> 00:28:41.250] We will we will extract from that data, set this five of statistics, one the min, the max, and our three quarters.
+[00:28:41.270 --> 00:28:47.860] We get the quartile ranges and how we plot it is it looks like this we have X-Men is here.
+[00:28:48.310 --> 00:28:52.390] We draw this box which is Q3 and Q1 of the outer edges.
+[00:28:52.690 --> 00:29:02.290] Q2 is the location where the quartile is and that might expect us to do this midway in between Q1 and Q3.
+[00:29:02.950 --> 00:29:08.019] In the rank ordering, it isn't necessarily centred with the actual values of the data that's the issue.
+[00:29:08.020 --> 00:29:11.169] And we have X max at the end here. So what does it look like?
+[00:29:11.170 --> 00:29:19.750] So if you have a nice symmetric data, we see that 50% of data is in this range here, round here,
+[00:29:20.500 --> 00:29:29.740] this is where the median is and this is the main of the max down a skewed we can see it's the minute Max is here,
+[00:29:29.800 --> 00:29:33.220] which seems fair if this is now moved across quite badly.
+[00:29:33.220 --> 00:29:38.860] So it's skewed left means that this little box moves to the right and it shows where the median is.
+[00:29:38.860 --> 00:29:44.049] And this is the spread again here and semi basically reflection.
+[00:29:44.050 --> 00:29:50.050] We do skew to the right uniform. What we see is that this this box is much larger than the others.
+[00:29:50.050 --> 00:29:54.640] So it is spread out a bit more. It's actually a strictly should be above this.
+[00:29:55.540 --> 00:30:00.430] The size of these two bars should be the same as the size of this this box by the length of this box.
+[00:30:01.510 --> 00:30:08.500] So it gives you an idea of of the dispersion and where the centre is and navel ranges.
+[00:30:08.800 --> 00:30:15.530] So it's a nice easy way to look at it. Okay.
+[00:30:17.020 --> 00:30:24.160] So. Using the idea of quartiles to find unusual points.
+[00:30:25.240 --> 00:30:34.870] We can just say, well, the integral to our range of subtract multiply is so much larger region.
+[00:30:35.380 --> 00:30:39.459] And so from Q gives you a lower value.
+[00:30:39.460 --> 00:30:47.220] And if you do something similar to get an upper value to get up a value or you know this, your inner fence pushes you out of fence.
+[00:30:48.820 --> 00:30:51.850] Unusual values versus extreme outliers.
+[00:30:53.290 --> 00:31:00.260] And this is. Gives you an idea of where you think an outlaw would be to.
+[00:31:00.370 --> 00:31:04.889] We end at this point here and we have an outlier and then we have extreme outliers.
+[00:31:04.890 --> 00:31:13.800] It's another way of looking at the data in some sense is arbitrary, but it's just a way of calibrating all the data in a way that is standardised,
+[00:31:14.100 --> 00:31:20.009] that you know that how far you've had gone to find an outlier and relying on
+[00:31:20.010 --> 00:31:25.530] these techniques to automatically remove outliers is probably not a good idea.
+[00:31:25.680 --> 00:31:32.520] It's just good, a good way of just allow you to view data points which probably need to be investigated further.
+[00:31:32.520 --> 00:31:37.050] That's. Okay, so.
+[00:31:39.210 --> 00:31:44.280] The average. Instead of looking at the median, we can look at what's called a bid hinge,
+[00:31:44.280 --> 00:31:48.710] which is that we take the queue on a queue three and find the midpoint of that.
+[00:31:48.720 --> 00:31:53.190] The average of that and that's somewhere slightly different gives you an idea of the skew.
+[00:31:55.250 --> 00:31:58.460] And really, that's all there is to both plots. Okay.
+[00:32:02.680 --> 00:32:08.950] Moving on to two variables. If you have two variables, I want to have an idea of the spread.
+[00:32:09.850 --> 00:32:12.880] It's a generalisation of what we set out of the variance.
+[00:32:13.660 --> 00:32:21.580] We'll just look. We'll look only at the sample variance if we have remember, call the data point that has an X value and a Y value.
+[00:32:21.580 --> 00:32:24.879] So for the isolated point you have a xy and x y i.
+[00:32:24.880 --> 00:32:31.420] What we do is just look at how far away is it from from the mean of x and multiply by how far it's from the mean of Y should be.
+[00:32:31.420 --> 00:32:42.040] So we're looking at the two variances, but multiplying them for each data point together and then adding and not so intuitive.
+[00:32:42.820 --> 00:32:46.900] Wow. But it turns out to be extremely helpful now.
+[00:32:48.160 --> 00:32:58.510] This again squares up the data. What's actually a nice way of standardising it is once you've computed what we call Sigma x y.
+[00:32:58.630 --> 00:33:05.680] So that's the notation. If you see sigma with this notation X, Y and z, just there's two variables involved.
+[00:33:07.060 --> 00:33:12.250] This is all done here, Sigma X, and we just means the standard variance along just with the x variable.
+[00:33:12.250 --> 00:33:15.639] This is the sun deviation or we're just with the y variables.
+[00:33:15.640 --> 00:33:20.080] So we already know those To be divided by this product.
+[00:33:20.200 --> 00:33:30.999] We get something which is actually a value which is more related to is a standardised version of it.
+[00:33:31.000 --> 00:33:42.950] So it takes account. The spread in each of these and then gives you how much the spread is related to the the the individual directions.
+[00:33:46.980 --> 00:33:51.270] So this is what we've look at. It looks quite ugly here, but this is based what it is.
+[00:33:51.270 --> 00:34:02.009] We have the sample correlation coefficient, which is well, it's it's we've looked at the how far away is each data point for the mean.
+[00:34:02.010 --> 00:34:09.720] But first take the life data point. How far is it from the mean and how far is it in the right direction from the mean multiplied together?
+[00:34:10.110 --> 00:34:14.700] Add them all up. We calculate now that the variance.
+[00:34:15.390 --> 00:34:22.380] So the standard deviation for the of the x only multiplied by the study of the Y only.
+[00:34:22.590 --> 00:34:26.729] And that gives you a idea of the correlation between them. What does that look like?
+[00:34:26.730 --> 00:34:33.810] Well, this gives you something meaningful has to be linear correlation, but we can see if it's tightly correlated.
+[00:34:33.820 --> 00:34:39.360] If X and y doing x really does tell you a lot about why they skipped the study.
+[00:34:39.360 --> 00:34:46.049] Gets gets goes 2 to 1 if it's in the opposite direction as X increases, Y decreases.
+[00:34:46.050 --> 00:34:55.950] But you really do know a lot about the value of Y knowing X becomes negative if more diffuse point five and then if there's no correlation is zero.
+[00:35:00.240 --> 00:35:08.969] The other issues that if you have data which is not linear, so look at this a bit on a curve, it's not going to find out.
+[00:35:08.970 --> 00:35:18.780] It's not relevant. It has to be linear correlations for these things to work, just a few more things to do it than were done weighted mean.
+[00:35:18.780 --> 00:35:21.030] Very simple idea. That's a good example.
+[00:35:21.630 --> 00:35:28.740] Sometimes you want to take not each data one has an extra weight associated to it, so we want to take that into account.
+[00:35:29.070 --> 00:35:36.630] So an example in Show two might give a way to 30% to your homework, 20% to midterm exam, a 4% applied exam attempts at your term project.
+[00:35:36.900 --> 00:35:42.230] So it's .3.2, about 4.1 times to mark your goal.
+[00:35:42.240 --> 00:35:45.420] Okay. Is a crucial that these these weights add up to one.
+[00:35:47.070 --> 00:35:54.060] So that makes a sensible average. So what we do there is so this is what we have, We have weights,
+[00:35:54.900 --> 00:35:59.760] we have K items we want to sample like the average of we've got the weights which add up to one.
+[00:36:00.030 --> 00:36:02.580] We multiply each date value by this weight.
+[00:36:02.910 --> 00:36:15.330] So basically it's I got 80 85% in my or my homework, 2.3 times that 68 for my midterm, 2.2 for that 40% in my final exam.
+[00:36:15.330 --> 00:36:21.050] I've got some checks and I've got 90% for my final project.
+[00:36:21.150 --> 00:36:24.570] It's only worth 10% overall. Get a weighted average of 79.
+[00:36:24.810 --> 00:36:30.270] That's that's a standard thing to compute. So it's just simply an additional weight.
+[00:36:31.730 --> 00:36:36.830] I think that's a very straightforward idea, given that the idea of a meme, well, actually isn't so safe.
+[00:36:36.840 --> 00:36:41.690] What if you actually have data which has been grouped already?
+[00:36:41.690 --> 00:36:46.730] So if you are calculating a mean, you know, you take all the elements, add them up and divide.
+[00:36:46.970 --> 00:36:56.750] Now, if I just said, look, I don't say this three times and 4/8, you could just say ten plus ten plus ten plus ten plus four it 8% plus.
+[00:36:56.750 --> 00:37:02.809] I was like, like divide by seven. But you could just multiply the value by the number of times it turns up.
+[00:37:02.810 --> 00:37:06.590] So I've said three times ten plus four times eight divided by seven.
+[00:37:07.340 --> 00:37:14.330] It's very straightforward idea. That's why this idea of a group, mainly the frequency, is how many times does that particular value turn up?
+[00:37:14.660 --> 00:37:20.690] That's what we need to multiply by. And the N has to be the size of all these frequencies added together.
+[00:37:20.840 --> 00:37:24.200] So. And instead integration works similarly.
+[00:37:24.420 --> 00:37:33.060] It's not a real difference. So as an example, I won't go through that and you can look for yourself what these things,
+[00:37:33.240 --> 00:37:37.200] if this is for the frequencies or the computation, would be final.
+[00:37:37.200 --> 00:37:42.870] Two things. How do you compute skewness? We've already looked at the idea that you to do with the cube of the distances.
+[00:37:43.110 --> 00:37:50.520] The cube actually then retains the directions of it's negative or a negative value.
+[00:37:50.640 --> 00:37:55.170] Cubes will remain negative. We won't look into how.
+[00:37:55.170 --> 00:38:05.100] That's why that is the case. But that's what the skewness computation looks like and we see that skews less than zero.
+[00:38:05.100 --> 00:38:10.620] We get this shape, zero symmetric matching is great and so we get this right skewed that so so let's.
+[00:38:12.560 --> 00:38:20.180] Cubing things often is quite. It's not really useful if you've got all the noise in your data book.
+[00:38:20.450 --> 00:38:25.200] That's why students works. And.
+[00:38:26.440 --> 00:38:32.260] An alternative then is is the patient two skewness coefficient?
+[00:38:33.070 --> 00:38:36.880] We used a median. So we look at the the mean minus the median.
+[00:38:37.390 --> 00:38:44.290] As we saw in a previous image, we saw that they the the the same location,
+[00:38:44.290 --> 00:38:48.870] if it's completely symmetric and it's not, they sought to move away from one another.
+[00:38:48.880 --> 00:38:52.870] And so this is a kind of a hubristic way of going about it three times the difference of
+[00:38:52.870 --> 00:39:01.030] their locations abide by the stat deviation gives you the the an ideal the skew as well.
+[00:39:01.870 --> 00:39:06.790] Finally, Ketosis tells you how flat the data is.
+[00:39:06.790 --> 00:39:11.469] So you know all about the tales. How, how, how fat.
+[00:39:11.470 --> 00:39:16.670] The tails are rather more complicated for which we won't need to go into.
+[00:39:16.690 --> 00:39:24.280] But that's the final thing that we might want to look at if it's if it's really thin and and there's not much to weigh.
+[00:39:24.310 --> 00:39:33.340] Well, there's lot to the tales of the test. A lot fatter. We get this idea of ketosis with the with a load with a very heavy tail.
+[00:39:33.340 --> 00:39:37.209] That means, you know, you get the idea.
+[00:39:37.210 --> 00:39:40.960] You can get outliers. You sort of like it because there's a lot more data on these tails.
+[00:39:41.740 --> 00:39:46.750] And that's the end of the final video for this week.

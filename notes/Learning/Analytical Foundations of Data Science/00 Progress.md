@@ -1,6 +1,6 @@
 # Analytical Foundations of Data Science (BUCI091H7), progress log
 
-**Lectures:** `~/ai-tutor/lectures/BUCI091H7/` (linear algebra part; transcripts beside the videos)
+**Lectures:** `~/ai-tutor/lectures/BUCI091H7/` (linear algebra, logic, number representation and, from week 6, statistics; transcripts beside the videos)
 **Slides:** only `11-vectors.pdf` is in the project, and its minus signs are lost in the text. The transcripts are the source. For week 3 I also read the key slides from video frames.
 **How the notes work:** each lecture note has the lecture's timestamps, worked examples, common slips, and practice questions with a click-to-reveal answer. Where a transcript was garbled, the note says what I reconstructed and checked.
 **Earlier tutoring on the same lectures:** [[SLEs/00 Progress]] (the algebra prerequisites for 2.1).
@@ -27,6 +27,10 @@
 | 16 | [[16 Signed integers and binary fractions]] | 5.2: ones' and two's complement, overflow, binary fractions | ✅ | ❌ not started |
 | 17 | [[17 Floating-point numbers and rounding]] | 5.3: floating-point layout, special values, rounding error | ✅ | ❌ not started |
 | 18 | [[18 Number representation teaching prep]] | plan for the lecture 5 session: diagnostic and six lessons | ✅ prepared | ❌ not started |
+| 19 | [[19 Statistics and types of data]] | Stats 1.1 (week 6): what statistics is, observations and variables, levels of measurement | ✅ | ❌ not started |
+| 20 | [[20 Describing data visually]] | Stats 1.2: stem-and-leaf, histograms, Sturges, shape, scatter plots, deceptive graphs | ✅ | ❌ not started |
+| 21 | [[21 Numerical summaries]] | Stats 1.3: mean/median/mode, variance, standard deviation, quartiles, fences, correlation, skewness | ✅ | ❌ not started |
+| 22 | [[22 Statistics teaching prep]] | plan for the week 6 session: probe, eight lessons, car-data capstone | ✅ prepared | ❌ not started |
 
 ## Things to check against the slides
 - **[[06 Eigenvectors and eigenvalues]]:** the transcript says 15 and 5 seeds, but only 1.5 and 0.5 give a steady state (an eigenvalue 1). I used 1.5 and 0.5.
@@ -40,6 +44,11 @@
 - **[[11 Logic]]:** the eight-row pancake truth table is recomputed in the note and checked in Python; the lecture's slide table is never shown legibly in the audio, so the row order follows the lecturer's stated pattern ($H$ alternating, $BP$ in twos, $PF$ in fours).
 - **[[12 Boolean algebra]]:** the audio loses the symbols in both worked examples, so the two starting formulas are reconstructed from the lecturer's steps and verified by brute force — `¬(¬(X ∨ ¬Y) ∨ ¬(Y ∨ X)) = X`, and the 4.2 example `¬(¬(a → b) ∨ ¬(a ∧ ¬b)) = 0`. The algebra chains in Parts 5 and 7 are mine, matching the lecture's stated end points. Worth confirming against the slides.
 - **[[12 Boolean algebra]]:** the lecturer's 00:23:30–00:27:12 narration swaps which literal is factored out and which side of the substitution is negated; my written chain reaches the lecture's own final formula, checked on all 8 rows.
+
+- **[[19 Statistics and types of data]]:** the book-weighing example's numbers are garbled in the audio ("two grams"); I reconstructed 300 g and 600 g, which fit "half the weight" and "now weighs 400". Absolute zero is spoken as "-20 and 73 degrees", i.e. −273.15 °C. Education as an ordinal variable is my classification, not the lecturer's.
+- **[[20 Describing data visually]]:** the lecturer's spoken cumulative running total is garbled; the note uses the slide's 2, 26, 37, 41, 42, 44. The 44 P/E values, the six-bin table and the Sturges table were read from slides 3-26, 3-38 and 3-35. "Position of each bin" for the frequency polygon is read as the bin midpoint (not stated).
+- **[[21 Numerical summaries]]:** slide 4-94 prints 88.0% for Chebyshev $k = 3$ (exact 88.9%); the growth-rate slide ends "= 0.92" (it is 0.0925, i.e. 9.2%); the "5% trim mean" uses `TRIMMEAN(Data,0.10)` (10% in total). The quartiles 107 and 126 come from including the median in each half (excluding it gives $Q_1 = 106.5$). The standard deviation, CV, skewness and kurtosis of the car data are my calculations; the lecture shows only the formulas.
+- **Week 6 slides:** the PDF slides are not in the project; the notes read the key slides from video frames. The probability lectures (week 7) are not in the downloads yet.
 
 ## Weak spots so far (from the SLEs sessions)
 - Writing answers with labels: "x = 7, y = 3".
@@ -65,6 +74,8 @@
 3. **Then DNF** (steps 23–27 of [[13 Logic teaching prep]]) — untouched.
 4. **Re-test unannounced:** "if $A$ then $B$" read as a conjunction. One correct answer last session is not enough.
 5. The Python tie-in still stands: `not (a and b)` is `not a or not b`, and brackets after `not`.
+
+**Week 6 Statistics (new):** run [[22 Statistics teaching prep]]. Start with its probe (the summation sign, squaring negatives, sorting). Notes [[19 Statistics and types of data]], [[20 Describing data visually]] and [[21 Numerical summaries]] are written; nothing has been taught or practised yet.
 
 **Lecture 5 (new):** run [[18 Number representation teaching prep]]. Start with its diagnostic; the lessons run from binary place value up to explaining floating-point rounding error.
 
