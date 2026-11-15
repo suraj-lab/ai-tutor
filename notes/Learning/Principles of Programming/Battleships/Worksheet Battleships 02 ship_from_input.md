@@ -64,9 +64,10 @@ A X                 i-1   X  X  .
 
 ## Session record
 
-- Drawing I checked: ?
-- Expected versus actual: ?
-- Uncertainty: ?
+- Drawing I checked: destroyer anchor `4 3` rotation 0 → `{(4,3), (4,4)}`; battlecruiser rotation 0 → long side vertical plus above-left and below-right; `"180"` gives the same set as `"0"`, `"270"` the same as `"90"`.
+- Expected versus actual: all five published checks on Guide page 4 pass locally, 5/5. One `squares = {...}` literal per battlecruiser branch; `squares.add(...)` twice per destroyer branch.
+- Uncertainty: `=` written for `==`; `?` placeholders left in a file that has to run; empty `if` bodies are a `SyntaxError`; `append` vs `add`; `set()` for `hits` had to be supplied; three rounds lost to unsaved edits and to typing in `prototype_battleships.py`.
+- Derived unaided: the four destroyer offsets, the battlecruiser offsets, the `"180"`/`"270"` coincidence, and that `split`/`int` is the string-to-number boundary. The return value's shape had to be supplied.
 
 ## Next
 

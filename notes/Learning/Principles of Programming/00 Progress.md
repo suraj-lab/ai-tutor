@@ -69,6 +69,12 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 
 ## Weak spots so far
 
+**From 15/11 (Battleships `ship_from_input`)** — writing code that has to run
+- `=` vs `==` inside a condition; a `while` used as an `if` (nothing changes, so it would loop forever).
+- Empty `if`/`elif` bodies are a `SyntaxError`, so a plan cannot be stubbed with blanks in a file.
+- `append` vs `add`: sets have `add`. `{}` is an empty dict, `set()` is the empty set.
+- Saving: three rounds lost to unsaved edits and to typing in `prototype_battleships.py` instead of `battleships.py`.
+
 **From the 31/10 lesson (4.1–4.2)** — one rule, four appearances
 
 - **Where a variable is created.** Anything holding **one row's worth** goes inside the loop over rows; anything holding **all rows** stays outside. `out` / `N` outside; `total`, `count`, `best`, `row` inside. Three failures on the same matrix, `[[5, 1], [2, 3]]`:
@@ -128,7 +134,7 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 
 ## Next session
 - **Stopped 09/11; resume 10/11:** stay on `ship_type`. Trace one supplied tuple into parameter `ship` and its returned string back to the caller, using boxes and one step at a time. Then ask for an explanation or prediction on a fresh case before moving on. New lecture notes 28–30 are prepared, not taught; no additional project function was attempted. Session notes were committed and pushed; `/home/suraj/Documents/Project 1/` is outside this repository.
-- **Current priority: Battleships (09/11).** [[Battleships lessons]] links the corrected overview and ten function worksheets. Teaching should draw on the whole course so far, not force direct links to the newest recordings. Your saved `ship_type` passes three local checks after guided help; understanding is **not yet established**. Resume the caller/parameter/return diagram in [[Worksheet Battleships 01 ship_type]], using the familiar functions-and-memory approach. Do not repeat ship-type identification or jump to rotation. Use one concrete example and boxes; you write the project code. The earlier study queue below is retained.
+- **Current priority: Battleships (15/11).** [[Battleships lessons]] links the corrected overview and ten function worksheets. `ship_type` and `ship_from_input` are written; `ship_from_input` passes all five published checks (5/5). Next: [[Worksheet Battleships 03 ok_to_place_ship_at]] — inside the ocean, no overlap, no vertical/horizontal contact. That is the first function needing a nested loop over `fleet`; connect it to the loop-variable-placement weak spot above. You write the code; do not hand over the offsets, the loop structure or the return shape. Still unverified: the caller/parameter/return diagram from [[Worksheet Battleships 01 ship_type]].
 0. **Programming practice now happens in VS Code (from 08/11).** Open the `ai-tutor` folder in VS Code and run `pi` in its terminal. Exercises are in `practice/<exercise>/`: `task.md` holds the question, you write `main.py`, and **Ctrl+Shift+B** runs the Codio-style checks. The tutor reads the results from `practice/.last-check.json`. AI autocomplete is off in this folder. `practice/03_sign` passed 5/5 on 08/11, so that item is closed. The next practice exercise has not been created yet.
 1. **24, 25 and 26 are taught (31/10 and 08/11).** [[26 Functions and memory]] is 🟡: re-check the rebinding case unaided. Then 05 Functions (❌), the return-placement drill. After that, practise 24–25 with the idea never named: the 31/10 lesson broke twice on *combinations*, and separate checks don't cover that.
 2. **Loop shape drill.** For each of [[14 Codio - Even positions|14]]–[[18 Codio - Two sequences|18]], cover the code and say aloud: *values or positions, and why?*
