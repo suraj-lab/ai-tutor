@@ -78,7 +78,7 @@ Keep the required signatures and data types. Keep the provided `if __name__ == "
 
 Your saved `ship_type` passed three local checks, but the call-and-return explanation is still to be checked. Resume the caller/parameter/return diagram in [[Worksheet Battleships 01 ship_type]], building on your earlier functions and memory work. Do not re-ask the ship-type identification questions as though you had not answered them.
 
-**Status 15/11:** `ship_from_input` written and passing all five published checks (5/5). Next is [[Worksheet Battleships 03 ok_to_place_ship_at]] — inside the ocean, no overlap, no vertical/horizontal contact.
+**Status 15/11:** `ship_from_input` written and passing all five published checks (5/5); `ok_to_place_ship_at` written and passing 10/10 local assertions (6 published plus 4 edge cases). Next is [[Worksheet Battleships 04 is_sunk]] — 15%, and the first function where the ship's type changes a rule: a destroyer needs all its squares hit, a battlecruiser only its long side.
 
 The older [[27 Codio - Battleships]] overview has now been corrected while preserving its appended session history. No function is marked as independently understood, and the new lecture worksheets are prepared rather than taught.
 
