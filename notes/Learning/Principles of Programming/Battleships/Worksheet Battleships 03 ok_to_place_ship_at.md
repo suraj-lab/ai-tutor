@@ -516,3 +516,50 @@ One check before `is_sunk` — in that trace, which line number returned `False`
 
 ---
 ---
+
+
+Progress saved and pushed:
+
+```
+7b8d5e1 2026-11-15 progress: battleships ok_to_place_ship_at
+f2204c0 2026-11-15 progress: battleships ship_from_input
+## main...origin/main   (clean, nothing unpushed)
+```
+
+What went into the notes:
+
+- **`Worksheet Battleships 03`** — session record: the `(3,1)`/`(2,1)` adjacency counterexample, 10/10 with the four edge cases named, and the two real slips (`return True` inside the loop, `occupied` created but never filled).
+- **`00 Progress.md`** — new weak-spot block: *one item or the whole bunch*. `return True` inside the `for` answered after the first square, and three earlier cases passed by luck. Plus: building a collection and never filling it; and that "union loop" / `|` isn't lesson language, nested `for` + `.add` is.
+- **`Battleships lessons.md`** — status line: three functions done, next is `is_sunk`.
+
+Two things still marked unverified: the caller/parameter/return diagram for `ship_type`, and your line-by-line read-back of `ok_to_place_ship_at` (you hadn't yet answered which line returned `False` in the trace).
+
+That leaves the score so far at 16% written, and `is_sunk` (15%) is the biggest single one. Say when you want to start it.
+
+---
+Skipped: I didn't push anything from `/home/suraj/Documents/Project 1` — that folder isn't a git repo here, so your `battleships.py` exists only on this machine. Risk: if that folder is supposed to sync to the Windows laptop, it currently doesn't; mention it if you want that sorted.
+
+---
+---
+
+
+Good stopping point. Tonight's tally:
+
+| Function | Status |
+|---|---|
+| `ship_type` | done |
+| `ship_from_input` | done, 5/5 |
+| `ok_to_place_ship_at` | done, 10/10 |
+| `is_sunk` … `main` | not started (6 functions) |
+
+Next session starts at `is_sunk` — 15%, one argument, and the first time the ship's *type* changes a rule (destroyer: all squares; battlecruiser: long side only). Worksheet 04 is ready in the vault.
+
+Two things left marked unverified that we can pick up whenever: the caller/parameter/return diagram for `ship_type`, and the line-by-line read-back of `ok_to_place_ship_at`.
+
+Notes are committed and pushed, so the laptop will see them on `git pull`.
+
+---
+Skipped: no backups beyond git — `battleships.py` lives only in `/home/suraj/Documents/Project 1` on this machine. Risk: if that folder is lost, tonight's code is gone even though the notes survive.
+
+---
+---
