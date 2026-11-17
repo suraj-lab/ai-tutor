@@ -84,6 +84,8 @@ Your saved `ship_type` passed three local checks, but the call-and-return explan
 
 **Status 16/11 (later):** `is_water` written and passing 14/14 — it calls `is_sunk` rather than repeating the sinking rules. Next is [[Worksheet Battleships 06 what_hit]].
 
+**Status 16/11 (end of session):** `what_hit` written and passing 12/12 — it reuses `is_water`'s condition and returns the ship object, `None` when the shot is water. Next is [[Worksheet Battleships 07 what_sunk]].
+
 The older [[27 Codio - Battleships]] overview has now been corrected while preserving its appended session history. No function is marked as independently understood, and the new lecture worksheets are prepared rather than taught.
 
 
