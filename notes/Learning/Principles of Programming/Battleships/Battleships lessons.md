@@ -82,6 +82,8 @@ Your saved `ship_type` passed three local checks, but the call-and-return explan
 
 **Status 16/11:** `is_sunk` written and passing 15/15 (both types, all four battlecruiser rotations, diagonal three-hit pattern). Next is [[Worksheet Battleships 05 is_water]].
 
+**Status 16/11 (later):** `is_water` written and passing 14/14 — it calls `is_sunk` rather than repeating the sinking rules. Next is [[Worksheet Battleships 06 what_hit]].
+
 The older [[27 Codio - Battleships]] overview has now been corrected while preserving its appended session history. No function is marked as independently understood, and the new lecture worksheets are prepared rather than taught.
 
 
