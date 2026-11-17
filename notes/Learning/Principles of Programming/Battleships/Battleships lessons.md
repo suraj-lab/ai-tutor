@@ -80,6 +80,8 @@ Your saved `ship_type` passed three local checks, but the call-and-return explan
 
 **Status 15/11:** `ship_from_input` written and passing all five published checks (5/5); `ok_to_place_ship_at` written and passing 10/10 local assertions (6 published plus 4 edge cases). Next is [[Worksheet Battleships 04 is_sunk]] — 15%, and the first function where the ship's type changes a rule: a destroyer needs all its squares hit, a battlecruiser only its long side.
 
+**Status 16/11:** `is_sunk` written and passing 15/15 (both types, all four battlecruiser rotations, diagonal three-hit pattern). Next is [[Worksheet Battleships 05 is_water]].
+
 The older [[27 Codio - Battleships]] overview has now been corrected while preserving its appended session history. No function is marked as independently understood, and the new lecture worksheets are prepared rather than taught.
 
 
