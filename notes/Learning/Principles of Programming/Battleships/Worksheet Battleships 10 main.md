@@ -66,3 +66,29 @@ Syntactically invalid user input is outside the project's requirements. Concentr
 ## Next
 
 Return to [[Battleships lessons]]. Review only the functions implicated by a failing scenario. Keep unverified behaviour marked as unverified; passing the example alone does not prove the full game.
+
+
+**Open `Worksheet Battleships 10 main` in Obsidian.** Last one. Guide page 2 has the exact wording, and the example run confirms one thing you'll want: after sinking the first destroyer at `(4,3)`, firing at `(4,3)` again prints `Water!` — your `is_water` rule 3 already does that.
+
+Before writing anything, the trace. One destroyer, `(3,4)` already hit:
+
+```
+fleet = [("a destroyer", {(3, 4), (3, 5)}, {(3, 4)})]
+Player 2 fires at (3, 5)
+```
+
+Question 4 — five steps. For each, say what it returns/prints **and** whether it needs the fleet before or after the shot is recorded:
+
+| Question or event | Value / message | Fleet state: before or after? |
+|---|---|---|
+| Does this count as water? | ? | ? |
+| Which ship does it hit? | ? | ? |
+| Will the shot sink it? | ? | ? |
+| Record the shot | ? | ? |
+| Any ships unsunk? | ? | ? |
+
+---
+---
+
+## Where we stopped (18/11)
+Session ended on question 4 of the Part 2 trace. Next: fill the five-row before/after table, then assemble `main` from the checked functions. `what_sunk` (12/12), `are_unsunk_left` (9/9) and `update_fleet` (8/8) are done.
