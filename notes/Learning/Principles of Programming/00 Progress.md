@@ -151,3 +151,4 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 7. Re-read the set operators in [[07 Lists and sets]] (00:27:00–00:28:22) before the next sets problem, so `|` / `&` / `-` are not doubted again.
 8. Answer the open tuple check in [[08 Dictionaries, tuples and strings]].
 9. **Basics (08/11):** 02 started in [[Worksheet 02 variables]]: reassignment and `input` are done. 02 is done (`+=` right). 03 is done (`if`/`elif`/`else` written and checked in `practice/03_sign`). Next is 05 Functions. The rest of the list still stands.
+- **19/11 addendum:** Check 1's expected stdout is saved in [[Worksheet Battleships 10 main]] under "Check 1 — expected output"; use it as the first scenario for the stdin→stdout harness. Check 1 failed 18/11 only because `main()` is still the stub.

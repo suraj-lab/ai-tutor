@@ -92,3 +92,78 @@ Question 4 — five steps. For each, say what it returns/prints **and** whether 
 
 ## Where we stopped (18/11)
 Session ended on question 4 of the Part 2 trace. Next: fill the five-row before/after table, then assemble `main` from the checked functions. `what_sunk` (12/12), `are_unsunk_left` (9/9) and `update_fleet` (8/8) are done.
+
+
+Pushed. Good place to stop.
+
+**Tonight's passes:** `what_sunk` 12/12, `are_unsunk_left` 9/9, `update_fleet` 8/8 — three functions in one session. Only `main()` is left.
+
+**Where we stopped:** `Worksheet Battleships 10 main`, question 4 — the five-row trace table (water? / which ship? / will it sink? / record / any unsunk, and which steps need the fleet *before* the shot). Starting there is what fixes the one ordering rule in `main`: `what_sunk` must be called before `update_fleet`, or the shot you just recorded makes every sink prediction read `None`.
+
+**Written up:** worksheets 07, 08 and 09 have their tables filled, the code, and a session record — including the two inversions on `are_unsunk_left` (6/9, then 5/9, then 9/9), since that's the return-placement pattern that keeps biting. `00 Progress.md` has a new "Next session" line, and worksheet 10 has a "Where we stopped" note.
+
+**Two things I left alone:** `Worksheet Battleships 04 is_sunk.md` was already modified before this session started (not by me), so it isn't in the commit. The untracked files in `lectures/` and the new lecture notes 31–35 aren't mine either.
+
+Not checked: Guide page 5's scenario list — I read page 2's full example only, so `main` has no test harness yet (one gets built next session). Risk: the exact `main` prompt strings live only in the guide, so they're copied from there rather than guessed.
+
+---
+---
+
+
+Good — send them whenever, here in chat or dropped into `Worksheet Battleships 10 main`. Nothing to do tonight.
+
+For tomorrow, that's exactly the right input shape: `main()` is the one function whose spec is *stdout text*, so the harness will be a stdin→stdout diff per scenario rather than assertions on return values. Plan:
+
+- each scenario is a list of input lines plus the expected output block
+- run `python3 battleships.py` with those lines fed to stdin, capture stdout
+- diff, ignoring trailing blank lines and trailing spaces only — wording, punctuation and `!` stays strict
+
+Two things worth flagging:
+
+- The guide's example run ends with `Game over!` printed **after** the final sink message, so termination has to be checked at the top of the firing loop, the way the prototype does it — that's a case the scenarios will catch if I get it wrong.
+- If your scenarios are Guide page 5's, tell me whether they include a place where Player 1 enters `Q` straight away (an empty fleet). That one is ambiguous in the requirements and I'd rather not invent behaviour.
+
+Not done: no harness exists for `main` yet, and nothing is prepared in the repo tonight. Risk: if the scenarios live only in chat, they're not in git for the next machine — worth pasting them into worksheet 10 so they survive.
+
+---
+---
+
+## Check 1 — expected output (Codio, `LAST RUN 18/11/2026 23:30:02`)
+
+Check 1 currently fails because `main()` is still the prototype stub, so the program prints nothing.
+
+Placement in this run: `D 90 "9 0"` is rejected → `(9,0),(10,0)` leaves the ocean; then `4 3` → `{(4,3),(5,3)}`. `D 0 "5 4"` is rejected → `{(5,4),(5,5)}` touches the first ship at `(5,3)`; then `7 7` → `{(7,7),(7,8)}`. Firing `4 3` twice: the second one is `Water!`, because a sunk ship's squares are water.
+
+```text
+Your turn Player 1. When entering a type of a ship, type "D" for destroyer and "B" for battlecruiser (followed by Enter key).
+When entering rotation of a ship, type "0", "90", "180" or "270".
+When entering a square, first type row and then column, e.g. "6 3". Both numbers must be between 0 and 9.
+
+Player 1, enter the type of the next ship or enter "Q" if you are done specifying the fleet: D
+Player 1, enter the rotation of this ship: 90
+Player 1, enter the square that the anchor of this ship occupies in the ocean: 9 0
+This is not a valid placement. Player 1, enter the square that the anchor of this ship occupies in the ocean: 4 3
+Player 1, enter the type of the next ship or enter "Q" if you are done specifying the fleet: D
+Player 1, enter the rotation of this ship: 0
+Player 1, enter the square that the anchor of this ship occupies in the ocean: 5 4
+This is not a valid placement. Player 1, enter the square that the anchor of this ship occupies in the ocean: 7 7
+Player 1, enter the type of the next ship or enter "Q" if you are done specifying the fleet: Q
+
+Your turn Player 2. When entering a square, first type row and then column, e.g. "6 3". Both numbers must be between 0 and 9.
+
+Player 2, enter the square in the ocean you fire at: 5 3
+You hit a destroyer!
+Player 2, enter the square in the ocean you fire at: 4 3
+You hit a destroyer!
+You sunk a destroyer!
+Player 2, enter the square in the ocean you fire at: 4 3
+Water!
+Player 2, enter the square in the ocean you fire at: 7 7
+You hit a destroyer!
+Player 2, enter the square in the ocean you fire at: 7 8
+You hit a destroyer!
+You sunk a destroyer!
+Game over!
+```
+
+Blank-line layout worth noting: the Player 1 instructions end with a blank line, there is a blank line between `Q` and `Your turn Player 2.`, and one after the Player 2 instructions — the prototype gets those from a trailing and leading `\n` inside its two instruction `print` calls.
