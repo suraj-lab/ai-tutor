@@ -1,0 +1,41 @@
+--- input ---
+B
+0
+2 9
+0 1
+2 7
+Q
+2 6
+3 9
+3 7
+1 7
+3 7
+2 7
+--- output ---
+Your turn Player 1. When entering a type of a ship, type "D" for destroyer and "B" for battlecruiser (followed by Enter key).
+When entering rotation of a ship, type "0", "90", "180" or "270".
+When entering a square, first type row and then column, e.g. "6 3". Both numbers must be between 0 and 9.
+
+Player 1, enter the type of the next ship or enter "Q" if you are done specifying the fleet: B
+Player 1, enter the rotation of this ship: 0
+Player 1, enter the square that the anchor of this ship occupies in the ocean: 2 9
+This is not a valid placement. Player 1, enter the square that the anchor of this ship occupies in the ocean: 0 1
+This is not a valid placement. Player 1, enter the square that the anchor of this ship occupies in the ocean: 2 7
+Player 1, enter the type of the next ship or enter "Q" if you are done specifying the fleet: Q
+
+Your turn Player 2. When entering a square, first type row and then column, e.g. "6 3". Both numbers must be between 0 and 9.
+
+Player 2, enter the square in the ocean you fire at: 2 6
+Water!
+Player 2, enter the square in the ocean you fire at: 3 9
+Water!
+Player 2, enter the square in the ocean you fire at: 3 7
+You hit a battlecruiser!
+Player 2, enter the square in the ocean you fire at: 1 7
+You hit a battlecruiser!
+Player 2, enter the square in the ocean you fire at: 3 7
+Water!
+Player 2, enter the square in the ocean you fire at: 2 7
+You hit a battlecruiser!
+You sunk a battlecruiser!
+Game over!
