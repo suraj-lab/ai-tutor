@@ -152,3 +152,9 @@ First unaided recall check of the module: 3 right, 3 wrong, 1 declined, 1 not es
 8. Answer the open tuple check in [[08 Dictionaries, tuples and strings]].
 9. **Basics (08/11):** 02 started in [[Worksheet 02 variables]]: reassignment and `input` are done. 02 is done (`+=` right). 03 is done (`if`/`elif`/`else` written and checked in `practice/03_sign`). Next is 05 Functions. The rest of the list still stands.
 - **19/11 addendum:** Check 1's expected stdout is saved in [[Worksheet Battleships 10 main]] under "Check 1 — expected output"; use it as the first scenario for the stdin→stdout harness. Check 1 failed 18/11 only because `main()` is still the stub.
+
+## Session ratings
+Big-project sessions only. Each row says what was done alone, what needed help, and the evidence. Earlier sessions (9 to 18 Nov) weren't rated at the time; the rows above come from commits and notes, not from memory.
+| Date | Built | Independent | Hints / scaffolding | Slips | Evidence |
+|---|---|---|---|---|---|
+| 19/11 | Battleships `main()` (5/5 local) | The plan for both phases in your own words; Player 2 loop, `hit` message line, retry `while` condition; spotting that the prototype should be the base | I gave the nesting skeleton for Player 1, the corrected ship block, and the finished Player 2 block to compare against | "After recording" said 3 times for `is_water`/`what_hit`/`what_sunk` before tracing the `and` fixed it; read `ship[2]` as "not yet hit"; `Print`; copied `...` literally; type prompt in the wrong loop; no outer loop | runner output 5/5; the corrections in this session's chat. Not run in Codio yet. |

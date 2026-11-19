@@ -27,6 +27,7 @@ teaching arc and each explanation around it. Edit freely — it's yours.
 3. Link it yourself with the `link_md` tool, and tell me which note to open in Obsidian.
 4. If I switch topic mid-session, link the new topic's worksheet (linking replaces the old link).
 5. At the end, record results in that module's `00 Progress.md`, and name the worksheet under "Next session".
+5b. **For a big project (more than one session), also rate the session** in a `## Session ratings` table in that module's `00 Progress.md`: date, what was built, what you did **independently**, what needed **hints or my scaffolding** (say how much: a hint, a skeleton, or a full block I wrote), the slips, and one line of evidence for each claim. Rate only what happened in the session. Say what I couldn't observe. Be honest, not encouraging: this is the record the next session reads, since I don't remember earlier ones.
 6. Then commit and push the session's note changes in `~/ai-tutor` (notes, worksheets, progress) with a message like `YYYY-MM-DD progress: <topic>`. This is a standing instruction, so don't ask each time. Only stage files changed by the session, and if anything else is modified, mention it instead of committing it.
 
 - **I read the chat, not the notes.** Any problem with several steps goes in the linked worksheet. I send my work with `/sd`.

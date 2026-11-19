@@ -1175,3 +1175,62 @@ Make those changes and run the runner. Tell me the score.
 
 ---
 ---
+
+
+`main()` passes all five local scenarios, and the notes are pushed (`8f0ae0f`). You wrote it from the plan, with the prototype as the base.
+
+**Still to do**
+1. **Codio's own check.** The local runner uses my hand-copied versions of the scenarios. Paste `battleships.py` into Codio and run its check. If a scenario fails there, show me the line.
+2. **Tidy the comments.** The `# 3: ...`, `# 2: ...` and `# 4: ...` notes I put in the code are scaffolding. Delete them before you submit.
+3. **Questions 7 and 8 in the worksheet.** Question 8 asks for a run beyond the prototype: repeated shots, several rejected placements, both ship types. Write the expected output first, then run it.
+
+**Slips to remember**
+- `Print` with a capital P.
+- Copying a `...` abbreviation literally into the code.
+- Indentation: the type prompt went inside the retry loop instead of at the end of the ship loop.
+- `ship[2]` is the set of squares already hit.
+- `what_sunk` works on its own copy of the ship, so call it before `update_fleet`.
+
+**Not committed**
+- `Worksheet Battleships 04 is_sunk.md`, `config/course.md` and the Data Science and `lectures/` files were already modified or untracked before this session, so I left them alone.
+
+---
+---
+
+
+Here's my honest read, based mostly on today's session and the progress notes.
+
+**What went well**
+- You got all seven helper functions checked and passing before touching `main()`, and that's why `main()` took one session. When it was time to assemble, nothing underneath was shaky.
+- You asked good questions at the right moments. "Should we not start from question 1?" and "why a while loop?" were both right, and so was asking me to check Player 2 before moving on. You didn't just accept my plan.
+- Your plan for both phases was correct in order and in logic, in your own words. Using the prototype as a base was a sound call.
+- You ended up with the right fix for the retry loop (`while not ok_to_place_ship_at(...)`) after one hint.
+
+**Where you're still shaky**
+- **"Before or after the shot is recorded."** You answered "after" three times in a row (`is_water`, `what_hit`, `what_sunk`) before it clicked. What fixed it was tracing the actual `and` condition with the real values, not reasoning about it in general. Do that first whenever you're unsure.
+- **Reading a data structure.** You took `ship[2]` to mean "not yet hit", but it's the set of hits. Say what each slot of the ship tuple holds out loud before reasoning with it.
+- **Nesting and indentation.** The type prompt ended up in the wrong loop, and the outer loop was missing. Loop-inside-loop needs more practice.
+- **Guessing instead of tracing.** "I think" came up often. When the question is "what does this do?", the answer is usually in running the code on a small number, not in a hunch.
+
+**One caveat.** I gave you a lot of scaffolding: the nesting skeleton, the corrected blocks, and the finished Player 2 block. You wrote the code and fixed it, but I'd call this guided work, not independent work. The real test is a similar `main()` from a blank page.
+
+**What I haven't checked:** whether it passes in Codio, and how you'd do on a different multi-loop function without the support.
+
+---
+---
+
+
+No, I don't remember them. Each session starts fresh for me, and I have no recollection of the earlier ones. Today I only had the repo, meaning the notes, commit history and your files, plus the progress notes I read.
+
+From those, this is what I can tell you about the project:
+
+- **9 Nov:** the Battleships project was set up and `ship_type` was your first function.
+- **15 Nov:** `ship_from_input` passed 5/5 and `ok_to_place_ship_at` passed 10/10. The notes record slips there like `=` versus `==` and a `return True` indented inside the `for`.
+- **16 to 18 Nov:** `is_sunk`, `is_water`, `what_hit`, `what_sunk`, `are_unsunk_left` and `update_fleet` were done.
+- **18 Nov:** the offline runner and the five scenarios were built.
+- **19 Nov (today):** `main()`.
+
+I can't tell you what was said in those sessions, how you reasoned, or what you got stuck on, apart from what the progress notes happened to record. When I called you "shaky" on nested loops and state, I was judging from today and the written slips. I didn't have the full history. If one of those slips is wrong, the notes could be wrong too.
+
+---
+---
