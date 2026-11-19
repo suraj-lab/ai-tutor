@@ -1,0 +1,252 @@
+1
+00:00:11,852 --> 00:00:21,852
+<font face="Serif" size="18">And in this context, we're going to talk specifically about the get get in general, what is a version control system?</font>
+
+2
+00:00:21,852 --> 00:00:32,852
+<font face="Serif" size="18">Well, that's a system that keeps, first of all, the record of all the changes that you do while you develop your code.</font>
+
+3
+00:00:32,852 --> 00:00:39,852
+<font face="Serif" size="18">Second, obviously, the programmers nowadays don't work alone.</font>
+
+4
+00:00:39,852 --> 00:00:46,852
+<font face="Serif" size="18">They collaborate. And so there must be a system that supports the collaborative development.</font>
+
+5
+00:00:46,852 --> 00:01:01,852
+<font face="Serif" size="18">Five of them version control system should keep track of the changes and at every point of time and forever change,</font>
+
+6
+00:01:01,852 --> 00:01:07,852
+<font face="Serif" size="18">you should be able to see by whom it was made.</font>
+
+7
+00:01:07,852 --> 00:01:28,852
+<font face="Serif" size="18">And finally, it should store all the states of your development process and allow you to revert to a new stage in the past.</font>
+
+8
+00:01:28,852 --> 00:01:36,852
+<font face="Serif" size="18">So if the version control is distributed and this is what is expected nowadays,</font>
+
+9
+00:01:36,852 --> 00:01:46,852
+<font face="Serif" size="18">because you develop your system from various locations and it is developed by several people,</font>
+
+10
+00:01:46,852 --> 00:01:55,852
+<font face="Serif" size="18">then you would want that every user of that system has the entire code.</font>
+
+11
+00:01:55,852 --> 00:02:03,852
+<font face="Serif" size="18">Moreover, not just the code, but also the history of the code on their local machines.</font>
+
+12
+00:02:03,852 --> 00:02:14,852
+<font face="Serif" size="18">And also, the expectation is that they can work on the code and make any changes on it without the Internet access.</font>
+
+13
+00:02:14,852 --> 00:02:18,852
+<font face="Serif" size="18">Yes. So they are autonomously able to work on the code.</font>
+
+14
+00:02:18,852 --> 00:02:28,852
+<font face="Serif" size="18">Except, of course, for the situations when they want to send their updates to the other participants.</font>
+
+15
+00:02:28,852 --> 00:02:42,852
+<font face="Serif" size="18">And Gitte is their most widely used version control system in software development that has been like that since past five or so years,</font>
+
+16
+00:02:42,852 --> 00:02:48,852
+<font face="Serif" size="18">and it doesn't seem that that is going to change any time soon.</font>
+
+17
+00:02:48,852 --> 00:03:00,852
+<font face="Serif" size="18">So we are going to start to get in this module. The most important concept behind it is the snapshots.</font>
+
+18
+00:03:00,852 --> 00:03:14,852
+<font face="Serif" size="18">So snapshots are the records by means of which gift keeps track of all the history of the development of your system.</font>
+
+19
+00:03:14,852 --> 00:03:24,852
+<font face="Serif" size="18">A snapshot is simply a record of everything that is related to your system.</font>
+
+20
+00:03:24,852 --> 00:03:31,852
+<font face="Serif" size="18">So how your system look at how everything relate to your system looked at a given point of time,</font>
+
+21
+00:03:31,852 --> 00:03:38,852
+<font face="Serif" size="18">and it is up to you to decide when it's time to take a new snapshot.</font>
+
+22
+00:03:38,852 --> 00:03:46,852
+<font face="Serif" size="18">And you also specify which files you currently include in this snapshot.</font>
+
+23
+00:03:46,852 --> 00:03:53,852
+<font face="Serif" size="18">Of course, typically you would do a snapshot when there were some.</font>
+
+24
+00:03:53,852 --> 00:03:58,216
+<font face="Serif" size="18">Interesting, let's say, or substantial changes. You don't want to take a snapshot every time you add one more word to a.</font>
+
+25
+00:03:58,216 --> 00:04:06,216
+<font face="Serif" size="18">So you usually don't want to take snapshot every time you add one line of code.</font>
+
+26
+00:04:06,216 --> 00:04:13,911
+<font face="Serif" size="18">And you can go back in history and visit any snapshot that has been created.</font>
+
+27
+00:04:13,911 --> 00:04:18,911
+<font face="Serif" size="18">So let's go through the key terms and concepts of get.</font>
+
+28
+00:04:18,911 --> 00:04:34,911
+<font face="Serif" size="18">So the first one is the comment and comment is essentially the act of creating an snapshot and your software project.</font>
+
+29
+00:04:34,911 --> 00:04:44,911
+<font face="Serif" size="18">Is essentially viewed as that bunch of or an ordered sequence of comments which are ordered, of course, in time.</font>
+
+30
+00:04:44,911 --> 00:04:53,911
+<font face="Serif" size="18">Each comment contains, first of all, then new content of the files.</font>
+
+31
+00:04:53,911 --> 00:04:55,911
+<font face="Serif" size="18">So the new version of the files.</font>
+
+32
+00:04:55,911 --> 00:05:08,911
+<font face="Serif" size="18">But in addition to that, what is also recorded to get is vaguely speaking how those files changed from the previous version.</font>
+
+33
+00:05:08,911 --> 00:05:16,911
+<font face="Serif" size="18">So this information is also important and that is recorded.</font>
+
+34
+00:05:16,911 --> 00:05:29,911
+<font face="Serif" size="18">Another term used in gait is staging. Staging it is essentially the process of indexing your new file.</font>
+
+35
+00:05:29,911 --> 00:05:37,911
+<font face="Serif" size="18">And you do the staging before you do the comment.</font>
+
+36
+00:05:37,911 --> 00:05:50,911
+<font face="Serif" size="18">Probably is difficult to understand what indexing means, so you can simply think of it just as of marking a file for the next comment.</font>
+
+37
+00:05:50,911 --> 00:06:05,428
+<font face="Serif" size="18">So before you commit you stage.</font>
+
+38
+00:06:05,428 --> 00:06:13,428
+<font face="Serif" size="18">But not only the files. However, also the history of all those files.</font>
+
+39
+00:06:13,428 --> 00:06:22,769
+<font face="Serif" size="18">Yeah. So and essentially a repository contains all the committees that are relevant to the current system.</font>
+
+40
+00:06:22,769 --> 00:06:31,769
+<font face="Serif" size="18">And the repository can leave either on your local machine or on the remote server.</font>
+
+41
+00:06:31,769 --> 00:06:37,769
+<font face="Serif" size="18">And one of the types of the remote servers forget is that get.</font>
+
+42
+00:06:37,769 --> 00:06:45,769
+<font face="Serif" size="18">And which is, again, the most popular remote server for gett, although there are different alternatives.</font>
+
+43
+00:06:45,769 --> 00:06:55,769
+<font face="Serif" size="18">And typically, of course, you have the repository both on your local machine and on remote server.</font>
+
+44
+00:06:55,769 --> 00:07:00,769
+<font face="Serif" size="18">And now and then you see between them.</font>
+
+45
+00:07:00,769 --> 00:07:06,769
+<font face="Serif" size="18">Cloning when you have a repository from on their remote server.</font>
+
+46
+00:07:06,769 --> 00:07:23,900
+<font face="Serif" size="18">But you do not have it on your computer, what you do is you you clone.</font>
+
+47
+00:07:23,900 --> 00:07:33,900
+<font face="Serif" size="18">And, of course, to keep the changes from others, to propagate the changes from others on to your version of the machine.</font>
+
+48
+00:07:33,900 --> 00:07:37,900
+<font face="Serif" size="18">You need to pull that. Pushing is the opposite.</font>
+
+49
+00:07:37,900 --> 00:07:47,900
+<font face="Serif" size="18">Process is when you add your local changes or your local commits to the remote repository.</font>
+
+50
+00:07:47,900 --> 00:07:55,900
+<font face="Serif" size="18">OK, so this is the diagram that summarizes the basic functionality of the gate and get happier.</font>
+
+51
+00:07:55,900 --> 00:07:57,900
+<font face="Serif" size="18">So get as we mentioned,</font>
+
+52
+00:07:57,900 --> 00:08:11,900
+<font face="Serif" size="18">is the system that works on your local machine and what you do when you develop code on your local machine is you edit the files.</font>
+
+53
+00:08:11,900 --> 00:08:17,900
+<font face="Serif" size="18">Then you add those files become staged or indexed.</font>
+
+54
+00:08:17,900 --> 00:08:29,900
+<font face="Serif" size="18">And after that, you comment and your files. And after committing, you create a new snapshot of your code.</font>
+
+55
+00:08:29,900 --> 00:08:33,900
+<font face="Serif" size="18">Then you continue editing your files and so on.</font>
+
+56
+00:08:33,900 --> 00:08:48,900
+<font face="Serif" size="18">Notice that you can do this process for as much as you want without connecting to the cloud, without connecting to get help.</font>
+
+57
+00:08:48,900 --> 00:09:01,900
+<font face="Serif" size="18">Get help. Also have the copy of your report, which may not be the exact copy, because there might have been some changes that you haven't pushed yet,</font>
+
+58
+00:09:01,900 --> 00:09:06,900
+<font face="Serif" size="18">but how do you interact between the cloud and your local machine, between gate hop and the gate?</font>
+
+59
+00:09:06,900 --> 00:09:11,900
+<font face="Serif" size="18">Well, there are essentially three. OK, let's say for the basic functionality,</font>
+
+60
+00:09:11,900 --> 00:09:21,140
+<font face="Serif" size="18">there are three commands that there is a command push when you send your changes to the cloud and the command pool.</font>
+
+61
+00:09:21,140 --> 00:09:34,140
+<font face="Serif" size="18">When you pool, you obtain the changes that are in that get up in the cloud in your local version and</font>
+
+62
+00:09:34,140 --> 00:09:46,140
+<font face="Serif" size="18">similar cloning is obtaining the local copy of the gate hop wrapper in the cloud.</font>
+
+63
+00:09:46,140 --> 00:09:50,102
+<font face="Serif" size="18">And that's probably. Well, thank you.</font>
+

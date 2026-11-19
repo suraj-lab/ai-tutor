@@ -1,0 +1,460 @@
+1
+00:00:02,112 --> 00:00:14,292
+<font face="Serif" size="18">OK, let's start from the position when we have some GitHub repository to work with, and because this is what typically happens and in particular,</font>
+
+2
+00:00:14,292 --> 00:00:18,312
+<font face="Serif" size="18">this is what will happen when you are working with your project,</font>
+
+3
+00:00:18,312 --> 00:00:29,632
+<font face="Serif" size="18">you will be given a repository under the Burbank organisation like actually I have here.</font>
+
+4
+00:00:29,632 --> 00:00:39,682
+<font face="Serif" size="18">And suppose I want to do something in the code that is or and that's on my PC,</font>
+
+5
+00:00:39,682 --> 00:00:53,392
+<font face="Serif" size="18">it could be either a physical piercing or as we got used to in this module already, it could be a virtual PC that is on, can't you?</font>
+
+6
+00:00:53,392 --> 00:00:56,642
+<font face="Serif" size="18">So let me briefly describe this repository.</font>
+
+7
+00:00:56,642 --> 00:01:04,282
+<font face="Serif" size="18">It doesn't have much interesting stuff, so it has the Redmi file and the Redmi file contains just one price.</font>
+
+8
+00:01:04,282 --> 00:01:09,592
+<font face="Serif" size="18">By the way, get GitHub website will always show you a file.</font>
+
+9
+00:01:09,592 --> 00:01:15,712
+<font face="Serif" size="18">If you have one in your report printed here, we have also another one file.</font>
+
+10
+00:01:15,712 --> 00:01:31,432
+<font face="Serif" size="18">Just a stupid python file that prints a long world. So when I want to import or better cyclone this to my.</font>
+
+11
+00:01:31,432 --> 00:01:35,962
+<font face="Serif" size="18">You think? What I need to do is I need to copy this link.</font>
+
+12
+00:01:35,962 --> 00:01:48,862
+<font face="Serif" size="18">This is the repository URL and you can. Is it for cloning and or anything else when you want to work with this repository system?</font>
+
+13
+00:01:48,862 --> 00:02:01,312
+<font face="Serif" size="18">OK, so I'm going to my PC and this case, this is the virtual one and we are going to work with Ghent from CoinJoin using our terminal.</font>
+
+14
+00:02:01,312 --> 00:02:10,432
+<font face="Serif" size="18">So first thing I do is I open the terminal and I command that I need to execute now.</font>
+
+15
+00:02:10,432 --> 00:02:28,672
+<font face="Serif" size="18">To get this repository important to my computer, to my PC is get clone and I need to provide an early for my repository of my time.</font>
+
+16
+00:02:28,672 --> 00:02:35,752
+<font face="Serif" size="18">This gift asks me for user name, which is.</font>
+
+17
+00:02:35,752 --> 00:02:45,542
+<font face="Serif" size="18">This one in this case. And when it asked me for the password, I need to obtain one.</font>
+
+18
+00:02:45,542 --> 00:02:53,992
+<font face="Serif" size="18">From the. They get.</font>
+
+19
+00:02:53,992 --> 00:03:04,012
+<font face="Serif" size="18">Website and getups sorry from the GitHub parasite and the GitHub have made it a little bit tricky to do.</font>
+
+20
+00:03:04,012 --> 00:03:14,632
+<font face="Serif" size="18">Just recently, by the way, Tampa, in August, I need to go to more sightings of my account.</font>
+
+21
+00:03:14,632 --> 00:03:20,052
+<font face="Serif" size="18">Once I'm in the sightings of my account, I had to go to the developer settings.</font>
+
+22
+00:03:20,052 --> 00:03:26,412
+<font face="Serif" size="18">And once I went to the developer settings, I need to generate a personal access talk.</font>
+
+23
+00:03:26,412 --> 00:03:37,782
+<font face="Serif" size="18">I have a number of tokens here and this particular case, since I'm working with a new PC, I would like to generate a new one.</font>
+
+24
+00:03:37,782 --> 00:03:42,762
+<font face="Serif" size="18">It asks me to specify some notes. You can write any text here.</font>
+
+25
+00:03:42,762 --> 00:03:55,592
+<font face="Serif" size="18">I would write. Oh, Cam, or my test rainfall with quite.</font>
+
+26
+00:03:55,592 --> 00:04:00,852
+<font face="Serif" size="18">I can specify the expiration date here.</font>
+
+27
+00:04:00,852 --> 00:04:10,082
+<font face="Serif" size="18">But we are not working with a very secure data in this case, and in this particular scenario, I would set a very long exploration thing.</font>
+
+28
+00:04:10,082 --> 00:04:16,912
+<font face="Serif" size="18">I am doing things I need to say that my token needs to give access to the report.</font>
+
+29
+00:04:16,912 --> 00:04:26,272
+<font face="Serif" size="18">Everything else is not important. Now I can click to generate. And here I gather the talk, I need to copy it.</font>
+
+30
+00:04:26,272 --> 00:04:33,932
+<font face="Serif" size="18">And this is the information that I need to answer when, well, get on my PC.</font>
+
+31
+00:04:33,932 --> 00:04:41,452
+<font face="Serif" size="18">Either a virtual or the physical one, if you will be using it directly from your computer.</font>
+
+32
+00:04:41,452 --> 00:04:48,062
+<font face="Serif" size="18">So when I'm requested for this password, this is not the password that.</font>
+
+33
+00:04:48,062 --> 00:04:58,112
+<font face="Serif" size="18">GitHub account, rather, it is the token that I have just copied to get wasted by pressing controversy,</font>
+
+34
+00:04:58,112 --> 00:05:08,582
+<font face="Serif" size="18">though, when you pasted nothing really on on the screen. But if you keep control of that and then it should go.</font>
+
+35
+00:05:08,582 --> 00:05:16,742
+<font face="Serif" size="18">And yes, it was unsuccessful, and you see that their message says that some objects were copied and while it was unsuccessful.</font>
+
+36
+00:05:16,742 --> 00:05:28,382
+<font face="Serif" size="18">I will see a folder. That has actually a name identical to the name of my reports.</font>
+
+37
+00:05:28,382 --> 00:05:44,462
+<font face="Serif" size="18">Yeah, yeah. But Matt opened again my repository.</font>
+
+38
+00:05:44,462 --> 00:05:58,422
+<font face="Serif" size="18">Berg back. The reason why I didn't want to navigate away from this website,</font>
+
+39
+00:05:58,422 --> 00:06:07,812
+<font face="Serif" size="18">that page is because I want to have this token available for me later once I closed this page or navigate away from it.</font>
+
+40
+00:06:07,812 --> 00:06:15,012
+<font face="Serif" size="18">I will not be able to access this token anymore and give GitHub did it for the security reasons.</font>
+
+41
+00:06:15,012 --> 00:06:20,352
+<font face="Serif" size="18">So I better keep for a while this top open, right?</font>
+
+42
+00:06:20,352 --> 00:06:34,742
+<font face="Serif" size="18">So I just wanted to post. I just wanted to say that the name of the folder that has been created, the new folder is exactly the name of my.</font>
+
+43
+00:06:34,742 --> 00:06:45,602
+<font face="Serif" size="18">And if you go inside this folder, you will see that it has exactly the two files I have on my top website.</font>
+
+44
+00:06:45,602 --> 00:06:54,872
+<font face="Serif" size="18">It has also a special directory that is target. But this is the one that contains some technical information for the version control system,</font>
+
+45
+00:06:54,872 --> 00:07:01,142
+<font face="Serif" size="18">and we never need to work with it directly so you can simply ignore its existence.</font>
+
+46
+00:07:01,142 --> 00:07:04,662
+<font face="Serif" size="18">Don't code, you will show you. Right.</font>
+
+47
+00:07:04,662 --> 00:07:12,102
+<font face="Serif" size="18">So I have lost two files and I can just work with them now on my computer.</font>
+
+48
+00:07:12,102 --> 00:07:16,752
+<font face="Serif" size="18">Particularly in. I could edit any of them.</font>
+
+49
+00:07:16,752 --> 00:07:32,332
+<font face="Serif" size="18">Let's edit wife file. And last night, it all started raining and I switched to just cold.</font>
+
+50
+00:07:32,332 --> 00:07:43,732
+<font face="Serif" size="18">All right, something. Right, so now I want to find the two files.</font>
+
+51
+00:07:43,732 --> 00:07:55,432
+<font face="Serif" size="18">This is the new version that I want on the new version of my code that I want to commit and push back to the right to do that.</font>
+
+52
+00:07:55,432 --> 00:08:03,512
+<font face="Serif" size="18">What I need to do is to go back to them.</font>
+
+53
+00:08:03,512 --> 00:08:06,242
+<font face="Serif" size="18">Terminal already opened it again.</font>
+
+54
+00:08:06,242 --> 00:08:19,922
+<font face="Serif" size="18">And in this particular case, if I want to do something with those two files, I need to change my directory to paste newly created folders.</font>
+
+55
+00:08:19,922 --> 00:08:25,472
+<font face="Serif" size="18">I Type C did and in this particular case, one tomorrow.</font>
+
+56
+00:08:25,472 --> 00:08:29,252
+<font face="Serif" size="18">So I need to go inside this folder.</font>
+
+57
+00:08:29,252 --> 00:08:36,022
+<font face="Serif" size="18">I need to set it as my current directory. She's done now.</font>
+
+58
+00:08:36,022 --> 00:08:44,882
+<font face="Serif" size="18">OK. And now. I have the new version of my files.</font>
+
+59
+00:08:44,882 --> 00:08:52,622
+<font face="Serif" size="18">Just to quickly check what's new, I can type get starters.</font>
+
+60
+00:08:52,622 --> 00:08:56,392
+<font face="Serif" size="18">I just think it is the very smart version control system,</font>
+
+61
+00:08:56,392 --> 00:09:06,032
+<font face="Serif" size="18">it knows everything that I've done with my requirements all tells me that I've modified the following two files.</font>
+
+62
+00:09:06,032 --> 00:09:11,882
+<font face="Serif" size="18">So if I want to commit and eventually push them to my report, I need to use it.</font>
+
+63
+00:09:11,882 --> 00:09:22,292
+<font face="Serif" size="18">And I thought in this case, because I want to add just everything under the version.</font>
+
+64
+00:09:22,292 --> 00:09:36,952
+<font face="Serif" size="18">Then I need to type some message, such as. To me and a lot of.</font>
+
+65
+00:09:36,952 --> 00:09:41,542
+<font face="Serif" size="18">So the message is important, if you forget the message,</font>
+
+66
+00:09:41,542 --> 00:09:54,272
+<font face="Serif" size="18">Get will open a special counsel ED. That is very nasty to use, so I don't recommend this type of message here.</font>
+
+67
+00:09:54,272 --> 00:09:59,012
+<font face="Serif" size="18">All right, so get now committed minor changes,</font>
+
+68
+00:09:59,012 --> 00:10:07,172
+<font face="Serif" size="18">so I have created the new committee and I have now a new snapshot of my folder and principal at this point.</font>
+
+69
+00:10:07,172 --> 00:10:13,512
+<font face="Serif" size="18">If I don't need to send those changes to the external world, I could just continue working here.</font>
+
+70
+00:10:13,512 --> 00:10:20,852
+<font face="Serif" size="18">I could, for example, further modify those files. And what I want to make another snapshot I would commit that might.</font>
+
+71
+00:10:20,852 --> 00:10:30,242
+<font face="Serif" size="18">But let's suppose that I'm done for today and I want my changes to go to the GitHub server to do that.</font>
+
+72
+00:10:30,242 --> 00:10:42,372
+<font face="Serif" size="18">I'm using the command get push. When I'm going to time to get push.</font>
+
+73
+00:10:42,372 --> 00:10:50,902
+<font face="Serif" size="18">It is going to ask me for my credentials again. And we will discuss.</font>
+
+74
+00:10:50,902 --> 00:10:58,872
+<font face="Serif" size="18">In a moment how to prevent asking every time so you could store some information on.</font>
+
+75
+00:10:58,872 --> 00:11:08,232
+<font face="Serif" size="18">Controversial, see, I'm the same way as you would start on the physical scene, so it would essentially remember your credentials and will not,</font>
+
+76
+00:11:08,232 --> 00:11:18,562
+<font face="Serif" size="18">and every time I get asked me for a password in this case, I need to use again the token.</font>
+
+77
+00:11:18,562 --> 00:11:23,872
+<font face="Serif" size="18">I. And after I've faced it here.</font>
+
+78
+00:11:23,872 --> 00:11:31,482
+<font face="Serif" size="18">Get pushed, my challenge is to reform, how do I see that my changes are here?</font>
+
+79
+00:11:31,482 --> 00:11:41,122
+<font face="Serif" size="18">Well, I could simply go to the GitHub website and you'll see some new information appeared here.</font>
+
+80
+00:11:41,122 --> 00:11:49,932
+<font face="Serif" size="18">I am saying that two minutes ago, the new version was pushed, and I have a new comment.</font>
+
+81
+00:11:49,932 --> 00:11:56,872
+<font face="Serif" size="18">My system, you see, by the way, the changes are now also shown on the website.</font>
+
+82
+00:11:56,872 --> 00:12:09,592
+<font face="Serif" size="18">I've seen all changed. By the way, if I want to see all the comments that are present.</font>
+
+83
+00:12:09,592 --> 00:12:16,702
+<font face="Serif" size="18">And come here and they will show you all of our history, so all the comments have been done.</font>
+
+84
+00:12:16,702 --> 00:12:26,182
+<font face="Serif" size="18">Example, if I wanted to see what was the state of my repository 40 minutes ago, I could create.</font>
+
+85
+00:12:26,182 --> 00:12:27,251
+<font face="Serif" size="18">I could click, I guess, here. Yes, Charles, I mean, what was different, actually, maybe it would be more convenient just to click here.</font>
+
+86
+00:12:27,339 --> 00:12:28,929
+<font face="Serif" size="18">Are here.</font>
+
+87
+00:12:28,929 --> 00:12:41,709
+<font face="Serif" size="18">Yeah, here, and you would see just that state of your files of a snapshot from 40 minutes ago in case the new snapshot you created something bad.</font>
+
+88
+00:12:41,709 --> 00:12:52,649
+<font face="Serif" size="18">You can always roll back the previous one. OK, so.</font>
+
+89
+00:12:52,649 --> 00:13:08,709
+<font face="Serif" size="18">OK, let me just show you one more thing that could be useful for you in the nearest future is how you would import the changes ranked somewhere else.</font>
+
+90
+00:13:08,709 --> 00:13:20,659
+<font face="Serif" size="18">Yeah. So suppose you have a collaborator in your repository and his collaborator changed those files on his computer.</font>
+
+91
+00:13:20,659 --> 00:13:25,649
+<font face="Serif" size="18">I suppose that there were some changes in the.</font>
+
+92
+00:13:25,649 --> 00:13:33,839
+<font face="Serif" size="18">Red Mountain.</font>
+
+93
+00:13:33,839 --> 00:13:45,449
+<font face="Serif" size="18">So if he did it on his computer, similar to what I'm doing now on the guitar website, he would push it and there would be a push message.</font>
+
+94
+00:13:45,449 --> 00:13:54,089
+<font face="Serif" size="18">All right. So I just updated team. So this automatically commits and pushes at the same time.</font>
+
+95
+00:13:54,089 --> 00:14:00,199
+<font face="Serif" size="18">Now you seeing now our repository is updated.</font>
+
+96
+00:14:00,199 --> 00:14:15,139
+<font face="Serif" size="18">And if we are looking here, those updates are not still available because here I'm simply having them version of the files that.</font>
+
+97
+00:14:15,139 --> 00:14:26,429
+<font face="Serif" size="18">That I finished editing, right? So how do I now bring back updates again on my.</font>
+
+98
+00:14:26,429 --> 00:14:37,669
+<font face="Serif" size="18">Local, virtual or physical is the command that I'm going to use for that is get for.</font>
+
+99
+00:14:37,669 --> 00:14:45,709
+<font face="Serif" size="18">So if I just type this commands right now, what is going to happen is that GitHub.</font>
+
+100
+00:14:45,709 --> 00:14:53,739
+<font face="Serif" size="18">Well, ask me again to enter my credentials here, as I mentioned, produced here, that we.</font>
+
+101
+00:14:53,739 --> 00:15:03,539
+<font face="Serif" size="18">I would like for our convenience to better store them on our computer in order not to answer them every time.</font>
+
+102
+00:15:03,539 --> 00:15:09,119
+<font face="Serif" size="18">So in that case, that not all right now.</font>
+
+103
+00:15:09,119 --> 00:15:22,969
+<font face="Serif" size="18">But let me first change some settings in my gift system so that it is actually the last time it asks me to enter my username.</font>
+
+104
+00:15:22,969 --> 00:15:34,909
+<font face="Serif" size="18">I don't remember the. Configuration stream, correct, let me just use Google for it builds Clinton's.</font>
+
+105
+00:15:34,909 --> 00:15:44,919
+<font face="Serif" size="18">And then your star and. That's me just.</font>
+
+106
+00:15:44,919 --> 00:15:51,869
+<font face="Serif" size="18">It's part. The command asked, I'm going to Typekit store.</font>
+
+107
+00:15:51,869 --> 00:16:00,169
+<font face="Serif" size="18">Yeah. So this whole command that I'll get to start my user name and password.</font>
+
+108
+00:16:00,169 --> 00:16:08,139
+<font face="Serif" size="18">And it will ask me to enter it just one more time. But once I am started, it will start now and will not ask me.</font>
+
+109
+00:16:08,139 --> 00:16:19,399
+<font face="Serif" size="18">And. All I can do get all as I wanted previously, and now it is the last time.</font>
+
+110
+00:16:19,399 --> 00:16:27,899
+<font face="Serif" size="18">And my. And again.</font>
+
+111
+00:16:27,899 --> 00:16:40,909
+<font face="Serif" size="18">And that's it. Right, so first, we can observe that the changes that were made elsewhere are now with us here.</font>
+
+112
+00:16:40,909 --> 00:16:53,929
+<font face="Serif" size="18">And further, if you will continue working, get it will not ask you where you are nationals until actually the date expires.</font>
+
+113
+00:16:53,929 --> 00:16:58,259
+<font face="Serif" size="18">Once it expires, it becomes invalid and ask us to take this.</font>
+
+114
+00:16:58,259 --> 00:17:06,259
+<font face="Serif" size="18">Let's just say it for there is nothing to pull, but just to see that kids will not ask us for any additional smartphone.</font>
+
+115
+00:17:06,259 --> 00:17:13,343
+<font face="Serif" size="18">Yes, it works. OK, so that's all about my dad.</font>
+

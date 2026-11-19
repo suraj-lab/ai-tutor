@@ -1,0 +1,564 @@
+1
+00:00:01,419 --> 00:00:10,419
+<font face="Serif" size="18">Let me first try to convince you that testing in software development is really important.</font>
+
+2
+00:00:10,419 --> 00:00:22,419
+<font face="Serif" size="18">If you still need to be convinced that there are really famous cases in the newspapers and in the media about big,</font>
+
+3
+00:00:22,419 --> 00:00:36,419
+<font face="Serif" size="18">big failures caused by software errors, just one of them just to mention one of them, and then that's Mars Climate Orbiter crashed.</font>
+
+4
+00:00:36,419 --> 00:00:45,419
+<font face="Serif" size="18">And the reason of the crash was the error in his flight controller code.</font>
+
+5
+00:00:45,419 --> 00:00:45,985
+<font face="Serif" size="18">And after the investigation, it was discovered that the error was similar to.</font>
+
+6
+00:00:45,985 --> 00:00:51,985
+<font face="Serif" size="18">And after the investigation, it was discovered that the error was something of that kind.</font>
+
+7
+00:00:51,985 --> 00:00:55,985
+<font face="Serif" size="18">So there was a function A.</font>
+
+8
+00:00:55,985 --> 00:01:08,985
+<font face="Serif" size="18">That was computing some distance measure and it was supposed to give its output the number that represents the distance in meters.</font>
+
+9
+00:01:08,985 --> 00:01:18,985
+<font face="Serif" size="18">On the other hand, there was another function that was taking the distance value as its input and computing something else from it.</font>
+
+10
+00:01:18,985 --> 00:01:31,985
+<font face="Serif" size="18">However, it was assuming that the the input number was in inches.</font>
+
+11
+00:01:31,985 --> 00:01:46,985
+<font face="Serif" size="18">So if you consider any important big software projects such as Facebook, which has three heart certs or 30 million lines of code,</font>
+
+12
+00:01:46,985 --> 00:01:54,985
+<font face="Serif" size="18">and it was the information actual around two years ago, now it's probably much bigger.</font>
+
+13
+00:01:54,985 --> 00:02:06,985
+<font face="Serif" size="18">Even if you assume that you have the top programmers on your project and they will make only one error per 1000 lines of code,</font>
+
+14
+00:02:06,985 --> 00:02:13,985
+<font face="Serif" size="18">you can imagine how many errors may appear in such a big project.</font>
+
+15
+00:02:13,985 --> 00:02:19,457
+<font face="Serif" size="18">That is simply a disaster. So that's why people developed various methodologies and various.</font>
+
+16
+00:02:19,457 --> 00:02:28,457
+<font face="Serif" size="18">So that's why actually a lot of research and development efforts went into the testing in software developments.</font>
+
+17
+00:02:28,457 --> 00:02:35,457
+<font face="Serif" size="18">And there are tools and methodologies that support various types of tests.</font>
+
+18
+00:02:35,457 --> 00:02:39,457
+<font face="Serif" size="18">So which are the most commonly known types of tests?</font>
+
+19
+00:02:39,457 --> 00:02:44,457
+<font face="Serif" size="18">First one and the simplest one is the unit test. Unit test.</font>
+
+20
+00:02:44,457 --> 00:02:55,457
+<font face="Serif" size="18">It's a test of Sinco. I told Mick, let's say item of your code, such as function or a method.</font>
+
+21
+00:02:55,457 --> 00:03:07,457
+<font face="Serif" size="18">And this is the simplest kind of test. And when this test fails, it tells you what piece of code that it specifically needs to be fixed.</font>
+
+22
+00:03:07,457 --> 00:03:11,457
+<font face="Serif" size="18">Then it may be the case that all your units are working fine.</font>
+
+23
+00:03:11,457 --> 00:03:18,457
+<font face="Serif" size="18">However, your system together does not work.</font>
+
+24
+00:03:18,457 --> 00:03:22,646
+<font face="Serif" size="18">Well, that was probably the example of the.</font>
+
+25
+00:03:22,646 --> 00:03:32,646
+<font face="Serif" size="18">Of the Nassar lander in the previous slide. So when n so for that kind of problems, there are integration tests.</font>
+
+26
+00:03:32,646 --> 00:03:46,646
+<font face="Serif" size="18">So integration tests, when it fails, it tells you which pieces of your project do not do not work together well, do not work together and expect.</font>
+
+27
+00:03:46,646 --> 00:03:56,646
+<font face="Serif" size="18">The other types of tests are the acceptant tests. So it may be that your system is working.</font>
+
+28
+00:03:56,646 --> 00:04:07,646
+<font face="Serif" size="18">However, the user for whom you develop the system for whom you did this project does not really like what you</font>
+
+29
+00:04:07,646 --> 00:04:17,646
+<font face="Serif" size="18">have done because the problem that here was expecting to solve with your system are not being solved.</font>
+
+30
+00:04:17,646 --> 00:04:22,646
+<font face="Serif" size="18">And for that, there are accept tests, acceptance tests.</font>
+
+31
+00:04:22,646 --> 00:04:28,646
+<font face="Serif" size="18">Finally, it could be that your system was working well and it was accepted.</font>
+
+32
+00:04:28,646 --> 00:04:37,646
+<font face="Serif" size="18">But turns out that actually with the course of time, your system starts behaving worse.</font>
+
+33
+00:04:37,646 --> 00:04:47,646
+<font face="Serif" size="18">So and it does not does not serve the purpose anymore. So for that kind of situations, people do the regression tests.</font>
+
+34
+00:04:47,646 --> 00:05:00,646
+<font face="Serif" size="18">OK. So A in this module, we are interested only in the simplest kind of tests, the most basic ones, but also probably the most important ones.</font>
+
+35
+00:05:00,646 --> 00:05:10,646
+<font face="Serif" size="18">We are interested in unit tests. And we will be looking at the unit tests in the context of functions.</font>
+
+36
+00:05:10,646 --> 00:05:22,646
+<font face="Serif" size="18">Yeah. And the most common way to apply unit test is to apply them to the fruitful functions,</font>
+
+37
+00:05:22,646 --> 00:05:32,646
+<font face="Serif" size="18">that fruitful functions are logically very natural to test because they take some inputs and they produce some outputs.</font>
+
+38
+00:05:32,646 --> 00:05:45,646
+<font face="Serif" size="18">And by overriding the inputs and outputs and comparing the obtained result with the expected results, you can easily detect problems.</font>
+
+39
+00:05:45,646 --> 00:05:53,646
+<font face="Serif" size="18">Let's see how we do it in five. There are actually various ways to do that.</font>
+
+40
+00:05:53,646 --> 00:06:01,646
+<font face="Serif" size="18">The way we are that the technical tool that we are going to use for this purpose is called playtest.</font>
+
+41
+00:06:01,646 --> 00:06:11,547
+<font face="Serif" size="18">It is a special library in place that is designed for testing code.</font>
+
+42
+00:06:11,547 --> 00:06:21,547
+<font face="Serif" size="18">Suppose that you have some code that needs to be tested. And this code is contained in the following file or the module.</font>
+
+43
+00:06:21,547 --> 00:06:30,547
+<font face="Serif" size="18">It is called my module Dot Pyon. So for that my module do dot P.I.</font>
+
+44
+00:06:30,547 --> 00:06:48,547
+<font face="Serif" size="18">You can supply and test file which. Has the name that must start with the word test and with the underscore.</font>
+
+45
+00:06:48,547 --> 00:07:02,547
+<font face="Serif" size="18">This is a convention that allows the brightest script to detect the test files in your current directory, and you should follow this convention.</font>
+
+46
+00:07:02,547 --> 00:07:08,547
+<font face="Serif" size="18">So all the test files should start with test on their score.</font>
+
+47
+00:07:08,547 --> 00:07:17,547
+<font face="Serif" size="18">So in order to test the code in my module, of course, the test file should import my module.</font>
+
+48
+00:07:17,547 --> 00:07:24,547
+<font face="Serif" size="18">So this is the general structure of the. Well, fat test file.</font>
+
+49
+00:07:24,547 --> 00:07:34,547
+<font face="Serif" size="18">So first of all, we would need to say here, import by test, so import despite this library to make it work well.</font>
+
+50
+00:07:34,547 --> 00:07:39,547
+<font face="Serif" size="18">And then, as we mentioned, we need to import the stuff from my module.</font>
+
+51
+00:07:39,547 --> 00:07:53,547
+<font face="Serif" size="18">And for that, we can use, for example, this instruction. Then the rest of the test files if is the set of test functions.</font>
+
+52
+00:07:53,547 --> 00:08:00,547
+<font face="Serif" size="18">They can be as many test functions as you want.</font>
+
+53
+00:08:00,547 --> 00:08:04,547
+<font face="Serif" size="18">You can give those test functions, various names.</font>
+
+54
+00:08:04,547 --> 00:08:14,547
+<font face="Serif" size="18">But however, again, you should follow the convention that your function names must start with the test underscore.</font>
+
+55
+00:08:14,547 --> 00:08:32,547
+<font face="Serif" size="18">Yeah. And this is the convention that the tightest system that allows the bite the system to find out what the test functions in your file.</font>
+
+56
+00:08:32,547 --> 00:08:41,547
+<font face="Serif" size="18">In general, a test function is an arbitrary function, you can put an arbitrary by test code in names.</font>
+
+57
+00:08:41,547 --> 00:08:55,547
+<font face="Serif" size="18">But the important part of any test function that would make otherwise a test function quite useless is the Assad statement.</font>
+
+58
+00:08:55,547 --> 00:09:04,547
+<font face="Serif" size="18">I'm going to show you how the Assad statement works in the second.</font>
+
+59
+00:09:04,547 --> 00:09:12,547
+<font face="Serif" size="18">So I sought statement. Expect some boolean expression.</font>
+
+60
+00:09:12,547 --> 00:09:27,547
+<font face="Serif" size="18">As its argument, as its operand. And then if this boolean expression is evaluated to true, the test is considered passed and otherwise.</font>
+
+61
+00:09:27,547 --> 00:09:34,547
+<font face="Serif" size="18">If it is evaluated to false. The test is considered fail.</font>
+
+62
+00:09:34,547 --> 00:09:48,547
+<font face="Serif" size="18">And just to give you a very simple example, suppose that you have implemented a function addition of two arguments and you need to test this function.</font>
+
+63
+00:09:48,547 --> 00:09:52,547
+<font face="Serif" size="18">So for that, you would create a test method like that.</font>
+
+64
+00:09:52,547 --> 00:10:02,547
+<font face="Serif" size="18">So important here that we have the test underscore and then this word addition can be any other string as well.</font>
+
+65
+00:10:02,547 --> 00:10:15,547
+<font face="Serif" size="18">And. In their search statement, we have the following boolean expression that checks whether the addition of three hours and five is equal to five.</font>
+
+66
+00:10:15,547 --> 00:10:19,547
+<font face="Serif" size="18">So if it evaluates to throw them the test passed.</font>
+
+67
+00:10:19,547 --> 00:10:34,547
+<font face="Serif" size="18">If not, then it did not pass. One important note is that e often you will be working with the function that return float values.</font>
+
+68
+00:10:34,547 --> 00:10:41,547
+<font face="Serif" size="18">And in that case, you should not use the equality in the Assad statements.</font>
+
+69
+00:10:41,547 --> 00:10:48,547
+<font face="Serif" size="18">Right. Checking for the air quality like we used to hear here, we could use it because we had integers.</font>
+
+70
+00:10:48,547 --> 00:10:52,547
+<font face="Serif" size="18">That's fine. The reason for that.</font>
+
+71
+00:10:52,547 --> 00:11:05,547
+<font face="Serif" size="18">Probably you already know the reason is because the evaluation of the operations on the flawed numbers may not result in the exact results.</font>
+
+72
+00:11:05,547 --> 00:11:14,547
+<font face="Serif" size="18">And what they result in pretty much depends on the implementation of the pipestem, on the version of the bias and on the operating system.</font>
+
+73
+00:11:14,547 --> 00:11:22,547
+<font face="Serif" size="18">It is frightening, etc. So if you, for example, add one point two and one point eight,</font>
+
+74
+00:11:22,547 --> 00:11:32,547
+<font face="Serif" size="18">it could easily be that you get three zero zero zero zero and then one somewhere up to seven digits.</font>
+
+75
+00:11:32,547 --> 00:11:44,547
+<font face="Serif" size="18">So instead you need to essentially test whether the difference between you are expected and the actual result.</font>
+
+76
+00:11:44,547 --> 00:12:02,547
+<font face="Serif" size="18">Is below certain certain thresholds, and the threshold is something that you set here, we would set the threshold of one after three zeros.</font>
+
+77
+00:12:02,547 --> 00:12:06,547
+<font face="Serif" size="18">And then, of course, it is logical to use the absolute value, right,</font>
+
+78
+00:12:06,547 --> 00:12:15,547
+<font face="Serif" size="18">because you don't know what will be and what will be bigger, the expected result or the actual result.</font>
+
+79
+00:12:15,547 --> 00:12:26,547
+<font face="Serif" size="18">Alternatively, if you imported the brightest library in your test file, you could use also a method that is called approximate approx.</font>
+
+80
+00:12:26,547 --> 00:12:28,547
+<font face="Serif" size="18">Or it's a function right there.</font>
+
+81
+00:12:28,547 --> 00:12:44,547
+<font face="Serif" size="18">Prox that used, if used in such a context, checks whether the expected value is approximately equal to them or pertain to value.</font>
+
+82
+00:12:44,547 --> 00:12:50,547
+<font face="Serif" size="18">And you can also specify the threshold of the approximations.</font>
+
+83
+00:12:50,547 --> 00:12:51,152
+<font face="Serif" size="18">OK. So you probably would like to see a hands on demo of how the brightest test files work.</font>
+
+84
+00:12:51,152 --> 00:13:05,152
+<font face="Serif" size="18">And to execute the tests, what you need to do is to if you are using the very simple method of running Python code through the command line is to</font>
+
+85
+00:13:05,152 --> 00:13:16,152
+<font face="Serif" size="18">simply type the pipe test in the command line by test command automatically detects your test files based on this test,</font>
+
+86
+00:13:16,152 --> 00:13:20,152
+<font face="Serif" size="18">underscore prefix that runs all of them.</font>
+
+87
+00:13:20,152 --> 00:13:26,152
+<font face="Serif" size="18">More specifically, it runs.</font>
+
+88
+00:13:26,152 --> 00:13:39,152
+<font face="Serif" size="18">All the functions in such files that start with test, underscore, and then they give you the result, a summary of the testing.</font>
+
+89
+00:13:39,152 --> 00:13:42,944
+<font face="Serif" size="18">So you probably want to see a demo of how this works.</font>
+
+90
+00:13:42,944 --> 00:13:49,944
+<font face="Serif" size="18">So test driven development is the whole philosophy and the whole approach to</font>
+
+91
+00:13:49,944 --> 00:13:58,944
+<font face="Serif" size="18">programing to software development that puts testing at the top of the corner.</font>
+
+92
+00:13:58,944 --> 00:14:11,944
+<font face="Serif" size="18">So if you look at the old or classical software development methodologies, they all follow this floor.</font>
+
+93
+00:14:11,944 --> 00:14:20,944
+<font face="Serif" size="18">Yeah. So first, somebody designs the structure of your program's structure or your system.</font>
+
+94
+00:14:20,944 --> 00:14:26,944
+<font face="Serif" size="18">Then the modules of your system are populated by the code.</font>
+
+95
+00:14:26,944 --> 00:14:35,944
+<font face="Serif" size="18">And finally, once the coding has been done. It is it is tested.</font>
+
+96
+00:14:35,944 --> 00:14:44,944
+<font face="Serif" size="18">Yeah. And then depending on the results of the testing, we see that either some models are not working or you need to change something in your design.</font>
+
+97
+00:14:44,944 --> 00:14:57,793
+<font face="Serif" size="18">So you go back here and then do this cycle again and you repeat the repeat repeated until presumably test to not detect any faults anymore.</font>
+
+98
+00:14:57,793 --> 00:15:04,793
+<font face="Serif" size="18">And this is methodology that is not so widely used nowadays.</font>
+
+99
+00:15:04,793 --> 00:15:20,793
+<font face="Serif" size="18">And the main reason for that is because, uh, this approach is more time consuming and less dynamic and then the other approach by less dynamic.</font>
+
+100
+00:15:20,793 --> 00:15:30,793
+<font face="Serif" size="18">I mean that actually nowadays in the projects before you.</font>
+
+101
+00:15:30,793 --> 00:15:36,793
+<font face="Serif" size="18">Finish the development of your system. The objective of this of this system.</font>
+
+102
+00:15:36,793 --> 00:15:40,793
+<font face="Serif" size="18">So the expectations and requirements are often changed.</font>
+
+103
+00:15:40,793 --> 00:15:48,793
+<font face="Serif" size="18">And so you do not want to follow this flow and spend a lot of time on the development of the system.</font>
+
+104
+00:15:48,793 --> 00:15:58,793
+<font face="Serif" size="18">Just understand that actually much of the functionality that you were planning to do in the beginning is not what is needed now.</font>
+
+105
+00:15:58,793 --> 00:16:10,793
+<font face="Serif" size="18">But you've spent a lot of time on coding it. So instead, in the modern world, a more popular approach is to do actually.</font>
+
+106
+00:16:10,793 --> 00:16:20,072
+<font face="Serif" size="18">The testing and coding in parallel together and in principle, people prefer to test even before they called.</font>
+
+107
+00:16:20,072 --> 00:16:26,072
+<font face="Serif" size="18">And then code. If you consider this process in the loop.</font>
+
+108
+00:16:26,072 --> 00:16:36,072
+<font face="Serif" size="18">So the test driven development is a technique where you guide the process of the development of your system by writing tests.</font>
+
+109
+00:16:36,072 --> 00:16:46,072
+<font face="Serif" size="18">So tests are at the top of the corner and they really tell you everything that your system must do.</font>
+
+110
+00:16:46,072 --> 00:16:53,072
+<font face="Serif" size="18">And the important part of this approach, it is that it is actually the developers themselves.</font>
+
+111
+00:16:53,072 --> 00:17:00,072
+<font face="Serif" size="18">So the people who write the code, who develops the test test as well.</font>
+
+112
+00:17:00,072 --> 00:17:10,072
+<font face="Serif" size="18">So in the classical world, you could see that, for example, the coding was done by one team, but testing was done by another team of peoples.</font>
+
+113
+00:17:10,072 --> 00:17:20,072
+<font face="Serif" size="18">Well, in the modern world, this is, as we mentioned, not dynamic enough and it is actually more expensive.</font>
+
+114
+00:17:20,072 --> 00:17:27,072
+<font face="Serif" size="18">So that's why you put one person to do everything, testing and writing the code.</font>
+
+115
+00:17:27,072 --> 00:17:39,072
+<font face="Serif" size="18">And as I mentioned, the process starts with first writing the tests, at least some part of the tests and then writing the code.</font>
+
+116
+00:17:39,072 --> 00:17:49,072
+<font face="Serif" size="18">So this is the common pipeline of how you would develop software using that test driven development approach.</font>
+
+117
+00:17:49,072 --> 00:17:53,072
+<font face="Serif" size="18">You start by writing several tests.</font>
+
+118
+00:17:53,072 --> 00:17:58,605
+<font face="Serif" size="18">Quite simple ones. That would give you a good start. Then you write some some simple code.</font>
+
+119
+00:17:58,605 --> 00:18:11,605
+<font face="Serif" size="18">Then you return. You, you, you, you update your code, but your updates should focus again, not on solving your problem completely,</font>
+
+120
+00:18:11,605 --> 00:18:23,605
+<font face="Serif" size="18">but on just passing the tests that have currently failed once you improve your code enough so that it passes the tests.</font>
+
+121
+00:18:23,605 --> 00:18:30,605
+<font face="Serif" size="18">Uh. You refactor your code.</font>
+
+122
+00:18:30,605 --> 00:18:37,605
+<font face="Serif" size="18">So you have written it in a bad way, in a very patchy way now.</font>
+
+123
+00:18:37,605 --> 00:18:44,605
+<font face="Serif" size="18">You just try to rewrite it so that it looks like a good code.</font>
+
+124
+00:18:44,605 --> 00:18:48,605
+<font face="Serif" size="18">After this is done, you go again to the first page.</font>
+
+125
+00:18:48,605 --> 00:18:53,605
+<font face="Serif" size="18">Now, you try to break your system by more complex tests.</font>
+
+126
+00:18:53,605 --> 00:19:00,605
+<font face="Serif" size="18">So you add more tests and you see that the code that you have done was not good enough.</font>
+
+127
+00:19:00,605 --> 00:19:10,605
+<font face="Serif" size="18">It fails then. So you again write modify your code in just a very minimal and dirty way.</font>
+
+128
+00:19:10,605 --> 00:19:16,605
+<font face="Serif" size="18">That would be enough to pass your new tests. And you see whether they pass or not.</font>
+
+129
+00:19:16,605 --> 00:19:28,028
+<font face="Serif" size="18">Once they pass, you go to the refactoring stage and you make your code consistent and not patchy anymore.</font>
+
+130
+00:19:28,028 --> 00:19:38,028
+<font face="Serif" size="18">Let's mention several words or terms in the slang of test driven development.</font>
+
+131
+00:19:38,028 --> 00:19:44,028
+<font face="Serif" size="18">So often people say about the situation where their system is green.</font>
+
+132
+00:19:44,028 --> 00:19:49,028
+<font face="Serif" size="18">It means that there are the currently all the tests pass.</font>
+
+133
+00:19:49,028 --> 00:19:57,028
+<font face="Serif" size="18">The system is red. When some tests fail and the refactor, as we've already mentioned,</font>
+
+134
+00:19:57,028 --> 00:20:11,762
+<font face="Serif" size="18">it's the process of eliminating the duplications and redundancies in your code because you have written your code in a dirty way,</font>
+
+135
+00:20:11,762 --> 00:20:17,762
+<font face="Serif" size="18">And then you make it clean. So the first unit to have the implementation,</font>
+
+136
+00:20:17,762 --> 00:20:30,762
+<font face="Serif" size="18">that simply works somehow and later you refactor this implementation to make it look like a high quality and consistent code.</font>
+
+137
+00:20:30,762 --> 00:20:37,762
+<font face="Serif" size="18">Often the process of the development in starts with stops.</font>
+
+138
+00:20:37,762 --> 00:20:42,762
+<font face="Serif" size="18">What is a stump stop? It is the most simple.</font>
+
+139
+00:20:42,762 --> 00:20:51,762
+<font face="Serif" size="18">Uh. And syntactically correct implementation of your units.</font>
+
+140
+00:20:51,762 --> 00:21:02,955
+<font face="Serif" size="18">Yes. So say your functions. It usually does not make your function work correct, but it allows it to compile at least.</font>
+
+141
+00:21:02,955 --> 00:21:09,124
+<font face="Serif" size="18">Even the minimal tests. Yeah. They just make your system syntactically correct.</font>
+

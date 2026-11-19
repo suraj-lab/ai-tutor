@@ -1,0 +1,76 @@
+1
+00:00:00,000 --> 00:00:30,000
+ Let me now show you in a hands-on demo how the py test works and this would also demonstrate a little bit of the test-driven development approach. Okay, so suppose that I need to implement two functions that have the mathematical nature and I'm asked to implement them in the
+
+2
+00:00:30,000 --> 00:01:00,000
+ module my math. So the first function simply needs to return the remainder from the division by two. The second one checks if the argument is even. So if I'm a test-driven developer, actually the first thing I should do before implementing those functions is to create a test for them. So let me now create a test function.
+
+3
+00:01:00,000 --> 00:01:30,000
+ I also remember that all the py test files need to have test underscore prefix. Let me call it just test my math. This is my test file. Okay, first of all what I need to do is to import the functions that I'm going to test. Let me write from
+
+4
+00:01:30,000 --> 00:02:00,000
+ everything. I also need to import the py test library itself. I also need to import the py test library itself. Now let me write a test case for first of all the remainder of the division by two. So mod two. So remember that the functions that are test cases must
+
+5
+00:02:00,000 --> 00:02:30,000
+ have again the prefix are test underscore. No arguments. Well, when I'm writing the test, I need to of course think about what the function should naturally do. Right? And this function on the argument one should return the remainder one. Right? Because the
+
+6
+00:02:30,000 --> 00:03:00,000
+ we have the remainder of the division of the division of the division of one by two is one. This is the simplest possible test is one. This is the simplest possible test. Let me immediately produce a test for the second function. Is even.
+
+7
+00:03:00,000 --> 00:03:30,000
+ And again, let me just write down the simplest possible test. It's needed just to start programming and then we will add more involved tests. And again, let me just write down the simplest possible test. It's needed just to start programming and then we will add more involved tests. It's even of two would be true, right? Because two is even. Okay, so far so good.
+
+8
+00:03:30,000 --> 00:04:00,000
+ So good. I have now two tests. I have now two tests and I have no implementation. So if I actually run the tests now. So if I actually run the tests now, of course, I would get an error, right? But let me just run it to show you. So I'm going to do that. And the py test tells me immediately that I've got failures. Well, in this case,
+
+9
+00:04:00,000 --> 00:04:30,000
+ I would get the failure that none, I would get the failure that none is not equal to anything because I had just the functions that returned none. Okay. But anyway, so in the test driven development, we need to provide some implementation to start with, right? And usually the implementation that we start with is not perfect and it's usually not correct. And as we discussed before, usually we could start with
+
+10
+00:04:30,000 --> 00:05:00,000
+ just some stubs. So just some return values that are syntactically correct. So some return values that are syntactically correct. But of course are not correct. And in that case here, I would return. What should I return? Let's say zero. Yeah. Because it is syntactically correct, but I don't care at the moment if it produces the right result. And here I would
+
+11
+00:05:00,000 --> 00:05:30,000
+ return the same idea. Okay. Okay. Let me try to run it now. Okay. Let me try to run it now. Okay. Let me try to run it now. Yeah. You see, again, I have here the failures. But now those failures are not sort of the error type. Yeah. My function returns something that's
+
+12
+00:05:30,000 --> 00:06:00,000
+ syntactically correct, but it just didn't match the expected output. For example, in this case the function returns zero, the expected one from the test was one. Right, so these are my first tests and they fail and if I follow the test-driven development principles, I would need to now improve my implementation. So what should I do now? Well, here the task is not very
+
+13
+00:06:00,000 --> 00:06:30,000
+ difficult and it's actually quite easy to provide the correct implementation straight away. So let me now just return the remainder of the division of 10 by 2. And for this function I'm going to return. Let me use the function above to get my result.
+
+14
+00:06:30,000 --> 00:07:00,000
+ Let me get the remainder of the division and let me check if this is zero. Now I improved my implementation. Let's see if my initial tests would work. Yes, you see they both passed. So as a next step, if I was working in the test-driven development manner, I would need to add more tests.
+
+15
+00:07:00,000 --> 00:07:30,000
+ So as a second step, if I was working in the test-driven development, I'm going to add more tests, I'm going to add more tests, I'm going to add more tests.
+
+16
+00:07:30,000 --> 00:08:00,000
+ So I'm going to add more tests, I'm going to add more tests.
+
+17
+00:08:00,000 --> 00:08:30,000
+ produce as diverse tests as you can.
+
+18
+00:08:30,000 --> 00:09:00,000
+ Okay, let's run it and see what happens. Yeah, the test passed because the implementation is correct. It's difficult actually to implement them correctly. Such simple functions. But if you had a more complex case, after you've added more tests, you could have actually found that your original implementation was not correct
+
+19
+00:09:00,000 --> 00:09:30,000
+ in which case you would return to it and revise it until your tests pass, after which you would add more tests and after that you would possibly revise the implementation again. Okay, that's all.
+
