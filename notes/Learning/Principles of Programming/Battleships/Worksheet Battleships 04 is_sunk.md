@@ -734,3 +734,416 @@ Fill the `return`, then re-run these four:
 
 ---
 ---
+
+
+`is_sunk` is done: **15/15**.
+
+```python
+def is_sunk(ship):
+  if ship[0] == "a destroyer":
+    return ship[1] == ship[2]
+  for square in ship[1]:
+    count = 0
+    rows = 0
+    for other in ship[1]:
+      if other[1] == square[1]:
+        count = count + 1
+      if other[0] == square[0]:
+        rows = rows + 1
+    if (count == 3 or rows == 3) and square not in ship[2]:
+      return False
+  return True
+```
+
+Both defects the checks caught are the lesson, not noise: `rows = rows = 1` froze a counter at 1, and the destroyer branch was missing so a two-square ship fell through to `True`.
+
+Recorded and pushed (`b6d740c`): worksheet 04's Part 1–3 and session record, the status line in `Battleships lessons`, and `00 Progress` — which now names the next function, `is_water`, plus the three slips from today (anchor is not in the tuple; `ship[1]` vs `ship[2]`; a counter reset in the wrong place).
+
+Next is `is_water(row, column, fleet)` — the first function that takes a shot against the whole fleet. Continue now, or stop here?
+
+Skipped: I didn't run the Codio checker itself — `test.py` in `Project 1` is an empty scratch line, so 15/15 comes from my assertions, not the guide's published ones. Risk: the guide may test a state I didn't think of, so confirm in Codio when you next open it. Untracked lecture transcripts and the testing/Git notes from another session were left uncommitted.
+
+---
+---
+
+
+Line by line, against this ship throughout:
+
+```python
+ship = ("a battlecruiser", {(3,4),(4,4),(5,4),(3,3),(5,5)}, {(3,4),(4,4),(5,4)})
+```
+
+**1.** `def is_sunk(ship):`
+One parameter. The caller passes the whole three-slot tuple; the function reads it, never changes it.
+
+**2.** `if ship[0] == "a destroyer":`
+Reads slot 0 — the type string. `==` on strings is exact, so `"a destroyer"` matches and nothing else does. This is the split: two square types, two different sinking rules, so the function chooses its rule before doing any work.
+
+**3.** `return ship[1] == ship[2]`
+Two sets compared. Set equality ignores order and asks a clean question: same members, nothing extra. Slot 1 is the occupied squares, slot 2 is the hits. True only when a hit exists for every square. This line is also the prototype's whole function — correct here, wrong for a battlecruiser.
+
+**4.** `for square in ship[1]:`
+Everything below this indent runs once per occupied square, five times for a battlecruiser. A set hands them out in no fixed order, and you never need the order: each square is asked the same question independently.
+
+**5.** `count = 0` and `rows = 0`
+Fresh counters for this square. They sit *inside* the outer loop because the question is "how many squares share **this** square's column". After the loop moves to the next square, the old total belongs to a different column and is thrown away. Placed above the loop, the totals would add up across all five squares and the gate below would fire on wings.
+
+**6.** `for other in ship[1]:`
+The inner loop walks the same set again, so every occupied square is compared with every occupied square — 25 comparisons for a battlecruiser. `other` includes `square` itself, which is why the counts below include the square being tested.
+
+**7.** `if other[1] == square[1]: count = count + 1`
+Index 1 is the column number of a coordinate. This counts how many occupied squares sit in this square's column, itself included.
+
+Trace for `square = (4, 4)`:
+
+| `other` | `other[1]` | equals 4? | `count` |
+|---|---|---|---|
+| `(3,4)` | 4 | yes | 1 |
+| `(4,4)` | 4 | yes | 2 |
+| `(5,4)` | 4 | yes | 3 |
+| `(3,3)` | 3 | no | 3 |
+| `(5,5)` | 5 | no | 3 |
+
+**8.** `if other[0] == square[0]: rows = rows + 1`
+Index 0 is the row number — the same count on the other axis. It is a second `if`, not `elif`: for `other` the same square, both comparisons are true, and `elif` would skip its own row and leave every count one short.
+
+For `square = (4, 4)` this ends at `rows = 1`; for the rotated battlecruiser it ends at `rows = 3`.
+
+**9.** `if (count == 3 or rows == 3) and square not in ship[2]: return False`
+Three parts.
+
+- `count == 3 or rows == 3` — three occupied squares in one line means this square is on the long side. Wings top out at 2, so the gate ignores them. This is where the function stops assuming "vertical": a line of three can be a column or a row, and either raises the gate.
+- `square not in ship[2]` — is this long-side square one of the hits? `in` compares whole tuples against the set, so `(3, 4)` matches and a bare `4` never would.
+- `return False` — one unhit long-side square settles it: not sunk. Returning here rather than recording a verdict is why no `flag` variable exists.
+
+The parentheses are load-bearing: `and` binds tighter than `or`, so without them the hit test would apply only to the row case.
+
+**10.** `return True`
+The 2-space indent puts it outside the `for`, so it runs only after all five squares have been examined without an early return. What the loop has then established: every occupied square is either off the long side, or on it and hit. Extra hits on the wings never reach the gate, which is why a battlecruiser with its long side plus one wing hit correctly comes out `True`.
+
+One consequence worth knowing: any type string other than the exact `"a destroyer"` is treated as a battlecruiser. The guide's two names make that safe here; a third type would need its own branch.
+
+Skipped: no comment about the 25 comparisons a battlecruiser costs — linear difference at five squares, invisible. Risk: if a ship ever had a second line of three (no current shape does), the gate would treat both as long sides.
+
+---
+---
+
+
+Comments added, code untouched, 13/13 still pass:
+
+```python
+def is_sunk(ship):
+  if ship[0] == "a destroyer":            # destroyer: sinks when every square is hit
+    return ship[1] == ship[2]            # occupied set equals hits set
+
+  for square in ship[1]:                 # ask the question of each occupied square
+    count = 0                            # how many occupied squares share this column
+    rows = 0                             # how many share this row
+    for other in ship[1]:                # compare against every occupied square, itself included
+      if other[1] == square[1]:          # index 1 is the column number
+        count = count + 1
+      if other[0] == square[0]:          # index 0 is the row number; second if, not elif
+        rows = rows + 1
+    if (count == 3 or rows == 3) and square not in ship[2]:   # 3 in one line = long side, and it must be hit
+      return False                       # one unhit long-side square settles it
+  return True                            # loop finished: every long-side square was hit
+```
+
+Same style as `ok_to_place_ship_at`: short trailing comments, the rule named rather than the syntax.
+
+Skipped: `battleships.py` lives outside the repo, so these comments are on disk only — no commit exists for them. Risk: if that folder isn't backed up, the comments go with it (the reasoning is also in worksheet 04).
+
+---
+---
+
+
+Worksheet `Worksheet Battleships 05 is_water` is linked — open it in Obsidian. Prototype note first: its `is_water` unpacks `ship_squares[0]` and `ship_squares[1]`, so it hard-codes a two-square ship; a battlecruiser would break it. Ignore its shape and take the rule from the guide.
+
+The guide calls three situations water:
+
+1. no ship occupies the square,
+2. the square has already been fired at,
+3. the square belongs to a ship that has already sunk.
+
+Fleet, unchanged between shots:
+
+```python
+fleet = [("a destroyer", {(3, 4), (3, 5)}, {(3, 4)})]
+```
+
+**Q1.** One row at a time:
+
+| Shot | Water? | Which of the three rules? |
+|---|---|---|
+| `(0, 0)` | ? | ? |
+| `(3, 4)` | ? | ? |
+| `(3, 5)` | ? | ? |
+
+---
+---
+
+
+Yes — water, by rule 1 (no ship occupies `(0, 0)`).
+
+Rows 2 and 3: `(3, 4)` and `(3, 5)`, same fleet — water or not, and which rule?
+
+---
+---
+
+
+Row 3 isn't water. `(3, 5)` is occupied by a destroyer that has not sunk (one of its two squares is hit), and that square has no hit on it yet — so firing there is a fresh hit, and `is_water` should say `False`.
+
+```
+(0,0)  no ship there                     -> water,    rule 1
+(3,4)  in the destroyer's hits set       -> water,    rule 2
+(3,5)  occupied, alive, not yet hit      -> not water
+```
+
+And your question is the right one, because both facts come from the same place — the ship itself:
+
+- "already fired at" = `(row, column) in ship[2]`, the hits set.
+- "already sunk" = `is_sunk(ship)` — the function you finished.
+- "occupies it" = `(row, column) in ship[1]`.
+
+**Q2.** Now the destroyer has both squares hit: `("a destroyer", {(3,4),(3,5)}, {(3,4),(3,5)})`. A shot at `(3, 5)` — water or not, and which two of the three reasons apply?
+
+---
+---
+
+
+Correct — both reasons at once, and either one alone is enough.
+
+**Q3.** A battlecruiser has sunk, and one of its wing squares was never hit. Firing at that unhit wing square — water or not, and which rule?
+
+---
+---
+
+
+Water, but rule 3 only. Rule 1 is "no ship occupies the square" — this square *is* occupied, by the sunk battlecruiser. The occupied-or-not question and the sunk question are different, which is the trap the worksheet warns about.
+
+Part 2. Two facts you already have the tools for: `(row, column) in ship[1]` and `is_sunk(ship)`.
+
+**Q5.** You loop over the fleet and the first ship has no square at `(row, column)`. Does that settle the fleet, or what does it mean you must still do?
+
+---
+---
+
+
+"Decide the final answer for the whole call" — `is_water` returns one True/False for the whole fleet, not per ship.
+
+Take this fleet:
+
+```python
+fleet = [("a destroyer", {(3, 4), (3, 5)}, {(3, 4)}),
+         ("a destroyer", {(7, 7), (7, 8)}, set())]
+shot = (7, 8)
+```
+
+The first ship has nothing at `(7, 8)`. **Q:** so for that shot, what should `is_water` return — and what would go wrong if the "first ship has nothing there" answer were returned straight away?
+
+---
+---
+
+
+No — `False`. The second destroyer occupies `(7, 8)`, it is alive, and that square has no hit: a fresh hit, so not water.
+
+Your reason is right though, and it's the point: one ship's "nothing here" is not the fleet's answer.
+
+**Q:** now the other side. Suppose a ship *does* occupy the square. What has to be true before the loop is allowed to keep looking at the remaining ships, instead of returning `False` right there?
+
+---
+---
+
+
+Table instead. For each ship in the fleet, three yes/no questions about the shot:
+
+| occupies it? | in its hits? | `is_sunk(ship)`? | what this ship says |
+|---|---|---|---|
+| no | — | — | water (rule 1) |
+| yes | yes | no | water (rule 2) |
+| yes | yes | yes | water (rules 2 and 3) |
+| yes | no | yes | water (rule 3) |
+| yes | no | no | **fresh hit — not water** |
+
+Only one row stops the search. **Q:** which row is it — and which three conditions in the table have to hold together for that row?
+
+---
+---
+
+
+That's the whole rule. Everything else is "keep looking".
+
+**Q7:** write it in `battleships.py`. One loop over the fleet, and one condition testing exactly that row. Before you run anything — predict what it returns for `is_water(0, 0, [])`, an empty fleet, and why.
+
+---
+---
+
+
+The condition matches the table exactly — occupied, not in its hits, not sunk.
+
+You didn't give the prediction. `is_water(0, 0, [])` — what does your function return, and why? One line, then I'll run the full test set.
+
+---
+---
+
+
+`is_water` is done — **14/14**:
+
+```python
+def is_water(row, column, fleet):
+  for ship in fleet:
+    if (row, column) in ship[1] and (row, column) not in ship[2] and not is_sunk(ship):
+      return False
+  return True
+```
+
+Four lines instead of the prototype's eleven, because there was no need to hard-code two squares, and `is_sunk` already answers the sunk question. One condition, the table's only `False` row; everything else keeps the loop moving.
+
+Two things today that were actually new:
+
+- Rule 3: a sunk ship's squares are water even where nothing ever hit them. You called all three rows water at first, including the fresh hit.
+- `return True` is the loop's exhaust, not a per-ship verdict. Your 2%-worth observation held up: the short version is the clear version here.
+
+Recorded and pushed (`eda47fc`): worksheet 05 parts 1–3 plus the code, the status line, and `00 Progress` — next is `what_hit`, where the return value stops being a Boolean (a ship tuple or `None`).
+
+Continue with `what_hit`, or stop here?
+
+Skipped: still no Codio run — the 14/14 is my assertion set, not the guide's published checks. Risk: a published case testing a square of a sunk ship that was never found by `what_hit` semantics could differ; check in Codio when you get there.
+
+---
+---
+
+
+Stopping here. State on disk and in git:
+
+| Function | Status |
+|---|---|
+| `ship_type` | done |
+| `ship_from_input` | done, 5/5 |
+| `ok_to_place_ship_at` | done, 10/10 |
+| `is_sunk` | done, 15/15, commented |
+| `is_water` | done, 14/14 |
+| `what_hit` … `main` | not started (5 functions) |
+
+Next session starts at `what_hit` — a shot returns the ship that was hit or `None`, and a repeat shot is water while the ship is still afloat. Worksheet 06 is ready in the vault.
+
+Notes are committed and pushed (`eda47fc`), so the laptop sees them on `git pull`. `battleships.py` itself, comments included, exists only in `/home/suraj/Documents/Project 1`.
+
+Skipped: neither new function has been through Codio's published checks — my assertions stand in for them. Risk: run the guide's `Check It!` before trusting the 15/15 and 14/14.
+
+---
+---
+
+
+Worksheet `Worksheet Battleships 06 what_hit` is linked.
+
+```python
+fleet = [
+    ("a destroyer", {(3, 4), (3, 5)}, {(3, 4)}),
+    ("a destroyer", {(7, 1), (7, 2)}, set())
+]
+```
+
+**Q1.** Four independent calls. Write the **full returned value** — the whole tuple, or `None`:
+
+| Shot | Prediction |
+|---|---|
+| `(3, 5)` | ? |
+| `(3, 4)` | ? |
+| `(7, 2)` | ? |
+| `(0, 0)` | ? |
+
+---
+---
+
+
+Input structure first:
+
+| argument | what it is | example |
+|---|---|---|
+| `row` | one integer | `3` |
+| `column` | one integer | `5` |
+| `fleet` | list of ship tuples | `[("a destroyer", {(3,4),(3,5)}, {(3,4)}), ...]` |
+
+So a call is `what_hit(3, 5, fleet)` — two plain numbers, not a coordinate tuple, plus the fleet.
+
+Your table has the pair swapped against the data:
+
+- `(3, 5)` is occupied by ship 1 and its hits are `{(3, 4)}`, so nothing has landed there yet — a fresh hit.
+- `(3, 4)` **is** in that hits set — already fired at, so water.
+
+And the contract isn't the word "hit" or "miss": this function must return the **ship tuple** itself.
+
+**Q:** `what_hit(3, 5, fleet)` — write the exact value it returns.
+
+---
+---
+
+
+Picture instead. Both ships are objects in the list, and this function hands one of them back:
+
+```python
+fleet[0] = ("a destroyer", {(3,4),(3,5)}, {(3,4)})   # occupies (3,5); alive; that square unhit
+fleet[1] = ("a destroyer", {(7,1),(7,2)}, set())     # nothing at (3,5)
+```
+
+**Q:** `what_hit(3, 5, fleet)` returns which of those two objects — `fleet[0]`, `fleet[1]`, or `None`?
+
+---
+---
+
+
+Right. Inside a loop `for ship in fleet:` that object is `ship`, so the line is `return ship` — not `fleet[0]`, which only works for this example.
+
+**Q4:** you already wrote the test for "a shot is a fresh hit on this ship" — in `is_water`. Which of the three conditions in your `is_water` line does this function need, and what happens to the two water cases instead of returning `False`?
+
+---
+---
+
+
+Same three facts as `is_water`, and the difference is only what gets returned:
+
+| `is_water` | `what_hit` |
+|---|---|
+| occupied **and** not in `ship[2]` **and** not `is_sunk(ship)` → `return False` | same condition → `return ship` |
+| any other ship → keep looking | any other ship → keep looking |
+| loop ends → `return True` | loop ends → `return None` |
+
+That's the shape of worksheet Q5: an early "not found" per ship would throw away the rest of the fleet.
+
+**Q:** write the loop's condition for one ship, and say what the line after the loop is in this function.
+
+---
+---
+
+
+Yes — the identical condition, and `return ship` as its body. The line after the loop is `return None`.
+
+Write it, then I'll run the checks.
+
+---
+---
+
+
+`what_hit` is done — **12/12**:
+
+```python
+def what_hit(row, column, fleet):
+  for ship in fleet:
+    if (row, column) in ship[1] and (row, column) not in ship[2] and not is_sunk(ship):
+      return ship
+  return None
+```
+
+The whole function is `is_water` with two substitutions: `return ship` where it said `return False`, and `return None` where it said `return True`. Same condition, so the two functions can't contradict each other — which is also the answer to worksheet Q4.
+
+Two contract points that matter more than the code: the return is the **ship object**, not its type string (two destroyers are indistinguishable by name), and `None` is the actual object, not `"None"`.
+
+Recorded and pushed (`f3a40dd`): worksheet 06 parts 1–3 and the code, both status lines, and `00 Progress` — next is `what_sunk`, which predicts a sinking using the fleet state *before* the shot.
+
+Session tally: `is_sunk` 15/15, `is_water` 14/14, `what_hit` 12/12 — four functions left plus `main`.
+
+Skipped: Codio's published checks still haven't run against any of the three (no local copy of them). Risk: my assertion sets encode my reading of the guide; run `Check It!` in Codio before treating these as submitted.
+
+---
+---

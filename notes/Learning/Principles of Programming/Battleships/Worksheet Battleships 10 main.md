@@ -1234,3 +1234,15 @@ I can't tell you what was said in those sessions, how you reasoned, or what you 
 
 ---
 ---
+
+
+Done. It's pushed as `a520962`.
+
+**What's now recorded**
+- **The rule.** `config/learning-philosophy.md` now has step 5b in the start-of-session steps. For a big project, the end-of-session record also includes a rating in a `## Session ratings` table in that module's `00 Progress.md`. Each row has what was built, what you did independently, what needed hints or scaffolding and how much, the slips, and evidence. Since I don't remember earlier sessions, the rule says to rate only what happened and to say what I couldn't see. It also says to be honest, not encouraging.
+- **Today's row.** It's in the Programming `00 Progress.md`. The earlier sessions (9 to 18 Nov) are marked as unrated.
+
+I haven't checked how the table reads in Obsidian. It's wide, so a long row may be awkward to read.
+
+---
+---
