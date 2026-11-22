@@ -31,6 +31,11 @@
 | 20 | [[20 Describing data visually]] | Stats 1.2: stem-and-leaf, histograms, Sturges, shape, scatter plots, deceptive graphs | ✅ | ❌ not started |
 | 21 | [[21 Numerical summaries]] | Stats 1.3: mean/median/mode, variance, standard deviation, quartiles, fences, correlation, skewness | ✅ | ❌ not started |
 | 22 | [[22 Statistics teaching prep]] | plan for the week 6 session: probe, eight lessons, car-data capstone | ✅ prepared | ❌ not started |
+| 23 | [[23 Probability basics]] | Stats 2.1: random experiments, sample spaces, events, empirical/classical/subjective, law of large numbers | ✅ | ❌ not started |
+| 24 | [[24 Rules of probability]] | Stats 2.2: complement, addition laws, conditional probability, multiplication laws, odds, independence, redundancy | ✅ | ❌ not started |
+| 25 | [[25 Contingency tables and tree diagrams]] | Stats 2.3: marginal, joint and conditional from a table, relative frequencies, tree diagrams | ✅ | ❌ not started |
+| 26 | [[26 Bayes theorem and counting]] | Stats 2.4: Bayes' theorem, prior and posterior, base rates, counting rule, factorials, permutations, combinations | ✅ | ❌ not started |
+| 27 | [[27 Probability teaching prep]] | plan for the probability session: probe, ten lessons, fraud-detector capstone; worksheets [[Worksheet probability rules]], [[Worksheet MBA contingency table]], [[Worksheet Bayes pregnancy test]], [[Worksheet counting]] | ✅ prepared | ❌ not started |
 
 ## Things to check against the slides
 - **[[06 Eigenvectors and eigenvalues]]:** the transcript says 15 and 5 seeds, but only 1.5 and 0.5 give a steady state (an eigenvalue 1). I used 1.5 and 0.5.
@@ -48,7 +53,8 @@
 - **[[19 Statistics and types of data]]:** the book-weighing example's numbers are garbled in the audio ("two grams"); I reconstructed 300 g and 600 g, which fit "half the weight" and "now weighs 400". Absolute zero is spoken as "-20 and 73 degrees", i.e. −273.15 °C. Education as an ordinal variable is my classification, not the lecturer's.
 - **[[20 Describing data visually]]:** the lecturer's spoken cumulative running total is garbled; the note uses the slide's 2, 26, 37, 41, 42, 44. The 44 P/E values, the six-bin table and the Sturges table were read from slides 3-26, 3-38 and 3-35. "Position of each bin" for the frequency polygon is read as the bin midpoint (not stated).
 - **[[21 Numerical summaries]]:** slide 4-94 prints 88.0% for Chebyshev $k = 3$ (exact 88.9%); the growth-rate slide ends "= 0.92" (it is 0.0925, i.e. 9.2%); the "5% trim mean" uses `TRIMMEAN(Data,0.10)` (10% in total). The quartiles 107 and 126 come from including the median in each half (excluding it gives $Q_1 = 106.5$). The standard deviation, CV, skewness and kurtosis of the car data are my calculations; the lecture shows only the formulas.
-- **Week 6 slides:** the PDF slides are not in the project; the notes read the key slides from video frames. The probability lectures (week 7) are not in the downloads yet.
+- **Week 6 slides:** the PDF slides are not in the project; the notes read the key slides from video frames.
+- **Stats 2.1–2.4 (probability, downloaded 19/11):** slides 4–63 read from video frames; every number in notes 23–26 is from a slide and checked in Python. Slips found: slide 12 prints $2118/100000 = 0.2118$ (it is 0.02118); the audio says $0.28 + 0.12 = .48$ (slide: .40); slide 37 prints $0.03^3 = .00027$ (it is .000027, as slide 38 says); the audio says "two letters and three four digits" for the SKU (slide: four digits); and at 00:19:18 of 2.4 the audio says you *multiply* by $r!$ for combinations (it's divide, as the slide and his own example show). The 2.3 audio garbles almost every number in the MBA and fund tables, so those come from slides 39–46.
 
 ## Weak spots so far (from the SLEs sessions)
 - Writing answers with labels: "x = 7, y = 3".
@@ -67,6 +73,7 @@
 - **What landed:** the single false row of an implication with its reason attached, the rewrite $A \to B \equiv \neg A \vee B$ (file, alarm and vase cases), a formula read as a whole column rather than one value, and "every row where the premise fails reads 1".
 
 ## Next session
+0. **Practice paper, Task 1 (done 19/11):** [[Worksheet practice paper - vectors]] — 1(a)–(d) worked on pencil and paper, all four parts correct after correction. Task 2 (eigenvectors and eigendecomposition), Task 3 (SVD) and Task 4 (Boolean logic) are untouched. Next session: Task 2, starting from what an eigenvector is ([[06 Eigenvectors and eigenvalues]], [[23-eigenvectors]]). Re-test unannounced first: $(-3)^2$, multiplying the two lengths before dividing in $\cos\theta$, and squaring a negative entry $(-9)^2=81$.
 1. **Matrices (1.3), session 2 (08/11):** [[Worksheet matrix addition and scaling]] done: $2A - B = \begin{pmatrix} 5 & -6 \\ 2 & -1 \end{pmatrix}$, and the shape rule (same rows and same columns). Next: the identity matrix and transformations in [[03 Matrices]] (Parts 6–7), then the shape rule for products (3×2 times 2-vector gives 3 entries). Re-test unannounced: the shape rule and subtracting a negative entry. Re-test the sign of negative products unannounced.
 **Topic 4 (Logic) session 1 ran on 28/10.** The probe was cut short because the first three questions were enough to place the edge; Session A steps 1–5 and the De Morgan step were taught. One capability is still open — the flip, taught but not retrievable.
 1. **Open with the flip drill:** six or so sentences, no truth tables, interleaved with implication rewrites so the target is never the active one. Stop when it comes unprompted twice in a row.
@@ -74,6 +81,8 @@
 3. **Then DNF** (steps 23–27 of [[13 Logic teaching prep]]) — untouched.
 4. **Re-test unannounced:** "if $A$ then $B$" read as a conjunction. One correct answer last session is not enough.
 5. The Python tie-in still stands: `not (a and b)` is `not a or not b`, and brackets after `not`.
+
+**Statistics 2, probability (new, 19/11):** run [[27 Probability teaching prep]] after week 6. Start with its probe (percent → decimal, dividing decimals, "of those"). Notes 23–26 and four worksheets are written; nothing has been taught yet.
 
 **Week 6 Statistics (new):** run [[22 Statistics teaching prep]]. Start with its probe (the summation sign, squaring negatives, sorting). Notes [[19 Statistics and types of data]], [[20 Describing data visually]] and [[21 Numerical summaries]] are written; nothing has been taught or practised yet.
 
