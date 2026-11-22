@@ -1,0 +1,111 @@
+[00:00:06.797 --> 00:00:12.797] What is not good is actually that the programs that I have shown you would not work.
+[00:00:12.797 --> 00:00:25.797] The program that I actually showed you in the previous slide. It would not work and to make and to show you the problem.
+[00:00:25.797 --> 00:00:34.797] Even sharper. Let's take an even simpler program that does this one here and discuss why it would not work.
+[00:00:34.797 --> 00:00:46.797] So why do you think it would not work? Let's go back here at the implementation of the class cash register.
+[00:00:46.797 --> 00:00:59.797] So what we have done here is we have created the cash register and then we run the method at item at item is the implementation that is here.
+[00:00:59.797 --> 00:01:10.797] Do you see why it would not run? If you do not see it yet, then let's.
+[00:01:10.797 --> 00:01:11.797] Conceit of it.
+[00:01:11.797 --> 00:01:25.797] So if we had the program as above, but we called the instruction two, three, four, six clear before adding an item that would be workable.
+[00:01:25.797 --> 00:01:37.797] Yeah, that that would rise. Let's look back at the implementation and see the implementation of the method clear.
+[00:01:37.797 --> 00:01:41.797] It is here. So what does it change substantially?
+[00:01:41.797 --> 00:01:51.797] So what does it make the program run? Which in the other case would not from.
+[00:01:51.797 --> 00:01:59.797] Right. Or does this front. Well, I guess you have had enough time to think about that and the answer is because the
+[00:01:59.797 --> 00:02:07.797] variables item count and the total price were not initialized by some values.
+[00:02:07.797 --> 00:02:12.797] Right. So if we take this code, we see that.
+[00:02:12.797 --> 00:02:20.797] When we hold the at item method.
+[00:02:20.797 --> 00:02:28.797] It takes the value of item count, adds one to it, and the science is the new value.
+[00:02:28.797 --> 00:02:34.797] Divide and count again at the original value of item count.
+[00:02:34.797 --> 00:02:45.797] It was never equal to anything, right. So in order to.
+[00:02:45.797 --> 00:02:56.797] Fix this problem, so in order to provide a method to always initialize some class variables with some values,
+[00:02:56.797 --> 00:03:02.797] you can use the mechanism mechanism that is called constructors.
+[00:03:02.797 --> 00:03:14.797] It's an. Mechanism of any that habitat that this present, the annual object oriented programing language and also in place.
+[00:03:14.797 --> 00:03:27.797] So what would they allow you to do? A, it would allow you to set the values of the item count and total price to zero.
+[00:03:27.797 --> 00:03:32.797] Every time when a new object of a class is created.
+[00:03:32.797 --> 00:03:42.797] Right. So when such a line of code is executed. And let's define it constructive for our class.
+[00:03:42.797 --> 00:03:47.797] Cash register to define cost practice in Python.
+[00:03:47.797 --> 00:03:52.797] You always have to use this talk.
+[00:03:52.797 --> 00:04:02.797] Right. So you always have to use the reserved keyword in need with the two underscores before and the two underscores oft.
+[00:04:02.797 --> 00:04:13.797] And so constructor is just that one of the methods of your class that has this particular name and that executes some code.
+[00:04:13.797 --> 00:04:24.797] Yeah. In principle you could put any code here. But the purpose of this code should be to initialize the variables of the class.
+[00:04:24.797 --> 00:04:29.797] We could also define a constructor that required some arguments.
+[00:04:29.797 --> 00:04:39.797] All right. Well, we could use, for example, the need constructor with an parameter initial balance.
+[00:04:39.797 --> 00:04:44.797] And so when we create an instance of the class, we could add new instance of our cash register,
+[00:04:44.797 --> 00:04:51.797] which would then immediately assign some initial balance to it.
+[00:04:51.797 --> 00:05:02.797] Then if we have a cash register class with such constructor in the main program, we have to write this instruction.
+[00:05:02.797 --> 00:05:11.797] Yeah. So the number of arguments in the line that creates and you object of a class should
+[00:05:11.797 --> 00:05:19.797] correspond to the number of the parameters that you expect in the constructor.
+[00:05:19.797 --> 00:05:23.797] So if you have this implementation, you expect zero parameters. Ignore the self.
+[00:05:23.797 --> 00:05:29.797] It is not a parameter. I'm going to talk about what it is in a minute.
+[00:05:29.797 --> 00:05:35.797] But here you see the initial balance is a parameter. It is expected in the constructor.
+[00:05:35.797 --> 00:05:43.797] And so we should supply it. When we create the new object of our class.
+[00:05:43.797 --> 00:05:55.797] So in principle, constructs can perform any action inside their body, but it is.
+[00:05:55.797 --> 00:06:04.797] I cannot say required, because you know that the python is a very soft programing language and it requires the minimal from you.
+[00:06:04.797 --> 00:06:08.797] Doesn't require you even to define the data types of the variables.
+[00:06:08.797 --> 00:06:15.797] Attenuates strongly recommended that when you implement and constructor,
+[00:06:15.797 --> 00:06:29.797] the code that you provide there is written in such a way that first it initializes all the state variables.
+[00:06:29.797 --> 00:06:33.797] Of the class to some initial event.
+[00:06:33.797 --> 00:06:43.797] Yeah. And then it can execute some other code if you want. But of course in Python, this is not enforced in any way.
+[00:06:43.797 --> 00:06:57.797] So if you do not stick to this convention, Python would steal to try to execute your instructor until it encounters some problem that crashes.
+[00:06:57.797 --> 00:07:02.797] And that that will happen quite, quite quickly if you do not initialize that variable.
+[00:07:02.797 --> 00:07:11.797] Somerville's if you can see that the other more powerful object oriented languages such as Java, then those things can be action.
+[00:07:11.797 --> 00:07:16.797] And usually they are forced.
+[00:07:16.797 --> 00:07:28.797] OK, then another important thing about constructor's is that you should know that they in principle look like a usual method of a class.
+[00:07:28.797 --> 00:07:33.797] And for the usual methods of a class, you can call them whenever you want.
+[00:07:33.797 --> 00:07:41.797] In your mind, you should not do that for the constructors. So you should not call your constructor explicitly.
+[00:07:41.797 --> 00:07:54.797] Never, ever. Although again, in Python, this is not forbidden because Python refers to be nonrestrictive as much as.
+[00:07:54.797 --> 00:08:05.797] OK, now let's finally discuss this mysterious self that was always present in our example so far.
+[00:08:05.797 --> 00:08:16.797] But we never really discussed what it is. OK, so we've seen that when we define a method of a class inside a class.
+[00:08:16.797 --> 00:08:23.797] We always have to put of self. As one of the arguments of this method.
+[00:08:23.797 --> 00:08:29.797] Yeah, but this is not the real argument because, for example,
+[00:08:29.797 --> 00:08:37.797] when we call a method on some object in our say, main program, we never need to supply this self.
+[00:08:37.797 --> 00:08:46.797] We only need to supply the remaining arguments. So why do we need some?
+[00:08:46.797 --> 00:08:54.797] Well, let's take first fall all this situation, yeah, so we we.
+[00:08:54.797 --> 00:09:02.797] Let's agree that this convention is important, that when we want to.
+[00:09:02.797 --> 00:09:05.797] Call some method on some object.
+[00:09:05.797 --> 00:09:10.797] We always have to specify which object we are talking.
+[00:09:10.797 --> 00:09:23.797] And let's now assume that we have a situation where we want to call a method of a class from another method of the same class as opposed,
+[00:09:23.797 --> 00:09:34.797] what I want to do is the following. I want to implement the add item of my cash register class in such a way that.
+[00:09:34.797 --> 00:09:43.797] Before adding an item it should call the method gets total to check the total value.
+[00:09:43.797 --> 00:09:59.797] Sorry, the total, yeah, the total. Price that is in the counter and only therefore adding the item, if this total is less than 100.
+[00:09:59.797 --> 00:10:06.797] So we do not want our cash register to add more than one hundred items.
+[00:10:06.797 --> 00:10:13.797] And now how do I call the get total method?
+[00:10:13.797 --> 00:10:24.797] Because we've said that when we call methods on the object, we always have to specify an object that we are talking to.
+[00:10:24.797 --> 00:10:35.797] And in that case, you see, when we do that, we are talking to the object that executes this code of an item itself.
+[00:10:35.797 --> 00:10:47.797] Yeah. And to say that we are doing this on an object itself, we use precisely the key word self.
+[00:10:47.797 --> 00:10:50.797] Right. So what do we need to do to make to implement this idea?
+[00:10:50.797 --> 00:11:00.797] What we need to do is to write the following code. We would. We'll get thoughtful method on the object itself.
+[00:11:00.797 --> 00:11:04.797] And that if it is. Less than one hundred.
+[00:11:04.797 --> 00:11:10.797] The total is less than one. Not not does not exceed 100. Then we at night.
+[00:11:10.797 --> 00:11:15.797] Otherwise, we don't. So that's the purpose of South.
+[00:11:15.797 --> 00:11:22.797] And notice that you always put south in the.
+[00:11:22.797 --> 00:11:29.797] Implementation of a method of a class simply to make this program syntactically correct?
+[00:11:29.797 --> 00:11:39.797] Right. Because otherwise these. And itself would not would correspond to nothing.
+[00:11:39.797 --> 00:11:45.797] But here it corresponds to something. It corresponds to the reference to the object itself.
+[00:11:45.797 --> 00:11:55.797] And the reference to the object itself is supplied to us every time some method is executed.
+[00:11:55.797 --> 00:12:17.797] OK. Something more about self. S is needed.
+[00:12:17.797 --> 00:12:25.797] To identify the variables, the state variables of the class.
+[00:12:25.797 --> 00:12:35.797] So, for example, when I was calling the method clear, I wanted to set the variable item count to zero.
+[00:12:35.797 --> 00:12:40.797] A variable of which object did I want to set to zero?
+[00:12:40.797 --> 00:12:46.797] Well, I wanted to set the variable of. The object itself to zero.
+[00:12:46.797 --> 00:12:55.797] Therefore, we must use this Syntex with self doubt in front of item cholent.
+[00:12:55.797 --> 00:13:06.797] A by the way, if it would be also valid to write the code where we would not USF in front of item count,
+[00:13:06.797 --> 00:13:12.797] but by the Python conventions, this variable item count.
+[00:13:12.797 --> 00:13:19.797] Would be then interpreted as simply a local variable of the function.
+[00:13:19.797 --> 00:13:31.797] Clear. Right. And it means that off execute. If it is a local variable, we know that it doesn't live beyond the code.
+[00:13:31.797 --> 00:13:33.797] The execution of the given function.
+[00:13:33.797 --> 00:13:40.797] So if we had item count as a local variable after executing the clear, everything in this variable would have been lost.
+[00:13:40.797 --> 00:13:46.797] However, when we say that it is s the tight end count, the value is not lost because this?
+[00:13:46.797 --> 00:13:56.797] S the python count behaves more or less like a global variable in the scope of the class cash register.
+[00:13:56.797 --> 00:14:05.797] And it is not just local to this particular method. And at the start of global, because it characterizes the.
+[00:14:05.797 --> 00:14:23.797] State of the given object. And another useful function of self that it allows us to distinguish the object itself from another object.
+[00:14:23.797 --> 00:14:37.797] That is used in a certain method. Let's consider this example, we want to add a method Korpi to the cash register.
+[00:14:37.797 --> 00:14:47.797] And what this method corporate does. Well, it takes the other cash register as a parameter and then it copies the information
+[00:14:47.797 --> 00:14:53.797] from the other cash register to the information of these cash register.
+[00:14:53.797 --> 00:15:03.797] So in particular, would the court be the item count and it would be the total price?
+[00:15:03.797 --> 00:15:12.797] So we can. Yeah. And then in the main program, we would call this instruction.
+[00:15:12.797 --> 00:15:21.797] And that would work. So it would essentially copy the contents of the register five three seven five two, two, three, four, six.
+[00:15:21.797 --> 00:15:28.797] And you see here in the copy operate with two variables that are essentially of the same type.
+[00:15:28.797 --> 00:15:34.797] Yeah. And what is their time? Well, that time is cash, right?
+[00:15:34.797 --> 00:15:38.797] Cash register. Yeah. And their value is a cash register object.
+[00:15:38.797 --> 00:15:47.797] This is a cash register object. This is a cash register object. We can do with them something interesting.
+[00:15:47.797 --> 00:15:57.334] But to distinguish between those two, we referred to one of them by some and another one by Arthur.

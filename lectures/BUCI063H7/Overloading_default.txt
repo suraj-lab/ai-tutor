@@ -1,0 +1,71 @@
+[00:00:00.143 --> 00:00:09.143] So now if we repeated our program I'm here, where we called the is is equal method that we would get.
+[00:00:09.143 --> 00:00:11.143] They expect the thoughts are true, right?
+[00:00:11.143 --> 00:00:20.143] If we assume that a cash register are equal when they have the equal state equal content, then here we'd get through it.
+[00:00:20.143 --> 00:00:33.143] We should note is that, however, and it may be a bit bulky and inconvenient to use is equal method.
+[00:00:33.143 --> 00:00:51.143] In this context, every time. What if we actually wanted to use the usual Python equality check operation that is here to work with the cash
+[00:00:51.143 --> 00:01:00.143] register objects and to work with them not just by comparing their location member locations of the objects,
+[00:01:00.143 --> 00:01:05.143] but by comparing the content of the two cash register?
+[00:01:05.143 --> 00:01:13.143] Well, we can still do that because Python, as as well as many other object oriented programing languages,
+[00:01:13.143 --> 00:01:22.143] support something that this code operator overloading.
+[00:01:22.143 --> 00:01:33.143] And in order to overload the operator equality check on the object of the cash register class.
+[00:01:33.143 --> 00:01:42.143] What we essentially need to do is to use the implementation of our is equal method that we've had before.
+[00:01:42.143 --> 00:01:54.143] However, we need now to use the standard name and the standard name is the queue was to underscore before and the two underscores.
+[00:01:54.143 --> 00:02:06.143] So if we have such a method and an implementation of our cash register class, of course the implementation of this method can be arbitrary.
+[00:02:06.143 --> 00:02:11.143] But the. Martha should be boarded, right?
+[00:02:11.143 --> 00:02:16.143] So it should be or it should return either true or false. Right. Because otherwise it doesn't make sense to use it.
+[00:02:16.143 --> 00:02:21.143] So. Right. This operator three times either true or false.
+[00:02:21.143 --> 00:02:25.143] And inside we get put actually arbitrary code. Yeah.
+[00:02:25.143 --> 00:02:35.143] And in our case, we put here the logical code that compares the value of the item found and the total price of.
+[00:02:35.143 --> 00:02:49.143] This object and another object, by the way, if you use this method to overload the equality check in Python,
+[00:02:49.143 --> 00:02:54.143] you always have to supply two arguments to this method.
+[00:02:54.143 --> 00:03:02.143] Right. You should supply it. First of all, self and then also the reference to the other.
+[00:03:02.143 --> 00:03:07.143] So now if we execute this program here, we would get through.
+[00:03:07.143 --> 00:03:15.143] Right. So because these two are fresh cash registers, their quantum is therefore equal.
+[00:03:15.143 --> 00:03:22.143] So we get through.
+[00:03:22.143 --> 00:03:37.143] And you can overload not only the air quality check operation in Python, almost any reasonable arithmetic symbol in Python can be overloaded.
+[00:03:37.143 --> 00:03:43.143] Such as plus minus. And no, really, many of them.
+[00:03:43.143 --> 00:03:49.143] But not only they are authentic symbols, but also some functions such as the ops float.
+[00:03:49.143 --> 00:03:50.143] They can be overloaded.
+[00:03:50.143 --> 00:04:04.143] The work with the objects of your own data type in the way you want as long as you specify sorry, as long as your implementation turns to certain.
+[00:04:04.143 --> 00:04:15.143] Syntactic restrictions. Yes. Such as the name of the method and the type of the returned object and.
+[00:04:15.143 --> 00:04:21.143] The number of arguments that you use inside the method.
+[00:04:21.143 --> 00:04:31.143] So you can overload and in particular, what is interesting and what is kind of useful is that you can overload.
+[00:04:31.143 --> 00:04:34.897] The conversion to this drink operator such as SDR for your own floss.
+[00:04:39.047 --> 00:04:39.338] Yeah. So you can define a method that would always return this drink.
+[00:04:43.087 --> 00:04:50.087] OK, let's discuss a few last things about the basics of the object, the raft of programing in Python.
+[00:04:50.087 --> 00:05:02.087] Remember earlier we said that all the collection data types in Python, such as lists, dictionaries and.
+[00:05:02.087 --> 00:05:12.087] Sets are organized as objects and for example, in in Bison's, we could write the following expression.
+[00:05:12.087 --> 00:05:19.087] And what does this expression do? Well, it creates a new object of the type lists.
+[00:05:19.087 --> 00:05:24.087] Initializes it with this particular concrete list.
+[00:05:24.087 --> 00:05:32.087] And then we use the variable LSD in this example to represent this new object.
+[00:05:32.087 --> 00:05:39.087] So effectively, what we are doing here is to call a constructor.
+[00:05:39.087 --> 00:05:47.087] And Python provides also a simplified method to call this constructor, which is this.
+[00:05:47.087 --> 00:05:55.087] Yes. So you don't have to write explicitly. That is a list, because this notation allows you to understand that it is a list.
+[00:05:55.087 --> 00:06:04.087] And then this LSD object supports any methods of the least class, such as ulpan.
+[00:06:04.087 --> 00:06:17.087] Now, does that interestingly, also these operators of the square brackets that are used to access the elements of the list at some position.
+[00:06:17.087 --> 00:06:27.087] Such as? Give me the element of the position, too. Are they methods, in fact, of the least class?
+[00:06:27.087 --> 00:06:32.087] And if you want to know the name of this method, then the name in this case would be.
+[00:06:32.087 --> 00:06:41.087] Yes. Item. And you. Need to supply a value that doesn't need to jury in that case.
+[00:06:41.087 --> 00:06:52.087] Yeah. So even this operation such as get element by the position, is, in fact a method of the loss.
+[00:06:52.087 --> 00:07:07.087] Least not just that, here it does again. Then use of the Operation Overload feature where we overload this operate.
+[00:07:07.087 --> 00:07:11.087] Strength. Yeah. So we could use this expression.
+[00:07:11.087 --> 00:07:13.087] And it is again, a constructor.
+[00:07:13.087 --> 00:07:21.087] And this is a simplified version of the constructor where we do not have to specify specific that we create with a tweet.
+[00:07:21.087 --> 00:07:23.803] What we are creating do this string. Then.
+[00:07:33.686 --> 00:07:42.686] Right. And what I wanted to show you here is that actually the operation plus the operation of this concatenation of the two strings is,
+[00:07:42.686 --> 00:07:47.686] again, a method of the string class.
+[00:07:47.686 --> 00:07:52.686] Yeah. And if you want to know the name of this method, the name of this method is.
+[00:07:52.686 --> 00:08:03.686] And. And something that is very curious in Python is that even things that we thought were that simple
+[00:08:03.686 --> 00:08:13.686] data types such as integers and floats support the object Oread object oriented treatment.
+[00:08:13.686 --> 00:08:19.686] So in particular, you could execute the following code. You could say that.
+[00:08:19.686 --> 00:08:23.686] Let me call the method. Add on the object a.
+[00:08:23.686 --> 00:08:27.686] And they would be able to type in. And that would work. Right.
+[00:08:27.686 --> 00:08:34.686] And that would return. And an object of the type it.
+[00:08:34.686 --> 00:08:41.686] And you see here that really the int behaves like class.
+[00:08:41.686 --> 00:08:45.686] And it is even more interesting in the float case.
+[00:08:45.686 --> 00:08:51.686] Because the float is not just a variable that stores the number.
+[00:08:51.686 --> 00:08:58.686] But this variable also supports some methods. One of those methods, for example, is integer.
+[00:08:58.686 --> 00:09:02.686] Right. You can check whether you give a float number is integer.
+[00:09:02.686 --> 00:09:07.686] And this returns true or false. Depending on the weather.
+[00:09:07.686 --> 00:09:12.686] Of course, your float has any money to date, information or not.
+[00:09:12.686 --> 00:09:15.147] Thank you.

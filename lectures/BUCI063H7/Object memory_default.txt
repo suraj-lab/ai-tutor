@@ -1,0 +1,39 @@
+[00:00:09.748 --> 00:00:14.748] So we've used the variables registered two, three, four, six, five, three, seven, five.
+[00:00:14.748 --> 00:00:21.748] And while we are talking about that. I want you to keep.
+[00:00:21.748 --> 00:00:36.748] In mind, this picture from the Python tutor.
+[00:00:36.748 --> 00:00:38.748] And while we talk about those variables,
+[00:00:38.748 --> 00:00:56.748] I want you to have in mind the classical picture that we've seen in the Python Duder demonstrations where we've had them memory boxes.
+[00:00:56.748 --> 00:01:02.748] And those memory boxes had some labels and some content.
+[00:01:02.748 --> 00:01:10.672] Right. And that content was different depending on what what kind of data types is variable.
+[00:01:12.853 --> 00:01:19.853] We at. One item of the same price to both of them.
+[00:01:19.853 --> 00:01:26.853] And now we are asking by phone whether the first one is equal to another.
+[00:01:26.853 --> 00:01:33.853] Well, those two cash registers. Have the identical quantum.
+[00:01:33.853 --> 00:01:39.853] Right. Therefore, I would say that possibly they could be equal to each other.
+[00:01:39.853 --> 00:01:43.853] But the answer here would be no.
+[00:01:43.853 --> 00:01:48.029] False. So there is no equality between them. And why is it so?
+[00:01:54.141 --> 00:02:02.141] So why is it so? I think that many of you have already got the answer.
+[00:02:02.141 --> 00:02:16.141] The answer should be suggested by this Python tutor picture that they tried with with the labels and memory boxes that I tried to pull in your memory.
+[00:02:16.141 --> 00:02:23.141] But anyway, so more systematically when we call this instruction.
+[00:02:23.141 --> 00:02:30.141] Uh, the following thing happens in the memory of the them.
+[00:02:30.141 --> 00:02:39.141] We've got a new piece of memory that gets allocated and.
+[00:02:39.141 --> 00:02:48.141] At reference to that object is in the memory is stored in the given variable.
+[00:02:48.141 --> 00:02:56.141] Right. So the box labeled with the registered two, three, four, six will get the value.
+[00:02:56.141 --> 00:03:04.141] That is the reference to the memory location of the new memory that we have allocated.
+[00:03:04.141 --> 00:03:10.141] And that memory would be stored. It would be used sorted to store in the state of the.
+[00:03:10.141 --> 00:03:21.141] New cash register. OK. So we have a reference and.
+[00:03:21.141 --> 00:03:33.141] Therefore, they're registered two, three, four, six and five three seven five will be references to two different locations of the memory.
+[00:03:33.141 --> 00:03:43.141] Right. Because once we are located, new memory for the first cash register and here we allocate the memory for the second cash register.
+[00:03:43.141 --> 00:03:49.141] And these are two different pieces of memory and can be really far away from each other.
+[00:03:49.141 --> 00:03:53.141] So obviously those references are not equal.
+[00:03:53.141 --> 00:04:02.141] Right. Because the locations of the memory are different. So that's why this is false.
+[00:04:02.141 --> 00:04:11.141] So how would we implement the equality, check them between the two cash register objects,
+[00:04:11.141 --> 00:04:19.141] this check then would need to verify whether the quantum of that of the two registers is identical.
+[00:04:19.141 --> 00:04:28.141] Well, what we could do. The most logical way is just to define a method.
+[00:04:28.141 --> 00:04:41.141] And we could call this method is equal. That would take the other cash register as a parameter and that they will simply compare whether
+[00:04:41.141 --> 00:04:48.141] the content of the self as Frege's to object and the other cash register object are equal.
+[00:04:48.141 --> 00:04:57.141] And by content or by state, we, of course, mean the value over the variables at item count and the variables.
+[00:04:57.141 --> 00:05:03.141] So sorry. Total price. OK.
+[00:05:03.141 --> 00:05:12.141] So now if we repeated our program I'm here, where we called the is is equal method that we would get.
+[00:05:12.141 --> 00:05:14.141] They expect the thoughts are true, right?
+[00:05:14.141 --> 00:05:23.141] If we assume that a cash register are equal when they have the equal state equal content, then here we'd get through it.
+[00:05:23.141 --> 00:05:25.010] We should note is that, however, and it may be a bit bulky and inconvenient to use is equal method.

@@ -21,6 +21,11 @@
 | 28 | [[28 Files]] | New recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 28 files]]; embedded subtitles and displayed code reviewed. |
 | 29 | [[29 Modules and exceptions]] | New recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 29 modules and exceptions]]; start with a caller/parameter/return trace. |
 | 30 | [[30 Type hints basics]] | New recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 30 type hints]]; static-checker output comes from the lecture, not a local mypy run. |
+| 36 | [[36 Objects and classes]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 36 objects and classes]] |
+| 37 | [[37 Constructors and self]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 37 constructors and self]] |
+| 38 | [[38 Encapsulation]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 38 encapsulation]] |
+| 39 | [[39 Object memory]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 39 object memory]] |
+| 40 | [[40 Overloading]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 40 overloading]] |
 
 ## Codio problems
 | # | Problem | Status |
@@ -158,3 +163,7 @@ Big-project sessions only. Each row says what was done alone, what needed help, 
 | Date | Built | Independent | Hints / scaffolding | Slips | Evidence |
 |---|---|---|---|---|---|
 | 19/11 | Battleships `main()` (5/5 local) | The plan for both phases in your own words; Player 2 loop, `hit` message line, retry `while` condition; spotting that the prototype should be the base | I gave the nesting skeleton for Player 1, the corrected ship block, and the finished Player 2 block to compare against | "After recording" said 3 times for `is_water`/`what_hit`/`what_sunk` before tracing the `and` fixed it; read `ship[2]` as "not yet hit"; `Print`; copied `...` literally; type prompt in the wrong loop; no outer loop | runner output 5/5; the corrections in this session's chat. Not run in Codio yet. |
+
+## New OOP recordings — preparation only
+
+Five new lecture notes (36–40), five blank worksheets, and [[41 Objects and classes teaching prep]] are ready. All remain **not taught**. When choosing OOP, start at [[Worksheet 36 objects and classes]]; this does not replace the existing Battleships and functions priorities above. No claim about learner understanding was made. The course map was left unchanged to preserve its pre-existing edits.

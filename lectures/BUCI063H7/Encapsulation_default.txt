@@ -1,0 +1,46 @@
+[00:00:06.905 --> 00:00:11.905] Feature of the object oriented programing that is really, again,
+[00:00:11.905 --> 00:00:21.905] at the foundation of this methodology and which is curiously not really present in Python.
+[00:00:21.905 --> 00:00:29.905] And this feature is called The Encapsulation. So why do we need the encapsulation?
+[00:00:29.905 --> 00:00:42.905] Well, the encapsulation allows us to hide some parts of our class from, let's say.
+[00:00:42.905 --> 00:00:57.905] On unwanted manipulations. Right. So if it if our cash register was a physical device, then, of course its manufacturer locks it in some way.
+[00:00:57.905 --> 00:01:05.905] It allows you to operate this cash register in an expected way, such as by pressing buttons, switching on and off.
+[00:01:05.905 --> 00:01:12.905] But that doesn't expect you to open the cash register and change the components
+[00:01:12.905 --> 00:01:19.905] of it because otherwise you would you are risking to damage the cash register.
+[00:01:19.905 --> 00:01:24.905] Similar things happens in programing.
+[00:01:24.905 --> 00:01:32.905] If I was a developer of the cash register class and I wanted to supply this class for use by some other programmers,
+[00:01:32.905 --> 00:01:41.905] I wants to make it somehow reliable. Yeah. So in that case, I would.
+[00:01:41.905 --> 00:01:49.905] Like the user of this class, to only use this class in the safe way, object of the class in the safe way.
+[00:01:49.905 --> 00:01:53.905] So it's fine if they clear the cash register. It's fine if they add item.
+[00:01:53.905 --> 00:01:59.905] It's fine if they get the information about the total account and price.
+[00:01:59.905 --> 00:02:02.905] But I don't want them to do actually more.
+[00:02:02.905 --> 00:02:13.905] I don't want them to go inside the components of this class and play with them in a way that could potentially lead to inconsistency.
+[00:02:13.905 --> 00:02:24.905] So, for example, I would like the user of my class to work with the variables item, count them total price Direk.
+[00:02:24.905 --> 00:02:32.905] Again, I wouldn't want, for example, the user who writes the code of some.
+[00:02:32.905 --> 00:02:39.905] Main program to get the cash register, two, three, four, six.
+[00:02:39.905 --> 00:02:45.905] That was consistently populated and used before.
+[00:02:45.905 --> 00:02:54.905] And now suddenly to take the variable of the variable total price of the cash register and set it to some unexpected value.
+[00:02:54.905 --> 00:03:04.905] Right. Without actually adding the items that cost that that sum up to the cost of this, then.
+[00:03:04.905 --> 00:03:10.905] So I want to avoid this, because that would leave leave my.
+[00:03:10.905 --> 00:03:18.905] That would bring my cash register to an inconsistent state and for that.
+[00:03:18.905 --> 00:03:30.905] In more mature, object oriented programing languages such as Java and C++, there is an articular.
+[00:03:30.905 --> 00:03:40.905] Instructions that you can write them the code and you can declare some variables or also the methods to be restricted.
+[00:03:40.905 --> 00:03:50.905] Right. And you're restricted, that means that they cannot be X this X just from the function that methods outside of the defining plus.
+[00:03:50.905 --> 00:03:54.905] Right. So in the end,
+[00:03:54.905 --> 00:04:04.905] in a job I could drive that my variable total price is private and that would disallow
+[00:04:04.905 --> 00:04:15.905] actually setting any value of this variable from the code that is external to this class.
+[00:04:15.905 --> 00:04:22.905] So in Python, we've mentioned already many times it is a very liberal programing language.
+[00:04:22.905 --> 00:04:28.905] It allows us it allows you to do many things and we'll try to force many things until your program breaks.
+[00:04:28.905 --> 00:04:33.905] So there is no restriction. Right.
+[00:04:33.905 --> 00:04:42.905] So you can not say that some variables are private or restrict.
+[00:04:42.905 --> 00:04:48.905] But in fact, the programmers. Developed a convention.
+[00:04:48.905 --> 00:04:53.905] And this convention is reflected, for example, in the documentation of the methods.
+[00:04:53.905 --> 00:05:06.905] If you would read the documentation of some classes that you use and the conventions says that if you have a variable that starts with the underscore.
+[00:05:06.905 --> 00:05:12.905] Then this variable is restricted. And four or yeah, or private.
+[00:05:12.905 --> 00:05:18.905] So it means that you are not supposed to in your external program.
+[00:05:18.905 --> 00:05:31.905] The program that is not part of your class to assign this variable to sound value or read even this variable directly.
+[00:05:31.905 --> 00:05:36.905] Yeah. So you should not do that. Well, again.
+[00:05:36.905 --> 00:05:39.905] In Python, you will always, always be able to do that.
+[00:05:39.905 --> 00:05:46.905] But the idea here that you should follow this convention and follow with good practice of programing.
+[00:05:46.905 --> 00:05:55.905] So that's why the variables that we've used so far in our class, such as total price or count, had the underscore.
+[00:05:55.905 --> 00:05:59.905] Yeah, because we wanted those variables to be protected.
+[00:05:59.905 --> 00:06:14.857] And we wanted to let the user of our class know that he should not or she should not operate with those variables directly in the main program.

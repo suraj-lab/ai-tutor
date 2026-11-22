@@ -1,0 +1,118 @@
+[00:00:00.098 --> 00:00:09.098] Hi, everyone. In today's video lesson, we are going to talk about the object oriented programing.
+[00:00:09.098 --> 00:00:20.098] Firstly in general and then, of course, specifically, we are going to talk about how it works in Python.
+[00:00:20.098 --> 00:00:24.098] Let me first give you a high level overview.
+[00:00:24.098 --> 00:00:33.098] The object oriented programing is so that you do not think that there's some kind of magic that solves all the world's problems.
+[00:00:33.098 --> 00:00:46.098] In principle, it takes just a very convenient methodology of writing programs and organizing the code.
+[00:00:46.098 --> 00:01:02.098] And this methodology became very popular since 90s and it became very popular because, in fact, it is really convenient to write programs in that way.
+[00:01:02.098 --> 00:01:10.098] So what is in them? At the foundation of this methodology.
+[00:01:10.098 --> 00:01:17.098] Well, the main idea here is that the code is written around an object.
+[00:01:17.098 --> 00:01:23.098] And we've mentioned in one of our earlier sessions what is an object?
+[00:01:23.098 --> 00:01:31.098] Object is an entity. That is characterized by two.
+[00:01:31.098 --> 00:01:46.098] All right, so first of all, it is it's data and it's the variables that store that and describe the state of an object.
+[00:01:46.098 --> 00:01:51.098] And it is and another parameter is methods.
+[00:01:51.098 --> 00:02:02.098] It's the definition of the operations that. Can access or even change the state of the object?
+[00:02:02.098 --> 00:02:08.098] Let's go ahead with a very simple example straight away.
+[00:02:08.098 --> 00:02:17.098] An example of an object is the cash register to make a good example, we have to think of a very concrete cash register.
+[00:02:17.098 --> 00:02:23.098] So let's say this is the register with I.D. two, three, four, six.
+[00:02:23.098 --> 00:02:26.098] And it is positioned at the desk at a certain place.
+[00:02:26.098 --> 00:02:34.098] It is a very concrete object. Then what does its data what characterizes this state?
+[00:02:34.098 --> 00:02:45.098] Well. In our example, let's assume that it is only two things that characterize the state of our cash register.
+[00:02:45.098 --> 00:02:54.098] First of all, is the set of Sari's the number of items that were registered or counted.
+[00:02:54.098 --> 00:03:03.098] And this cash register at the current transaction. And also the total price of this current transaction.
+[00:03:03.098 --> 00:03:08.098] And what other methods of this? Cash register.
+[00:03:08.098 --> 00:03:19.098] Well, let's use just for the first one would be ad and to call the methods that we supply
+[00:03:19.098 --> 00:03:26.098] a price of a new item on the guest register that registers or adds another item.
+[00:03:26.098 --> 00:03:33.098] There is a method. Check the total price where the register would report you at the total price.
+[00:03:33.098 --> 00:03:42.098] Currently is. And and there is a method that checks the number of items as a result of this method.
+[00:03:42.098 --> 00:03:48.098] The cash register would report how many items it has in the current transaction.
+[00:03:48.098 --> 00:03:54.098] Then there is a method clear that where the cash register would.
+[00:03:54.098 --> 00:04:04.098] Erase all the items and their prices that have been recorded in the current transaction.
+[00:04:04.098 --> 00:04:08.098] Means that you would terminate this transaction at this point and start.
+[00:04:08.098 --> 00:04:17.098] And you also observed that here the two methods named that are ad and clear.
+[00:04:17.098 --> 00:04:22.098] Are essentially different to the two methods in the middle.
+[00:04:22.098 --> 00:04:26.098] Check the total price and check the number of items.
+[00:04:26.098 --> 00:04:37.098] The main difference here is that those two methods and clear essentially change the state of the object.
+[00:04:37.098 --> 00:04:45.098] And did they actually do not report and those two methods, however, that check that they check methods,
+[00:04:45.098 --> 00:04:51.098] they do not change the state of an object, they just access the state of the object.
+[00:04:51.098 --> 00:04:58.098] I read some information and then report this information to the outside world.
+[00:04:58.098 --> 00:05:10.098] Now, if we had this cash register defined and how to define it, we are going to talk about that in a few minutes in our by some program.
+[00:05:10.098 --> 00:05:19.098] We wouldn't be able to write such code that essentially gives the instructions or talks to our object.
+[00:05:19.098 --> 00:05:29.098] Cash register, two, three, four, six. We would say that we want to add an item and then we supply a given price to it.
+[00:05:29.098 --> 00:05:36.098] The next line of code, if it is like that, would add another item to the cash register.
+[00:05:36.098 --> 00:05:41.098] Now we could call this method, get the count the checks.
+[00:05:41.098 --> 00:05:46.098] How many items we've had so far?
+[00:05:46.098 --> 00:06:00.098] This method would return and the Maric variable say an integer variable, and we can assign variable M in our main program to this value.
+[00:06:00.098 --> 00:06:06.098] So the M in this example would get the value to.
+[00:06:06.098 --> 00:06:14.098] We could call the get the total method. Um.
+[00:06:14.098 --> 00:06:23.098] So here we. The total value. That doesn't present this record that this 1766.
+[00:06:23.098 --> 00:06:30.098] So we could catch this value and assign it to the variable and.
+[00:06:30.098 --> 00:06:36.098] And finally, we could say clear to the cash register, two, three, four, six.
+[00:06:36.098 --> 00:06:44.098] And what did does it? Sets the number of items and the total to zero, right?
+[00:06:44.098 --> 00:06:49.098] So it clears the transaction. OK.
+[00:06:49.098 --> 00:07:01.098] Yeah. And then we could start adding more items. And that would work like that again, if we want.
+[00:07:01.098 --> 00:07:14.098] OK. Now let's write another line of the code, which does now add item, but not to our cash register.
+[00:07:14.098 --> 00:07:18.098] Two, three, four, six. But we are using now another cash register.
+[00:07:18.098 --> 00:07:25.098] Five, three, seven, five. And here we want to do that.
+[00:07:25.098 --> 00:07:28.098] We want to do that to this cash register as well.
+[00:07:28.098 --> 00:07:39.098] In particular, an item because we want to be able to do that to any cash register of the similar type.
+[00:07:39.098 --> 00:07:51.098] And here at the register, two, three, four, six and five three seven five are of similar type.
+[00:07:51.098 --> 00:07:56.098] What does it mean, however, that they are of similar type?
+[00:07:56.098 --> 00:08:06.098] And to explain this, we need to understand that the notion of the object oriented programing that is a class.
+[00:08:06.098 --> 00:08:22.098] So essentially, class is a recipe or a blueprint like this one here in the picture for creating multiple objects that are all similar to a Java.
+[00:08:22.098 --> 00:08:29.098] So, you know, a previous example we could have Mesnier registers.
+[00:08:29.098 --> 00:08:39.098] All of them are very concrete individual objects. And they would be all similar to a job in particular they would support.
+[00:08:39.098 --> 00:08:45.098] They would have the same data that not not the date, the instance.
+[00:08:45.098 --> 00:08:51.098] So not the concrete venis of the data, but the same variables that describe the state of them.
+[00:08:51.098 --> 00:08:57.098] And the same methods. Of that.
+[00:08:57.098 --> 00:09:04.098] And in that case, all those concrete cash registers would be the instances of that.
+[00:09:04.098 --> 00:09:12.098] General class and the class in this case would be called simply the cash register with the capital.
+[00:09:12.098 --> 00:09:19.098] Let us see. By the way. In Python, it is recommended.
+[00:09:19.098 --> 00:09:30.098] Of course, it depends on which coding style you follow. But typically you would write classes if you define classes yourself.
+[00:09:30.098 --> 00:09:45.098] With the Capitol left. So what does the relationship between the classes and their instances or objects?
+[00:09:45.098 --> 00:09:56.098] Let's consider another simple example. This may be more transparent than this cash register example, supposed to have a class car.
+[00:09:56.098 --> 00:10:02.098] And this class includes in itself infinitely many various cars.
+[00:10:02.098 --> 00:10:10.098] And, OK, car is a class. But what are the instances of this class or the objects?
+[00:10:10.098 --> 00:10:16.098] Well, each particular car with its particular characteristics,
+[00:10:16.098 --> 00:10:27.098] such as green for most time with the gasoline age engine produced in 1962 with the license plate number, blah, blah, blah.
+[00:10:27.098 --> 00:10:33.098] This is an object and it is of the classic car. And of course, the cloth car has many of them.
+[00:10:33.098 --> 00:10:42.098] For example, red Toyota Prius with the electricity engine with a certain license plate number.
+[00:10:42.098 --> 00:10:52.098] It's another instance of this class. So the classes specified by the variable names.
+[00:10:52.098 --> 00:10:59.098] And those names, they store essentially the state of each class.
+[00:10:59.098 --> 00:11:07.098] And by. The set of methods.
+[00:11:07.098 --> 00:11:14.098] And each method from that set is specified by, first of all, its name.
+[00:11:14.098 --> 00:11:18.098] Such a clear they're required arguments. All right.
+[00:11:18.098 --> 00:11:26.098] So the methods, they behave similarly to functions. They also can take some arguments.
+[00:11:26.098 --> 00:11:38.098] We are going to see the examples of that. Just a minute. And, of course, the code that implements them.
+[00:11:38.098 --> 00:11:45.098] OK, let's look at our first object oriented program and buy some.
+[00:11:45.098 --> 00:11:49.098] Well, it's not really our first dog grant program, but it's the first program.
+[00:11:49.098 --> 00:11:54.098] That's where we define a class, a new class ourselves.
+[00:11:54.098 --> 00:12:02.098] And this class is the cash register. In that case, let's first consider a simple implementation of that class.
+[00:12:02.098 --> 00:12:08.098] We would like to see that it doesn't actually run like that. But anyway, it's good to start with.
+[00:12:08.098 --> 00:12:20.098] So our class cash register, as shown here, has four methods, and they are essentially those methods that we have discussed before.
+[00:12:20.098 --> 00:12:34.098] So we can clear the cash register and the implementation of the clear method essentially tells us that we have.
+[00:12:34.098 --> 00:12:42.098] The variable item count. And the variable total price.
+[00:12:42.098 --> 00:12:46.098] And we sat them both to zero. Yeah.
+[00:12:46.098 --> 00:12:56.098] So this. Variables will be the state variables of the class.
+[00:12:56.098 --> 00:13:06.098] That essentially characterizes the state of an object in our class, uh, at the moment, let's ignore this instruction self.
+[00:13:06.098 --> 00:13:13.098] But it is very important. We are going to talk about it about in a minute.
+[00:13:13.098 --> 00:13:21.098] So then we have an implementation of the method at item.
+[00:13:21.098 --> 00:13:27.098] And in an item requires an argument or a barometer that this prize.
+[00:13:27.098 --> 00:13:35.098] It is a price of a certain of a new item that we're adding.
+[00:13:35.098 --> 00:13:40.098] And what do we do here in this coat while we increase item come by one.
+[00:13:40.098 --> 00:13:47.098] And we increase the ultimate price by the price that we supply.
+[00:13:47.098 --> 00:13:52.098] And to assume all methods that are simple to implement are get told to get the count.
+[00:13:52.098 --> 00:14:02.098] They simply return the values of the variable total price and item count.
+[00:14:02.098 --> 00:14:10.098] OK, let's see how we could create.
+[00:14:10.098 --> 00:14:17.098] And the cash register in the code of our main program.
+[00:14:17.098 --> 00:14:21.098] And how we could use them after we have supplied these blueprints.
+[00:14:21.098 --> 00:14:26.098] Yeah. This definition of the class cash register.
+[00:14:26.098 --> 00:14:36.098] Well, the first instruction here creates a new instance of the class or a new object of the type cash register.
+[00:14:36.098 --> 00:14:42.098] And there is a variable register, two, three, four, six.
+[00:14:42.098 --> 00:14:46.098] As you would expect, you could use any variable here, right?
+[00:14:46.098 --> 00:14:55.098] ABC or whatever. And this variable will be associated with this particular object that we have just great.
+[00:14:55.098 --> 00:15:03.098] Now we are creating a new object and there is a variable register, five three seven five.
+[00:15:03.098 --> 00:15:11.098] That is. Used to handle this new object, not just that this object.
+[00:15:11.098 --> 00:15:19.098] These objects are in the back. Fred, this instance of the class in this instance of the class are completely different.
+[00:15:19.098 --> 00:15:29.098] And so we could start writing the code or to give the instructions of two different instances of this class so we could take the registered two,
+[00:15:29.098 --> 00:15:34.098] three, four, six and add an item to it. And then the same way we could add an item.
+[00:15:34.098 --> 00:15:37.215] The register. Five. Three, seven, five. OK.
