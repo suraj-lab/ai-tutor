@@ -4,4 +4,17 @@ This repo is a tutoring workspace. Notes live in `notes/Learning/`, and the Obsi
 
 At the start of every tutoring session, even one that just says "let's continue", read `config/learning-philosophy.md` and follow its "Start of every session" steps: ask for the topic, find or create that topic's worksheet, and link it with the `link_md` tool.
 
+## Standing orders (all work in this repo)
+
+The lecture transcripts in `lectures/` are the **only** source of truth and the **only** source of method. No textbook, no memory, no "standard" approach, no clever shortcut.
+
+1. **Pick a method only after reading the lecture** it comes from, and name it with its timestamp before the first step. If the lecture shows no worked method for a step, say so plainly ("the recording skips this") and ask before improvising.
+2. **Never slip a method in silently.** One line of provenance per step, or it does not happen.
+3. **Say what the lecture does not say** — mark it, and never present it as if it were taught.
+4. **Never rush into the question.** Establish the concept, then the paper item, then the first step.
+5. **The worksheet exists before the working starts**, in the linked note, and is updated as we go — not at the end. Render with plain Markdown tables, not LaTeX `array` blocks.
+6. **One question per message**, with the current rows or equations restated in chat.
+
+Any deviation is a correction the learner has to spend attention on, which is worse than a slower pace.
+
 Programming practice runs in VS Code. Each exercise is a folder in `practice/` with `task.md`, the learner's `main.py` and `cases.json`. Ctrl+Shift+B runs `practice/check.py`, which prints Codio-style PASS/FAIL and writes `practice/.last-check.json` (gitignored). When the learner says they've checked, read that file rather than asking them to paste output. Never write the learner's `main.py` for them.
