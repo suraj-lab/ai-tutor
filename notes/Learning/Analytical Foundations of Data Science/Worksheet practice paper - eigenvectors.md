@@ -3641,3 +3641,60 @@ What do you get?
 
 ---
 ---
+
+
+Here is the complete answer for part (c):
+
+\[
+A^5+3A^3=
+\begin{pmatrix}
+-1104&-2768&-2544\\
+-1160&-168&-1272\\
+2320&-2096&1328
+\end{pmatrix}
+\]
+
+**How we got there:**
+
+1. From part (b), \(A=PDP^{-1}\), so \(A^k=PD^kP^{-1}\).
+2. That makes \(A^5+3A^3=P(D^5+3D^3)P^{-1}\), and the powers of \(D\) are just the powers of its diagonal entries: \(56\), \(1216\), \(-1216\).
+3. Multiply by \(P\), then by \(P^{-1}\).
+
+I checked all of this in Python, and it matches a direct calculation of \(A^5+3A^3\).
+
+The worksheet now records Task 2(a)–(c), including every annotated row operation.
+
+Two things are still open:
+- Write your own explanation of the **approach** for (a) and (c), since the paper asks for it.
+- The paper still has **Task 3 (SVD)** and **Task 4 (Boolean logic)**.
+
+The notes are committed locally (`484eb70`) but not pushed. The unrelated changes in your working tree are untouched.
+
+---
+---
+
+
+Saved and pushed (`484eb70`, then `f634068` for the session rating).
+
+**Where we stopped:**
+- Task 1 ✅ (last session)
+- Task 2(a), (b), (c) ✅ today
+- Task 3 (SVD) and Task 4 (Boolean logic) still to do
+- Your own written explanations for (a) and (c) are still owed
+
+Next session picks up at Task 3, starting from the SVD lecture.
+
+I added a session rating table to the module's progress file; that's a new section there, so delete it if you'd rather not track ratings for maths.
+
+Nothing else in your working tree was touched: `config/course.md`, the Battleships worksheet, `.obsidian/`, the `Sec 2_*` transcripts and the untracked probability notes remain uncommitted.
+
+---
+---
+
+
+Noted and pushed (`4fba14b`). The progress file now says: for Tasks 3 and 4, skip the difficult parts; do only the straightforward ones.
+
+Next session starts at Task 3 (SVD), with that rule in place.
+
+---
+---

@@ -76,3 +76,11 @@ Shall I commit and push only the new Python materials and progress update, leavi
 
 ---
 ---
+
+
+Committed and pushed to `origin/main`: **`40d4b70`** — Python OOP lecture notes, worksheets and lessons.
+
+Unrelated changes were left untouched and uncommitted.
+
+---
+---

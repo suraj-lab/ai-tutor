@@ -827,3 +827,110 @@ Next is Task 2 — eigenvectors and eigendecomposition. Your record says those a
 
 ---
 ---
+
+
+Stopped. Task 1 is recorded and pushed (`d1c0d2c`): the results tables, the slips, and “Task 2 next” in **[[Worksheet practice paper - vectors]]** and the module’s `00 Progress.md`.
+
+Three things to re-test unannounced next time, from this session’s slips:
+
+- \((-3)^2=9\), not \(-9\)
+- multiply the two lengths **before** dividing in \(\cos\theta\)
+- \((-9)^2=81\) when finding a length
+
+Untouched files in your working tree are not mine: `config/course.md`, two Battleships worksheets, the untracked Probability notes and `Sec 2_*` transcripts, `.obsidian/`. I left them out of the commit.
+
+For the Python lectures: `notes/Learning/Principles of Programming/` is up to date on your side.
+
+---
+---
+
+
+Committed and pushed: `65d5f1a` — both Battleships worksheets plus the untracked `Battleships feedback - next-project checklist.md` (I took that as part of the finished project; say if you wanted it left out).
+
+Still uncommitted, untouched by me:
+
+- `config/course.md` — modified
+- `.obsidian/`, `lectures/BUCI091H7/Sec 2_1..2_4_default.txt` — untracked
+- the Probability notes and four worksheet notes (23–27) — untracked
+- the practice-paper worksheet shows modified again because my chat replies are appended to it
+
+Worth knowing: the module notes 23–27 and the four probability worksheets are written but never committed. Want those in too?
+
+---
+---
+
+
+We stopped after **Task 1 (vectors)**. The next part is **Task 2: eigenvectors and eigendecomposition**.
+
+I’ve linked the existing worksheet; open **Worksheet practice paper - vectors** in Obsidian.
+
+I haven’t pulled from Git: there are existing local changes, including to this worksheet, and I don’t want to risk overwriting them. Shall we continue with Task 2?
+
+---
+---
+
+
+Let’s begin with a quick warm-up before Task 2.
+
+What is \((-3)^2\)?
+
+---
+---
+
+
+Correct: \((-3)^2 = (-3)\times(-3)=9\).
+
+For Task 2, we’ll start with the idea of an eigenvector.
+
+Suppose a matrix changes the vector \(\begin{pmatrix}1\\2\end{pmatrix}\) into \(\begin{pmatrix}3\\6\end{pmatrix}\).
+
+**What number could you multiply both entries of the first vector by to get the second?**
+
+---
+---
+
+
+Exactly: multiplying both entries by **3** gives \(\begin{pmatrix}3\\6\end{pmatrix}\).
+
+The matrix has stretched the vector without moving it off its original line. That makes \(\begin{pmatrix}1\\2\end{pmatrix}\) an **eigenvector** of this matrix. The number it was multiplied by, **3**, is its **eigenvalue**.
+
+Now suppose a matrix changes \(\begin{pmatrix}1\\2\end{pmatrix}\) into \(\begin{pmatrix}2\\5\end{pmatrix}\).
+
+Can you get the second vector by multiplying **both entries** of the first by the same number?
+
+---
+---
+
+
+Correct. The first entry was multiplied by **2**, but \(2\times2=4\), not \(5\). So it wasn’t the same multiplier for both entries.
+
+For this matrix, \(\begin{pmatrix}1\\2\end{pmatrix}\) is **not** an eigenvector.
+
+One more: a matrix changes \(\begin{pmatrix}1\\2\end{pmatrix}\) into \(\begin{pmatrix}-2\\-4\end{pmatrix}\).
+
+Is \(\begin{pmatrix}1\\2\end{pmatrix}\) an eigenvector of this matrix?
+
+---
+---
+
+
+Yes! Both entries are multiplied by the same number, so it is an eigenvector.
+
+\[
+\begin{pmatrix}1\\2\end{pmatrix}
+\quad\longrightarrow\quad
+\begin{pmatrix}-2\\-4\end{pmatrix}
+\]
+
+What is its **eigenvalue**—the number both entries were multiplied by?
+
+---
+---
+
+
+Correct: the eigenvalue is **\(-2\)**. The negative sign means the vector points in the opposite direction, but it stays on the same line.
+
+Next, let’s look at the actual paper. Do you have Task 2 in front of you?
+
+---
+---
