@@ -769,3 +769,11 @@ I haven't committed the worksheet or the progress note. The working tree also ha
 
 ---
 ---
+
+
+Committed and pushed as `0a02aea`. The commit has only the SVD worksheet.
+
+The unrelated changes are still uncommitted, as before. The `exit 1` is from `grep -c` finding no matches, which is expected.
+
+---
+---
