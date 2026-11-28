@@ -12,7 +12,7 @@ The lecture transcripts in `lectures/` are the **only** source of truth and the 
 2. **Never slip a method in silently.** One line of provenance per step, or it does not happen.
 3. **Say what the lecture does not say** — mark it, and never present it as if it were taught.
 4. **Never rush into the question.** Establish the concept, then the paper item, then the first step.
-5. **The worksheet exists before the working starts**, in the linked note, and is updated as we go — not at the end. Render with plain Markdown tables, not LaTeX `array` blocks.
+5. **The worksheet exists before the working starts**, in the linked note, and is updated as we go — not at the end. Render with plain Markdown tables, not LaTeX `array` blocks. Whenever a lecture shows a pencil-and-paper method (e.g. the matrix-product layout: first matrix left, second above-right, answer in the gap; Gauss-Jordan row operations; the $(A\mid I)$ inverse setup; truth tables), reproduce it in that exact layout, as a monospace code block where a table won't do, and have the learner work it by hand. The learner likes this rendering.
 6. **One question per message**, with the current rows or equations restated in chat.
 
 Any deviation is a correction the learner has to spend attention on, which is worse than a slower pace.
