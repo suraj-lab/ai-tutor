@@ -1,0 +1,75 @@
+[00:00:00.066 --> 00:00:05.066] Now let's discuss just several extra things that fit into this topic.
+[00:00:05.066 --> 00:00:15.066] The first thing is that in Python, you can use this so-called class wide constants.
+[00:00:15.066 --> 00:00:25.066] Yeah, they're actually not constants because you know that Python does not allow you to enforce something that you cannot change later.
+[00:00:25.066 --> 00:00:32.066] So Python doesn't really have constants. However, according to the Convention of programing Python.
+[00:00:32.066 --> 00:00:43.066] When you work with the class white. Entities such as variables defined for the whole class unit.
+[00:00:43.066 --> 00:00:48.066] You do not need to change them right after setting them up.
+[00:00:48.066 --> 00:01:01.066] OK, so, um. Let's consider, first of all, to explain this the use of classical global variables in Python.
+[00:01:01.066 --> 00:01:09.066] Yeah, that could also be used as constants. Suppose that we have such a variable speed.
+[00:01:09.066 --> 00:01:18.066] And we want to have a function distance traveled in and done this function takes time as an argument and returns.
+[00:01:18.066 --> 00:01:28.066] How much distance was traveled in this time and the speed as a consequence that this said globally in the program?
+[00:01:28.066 --> 00:01:36.066] Now, so we can use a similar feature, but restricted to certain classes.
+[00:01:36.066 --> 00:01:43.066] Suppose that we have two classes. One is the fast lunar lander. And another one is the slow lunar lander.
+[00:01:43.066 --> 00:01:52.066] So we can set. The class wide, constant speed, two, three point two in the fast lunar lander.
+[00:01:52.066 --> 00:01:59.066] And we can use actually the same name speed in the context of the class.
+[00:01:59.066 --> 00:02:08.066] Slow lunar lander set another value to it, and this will be the constant speed for the class.
+[00:02:08.066 --> 00:02:18.066] Slow lunar lander. Now, notice that we can refer to the first one by using this notation fast lunar lander dot speed.
+[00:02:18.066 --> 00:02:28.066] And we can refer to the second Y by using this notation sloes lunar lander dot speed.
+[00:02:28.066 --> 00:02:35.066] So there will be actually the distinct, constant values. So it is sometimes useful to have a constant that would be visible.
+[00:02:35.066 --> 00:02:41.066] And that would be defined for all objects of the certain class and not of the other classes.
+[00:02:41.066 --> 00:02:46.066] And if you need that, then what you would use is that class white.
+[00:02:46.066 --> 00:02:50.066] Constance. OK.
+[00:02:50.066 --> 00:03:05.066] Another thing that you need to know when you use object oriented programing and inheritance is that in Python there is a standard super class object.
+[00:03:05.066 --> 00:03:16.066] And this is the top level class, right? All the other classes in Python are inherited from this class object.
+[00:03:16.066 --> 00:03:27.066] A and they're inherited often implicitly, right, because you do not need to write that your class employees inherited from the class object.
+[00:03:27.066 --> 00:03:39.066] It will be automatically so. And one of the interesting consequences of that for us is that.
+[00:03:39.066 --> 00:03:49.066] There are certain methods. That are available for every class that you use in Python programs.
+[00:03:49.066 --> 00:03:57.066] And one of such method is this method SDR. With two underscores.
+[00:03:57.066 --> 00:04:05.066] And the purpose of this method is to return as Thring representation of an object.
+[00:04:05.066 --> 00:04:17.066] And they string risk representation is used in different contexts and most important context of using it is that is used for printing.
+[00:04:17.066 --> 00:04:23.066] So, for example, suppose that you have a list, you know, that list is a class in Python.
+[00:04:23.066 --> 00:04:27.066] And if you create a concrete list, it is an object of that class.
+[00:04:27.066 --> 00:04:32.066] When I call. Print on a list.
+[00:04:32.066 --> 00:04:36.066] And I know you've done that probably several times.
+[00:04:36.066 --> 00:04:50.066] You see that the result of the printing is actually a nicely looking string that has this square brackets and some content in between them.
+[00:04:50.066 --> 00:05:01.066] And in fact, this formation of this treeing is performed by the implementation of the method SDR of the class list.
+[00:05:01.066 --> 00:05:07.066] Sorry, there should be Eliscu one here, not just toastie to type.
+[00:05:07.066 --> 00:05:20.066] Right. So those two instructions are equivalent. So but let's see what would happen if we tried to use PRAnd on.
+[00:05:20.066 --> 00:05:25.066] The object. Keith. Yeah. You remember it is the same case.
+[00:05:25.066 --> 00:05:39.066] That is an instance of the hair teaching employee. Well, the result that we would get is as Trink.
+[00:05:39.066 --> 00:05:48.066] That looks. Like that? Yeah. And this information is clearly not very useful.
+[00:05:48.066 --> 00:05:59.066] So we know that the Keith is. An object of the class employee also, by the way, of the teaching employee,
+[00:05:59.066 --> 00:06:05.066] and we could provide more relevant information about him rather than just that.
+[00:06:05.066 --> 00:06:14.066] So how could we do that? We could override.
+[00:06:14.066 --> 00:06:25.066] Their method underscore as TR in our implementation of the class employee, how we would do that,
+[00:06:25.066 --> 00:06:33.066] well, we would do it in the standard way of how we typically overwrite the methods.
+[00:06:33.066 --> 00:06:41.066] What we do, we simply provide an alternative implementation of the method as TR.
+[00:06:41.066 --> 00:06:47.066] That would be appropriate for an object of the class employee. And what would be such an implementation in that case?
+[00:06:47.066 --> 00:06:58.066] Well, let's return the name, the payroll number and the salary in once Trink that is formed like that.
+[00:06:58.066 --> 00:07:07.066] And we could say that this is a good implementation of the SDR method for their class employee.
+[00:07:07.066 --> 00:07:20.066] So if we've done that. So if we did this overriding. After calling Print Kiff, we would get actually a nice information.
+[00:07:20.066 --> 00:07:28.066] That tells us the name, the payroll number and the salary.
+[00:07:28.066 --> 00:07:31.066] So just to repeat this again.
+[00:07:31.066 --> 00:07:46.066] Technically, what we're doing here is the overriding of the method underscore art is TR that was defined in the top level class object.
+[00:07:46.066 --> 00:07:56.066] And why we could do that? Well, because the employee class is a subclass of the object class because everything so
+[00:07:56.066 --> 00:08:05.066] every user defined class in Python is a surplus of the top level class object.
+[00:08:05.066 --> 00:08:16.066] OK, so another useful thing for programing in general, but also with objects, is the non reference.
+[00:08:16.066 --> 00:08:31.066] So recall that for the constructors it was essential to provide some initial values to all the variables of the object to all the state variables.
+[00:08:31.066 --> 00:08:38.066] So they. Here we used.
+[00:08:38.066 --> 00:08:49.066] So here we are. We were provided some initial values for the name and the payroll number and for the salary as it was meant to be an integer number,
+[00:08:49.066 --> 00:08:58.066] we could set zero as the initial value for the department since it was a string.
+[00:08:58.066 --> 00:09:11.066] We've set this string as the initial value, but in another situation, our department variable could be a list, for example.
+[00:09:11.066 --> 00:09:17.066] Yeah, it could be a list of suppose that employee could have several departments.
+[00:09:17.066 --> 00:09:28.066] They could be all strengths in one list. In that case, the initial value was that we could use could be the empty list.
+[00:09:28.066 --> 00:09:38.066] But what if the department was something more complex? Suppose, for example, that we've had another class department and object was the.
+[00:09:38.066 --> 00:09:41.566] Of that class that represents some concrete department was used.
+[00:09:42.331 --> 00:09:48.331] Was assigned to a concrete employee.
+[00:09:48.331 --> 00:09:52.331] Right. A concrete academic employee.
+[00:09:52.331 --> 00:10:02.331] Then what would we set it to as the initial value if it was not known yet if that object department was not created yet?
+[00:10:02.331 --> 00:10:08.331] We need some dommy value for that, obviously. Right. And then dommy value.
+[00:10:08.331 --> 00:10:14.331] That works universally in such a situation. Is the num num.
+[00:10:14.331 --> 00:10:23.331] Is the. Reserved. Keyword of Python, and you could say that self department is equal to none.
+[00:10:23.331 --> 00:10:37.331] Um. To say that actually the concrete object that we want to put here does not exist yet and we use it sort of like a dummy or a plot.
+[00:10:37.331 --> 00:10:46.331] Notice that non. Strictly speaking, does not have to do anything with the classes, you could use it anywhere in your program.
+[00:10:46.331 --> 00:10:52.331] Right. If you create a new variable in your Python programing, you don't know what value to give it.
+[00:10:52.331 --> 00:10:56.321] You could give it the value known as well. And that's all for now.

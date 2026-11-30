@@ -1,0 +1,126 @@
+[00:00:02.358 --> 00:00:06.358] Let me first describe some motivation behind why we need this.
+[00:00:06.358 --> 00:00:14.358] Why do we need the inheritance? Well, let's start with the simple running example for today.
+[00:00:14.358 --> 00:00:21.358] We will make this example gradually, more and more complex. So the basic part of it is the folding.
+[00:00:21.358 --> 00:00:28.358] We want to have a class employee that allows us to work with.
+[00:00:28.358 --> 00:00:39.358] Data of a university employee. So in particular, we want to record the name of that person on his payroll number, his salary.
+[00:00:39.358 --> 00:00:45.358] And that's that's actually all the state variables that we need at the moment.
+[00:00:45.358 --> 00:00:49.358] So we want to have a constructor that creates the new object.
+[00:00:49.358 --> 00:00:58.358] And when we construct and you object of that class, we need to set his name and we need to set his payroll number.
+[00:00:58.358 --> 00:01:02.358] So we assume that they are known from the beginning salary. We will set it later.
+[00:01:02.358 --> 00:01:05.358] Initially, let's just.
+[00:01:05.358 --> 00:01:18.358] Make it zero and we will provide another method of the class that is set salary that allows us to update the salary of a given employee object.
+[00:01:18.358 --> 00:01:21.358] Then we have a method start to report here.
+[00:01:21.358 --> 00:01:31.358] And what this method does. It returns a string that will later can use to print the information or do something
+[00:01:31.358 --> 00:01:35.358] with the information of the given employee and the information that we return.
+[00:01:35.358 --> 00:01:43.358] Here is his name or her name. The payroll number and the salary.
+[00:01:43.358 --> 00:01:52.358] All right. With some separates and between so it is essentially as drink constructed in that way.
+[00:01:52.358 --> 00:02:04.358] OK. Suppose that we have this basic class employee and now we want to have in our system also an academic employee.
+[00:02:04.358 --> 00:02:11.358] And this is the class that we want to use to maintain the data of the academic employees.
+[00:02:11.358 --> 00:02:15.358] And how are the academic employees different to the employees?
+[00:02:15.358 --> 00:02:28.358] Well, let's say in this simple example, they simply have, in addition, a department data that is assigned to them.
+[00:02:28.358 --> 00:02:34.358] Yeah, so they are like the employees. But in addition, they are always associated with some department.
+[00:02:34.358 --> 00:02:43.358] So how can we do that? How we can. How can we create the classic academic employee to maintain the data of academic employees?
+[00:02:43.358 --> 00:02:49.358] Well, the most straightforward way, of course, is just to define a new class for that.
+[00:02:49.358 --> 00:02:54.358] Right. So, as we said, we need to also work with the department data.
+[00:02:54.358 --> 00:03:03.358] So let's add this variable department into the constructor and initially set it to or not available.
+[00:03:03.358 --> 00:03:14.358] Well, it is a string, actually, just a name. And we need to get a new method to be able to set the department of an employee and the method
+[00:03:14.358 --> 00:03:21.358] will be called so said department and the remaining methods of the class academic employee.
+[00:03:21.358 --> 00:03:25.358] Such a set salary or status report remain the same.
+[00:03:25.358 --> 00:03:31.358] Yeah. So yeah, we could do that.
+[00:03:31.358 --> 00:03:37.358] However, already here, you would observe that there is some kind of.
+[00:03:37.358 --> 00:03:44.358] Problem. Yeah. Why is why? Why is there a problem? Well, because, look, what we do here is we copy and paste.
+[00:03:44.358 --> 00:03:51.358] Ninety five percent of the code of the implementation of the class employee.
+[00:03:51.358 --> 00:03:52.562] Right. I think that you have already made enough experience of working with Python and with functions.
+[00:03:57.500 --> 00:04:03.500] You are still not convinced that there is a problem here with copying them.
+[00:04:03.500 --> 00:04:08.500] Let me expand this example a bit more. Right.
+[00:04:08.500 --> 00:04:17.500] So suppose that we also want to have the teaching employee class to keep track of the teaching employees and the teaching employees,
+[00:04:17.500 --> 00:04:28.500] just like academic employees. It has all the same data, but typically also they have the least of courses that they teach.
+[00:04:28.500 --> 00:04:32.500] And we want to maintain and keep track of the least of the courses.
+[00:04:32.500 --> 00:04:40.500] So this class is. Quite a lot similar to the class academic employee and deploy.
+[00:04:40.500 --> 00:04:43.500] But there is still some difference. And if we want,
+[00:04:43.500 --> 00:04:52.500] we can draw the following diagram that indicates essentially that the class academic employee
+[00:04:52.500 --> 00:05:02.500] is a particular kind of the employee that that is extended to some date and some methods.
+[00:05:02.500 --> 00:05:11.500] And the same way the class teaching employee. It's teaching employees a particular kind of the academic employee.
+[00:05:11.500 --> 00:05:15.500] And here we have some additional data and methods.
+[00:05:15.500 --> 00:05:22.500] And this is something that is called a class diagram.
+[00:05:22.500 --> 00:05:26.500] Now, we may want to have, for example, another main employee.
+[00:05:26.500 --> 00:05:33.500] What does not mean employee? Well, it could be an employee, but it doesn't work for a particular department.
+[00:05:33.500 --> 00:05:41.500] It doesn't teach any courses, but it has some other special data and methods that we want to assign to that.
+[00:05:41.500 --> 00:05:50.500] And then this class admin employee would go here in this class diagram.
+[00:05:50.500 --> 00:05:58.500] OK. So what do we want to do if we want to create all those additional classes based off and please?
+[00:05:58.500 --> 00:06:03.500] Well, we've seen that potentially for there was just the one class academic play.
+[00:06:03.500 --> 00:06:07.500] We could do it by copying employee and adding some method.
+[00:06:07.500 --> 00:06:12.500] Well, now we have more classes. So what what what would we do with the teaching of today?
+[00:06:12.500 --> 00:06:17.500] Should we just copy the academic employee and add additional features here?
+[00:06:17.500 --> 00:06:23.500] And for the odd mean employee, should we again copy the code of the employee?
+[00:06:23.500 --> 00:06:31.500] No. There will be a serious problem with that when you reach a large number of classes.
+[00:06:31.500 --> 00:06:39.500] For example, in Java there are libraries that have hundreds of classes in the hierarchy like that.
+[00:06:39.500 --> 00:06:46.500] So you will encounter really big problems later if you produce all those classes by copying.
+[00:06:46.500 --> 00:06:55.500] Right. Well, the simplest example is suppose that you want to change something in the implementation of the higher level class here.
+[00:06:55.500 --> 00:07:03.500] You cannot change it just here. What you would need to do. You would go to every place where you copy this code and change it also there.
+[00:07:03.500 --> 00:07:10.500] And what if you forget a single place like that, all your hierarchy will become inconsistent consistence.
+[00:07:10.500 --> 00:07:15.500] So I hope that this was enough to convince you that we should not use copying.
+[00:07:15.500 --> 00:07:21.500] What we rather should use is the inheritance. OK.
+[00:07:21.500 --> 00:07:31.500] So how does the inheritance work in Python? So here we have the class employee on the left hand side is just as it was in the previous slide.
+[00:07:31.500 --> 00:07:37.500] And now let's create the class academic employee by inheritance.
+[00:07:37.500 --> 00:07:41.500] So when we do it by the inheritance first the fall,
+[00:07:41.500 --> 00:07:49.500] when we declare the class academic employee here in the parentheses, we need to specify its parent class.
+[00:07:49.500 --> 00:07:59.500] So. The class here, what we are saying is that is that the classic Dimmick employee will be is it will be a specialization.
+[00:07:59.500 --> 00:08:08.500] A particular case of the class employee. Then we need to define its constructor.
+[00:08:08.500 --> 00:08:15.500] Yeah. That again, initializes all the initial variables of an object of that class.
+[00:08:15.500 --> 00:08:23.500] So here we have three initial variables, as in the parent class name.
+[00:08:23.500 --> 00:08:28.500] Payroll number and Sellery. And one variable will be addition.
+[00:08:28.500 --> 00:08:33.500] So the additional variable, we need to initialize it ourselves.
+[00:08:33.500 --> 00:08:35.500] We need to set some value.
+[00:08:35.500 --> 00:08:47.500] However, there is a convenient way to initialize the variables of the parent class, which is to use the constructor of the parent class direc.
+[00:08:47.500 --> 00:08:53.500] Right. And we have this instruction doing exactly that when we say that Soaper.
+[00:08:53.500 --> 00:08:59.500] We call that a neat method of the superclass. And we posit some parameters.
+[00:08:59.500 --> 00:09:04.500] And then this code will be executed at this point. Right.
+[00:09:04.500 --> 00:09:06.500] So then what do we need to do. Else here?
+[00:09:06.500 --> 00:09:17.500] Well, we have we said that the academic employee has not only one more data than the class employee, but also one more method.
+[00:09:17.500 --> 00:09:22.500] Yeah. And the method that we weren't add to add was the method set department.
+[00:09:22.500 --> 00:09:27.500] Well, we simply add it here. Right. So that's it.
+[00:09:27.500 --> 00:09:33.500] Notice that this is the complete implementation of the class academic employee by inheritance.
+[00:09:33.500 --> 00:09:43.500] And you notice that there is really no duplication. If you compare that to that, you know, we didn't need to reimplement anything.
+[00:09:43.500 --> 00:09:49.500] We only added something when we needed to add.
+[00:09:49.500 --> 00:09:56.500] So furthermore, if you wanted to create the class teaching employee, we do not need to copy.
+[00:09:56.500 --> 00:10:05.500] Again, what we can what we can do is we can specify the academic employee here as the superclass of the teaching employee.
+[00:10:05.500 --> 00:10:14.500] And so all the variables that are present for the class academic employee will be also present for the class teaching employee.
+[00:10:14.500 --> 00:10:21.500] Notice that also the variables that come from the class employee are present in the academic employee.
+[00:10:21.500 --> 00:10:24.500] So they will be present in the teaching employee.
+[00:10:24.500 --> 00:10:32.500] And then what we need to write in the implementation of the teaching employee is simply the added things right.
+[00:10:32.500 --> 00:10:44.500] Such as the new variable courses. And the new methods that we want to at, for example, the method set courses.
+[00:10:44.500 --> 00:10:50.500] OK. Um, let's see now how this code.
+[00:10:50.500 --> 00:10:58.500] Sorry. Let's see now how we can write programs with the classes that we have previously defined.
+[00:10:58.500 --> 00:11:04.500] Yes. Or recall that we had three classes. Employee, academic, employee and teaching employee.
+[00:11:04.500 --> 00:11:09.500] And the employee was the parent class of the day academic employee.
+[00:11:09.500 --> 00:11:16.500] And the teaching the play was the salary. And the academic employee was the parent class of the teacher employee.
+[00:11:16.500 --> 00:11:31.500] Right. So we've had this diagram. In addition, let me show you in this diagram the methods that are present in each of those classes.
+[00:11:31.500 --> 00:11:41.500] So if I write it in red, then it means that this method is explicitly implemented.
+[00:11:41.500 --> 00:11:49.500] If we're right, if we write it in yellow, it means that the method implicitly implement right.
+[00:11:49.500 --> 00:11:54.500] Because it is implemented explicitly in some of the parent classes.
+[00:11:54.500 --> 00:12:01.500] And then by the inheritance features, it will be present also in the subclass.
+[00:12:01.500 --> 00:12:10.500] So we've had we've got, for example, set salary and status report here for the academic employee because we've implemented them for the employee.
+[00:12:10.500 --> 00:12:18.500] OK, now let's create three different objects of three different classes like that.
+[00:12:18.500 --> 00:12:30.500] Notice that we use an almost. Well, the code is different, but that the way we call the constructor on three of them is the is identical.
+[00:12:30.500 --> 00:12:37.500] Right. So we passed the name and the payroll number as the parameters.
+[00:12:37.500 --> 00:12:48.500] Right. So we have Paul, Roger and Keith. Now we can set salary for Paul, set salary for Roger and set salary for Keith.
+[00:12:48.500 --> 00:12:52.500] Not just that, it will work. And you can see it from this diagram.
+[00:12:52.500 --> 00:13:01.500] Right. So you see that the method set salary is present in the class employee because it was implemented in the class employee.
+[00:13:01.500 --> 00:13:08.500] It will also be present in the class academic employee. And in the class teaching employee because of the inheritance.
+[00:13:08.500 --> 00:13:17.500] Right. So it is here and here. So this method would work and we can do it like that.
+[00:13:17.500 --> 00:13:26.500] Now, suppose that we want to set the department for Paul,
+[00:13:26.500 --> 00:13:36.500] but recall that Paul is just a simple employee know is not neither academic nor teaching one set department.
+[00:13:36.500 --> 00:13:41.500] Do we have this method for the class employee? Actually, we don't.
+[00:13:41.500 --> 00:13:49.500] Right. Therefore, we would get an error if we tried to execute this method.
+[00:13:49.500 --> 00:13:54.500] Let's try to set department for Roger. Roger. And that's fine, right?
+[00:13:54.500 --> 00:14:00.500] Because Roger is an academic employee. And here we have this ad department method.
+[00:14:00.500 --> 00:14:06.500] And then the same way we could said Department for Keith. Keith is a teaching employee.
+[00:14:06.500 --> 00:14:12.500] And for the teaching employee, we still have the said department method.
+[00:14:12.500 --> 00:14:22.500] That comes from its parent, Closs. Now, let's try to set courses for Paul.
+[00:14:22.500 --> 00:14:30.500] Paul is an employee, remember that, eh? And for the employee, we do not have this method.
+[00:14:30.500 --> 00:14:37.500] Therefore, we would get an error and we would get an error even if we tried to set the course for Roger.
+[00:14:37.500 --> 00:14:42.500] Yeah, so Roger, as an academic employee. Well, the academic simply doesn't have this feature set.
+[00:14:42.500 --> 00:14:46.500] The courses, however, that would work for Keith.
+[00:14:46.500 --> 00:14:50.500] Right. Keith is a teaching employee. And if you see here.
+[00:14:50.500 --> 00:14:54.858] By the teaching employee, we do have the South Caucasus method. OK.

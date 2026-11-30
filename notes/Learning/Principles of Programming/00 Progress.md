@@ -26,6 +26,9 @@
 | 38 | [[38 Encapsulation]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 38 encapsulation]] |
 | 39 | [[39 Object memory]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 39 object memory]] |
 | 40 | [[40 Overloading]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ prepared, not taught. [[Worksheet 40 overloading]] |
+| 42 | [[42 Inheritance]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ notes only, not taught. |
+| 43 | [[43 Polymorphism]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ notes only, not taught. |
+| 44 | [[44 Extra features of classes]] | OOP recording (class constants, `__str__`, `None`); course-topic number unconfirmed | ✅ | ❌ notes only, not taught. |
 
 ## Codio problems
 | # | Problem | Status |

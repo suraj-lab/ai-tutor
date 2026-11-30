@@ -1,0 +1,37 @@
+[00:00:02.421 --> 00:00:07.421] now let's talk about another interesting and useful feature of object oriented
+[00:00:07.421 --> 00:00:14.421] programing that in that is present in almost every object oriented programing language.
+[00:00:14.421 --> 00:00:23.421] And this feature is called polymorphism. By the way, Python, this feature.
+[00:00:23.421 --> 00:00:28.421] It's not really so visible because the data types in Python are not enforced.
+[00:00:28.421 --> 00:00:33.421] But anyway, you can also get the feel of that in Python.
+[00:00:33.421 --> 00:00:43.421] So polymorphism is the is the way it is is the feature of the object oriented programing that allows
+[00:00:43.421 --> 00:00:52.421] you to execute the most appropriate implementation of a certain method for an object of a class.
+[00:00:52.421 --> 00:00:52.747] Yeah. In generally any situation. Yeah.
+[00:00:54.626 --> 00:01:06.626] Let's look at it and using a concrete example, suppose that I will implement and function.
+[00:01:06.626 --> 00:01:11.626] That is called the wealth report. And in my implementation,
+[00:01:11.626 --> 00:01:27.626] the only thing I need to keep in mind is that the parameter amp that I get here is an instance or is an object of the class employee.
+[00:01:27.626 --> 00:01:42.313] Right. So while I need to know about the class employee, perhaps by reading its documentation that it has the method, get salary.
+[00:01:42.538 --> 00:01:51.538] What I perhaps do not need to keep in mind when writing this code is that the methods touchiest report that is implemented,
+[00:01:51.538 --> 00:02:00.538] the class employee at ease overeaten or reimplemented in different subclasses of the class employee.
+[00:02:00.538 --> 00:02:04.538] Now, I could write the code just in the following way.
+[00:02:04.538 --> 00:02:16.538] So what this function Walthall report is supposed to do, it will get the salary of the given employee checks, whether it exceeds twenty five thousand.
+[00:02:16.538 --> 00:02:21.538] If so, it will print the following statement.
+[00:02:21.538 --> 00:02:29.538] This person is wealthy and. After that, we will print the details of that person.
+[00:02:29.538 --> 00:02:37.538] And we did like gate printing the details to the methods, touchiest report and simply leave them.
+[00:02:37.538 --> 00:02:54.538] Salary does not exceed that. We print another statement and again call the status report method to provide all the details of the employee.
+[00:02:54.538 --> 00:03:04.538] So as I've mentioned already, the wealth report, this function here doesn't care how specialized the amp is.
+[00:03:04.538 --> 00:03:12.538] Yeah. And also it really does not care how the status report works.
+[00:03:12.538 --> 00:03:16.538] So we just write this code by calling the status report.
+[00:03:16.538 --> 00:03:25.538] But we do not need to think at the moment of writing that which of the different implementations of the status report will be used.
+[00:03:25.538 --> 00:03:32.538] Just two slides ago, we've seen that there are two different implementations of the statutes report.
+[00:03:32.538 --> 00:03:39.538] Let's come back to this example, by the way. So we've had Paul and Paul was just the usual employee.
+[00:03:39.538 --> 00:03:54.538] The general employee, if we call this method sorry, if it called the function wealth report for Paul and then the printer and then printed the result.
+[00:03:54.538 --> 00:03:58.538] By the way, according to this code, there is a typo here, right?
+[00:03:58.538 --> 00:04:04.538] So this needs to be return and not print. This needs to be returned.
+[00:04:04.538 --> 00:04:09.538] OK. So we would get the following information.
+[00:04:09.538 --> 00:04:14.538] So this person is not wealthy and here are the details and then the details.
+[00:04:14.538 --> 00:04:25.538] The status report of the general employee class gives us just the name, the payroll number and the salary.
+[00:04:25.538 --> 00:04:38.538] Now, let's call the same function on Keith. So we would get this information and the status report here would provide us actually more details.
+[00:04:38.538 --> 00:04:39.538] Right.
+[00:04:39.538 --> 00:04:50.538] Because this Tatis report implementation for the teaching employee class, which Kicillof, the member of the instance of, gives us more information.
+[00:04:50.538 --> 00:05:00.538] It includes also the list of taught courses. OK, so that's the idea of polymorphous.
+[00:05:00.538 --> 00:05:00.737] Uh, yeah. So that's mainly it with.
