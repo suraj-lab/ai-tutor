@@ -1,0 +1,100 @@
+[00:00:04.490 --> 00:00:11.180] In this video, we'll go through an example of the form hypothesis test.
+[00:00:12.110 --> 00:00:21.300] First, I'll just go straight to the question and set the scene and then go back to what type of things we need to do.
+[00:00:21.320 --> 00:00:23.209] So here is the example.
+[00:00:23.210 --> 00:00:34.850] A paper producing company which produces paper for laser printers and cuts paper into a standard size with a width of 216 millimetres.
+[00:00:35.810 --> 00:00:44.030] And that's a known standard deviation of 0.023 millimetres surrounding that ideal width.
+[00:00:44.780 --> 00:00:50.820] Now the cut is can potentially go out of alignment, so that needs to be constantly checked.
+[00:00:50.840 --> 00:01:00.020] So a control inspector will take out 50 sheets at random and measures very carefully the actual
+[00:01:00.020 --> 00:01:07.850] width so these sheets and computes the average and finds out the average is 216.007 millimetres.
+[00:01:08.240 --> 00:01:10.790] So it's very close to the actual ideal.
+[00:01:11.330 --> 00:01:18.379] But then the question is, is the machine out of alignment and how do we we can we can phrase that in several ways,
+[00:01:18.380 --> 00:01:27.360] but we'll just come back to that in a moment. But the issue here is that we've taken we have a known variance, well known standard deviation.
+[00:01:27.740 --> 00:01:33.200] We have an ideal target width and we've got an estimated average width.
+[00:01:33.620 --> 00:01:37.190] So in that case, go back to here.
+[00:01:37.490 --> 00:01:43.310] This is an example of of testing for a main with a known population variance, as it's called.
+[00:01:43.640 --> 00:01:50.540] So what we do here is we compute our sample mean we have our ideal benchmark, namely zero.
+[00:01:50.870 --> 00:01:58.660] And we're looking at the difference between that. And we standardise that by the dividing by our standard error.
+[00:01:58.670 --> 00:02:02.210] So how does that look? It looks like this.
+[00:02:02.720 --> 00:02:06.920] So we've computed our average from our samples.
+[00:02:07.280 --> 00:02:11.120] We know this is the ideal mean that we're targeting.
+[00:02:11.450 --> 00:02:17.209] We're looking at the difference between them and we're calibrating that by dividing by the standard error of the sample mean.
+[00:02:17.210 --> 00:02:19.490] So what would that what's that produce?
+[00:02:19.730 --> 00:02:28.820] Well, if I, if the machine is working correctly and it was and the null was true that the mean genuinely is zero,
+[00:02:29.240 --> 00:02:35.750] then for a sample we would get a measure of any random sample.
+[00:02:36.020 --> 00:02:39.350] So if we get 50 samples we'll get a value for Z.
+[00:02:39.740 --> 00:02:45.230] We did that many, many times. Will get a distribution surrounding our mean.
+[00:02:46.730 --> 00:02:53.660] So would be the distribution would be a01 and a normal distribution basically.
+[00:02:53.930 --> 00:03:01.489] So what we are attempting to do then is to see by standardising this so we can
+[00:03:01.490 --> 00:03:07.910] just answer the question about what how far away is this sample mean from zero?
+[00:03:08.420 --> 00:03:12.709] And is it effectively an outlier for a01 normal distribution?
+[00:03:12.710 --> 00:03:18.770] That's effectively how it's being reformulated. Now there are different test statistics for different styles of problem.
+[00:03:18.920 --> 00:03:21.880] This is the only one we'll be concerned with in this module.
+[00:03:23.900 --> 00:03:36.590] So when it comes to saying how far out is the the sample we have as a mean from the from the distribution, how much of an outline it has.
+[00:03:36.860 --> 00:03:38.720] There's basically three ways we can look at it.
+[00:03:38.960 --> 00:03:50.420] The classic one is, is the so-called two tailed test which very seen at the 0.05%, 0.5% of range which is one in 20.
+[00:03:50.750 --> 00:04:03.170] So if you're, if you are outside of plus or minus the range of plus or -1.96 as a one in 20 chance that a true value will be in that range.
+[00:04:03.170 --> 00:04:09.140] So that gives you an idea of, of how unlikely the, the statistic is.
+[00:04:09.380 --> 00:04:13.160] We can do it on the left side, tail or the right notice.
+[00:04:13.430 --> 00:04:16.280] The areas all add up to the same value.
+[00:04:18.960 --> 00:04:26.220] And it's symmetric for the both left and right tails, but we just split it for the two tails so that the the area is equal to the full alpha.
+[00:04:27.960 --> 00:04:37.770] Okay. So back to the question. In this specific example, they've chosen a 5% level of significance, like the base standard one and asked the question,
+[00:04:38.070 --> 00:04:41.969] does the sample show the paper average with being greater than Target?
+[00:04:41.970 --> 00:04:47.190] So we don't care if it's less than. In that example, we're looking at a right tailed test.
+[00:04:47.910 --> 00:05:03.600] So the null then would be the main is less than or equal to 216 millimetres and the alternate is greater than and for the .054 for alpha,
+[00:05:04.110 --> 00:05:14.099] which is the property we reject. Given that the null is true for the zero one Gaussian, then that corresponds to a value of 1.645.
+[00:05:14.100 --> 00:05:22.830] So if we get a value of a standardised z count, which is greater than 1.645, we reject the null and say this,
+[00:05:23.040 --> 00:05:29.940] this is no, this isn't consistent with with our with a properly working machine, properly calibrated machine.
+[00:05:30.360 --> 00:05:42.480] So let's do the computation. We've got the main sample which is 216.007 minus the target, 216 divided by the standard error,
+[00:05:42.750 --> 00:05:46.979] which is we know the standard deviation and we've taken the 50 samples.
+[00:05:46.980 --> 00:05:54.550] This is where we get the square root of 50. Doing this division first gives us .003 approximately divided.
+[00:05:54.600 --> 00:05:59.700] You might want to know what the normality would get. 2.152 So this is far from zero.
+[00:06:00.210 --> 00:06:04.230] And in our diagram we would be end up over here,
+[00:06:04.650 --> 00:06:11.610] which is which says it's it's significantly different and for for the the experiment we designed
+[00:06:12.000 --> 00:06:19.860] we would now reject the null we would say that the machine is not calibrated correctly.
+[00:06:19.860 --> 00:06:26.010] It's gone out of alignment. It needs to be put back into alignment. That's and that's the entire process.
+[00:06:27.240 --> 00:06:32.400] Now, you might say that. And finally, you know, what do you do about that?
+[00:06:32.610 --> 00:06:37.740] It's up to the company. Maybe they will need to recalibrate everything.
+[00:06:37.980 --> 00:06:42.720] But that was just one possible scenario.
+[00:06:42.870 --> 00:06:46.770] It could be the case that when the machine goes out of alignment, it could be that it goes out,
+[00:06:46.860 --> 00:06:52.379] can be a bit too small or or as well as being too large, in which case we need to do to tell.
+[00:06:52.380 --> 00:07:01.470] This is probably more realistic and the null is very simple is whether the mean is precisely 216 compared to an alternate,
+[00:07:01.470 --> 00:07:05.040] which is it doesn't equals, it's either less or greater than 216.
+[00:07:05.040 --> 00:07:08.430] Mm. So we get the two tailed version of the test.
+[00:07:08.940 --> 00:07:15.209] Now nothing in the computation of the test statistic changes is just the threshold.
+[00:07:15.210 --> 00:07:22.140] This critical value has changed. Now we've got basically two of my that's going to be less than 1.96 or greater than 1.96.
+[00:07:22.140 --> 00:07:27.120] That's corresponds to a one in 20 chance of rejection.
+[00:07:27.120 --> 00:07:38.460] And now given it's true, which is be alpha here and we just split it into two parts here and so the computation is exactly the same 2.152.
+[00:07:39.060 --> 00:07:42.090] It's just that now the critical value has moved.
+[00:07:42.480 --> 00:07:48.870] It's actually moved a bit more to the right. And of course there's now on the left hand side too, and we still reject.
+[00:07:48.870 --> 00:07:52.200] So in this case, it's still a rejection. Okay.
+[00:07:53.340 --> 00:07:58.530] So that's the entire procedure of performing the the hypothesis test.
+[00:07:58.530 --> 00:08:05.909] We do need to compute a test statistic and depending on the the scenario that there are
+[00:08:05.910 --> 00:08:12.209] standard ones available that we can use and then we decide on our value for alpha,
+[00:08:12.210 --> 00:08:23.460] and then we get a critical value that we can use. Now there are two slight alternate ways to view it, which are entirely equivalent.
+[00:08:24.000 --> 00:08:32.670] So we compute the test statistic and then we compute from our alpha the critical value.
+[00:08:33.330 --> 00:08:44.340] So we'll put everything in in this space basically of the x axis along for the, the normal distribution surrounding our zero and normal distribution.
+[00:08:44.490 --> 00:08:51.540] What we could do instead is we say keep everything in kind of the space of, of alpha which the property of reject.
+[00:08:51.540 --> 00:08:55.080] Given that it's true, we can leave it as a percentile.
+[00:08:55.830 --> 00:08:57.120] So how does one do that.
+[00:08:57.120 --> 00:09:13.180] Well, instead of actually if we know we computed our test statistic as 2.952 instead of actually trying to compute where our reject value,
+[00:09:13.200 --> 00:09:17.820] critical value should be, we just compute the area as if it were the critical.
+[00:09:17.890 --> 00:09:22.420] Value in a sense, what value of alpha would we need to have that as a critical value?
+[00:09:23.410 --> 00:09:31.120] And to compute that for the two tailed test is just basically are those being written has to twice the pay of Z is greater to
+[00:09:31.120 --> 00:09:41.049] put I to just how easy it is to compute the cumulative is better to say the cumulative up to -2.2 is this area times two.
+[00:09:41.050 --> 00:09:49.060] That would be it by the way, to get up 2.0 to avoid putting it in this form gives you an actual probability that you know
+[00:09:50.290 --> 00:09:59.499] of saying probably of getting this specific statistic or greater or more different is 0.031.
+[00:09:59.500 --> 00:10:12.080] So it gives you a little bit more information about the these the the test statistic itself, but it's still the same idea of of of the calibration.
+[00:10:12.280 --> 00:10:17.080] We would still reject it because our critical value is 0.05.
+[00:10:17.860 --> 00:10:22.479] So that still below that so that would actually would still git.
+[00:10:22.480 --> 00:10:29.290] So is it precisely the same computation and and decision.
+[00:10:29.680 --> 00:10:36.190] It's just a one time we're looking at and in terms of the value along the x axis and others we're looking at in terms of the areas and the
+[00:10:36.190 --> 00:10:45.370] errors have a bit more of a meaning to them that so there's an alternate as well of looking at it in terms of of a confidence interval.
+[00:10:45.880 --> 00:10:56.230] So we've computed our standard error by multiplying the standard error by 1.96 would give us our plus or minus.
+[00:10:56.230 --> 00:10:59.290] That would give us an interval surrounding our estimated mean.
+[00:10:59.770 --> 00:11:10.330] And what we saw from last week, that region then would be we would say that there's a 95% chance that the true mean is in this region.
+[00:11:11.170 --> 00:11:14.530] And what we then do is just compare that to what the ideal is.
+[00:11:14.530 --> 00:11:18.819] So I'll deal is 216 that isn't in that region that interval.
+[00:11:18.820 --> 00:11:23.629] So we would have checked the mean to basically object the hypothesis of basically all we've done here
+[00:11:23.630 --> 00:11:31.750] is instead of centring around the target mean what we've done now is centred on help with an interval.
+[00:11:31.750 --> 00:11:33.730] We've sent it around the estimated mean,
+[00:11:33.880 --> 00:11:40.950] it's entirely equivalent ideas and you get to the same result without there are different ways to go about it.

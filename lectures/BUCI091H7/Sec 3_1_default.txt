@@ -1,0 +1,280 @@
+[00:00:00.630 --> 00:00:06.570] Welcome to week three of this part of the module, which is on statistics.
+[00:00:08.400 --> 00:00:11.670] And today we're going to be looking at probability distributions.
+[00:00:11.670 --> 00:00:20.070] Now, before we start, there's a formal definition that we need to have, and that's required actually to make the whole process principled,
+[00:00:20.310 --> 00:00:28.040] where we say how we map real world events into something that we can use, and that's called the whole process called a random variable.
+[00:00:28.050 --> 00:00:37.230] This is a function of maps that's a little things onto numbers, and it's always denoted as a capital letter capitalised.
+[00:00:37.230 --> 00:00:43.120] X is in here and the actual values it can take are lowercase values.
+[00:00:43.120 --> 00:00:51.960] And, and in this first video we're going to look at discrete random variables where the, the values are integers basically.
+[00:00:52.170 --> 00:00:57.630] So in the example here, a number of absences from a class is just something which you can count.
+[00:00:58.980 --> 00:01:07.980] So in a sense, some sense is a very it seems like an overblown sort of definition, but it is a formal definition that we need.
+[00:01:08.910 --> 00:01:19.500] So an example here then of a of of a problem that would require this type of modelling of a university which has an MBA program they have students on.
+[00:01:19.500 --> 00:01:25.380] And I know that people have actually accepted 75% of them actually do turn up, the rest don't.
+[00:01:25.830 --> 00:01:32.130] So what they could do is actually more people in order to fill out the those spaces.
+[00:01:32.490 --> 00:01:38.100] So in this example, 75% of those admitted actually do enrol turn up.
+[00:01:38.460 --> 00:01:40.140] There's only 65 spaces.
+[00:01:40.140 --> 00:01:48.990] So what if they actually gave out 80 offers, you know, and see what happens or 80, 80 people I should say, could give out more offers.
+[00:01:49.500 --> 00:01:52.739] What's a probability they'll have more than 65 people turning up.
+[00:01:52.740 --> 00:01:54.840] And that's a genuine real world question.
+[00:01:56.010 --> 00:02:02.280] We're not that concerned about all the details now, just just purely about how we met that problem into a random variable,
+[00:02:02.280 --> 00:02:07.259] in this case X and simply a number of of admitted MBA students who actually do
+[00:02:07.260 --> 00:02:11.460] enrol but go from zero because maybe no one turns up all the way up to 81.
+[00:02:11.520 --> 00:02:15.149] All of them do turn up and that's all I right about a variable.
+[00:02:15.150 --> 00:02:20.720] So it is a fairly straightforward idea though it does feel as if the whole idea is random,
+[00:02:20.940 --> 00:02:27.540] which is this mapping is you might seem a little bit more complex than it needs to be.
+[00:02:28.560 --> 00:02:31.740] I'll leave you to pause the video and look at the other two examples.
+[00:02:34.470 --> 00:02:40.080] Now what We have these distinct values we assign to them, each of them a probability.
+[00:02:40.410 --> 00:02:49.020] So if that and distinct values. In the previous example, there were 81 distinct values from zero up to 80,
+[00:02:50.520 --> 00:02:55.140] we'd have to sign a probability and remember that probabilities of between zero and once each one,
+[00:02:55.350 --> 00:03:02.459] each value would have assigned another value, which is between zero one and the sum of these have two one.
+[00:03:02.460 --> 00:03:05.640] So. And one of those events has to occur.
+[00:03:05.940 --> 00:03:09.990] So that's the very simple constraints.
+[00:03:11.070 --> 00:03:17.490] Uh, these constraints might seem a little bit odd, but the very last one is very straightforward, probably probabilities.
+[00:03:17.490 --> 00:03:23.010] Must someone have just done more than one random variable can be assigned to the same probability?
+[00:03:23.340 --> 00:03:27.370] Um, but one mind cannot have two different probabilities.
+[00:03:27.390 --> 00:03:30.420] I mean, the issue here is that we can merge some of the values together.
+[00:03:30.420 --> 00:03:40.380] That's fair enough. And we saw that with last week with the assignment of the of the males with Mary, Jen and Bob.
+[00:03:40.650 --> 00:03:46.890] We were merging some of these states together, which were to do with how many people got a certain male correctly.
+[00:03:48.420 --> 00:03:53.580] More than one subspace outcome can be assigned to the same number, but you can assign one outcome to different.
+[00:03:53.910 --> 00:03:59.160] Basically here this is we can't double count these these outcomes.
+[00:03:59.340 --> 00:04:07.680] They have to be uniquely assigned. That's so. To give a very graphic and clear picture of this.
+[00:04:07.830 --> 00:04:15.930] We want to look at just rolling a dice which gives a strictly test, gives you a configuration of dots.
+[00:04:16.470 --> 00:04:23.130] Okay. That's what that that's the physical entity, the dots on the top of this dice when after you roll that,
+[00:04:24.030 --> 00:04:29.310] the number, those get mapped onto a real number from 1 to 6 and that's it.
+[00:04:29.700 --> 00:04:33.930] And that's the assignments that assigns the real world sounds system onto this set of real numbers.
+[00:04:34.350 --> 00:04:42.180] Each of those then get assigned a probability value. And in this case, as they're all equally likely, they will get a value of 616.
+[00:04:42.390 --> 00:04:45.420] We notice it says interval square bracket zero, comma one.
+[00:04:45.420 --> 00:04:51.190] Square bracket the square bracket, actually. And mathematical terms does make an interval which includes the zero.
+[00:04:51.190 --> 00:04:55.019] And once it is greater than or equal to zero, less than equal to one.
+[00:04:55.020 --> 00:05:06.089] That's what the those mean. But again, that's slightly outside of all the domain of this module but ultimately have to be zero and one.
+[00:05:06.090 --> 00:05:13.320] These are these values in this on this cloud here. So let's do another example.
+[00:05:13.650 --> 00:05:20.790] Standard coin flips. Very, very straightforward. If we were to flip a fair coin, that means it's not weighted anyway.
+[00:05:20.790 --> 00:05:25.350] It's 5050 chance of either head or tails. We flip it three times.
+[00:05:25.680 --> 00:05:31.079] Well, there are two times, two times two, which is eight possible outcomes.
+[00:05:31.080 --> 00:05:38.160] We could get all heads to begin with. Two heads followed by a tail head full of white tail flip ahead and so forth, up to three tails.
+[00:05:38.730 --> 00:05:45.030] Now, if we want to make a proper distribution, the question is how many times does heads turn up?
+[00:05:46.260 --> 00:05:53.880] Well, we can we can compute that. We can just say there's only one example where all where there are three heads,
+[00:05:54.420 --> 00:06:00.479] there is only one example where there are no heads and there are all three examples of where there's two heads and three examples where
+[00:06:00.480 --> 00:06:08.370] there's only one head and which gives us this outcomes of all the possible events have been aggregated to do with how we wish to map.
+[00:06:09.000 --> 00:06:13.409] And we get this probably two out because that all of them,
+[00:06:13.410 --> 00:06:17.729] there's a one in eight chance of each of these occurring and we have to summing
+[00:06:17.730 --> 00:06:23.310] them when there's more than one outcome that we've joined into our events.
+[00:06:27.450 --> 00:06:30.810] And the properties, then one of these has to occur.
+[00:06:30.930 --> 00:06:34.320] So the properties add up to once we see this this simple district.
+[00:06:34.390 --> 00:06:38.070] This is our first actual probability distribution function.
+[00:06:39.390 --> 00:06:45.660] Each of the possible values has a probability assigned to it and which which corresponds to the events.
+[00:06:49.180 --> 00:06:54.489] Now there's another way of displaying the populist populist distribution function.
+[00:06:54.490 --> 00:06:58.059] It's called a cumulative distribution function that turns out to be quite useful.
+[00:06:58.060 --> 00:07:03.760] So the property distribution function is the property that the rent variable takes,
+[00:07:03.760 --> 00:07:11.290] the particular value x, the the cumulative is the property that the that there's a value of X or less.
+[00:07:11.860 --> 00:07:23.370] So essentially, if you look at the property distribution function on the left here, if we were to some say we'll look at six some six value 6543210,
+[00:07:23.380 --> 00:07:29.530] that's the value at at six and the corresponding value or six on the cumulative dispute distribution function.
+[00:07:29.950 --> 00:07:42.729] Now the shape of this has a very specific form to it, central, always adding and these as you go along to the right, the bars can't get any smaller.
+[00:07:42.730 --> 00:07:46.480] They can either saw the say the same or get bigger as is a non decreasing function.
+[00:07:46.960 --> 00:07:52.480] And once you get all the way to the very end, that corresponds to every single possible value you can have.
+[00:07:52.930 --> 00:07:54.549] And so that means it has to some to one.
+[00:07:54.550 --> 00:08:02.050] So you can identify cumulative distribution functions by the fact that they have that shape, characteristic shape and they end up one.
+[00:08:04.310 --> 00:08:14.800] You see here? Okay, So if we have these assignments and we have the values and we have an assignment of probabilities to them,
+[00:08:15.340 --> 00:08:22.330] we can compute the what's called the average and the weighted average weight each of the values with its probability.
+[00:08:22.570 --> 00:08:29.890] Now, since the probabilities add to one, um, normally when you have a weighted mean,
+[00:08:30.280 --> 00:08:33.399] you have to divide by one of the white the total sum of the whites.
+[00:08:33.400 --> 00:08:36.630] But since it adds to one that actually just cancels, it just doesn't.
+[00:08:36.640 --> 00:08:39.820] It just is just a value. One don't have to have it here.
+[00:08:39.820 --> 00:08:46.750] So that's why the mean looks a lot simpler where adding up all ends distinct states with that values are but they are.
+[00:08:47.500 --> 00:08:53.020] But we do know that some in the more adds to one. So this looks a much simpler formula just for the mean.
+[00:08:53.020 --> 00:08:58.810] This gives you that then what's called the expected value of x the mean of those.
+[00:09:00.610 --> 00:09:06.939] So here's an example example the example from the course text then is an emergency service
+[00:09:06.940 --> 00:09:11.469] call out by a company and it's about the number of call outs we'll get on a Sunday.
+[00:09:11.470 --> 00:09:17.890] Now they expect as a probability that they'll get no call outs at all is is .05
+[00:09:18.130 --> 00:09:26.020] and it sort of goes up to a point up to four calls or three calls a day is .25,
+[00:09:26.020 --> 00:09:29.500] 4.2, and it goes down 2.5, 2.1.
+[00:09:30.640 --> 00:09:35.970] This also sums up one today. The assumption is probably you're getting more than five calls is zero.
+[00:09:35.980 --> 00:09:42.850] That's a simplification that with these probabilities assigned to each of these outcomes,
+[00:09:42.850 --> 00:09:51.040] these values multiplying them in each row is multiplied two times point three as you point six.
+[00:09:51.040 --> 00:09:59.229] And then you sum that column overall gives you 2.75, which is actually the average of the expected number of call outs is 2.75.
+[00:09:59.230 --> 00:10:01.180] Notice that the probabilities all add up to one.
+[00:10:03.190 --> 00:10:10.420] So one thing to notice about this is that although call outs are integer, you don't get a three quarters of a call out.
+[00:10:10.870 --> 00:10:15.819] The average can be that. So overall that's the expected number of call outs.
+[00:10:15.820 --> 00:10:28.750] So and if you were to add up the genuine number of call outs over a period of a year, divide by number of weeks, 52 would be close to 2.75.
+[00:10:28.750 --> 00:10:34.600] That's the meaning there. So this is the distribution for this this call out.
+[00:10:35.560 --> 00:10:43.270] And we note that, no, the average the expected value doesn't have to be strictly an observed value.
+[00:10:43.720 --> 00:10:50.150] And I think that's a very straightforward idea. The variance has is also very set.
+[00:10:50.170 --> 00:10:56.559] The weighted variance, which is weighted by the the probability activity comes out to be very simple as well.
+[00:10:56.560 --> 00:11:02.740] There's no division there by dividing the number because it basically sums to one again,
+[00:11:03.670 --> 00:11:08.260] and it's simply the mean we found and the distance that mean squared weighted by
+[00:11:08.260 --> 00:11:14.290] the probability and the sense that a deviation is simply the square root of that.
+[00:11:16.400 --> 00:11:22.220] So what can we use it for? Here's an example a bed and breakfast, which has seven rooms.
+[00:11:22.970 --> 00:11:29.150] And looking at the probability that that particular number of rooms will be actually used.
+[00:11:29.160 --> 00:11:38.840] So in this particular this month of February, there is a .05 percent 0.05 chance of no rooms being rented out,
+[00:11:39.200 --> 00:11:43.939] a .26 chance of several homes being rented out.
+[00:11:43.940 --> 00:11:47.629] So we've got all these properties here in this column. Notice it all adds up to one.
+[00:11:47.630 --> 00:11:53.510] So at least one of these things can they can either have don't want any rooms up to fully booked.
+[00:11:53.570 --> 00:12:00.200] That's what we have in this example. So multiplying the probability with the number of rooms rented,
+[00:12:00.620 --> 00:12:08.120] we get this this the third column and just simply summing this column gives us the the mean.
+[00:12:08.120 --> 00:12:13.699] So there's an expected number of 4.71 rooms rented in that month.
+[00:12:13.700 --> 00:12:22.429] That's the expectation is more than half are going to be rented if we then go and subtract our value from the mean we get.
+[00:12:22.430 --> 00:12:30.200] So we subtract as we end up with this next column, squaring it to subsequent column column,
+[00:12:30.710 --> 00:12:34.400] weighting it by the probability and summing we get the variance,
+[00:12:34.400 --> 00:12:43.220] which is 4.2259, which we then can square root in, gives you the the the standard deviation that gives you an idea of the spread.
+[00:12:44.480 --> 00:12:55.040] So there's quite a bit of spread around it. So this is the probability distribution function and we say the average is around just over close to five.
+[00:12:55.130 --> 00:12:57.440] The mode we can just see we don't do any computation.
+[00:12:57.440 --> 00:13:05.839] I would just look at the actual image and say that the most likely of the mode is seven, but there's quite a bit of spread of of two around the main.
+[00:13:05.840 --> 00:13:12.680] So, you know, it's very, very likely we could have very few number of the rooms rented or fully booked.
+[00:13:15.440 --> 00:13:22.380] Okay. What can I look at first and foremost?
+[00:13:22.530 --> 00:13:29.100] Distribution and definition, which is the uniform distribution over the jump to the example,
+[00:13:29.340 --> 00:13:34.020] something that we know already and then I'll go back to the actual specification.
+[00:13:34.440 --> 00:13:39.419] So I'm running a dice, which is unweighted.
+[00:13:39.420 --> 00:13:43.170] There are six possible values all equally likely.
+[00:13:43.170 --> 00:13:46.620] So the probability distribution function is here.
+[00:13:46.620 --> 00:13:53.040] On the left hand side, each of the bars, same height, all one sixth and there's six possible values.
+[00:13:53.670 --> 00:14:01.170] On the right hand side is the cumulative. So the probability of getting a value value at or less than that value.
+[00:14:01.620 --> 00:14:09.210] So we can say probably getting six or less is one probability of getting five or less is a56,
+[00:14:09.510 --> 00:14:18.750] then it goes down for 636261216, which is the same as the value for the probability distribution function for one as well.
+[00:14:22.240 --> 00:14:28.450] So how do we define a uniform distribution? That is, that there are a lower limit and upper limit.
+[00:14:28.780 --> 00:14:35.810] In this case, it's 1 to 6. We could have been specified in a different range if we like.
+[00:14:35.830 --> 00:14:41.200] We could have a dice that happened to have numbers 12 through 18 written on them.
+[00:14:41.200 --> 00:14:47.559] We could potentially do it that way if we wanted to make any difference to the analysis of any form, just that we just met them.
+[00:14:47.560 --> 00:14:51.310] Wanted slightly different numbers. Seven lower level and upper limit.
+[00:14:51.700 --> 00:14:54.750] The probability then is B minus eight plus one.
+[00:14:54.760 --> 00:14:58.030] So where does that come from? The lower limit has one. The upper limit is six.
+[00:14:58.300 --> 00:15:02.350] We subtract six minus one. That gives us five, but we need six.
+[00:15:03.010 --> 00:15:11.530] The six unique values that have to add one to that. And then that's the number of unique values and one over that to be our probability.
+[00:15:11.530 --> 00:15:15.939] This is where the plus one comes on. Basically, both the upper and lower limits are in the range.
+[00:15:15.940 --> 00:15:24.760] In the domain, the domain itself is just actually what possible values we can actually have for our domain.
+[00:15:25.180 --> 00:15:28.180] A being in this case one being six.
+[00:15:29.260 --> 00:15:35.920] The cumulative then A's is best. The summation of of these probably ten probably distribution values.
+[00:15:37.360 --> 00:15:41.169] The main is simply the upper and lower bound halfway stand deviation,
+[00:15:41.170 --> 00:15:45.760] although we're not going to look into how we got that, but we we'll just assume that that's correct.
+[00:15:45.760 --> 00:15:51.880] We won't go into the derivation, but that's the standard deviation for this particular distribution.
+[00:15:52.300 --> 00:15:57.850] And here's the Excel function, which actually will generate generate a value for you.
+[00:15:58.030 --> 00:16:04.209] So if you call it, it'll give you a value between A and B inclusive and if all of the numbers are equally likely.
+[00:16:04.210 --> 00:16:07.300] So this is useful for generating integers. Basically it's what you can do.
+[00:16:07.300 --> 00:16:15.500] If you wanted a number between a random weight from one to 50 to 1 like a one, be 50 and ask for a ask for around between.
+[00:16:15.540 --> 00:16:23.680] I'll give you a value between those ranges and you can keep repeating the ask it and I think it will keep us giving different values.
+[00:16:26.890 --> 00:16:30.330] So that's the kind of characteristic of a distribution.
+[00:16:30.340 --> 00:16:33.940] We'll look at some other distributions and look at the how their properties differ.
+[00:16:33.940 --> 00:16:39.160] So we have prime the uniform has two parameters than just the lower and upper limits, that's all.
+[00:16:43.760 --> 00:16:51.260] So for rolling the dice, we compute the main one plus six divided by two, three and a half.
+[00:16:51.380 --> 00:16:55.990] Standard deviation is, as we say, is not particularly set.
+[00:16:56.030 --> 00:17:02.510] That's what the spread would be, but that's actually how it would work out to be using the plugging in the values into the formula.
+[00:17:04.910 --> 00:17:08.780] Okay, That's the standard uniform distribution.
+[00:17:08.930 --> 00:17:21.200] Now we're going to look at repeated, uh, but with basic look at flipping a coin multiple times will be our next distribution,
+[00:17:21.200 --> 00:17:25.910] which can be questions about that, which will end up with a binomial distribution.
+[00:17:26.720 --> 00:17:32.330] So the first step is called we need is something called a new experiment.
+[00:17:33.170 --> 00:17:36.500] And the new experiment is a more of a generalisation of flipping a coin.
+[00:17:36.500 --> 00:17:44.180] A flipping a coin has two outcomes, heads or tails, and that equally likely in a binary experiment, the dispense.
+[00:17:44.180 --> 00:17:50.330] I didn't have to call it success or failure and denoted x equals one equals zero.
+[00:17:50.540 --> 00:17:58.549] We should be lowercase. X is a should be and there's a probability of success is it is effectively a weighted
+[00:17:58.550 --> 00:18:07.580] coin and so can be between zero and one as a probability of this success outcome.
+[00:18:07.790 --> 00:18:11.809] Now, success doesn't mean genuine success in a moral sense.
+[00:18:11.810 --> 00:18:15.020] It's just the outcome that you're most interested in.
+[00:18:15.650 --> 00:18:22.430] So success or failure is just a generic two words that are usually you don't have to specify anything more about the problem.
+[00:18:22.430 --> 00:18:28.910] It's just success for failure. And so if you have and there's only two outcomes, if you know the probability of success is pi,
+[00:18:28.940 --> 00:18:36.519] which is the one that's usually used to denote the probability of success, as is only two outcomes, one minus suppose the probability of face.
+[00:18:36.520 --> 00:18:40.999] So there's only two possible outcomes and we say strictly pi doesn't change.
+[00:18:41.000 --> 00:18:43.340] The probability of success or failure remains the same.
+[00:18:43.340 --> 00:18:50.120] So if you're flipping a coin, a weighted coin repeatedly and you don't change that coin, that's the generalisation.
+[00:18:50.300 --> 00:18:55.910] And we call if you considered your interest in a numbers of heads you get, that would be a success.
+[00:18:56.150 --> 00:19:01.250] And if you're interested in tails then that would be your success depending which way around you wanted to map it.
+[00:19:01.250 --> 00:19:12.760] That's. So I think flipping a coin is an example and inspecting a jet turbine turbine blade.
+[00:19:13.000 --> 00:19:21.090] The crack is found. That's the success right here. So that's an example of perhaps, you know, it doesn't map onto any moral sense of success.
+[00:19:21.110 --> 00:19:27.310] And finding a funny problem in a jet engine is probably not in a successful outcome,
+[00:19:27.670 --> 00:19:35.860] but it's just the way in which we just generalise and abstract away from any particular problem and we just talk about success
+[00:19:35.860 --> 00:19:41.770] probabilities and that's this the probability of interest that someone would be looking into and the outcomes of interest.
+[00:19:44.540 --> 00:19:50.199] So the binomial distribution is based on just doing multiple Bernoulli random trials.
+[00:19:50.200 --> 00:19:53.660] So basically just flipping a coin, you've got to the model in your head.
+[00:19:53.960 --> 00:19:57.110] The simple one to have is just a weighted coin, the coin which is biased,
+[00:19:57.620 --> 00:20:01.459] and he just keep flipping it and you ask the question, how many times did it come up heads?
+[00:20:01.460 --> 00:20:10.250] You know, that's, that is the actual clear example of a binomial distribution so that we don't talk in terms of, of, of, of a, of a coin.
+[00:20:10.400 --> 00:20:19.160] We talk in success and failure probabilities. So it's designed there's only two parameters, basically the weight of the coin,
+[00:20:19.160 --> 00:20:25.640] which is the probability of success and the number of times you you flip the coin basically, and that's all.
+[00:20:26.120 --> 00:20:30.470] And we just want to say, how many times did the success outcome occur?
+[00:20:30.530 --> 00:20:33.260] That's that's the probability that we're actually interested in.
+[00:20:34.670 --> 00:20:39.559] So this is the characteristics similar to what we saw for the uniform, two parameters,
+[00:20:39.560 --> 00:20:43.910] number of trials, number of flips of coin, effectively for the success.
+[00:20:44.300 --> 00:20:50.570] If we say heads is a success, probably we get a heads, which unlike the coin would be point five,
+[00:20:50.580 --> 00:20:59.750] a weighted coin perhaps biased towards head 90.7 and this is the probability density probability distribution function.
+[00:21:00.110 --> 00:21:07.189] Now we won't derive it, but we can at least get some intuitions about it and break it down.
+[00:21:07.190 --> 00:21:13.580] This basically three parts. Is this all this factorial part? This is actually a combination.
+[00:21:13.910 --> 00:21:20.899] We have this probability, the success to the power X and this is one minus probability to the power N minus x.
+[00:21:20.900 --> 00:21:30.080] So what does that mean? The probability of that the outcome is we have X number of successes.
+[00:21:31.130 --> 00:21:35.930] So let's make a clear example.
+[00:21:36.170 --> 00:21:45.110] If I flip a weighted a weighted coin, which is 0.7 towards heads, the pie would be point seven.
+[00:21:45.680 --> 00:21:53.149] How many times would and I flip it ten times four and would be ten, How many times would I get lost?
+[00:21:53.150 --> 00:21:56.420] Probably I'll get five heads in total.
+[00:21:57.590 --> 00:22:01.160] And this is what this this formal answer for you.
+[00:22:01.520 --> 00:22:09.379] And this part, the probability of of the success is 0.7 to number of five times.
+[00:22:09.380 --> 00:22:13.310] I said five times heads to paralyse this five property.
+[00:22:13.640 --> 00:22:18.799] The first say the first five or heads, then the remaining ones are all tails, one minus.
+[00:22:18.800 --> 00:22:26.840] It would be the property of the alternate outcome for the remaining number of of of trials.
+[00:22:27.320 --> 00:22:36.010] So it's equipment is saying five heads, 45 heads followed by five tails multiplied by all possible combinations of of five by five.
+[00:22:36.020 --> 00:22:50.089] You know. So this is what's going this way I would interpret it is that we just take literally as the first X are successes.
+[00:22:50.090 --> 00:22:52.639] The remaining and minus six are failures.
+[00:22:52.640 --> 00:23:00.800] What's the probability of that sequence multiplied by all possible combinations of that sequence is is the intuition behind where this comes from,
+[00:23:00.980 --> 00:23:07.670] getting this slightly outside of our module, but it's worth having some intuition about it.
+[00:23:09.200 --> 00:23:12.920] X0 has has actual functions to compute this for you.
+[00:23:13.400 --> 00:23:16.910] Bear in mind the final value zero one gives you the seed for the PDF.
+[00:23:17.480 --> 00:23:21.200] So the domain in this case is basically zero to endless bases.
+[00:23:21.410 --> 00:23:25.250] And how many times the success occurred with any trials?
+[00:23:25.250 --> 00:23:30.200] It could be none. It can go up to up to all of them and the mean turns out to be end times.
+[00:23:30.740 --> 00:23:36.410] And this is the standard deviation and times pi times one minus pi square root.
+[00:23:36.410 --> 00:23:44.330] Again, we won't go into derivations for that and we can actually generate data from those while using functions as well to do that,
+[00:23:47.090 --> 00:23:50.660] basically effectively giving you weighted weighted coin value.
+[00:23:50.670 --> 00:23:59.030] So effectively, we'll look at the comments in a moment and let's see what it looks like.
+[00:23:59.030 --> 00:24:01.280] Well, we'll look at this first. We'll go back to the proofs on.
+[00:24:01.280 --> 00:24:08.210] So if the probability of success is less than half, well, if exactly how you get a symmetric distribution,
+[00:24:09.020 --> 00:24:12.709] if we have less than a half, we get a skew to the right.
+[00:24:12.710 --> 00:24:18.590] So basically the masses to the left. And if we have higher than half, we get the skewing shaped.
+[00:24:19.040 --> 00:24:24.350] These are typical shapes for in this case and is eight.
+[00:24:27.110 --> 00:24:30.150] So let's see what we can use it for.
+[00:24:30.170 --> 00:24:31.219] So let's read through this one.
+[00:24:31.220 --> 00:24:38.629] I consider a shot that specialises in quick oil changes is important to this type of business to ensure that a car service time is considered,
+[00:24:38.630 --> 00:24:44.900] not considered liked by the customer. We can define service times as being either late or not light and define random
+[00:24:44.910 --> 00:24:48.890] variable x to be the number of cars that are late out of the total of call service.
+[00:24:49.280 --> 00:25:00.050] So maybe on a daily basis, say all the cars we've serviced, we can have the probability that we'll be late for on any one car.
+[00:25:00.470 --> 00:25:08.420] We will assume we know that, which will assume this point point once there's a one in ten jobs will be late on any one car.
+[00:25:08.630 --> 00:25:19.220] Maybe we do 12 cars in one day. What's what's the probability that will have precisely to cause We're going to be like, oh, that block of 12.
+[00:25:19.760 --> 00:25:24.110] And that's the type of question we could answer with the binomial.
+[00:25:24.800 --> 00:25:33.110] And we just simply plug in the values. We have 12 cars we have we're looking at out of that of those two successes.
+[00:25:33.410 --> 00:25:47.480] So as to fact all two -12 minus to fact all this number combinations of of of of two from 12 and two cars success
+[00:25:47.720 --> 00:25:58.190] success greater meaning being late and one minus uh point luxury point is point one here that's missing a point there.
+[00:25:59.390 --> 00:26:05.570] 12 months to 12 months to which the remaining other ten of the outcomes.
+[00:26:06.350 --> 00:26:16.130] Plug that all in and you get almost a quarter of the time you'll be getting around two cars, precisely two cars being serviced late.
+[00:26:20.710 --> 00:26:25.810] So the idea then here is that we have repeated trials, the abstraction of this.
+[00:26:25.810 --> 00:26:33.550] Then we have end trials. There's only two possible outcomes and the outcome of interest you call the success the other cycle of failure.
+[00:26:33.850 --> 00:26:39.940] Each trial has a same probability and it equals independent so they don't bleed into one another.
+[00:26:40.540 --> 00:26:48.100] The fact that one trial has failed doesn't mean that makes it more likely that the subsequent one will be so have to be independent of each other.
+[00:26:49.120 --> 00:26:55.870] And typically you need to estimate this probability of of of failure or success, depending how you want to put it.
+[00:26:57.730 --> 00:27:00.969] Lots of functionality available.
+[00:27:00.970 --> 00:27:05.540] We looked at the Excel here, but obviously our other libraries have those that those functionality too.
+[00:27:06.960 --> 00:27:15.730] I'm looking at precisely one value is fine, but we often want to look a look at some other options and we'll just look at this now.
+[00:27:15.730 --> 00:27:24.180] So listen, this one final example. On average, 20% of emergency hospital patients lack health insurance.
+[00:27:24.190 --> 00:27:26.679] This is an American example.
+[00:27:26.680 --> 00:27:34.030] Mercifully, this doesn't apply to the UK in a random sample of four patients, what is the probability that precisely to be uninsured?
+[00:27:34.060 --> 00:27:43.060] Uninsured. So here we have success as being uninsured, which you know, morally in the right way about it.
+[00:27:43.060 --> 00:27:48.760] But it's the the the outcome of interest, the probability of being uninsured is 0.2.
+[00:27:49.270 --> 00:27:55.239] Therefore, the property of the insured is point eight 72% output outcomes there's for patients.
+[00:27:55.240 --> 00:27:58.720] And we want to say what's the probability that precisely to be uninsured?
+[00:27:59.050 --> 00:28:04.270] Well, plus we could be at the mean the standard deviation there, but it might be of interest.
+[00:28:05.110 --> 00:28:09.760] But for us probably to be uninsured, we plug it in.
+[00:28:09.970 --> 00:28:18.370] This would be a table for this or this is the property distribution function for this example, which you can just use the formula for to compute.
+[00:28:18.940 --> 00:28:22.420] And we see for two, it's 0.1536.
+[00:28:24.640 --> 00:28:31.000] And notice all these values and sum to one as demonstrated by the cumulative here.
+[00:28:34.690 --> 00:28:39.240] Often, though, we want to know about more than one case.
+[00:28:39.280 --> 00:28:46.840] So consider the event where where we have a sample for patients without most are uninsured.
+[00:28:47.140 --> 00:28:54.190] So that would be a quota. Having no uninsured want uninsured and to have most is very key here.
+[00:28:54.640 --> 00:28:58.180] And so we just simply sum them, which actually comes directly from the of the CDF.
+[00:28:58.180 --> 00:29:02.830] So we get .974 that said popu x less than equal to two.
+[00:29:03.280 --> 00:29:16.959] So we had probability of x equalling to this example here, but probably x is less than equal to two would be the sum of them.
+[00:29:16.960 --> 00:29:25.730] This is where the cumulative actually assists. We can go in the opposite direction of what is the probably that at least two patients are uninsured.
+[00:29:27.220 --> 00:29:29.110] So but at most that we're seeing,
+[00:29:29.110 --> 00:29:36.429] at least now notice that probably X is greater than equal to two and probably doesn't equal to one are complementary.
+[00:29:36.430 --> 00:29:38.950] So they split the split the space up.
+[00:29:39.280 --> 00:29:47.350] So if you want to do at least probability of two patients uninsured, it's one minus positive X being less than one.
+[00:29:47.800 --> 00:29:50.950] And that's where we get our property from.
+[00:29:51.190 --> 00:30:00.100] Okay. So this is one you can flip the issue around depending on what the outcome you're interested in.
+[00:30:00.520 --> 00:30:03.940] And it's important to get the actual terminology right.
+[00:30:03.940 --> 00:30:08.380] So you want at least two. It means greater than or equal to two.
+[00:30:09.190 --> 00:30:15.850] So here, if it's less than two, it's zero. One might involve two, fewer than two, more than two, everything but two,
+[00:30:15.880 --> 00:30:21.250] that we just compute the value of a property of x equal to and one minus it, for example.
+[00:30:21.490 --> 00:30:28.479] So one needs to be a bit flexible. How to reason about mapping onto the committee, if that's what the committee is very helpful.
+[00:30:28.480 --> 00:30:32.680] But one might assume that gives you the opposite side of it.

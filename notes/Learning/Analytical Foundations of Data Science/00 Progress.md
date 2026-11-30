@@ -36,6 +36,12 @@
 | 25 | [[25 Contingency tables and tree diagrams]] | Stats 2.3: marginal, joint and conditional from a table, relative frequencies, tree diagrams | ✅ | ❌ not started |
 | 26 | [[26 Bayes theorem and counting]] | Stats 2.4: Bayes' theorem, prior and posterior, base rates, counting rule, factorials, permutations, combinations | ✅ | ❌ not started |
 | 27 | [[27 Probability teaching prep]] | plan for the probability session: probe, ten lessons, fraud-detector capstone; worksheets [[Worksheet probability rules]], [[Worksheet MBA contingency table]], [[Worksheet Bayes pregnancy test]], [[Worksheet counting]] | ✅ prepared | ❌ not started |
+| 28 | [[28 Discrete distributions]] | Stats 3.1: random variables, discrete distributions, expected value and variance, uniform, Bernoulli, binomial, at most / at least | ✅ | ❌ not started |
+| 29 | [[29 Continuous distributions]] | Stats 3.2: density curves, continuous uniform, normal distribution, z-scores and the z table, inverse normal | ✅ | ❌ not started |
+| 30 | [[30 Sampling and estimation]] | Stats 3.3: sampling, estimators, bias, efficiency, consistency, standard error, central limit theorem | ✅ | ❌ not started |
+| 31 | [[31 Hypothesis testing concepts]] | Stats 4.1: null and alternative, Type I/II errors, alpha, beta, power, tails, critical value | ✅ | ❌ not started |
+| 32 | [[32 Hypothesis test worked example]] | Stats 4.2: z-test for a mean (known sigma), right- and two-tailed, p-value, confidence interval | ✅ | ❌ not started |
+| 33 | [[33 Correlation test and simple regression]] | Stats 4.3: t-test for correlation, regression line, least squares, residuals, R-squared | ✅ | ❌ not started |
 
 ## Things to check against the slides
 - **[[06 Eigenvectors and eigenvalues]]:** the transcript says 15 and 5 seeds, but only 1.5 and 0.5 give a steady state (an eigenvalue 1). I used 1.5 and 0.5.

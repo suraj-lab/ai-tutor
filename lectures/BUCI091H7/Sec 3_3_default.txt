@@ -1,0 +1,125 @@
+[00:00:01.140 --> 00:00:10.800] In this last video, we'll look at a practical application, what we have just learnt and with an example of inference specifically about sampling.
+[00:00:20.680 --> 00:00:31.720] So consider this example here where we have a population of applicants for an MBA and they have the so-called GMAT scores.
+[00:00:32.080 --> 00:00:37.270] Imagine this is the entire population of we're concerned with this 2637 of them.
+[00:00:37.990 --> 00:00:47.350] And this population has a mean of 520.7 and a standard deviation of 86.8.
+[00:00:47.650 --> 00:00:56.110] These are facts about this specific data set. Now, what we are interested in is taking samples from this,
+[00:00:56.140 --> 00:01:02.980] a smaller sample and trying to infer what the actual true our population parameter actually is.
+[00:01:03.280 --> 00:01:08.020] So the process then is what we're going to be having is called a sample statistic.
+[00:01:08.380 --> 00:01:12.640] So we are not able to get the whole population.
+[00:01:12.800 --> 00:01:19.150] Know if we could that be great. But in general, most situations you don't have that availability.
+[00:01:19.390 --> 00:01:23.830] So we take a small sample and we wish to infer from there what the true population
+[00:01:23.830 --> 00:01:27.970] statistic is or something about how close it is to our sample statistic.
+[00:01:30.180 --> 00:01:38.250] Naturally, if I were just to sample five people from this population that the average is unlucky, it's going to be five, ten, 20.78.
+[00:01:39.090 --> 00:01:45.629] And if I do another random sample of five five people and calculate the average, they sound like it.
+[00:01:45.630 --> 00:01:47.310] The two bodies are going to be the same as well.
+[00:01:47.310 --> 00:01:54.000] So there's going to be a lot of variation and they're not going to be that close to the other to to you in that example.
+[00:01:54.630 --> 00:01:59.910] So this this then it's just this sample statistic.
+[00:01:59.910 --> 00:02:06.120] What we've taken is a random variable because each time we actually do a trial, in a sense we get a different output from this.
+[00:02:07.320 --> 00:02:18.330] So graphically then if we were to take eight samples of and equals five, so we take five people at random, get their scores, compute the average,
+[00:02:18.900 --> 00:02:28.860] we might get a value denoted by this red triangle, which is an overestimate to the true, which is this represented by this by dashed line.
+[00:02:29.550 --> 00:02:38.129] Do another sample. We get another set of people and in this example, another overestimate the next sample, a bit of an underestimate and so forth.
+[00:02:38.130 --> 00:02:46.590] And we do do it eight times. We can see that the spread of the actual game scores is much wider than the
+[00:02:46.590 --> 00:02:53.700] spread of the actual estimate put estimating means for each of these samples,
+[00:02:53.790 --> 00:03:05.509] each of these eight samples. And we can see that there is still but there is still a spread around the surrounding the actual true lead.
+[00:03:05.510 --> 00:03:12.559] And so what we're going to look at is look, investigate the distribution of these averages and see what statements we can make
+[00:03:12.560 --> 00:03:18.020] about them and what we can say about where we think the actual true mean lies.
+[00:03:20.360 --> 00:03:24.230] So this is about estimate. Basically, this is essentially statistical estimation.
+[00:03:24.470 --> 00:03:33.770] And the idea that the more the larger the sample, larger the the sample we take, so we take the move to an equal.
+[00:03:33.770 --> 00:03:35.210] So we took an equal ten.
+[00:03:35.240 --> 00:03:44.960] One would hope that the means will be a little bit less spread out and the average of all those means will hopefully be a bit closer to zero.
+[00:03:46.300 --> 00:03:57.360] To the moon view, I should say. So in general, when it comes to the true population parameters, we'll have them as standard lowercase letters.
+[00:03:57.900 --> 00:04:03.210] Often the sample estimates have balls or hats over them.
+[00:04:04.860 --> 00:04:14.579] So we have some examples of the estimate as effective that are the same as the sample mean in formula is
+[00:04:14.580 --> 00:04:23.730] the same as the the actual true mean just the the values you have the sample have the whole population.
+[00:04:28.120 --> 00:04:34.809] The sample portion again is very useful for by the binomial distributions.
+[00:04:34.810 --> 00:04:39.640] Now just the number of success is divided by number of trials. That's another sample.
+[00:04:39.940 --> 00:04:44.380] And here a sample standard deviation based on the sample mean giving us an N minus one here.
+[00:04:44.560 --> 00:04:55.200] But we've seen these in week one. Now, in theory, we could compute the sampling errors if we did actually know the true mean.
+[00:04:55.830 --> 00:05:00.059] We could subtract our estimate from our sample and see how how far out.
+[00:05:00.060 --> 00:05:06.540] But obviously we don't actually have the true population. If we did have a true population mean we wouldn't need to be doing any of the sampling.
+[00:05:07.410 --> 00:05:16.290] But if we had that and we ran out and did a did a trial go our and people computed
+[00:05:16.290 --> 00:05:20.640] our Jim at school took the average and subtract it from the from the actual mean,
+[00:05:20.790 --> 00:05:24.389] we might see that we kept doing multiple trials a C sometimes would be negative,
+[00:05:24.390 --> 00:05:27.390] sometimes would be positive and there'd be a whole spread of these values.
+[00:05:30.350 --> 00:05:38.420] If we took all possible samples of sizing and then took the average of all of them.
+[00:05:39.800 --> 00:05:44.440] This is the notion of bias and subtracted it from the true mean.
+[00:05:45.350 --> 00:05:46.550] That would be the notion of bias.
+[00:05:46.760 --> 00:05:55.130] If it turns out that the average of all of the of these averages is the true mean, then what we have is an estimate of that is unbiased.
+[00:05:56.300 --> 00:05:59.810] We can't have ones which are biased, which means they'll be slightly out.
+[00:06:01.220 --> 00:06:07.510] They might be under our overestimating the mean. So conceptually then the idea here is the estimate.
+[00:06:08.180 --> 00:06:17.420] If you think of it as a marksman, which got a rifle and if everything is aligned correctly, you can hit the bull's eye very, very, very well.
+[00:06:17.570 --> 00:06:26.450] If there is a slight misalignment, then the whole cluster of oh points is the slightly out, and that is the idea of an unbiased estimate.
+[00:06:26.690 --> 00:06:32.510] Those would give results. It is slightly out and that's induces a what's called a systematic error.
+[00:06:34.490 --> 00:06:41.360] Another issue with estimates then is it could be completely unbiased, but it could be quite a large spread.
+[00:06:41.510 --> 00:06:43.460] So this is an idea of efficiency.
+[00:06:43.730 --> 00:06:52.660] So an estimate which is very much more targeted as a lower variance, is a much better estimate of the one that is more more diverse.
+[00:06:53.780 --> 00:06:56.450] Although the average would then still aim for the centre,
+[00:06:56.450 --> 00:07:04.070] that would have more and more samples that would actually do converge at the same on base result.
+[00:07:06.400 --> 00:07:18.850] So both together a minimum various variants unbiased estimate is the ideal something which is simply unbiased and is as small as possible at variance.
+[00:07:19.120 --> 00:07:25.549] Now, for the normal distribution, if you have data which has been generated by normal distribution computing,
+[00:07:25.550 --> 00:07:33.580] the sample mean and sample standard deviations and sample variances, these are minimal variance.
+[00:07:33.580 --> 00:07:39.100] Unbiased estimate is that's why they used and also for the binomial distribution.
+[00:07:39.310 --> 00:07:42.910] The sample proportion is similar that way, but that doesn't.
+[00:07:43.180 --> 00:07:45.460] This doesn't exist for all types of distributions.
+[00:07:45.490 --> 00:07:52.750] It's just fortunate for these very popular and well used distributions that that is the case as well and why they get used.
+[00:07:54.790 --> 00:07:57.760] One other issue with estimate is consistency.
+[00:07:58.210 --> 00:08:09.820] One would expect that if we sample just five, say for the mean of a distribution, we would find that we'll get a spread of over as of our statistic.
+[00:08:10.480 --> 00:08:20.360] But if we increase the sample size, say to up to 80, the the statistic should actually then become less variance.
+[00:08:20.380 --> 00:08:28.090] But hopefully still I'm biased, so we'll get a more tighter distribution compared to a smaller set of values.
+[00:08:28.390 --> 00:08:35.860] And that notion that the more you sample, the greater the sample, the closer it gets to the actual true.
+[00:08:36.070 --> 00:08:42.160] The spread is actually more tight around the actual true value is a notion of consistency, because if we went up to make it much,
+[00:08:42.160 --> 00:08:50.110] much larger, almost up to the same size of the population itself, we'd expect it to be really tight around the actual true population mean.
+[00:08:53.870 --> 00:09:04.790] So the sampling distribution then is if we just take every single possible random sample size and that and just create a distribution out of that,
+[00:09:04.790 --> 00:09:09.140] that is the sampling distribution that itself has a mean, which is what can be the sampling.
+[00:09:09.380 --> 00:09:13.190] And it also has its own standard deviation.
+[00:09:14.810 --> 00:09:20.680] And this standard deviation of that spread is called the standard error of the means of equal.
+[00:09:20.750 --> 00:09:33.440] If you've got our estimate of a mean for let's have a normal distribution and we have taken computed this whole distribution of of means,
+[00:09:34.040 --> 00:09:37.010] the the variance that is the standard error of the mean.
+[00:09:40.040 --> 00:09:51.470] And the standard error is actually computed from the real standard deviation divided by the square root of the of the number of samples.
+[00:09:51.650 --> 00:10:00.530] So actually the number of sampled matches, it actually shrinks the the overall distribution of this spread of these of these means.
+[00:10:01.970 --> 00:10:05.900] So if we graphically then if we have a distribution,
+[00:10:06.440 --> 00:10:17.030] a normal distribution mean new standard deviation sigma and we sample size N and we just do it for every single possible sample size.
+[00:10:17.030 --> 00:10:27.709] N and we looked at that distribution, it will be we looked at the mean of those and that will create that normal distribution with
+[00:10:27.710 --> 00:10:33.530] mean you and a standard deviation of mu divided by the square root of and this is then.
+[00:10:34.130 --> 00:10:37.630] So this is a distribution of spreads of the mean.
+[00:10:37.640 --> 00:10:40.730] This is the actual values and the mean of the of the population.
+[00:10:41.330 --> 00:10:45.320] So this is n is to do with the means themselves. Okay. Our estimates of our means.
+[00:10:47.610 --> 00:10:56.639] And it can see it gets a lot tighter. So the more values you have, the more samples you have to, the tighter will be around.
+[00:10:56.640 --> 00:10:59.850] The bound of the standard deviation will be around mu.
+[00:11:01.780 --> 00:11:05.380] And that's denoted as the the standard error.
+[00:11:07.680 --> 00:11:12.210] Now, this is well actually known for definitely true for normal distributions,
+[00:11:12.480 --> 00:11:21.120] but it's been determined that for any distribution which is now called the central limit were clear they're for the mean
+[00:11:21.600 --> 00:11:28.320] is that any distribution if you just which has a mean and a standard deviation not all distributions actually have that.
+[00:11:29.220 --> 00:11:36.510] What we can do there is that we sample size N and we estimate the mean from that and we do that repeatedly.
+[00:11:36.900 --> 00:11:40.410] We'll end up with a distribution which is still a gas.
+[00:11:40.410 --> 00:11:46.860] You'll turn into a gas and provide it and is large enough and it has a standard deviation of of sigma divided by the square root of n,
+[00:11:47.190 --> 00:11:49.890] So any distribution will actually end up that way.
+[00:11:49.920 --> 00:11:58.330] So example here, if you start with a uniform distribution and only sample one value, well, if you only sample one value,
+[00:11:58.680 --> 00:12:06.089] the average of that is just the value itself and that will just be an estimate of the actual genuine population,
+[00:12:06.090 --> 00:12:07.810] just B sampling values in that population.
+[00:12:07.830 --> 00:12:15.360] Just get something, a crude approximation of all your uniform population here, and that's not a particularly useful one.
+[00:12:15.360 --> 00:12:22.800] But if you start taking something more values together, say for values and then taking the average of those,
+[00:12:23.070 --> 00:12:26.820] then we start to see it's become a bit more bel shape eight.
+[00:12:26.820 --> 00:12:28.380] We get a much tighter fellowship.
+[00:12:28.680 --> 00:12:38.190] So the rule of thumb is around 30 at least to get something which is very likely Gaussian in shape for the estimate of the mean.
+[00:12:38.190 --> 00:12:42.300] Crucially, and doesn't matter what the shape is, an example is skewed distribution.
+[00:12:42.540 --> 00:12:49.260] It still is starts to converge to a Gaussian centred around the mean.
+[00:12:51.120 --> 00:13:06.200] Of the population may. Going back to the previous lecture where we looked at the Z values of of a distribution.
+[00:13:06.410 --> 00:13:15.050] What we can do then, once we know the standard deviation, we can then say, well, how much of the gas in distribution is in this particular range?
+[00:13:15.470 --> 00:13:24.230] So if we have a particular Z score, say 1.9, six times the standard deviation divided by disclosure then.
+[00:13:25.460 --> 00:13:35.150] Plus a minus estimate of. That will give you an interval which will compute 95% of the of the distribution.
+[00:13:35.270 --> 00:13:42.860] So what that says is that there's a 95% chance that the true population mean is in
+[00:13:42.860 --> 00:13:47.420] that interval and we can make it basically like if you if you want to make it 99%.
+[00:13:47.690 --> 00:13:53.270] So it's a very useful guide. So we can actually then say not only do we say this is my estimate of the mean,
+[00:13:53.480 --> 00:13:58.580] I can actually then say, here's an interval and it's very likely to be within this range.
+[00:14:00.390 --> 00:14:08.330] So give an example of that then. Just a simple Diet Coke bottle with half a litre of liquid.
+[00:14:08.690 --> 00:14:13.760] Typically when you buy a bottle of of any liquid which has a mountain,
+[00:14:14.060 --> 00:14:20.690] they always overfill it to make sure that they don't ever go below the stated amount.
+[00:14:20.690 --> 00:14:29.670] So in the Diet Coke case, they will go for 505 millilitres with a standard deviation of 0.12 millilitres.
+[00:14:30.030 --> 00:14:35.120] So they're trying to get into that that you want to make sure it doesn't go below 500.
+[00:14:36.290 --> 00:14:49.970] Okay. So what would that actually turn out to be? If we just take a sample of one bottle, that will be what that would give us a value,
+[00:14:50.360 --> 00:14:54.379] which if we know the mean, we know the standard deviation and we know we know the mean.
+[00:14:54.380 --> 00:14:58.040] And actually and in this case, what we can actually compute then is actually an interval.
+[00:14:58.190 --> 00:15:07.760] And we can say that, well, for one bottle only, there's a 95% chance it's going to be within this range, which is still above 500.
+[00:15:08.450 --> 00:15:14.930] If you took four bottles average, the actual genuine amount in all four of them.
+[00:15:15.710 --> 00:15:26.180] And what would notice in that average would be in a much tighter range, closer to the 505 than an equals one.

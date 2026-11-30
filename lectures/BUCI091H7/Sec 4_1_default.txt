@@ -1,0 +1,177 @@
+[00:00:01.860 --> 00:00:05.730] In this video I will introduce hypothesis testing.
+[00:00:06.540 --> 00:00:10.350] We will go through the technical detail and the concepts behind it.
+[00:00:10.950 --> 00:00:17.670] In a subsequent video we'll do a specific detailed example.
+[00:00:18.000 --> 00:00:27.570] I recommend, after you've watched the second video, to come back to this original video and that armed with the context of that detail example,
+[00:00:28.080 --> 00:00:33.210] maybe the the concepts will be a lot easier to digest.
+[00:00:34.770 --> 00:00:44.730] So what is hypothesis testing? Well, it's simply a way of how to create questions and get evidence in order to make decisions in a formal way.
+[00:00:47.340 --> 00:00:57.450] A classic example in in in law would be a defendant should say that in the high posit hypothesis testing approach,
+[00:00:57.870 --> 00:01:03.150] there's just basically two parts to it. There's the null and then there's the alternate.
+[00:01:03.390 --> 00:01:11.420] So in a court case, the null would be the defendant is innocent and the alternate alternate is the person's guilty.
+[00:01:12.300 --> 00:01:21.030] And we gather evidence not to prove that the person is guilty, but to reject the null, which is to say that the person is innocent.
+[00:01:21.030 --> 00:01:26.730] So the evidence shows is not consistent with a person being innocent.
+[00:01:26.740 --> 00:01:33.020] And that's the kind of technical difference between innocent until proven guilty, which is not what's going on here.
+[00:01:33.840 --> 00:01:39.240] And we will reject the idea the person is innocent, given the evidence.
+[00:01:43.050 --> 00:01:47.160] Hypothesis testing in a business environment can happen all the time.
+[00:01:48.390 --> 00:01:55.260] The classic would be AB testing. The null in this case would be we have two different versions of our website.
+[00:01:55.680 --> 00:02:02.460] The null would be to say that it doesn't matter which one people use, they will engage the same amount.
+[00:02:04.270 --> 00:02:07.770] These two alternate would be that there will be a difference in engagement.
+[00:02:07.770 --> 00:02:18.929] And so using this type of idea, they can a company can identify changes to the website to improve engagement and perhaps profit.
+[00:02:18.930 --> 00:02:30.120] So. So the idea here, honestly, this whole process here we see we have the idea which we would want to formulate into a formal hypothesis.
+[00:02:30.120 --> 00:02:37.650] And this needs to be done in a very specific way that we can plausibly gather ad data, which we can use as evidence.
+[00:02:38.400 --> 00:02:44.550] And the evidence typically is basically a measurement from the data, which is our test statistic.
+[00:02:45.090 --> 00:02:55.770] Once we have that statistic, we calibrate it and decide, depending on the scale of it, whether we reject the null or we we fail to reject the null,
+[00:02:55.770 --> 00:03:01.620] which is the two ways in which we we make a decision and then we go forth from there.
+[00:03:01.680 --> 00:03:04.950] We might decide that we claims reject the the null.
+[00:03:04.950 --> 00:03:10.920] We may say that actually the websites are similar, sufficiently similar, it doesn't matter.
+[00:03:11.130 --> 00:03:15.300] And then we may then come up with a new idea to perhaps improve engagement.
+[00:03:15.540 --> 00:03:16.620] Whatever. Okay.
+[00:03:18.870 --> 00:03:27.480] So the steps and we've just really set that we need to state clearly what your hypothesis is going to be, and it has to be in a very specific way.
+[00:03:28.830 --> 00:03:37.170] And we then measure something about we gather data, we measure something about it that is informative to the the question that we've asked.
+[00:03:37.260 --> 00:03:44.490] And if it's consistent with the null, then we say, okay, we fail to reject it.
+[00:03:44.730 --> 00:03:53.160] If it's so unusual, it's an outlier in effect that we then so we reject the null and.
+[00:03:56.150 --> 00:04:02.990] So the now and you'll turn to alternate have to be mutually exclusive and collectively exhausted.
+[00:04:03.020 --> 00:04:06.920] We know these terms from probability or electron probability.
+[00:04:07.130 --> 00:04:10.630] There can't be any overlap and they have to cover all outcomes already.
+[00:04:10.640 --> 00:04:16.160] And so it's so it has to be formulated in a very specific way.
+[00:04:16.460 --> 00:04:22.010] And we need to gather evidence in order to find evidence that we can reject the.
+[00:04:22.040 --> 00:04:37.170] No. So we've already given the example of the criminal trial, just to say that the zero always goes whatever.
+[00:04:37.500 --> 00:04:45.870] When you have notation with hypothesis testing, the zero denotes the null and the y means you'll turn it.
+[00:04:46.140 --> 00:04:48.930] So here eight zero is null hypothesis.
+[00:04:48.930 --> 00:04:59.340] The defendant is innocent age one the defendant is guilty and we need to get evidence to prove If the evidence is consistent with innocence,
+[00:04:59.550 --> 00:05:05.820] then we fail to reject. Then we fail to reject the innocent hypothesis and and we set the person.
+[00:05:05.820 --> 00:05:09.390] It goes free. Drug testing is another one.
+[00:05:10.410 --> 00:05:14.310] So the null here, No banned was used as the assumption.
+[00:05:14.610 --> 00:05:16.620] We gather evidence by taking a blood test.
+[00:05:16.620 --> 00:05:26.430] And if we if there is evidence of a banned substance, you know, then we'll reject the null and assume the person has cheated.
+[00:05:29.350 --> 00:05:33.909] Now, before collecting data to compare against the hypothesis,
+[00:05:33.910 --> 00:05:38.740] the researcher must specify how the evidence will be used to reach a decision about the null hypothesis.
+[00:05:39.730 --> 00:05:48.910] Here, the issue is that the procedure for performing a null hypothesis is principled and formal, but is open to abuse.
+[00:05:49.360 --> 00:05:54.760] So what you can do, what people do is they know in advance what answer they want.
+[00:05:55.270 --> 00:06:01.179] So they don't specify. Or the key part to say, and this is my null hypothesis,
+[00:06:01.180 --> 00:06:09.130] this is the level of outline this I'm going to keep, and if it's above this level, I will get the null.
+[00:06:10.390 --> 00:06:15.490] They don't say knew this things in advance. They get the evidence first, then they manipulate and say what they want.
+[00:06:15.490 --> 00:06:21.970] So this is why it says here that you need to specify the whole experiment before you gather your evidence.
+[00:06:23.080 --> 00:06:26.530] There's another classic one from which scientists do.
+[00:06:26.530 --> 00:06:30.160] It's called P Hacking that they didn't they don't they get their data.
+[00:06:30.640 --> 00:06:38.170] They don't have even got a question in mind. And then they decide what type of questions could I ask such that I actually reject them.
+[00:06:38.170 --> 00:06:43.600] Now, then I've got an interesting paper to write and it's it's so prevalent that some journals
+[00:06:43.600 --> 00:06:50.710] don't even allow hypothesis testing as evidence because of what's called so-called P hacking.
+[00:06:52.630 --> 00:06:55.900] So as long as it's done in good faith, this is all great.
+[00:06:56.020 --> 00:07:03.430] But this is one way to, to to demonstrate that is to specify the whole experiment, what the questions are,
+[00:07:03.580 --> 00:07:10.300] what the when you're going to make a decision, what level you can make a decision before you even got the data.
+[00:07:13.320 --> 00:07:21.210] And but once you once you specified all that, you know, there is that's the in a sense the the part that's of interest to us.
+[00:07:21.420 --> 00:07:25.500] The rest collecting the data, you know, is important.
+[00:07:25.890 --> 00:07:29.970] Getting extracting the summary statistic that you're going to use, that's fine.
+[00:07:30.150 --> 00:07:38.250] But ultimately, that's not the the concern here that we in some sense, the trivial part, the hard part is all the bits preceding it.
+[00:07:39.750 --> 00:07:44.670] And then once you have either rejected or failed to reject, you have to make a decision.
+[00:07:44.670 --> 00:07:51.090] That's the whole point of doing this hypothesis tests. Then that's in some sense outside the scope of here.
+[00:07:51.240 --> 00:07:55.020] You need to the you need to be able to decide what to do.
+[00:07:55.920 --> 00:08:02.400] There's another minor aspect to this, and that's to do with how much you believe you've got it right,
+[00:08:03.150 --> 00:08:06.780] because you have to often you have to make a decision one way or the other.
+[00:08:06.960 --> 00:08:10.740] You've collected your evidence, you've made, you've done this, this test.
+[00:08:11.550 --> 00:08:14.310] How what's the probability that you've made the wrong decision?
+[00:08:14.700 --> 00:08:21.730] Is is some part of this, too, that can actually inform what type of decision, what you do, what the outcomes are going to be.
+[00:08:21.750 --> 00:08:23.340] I'm we'll talk about that shortly.
+[00:08:24.960 --> 00:08:32.640] So going back to the whole idea of innocent until proven guilty, it's not that I mean, we don't say that we've proved that.
+[00:08:32.640 --> 00:08:38.940] Not like well, so we don't say I've collected the evidence and it's consistent with my now.
+[00:08:39.210 --> 00:08:46.200] Therefore, I've proven I know it's not that way around. It's think of it in terms of a scientific theory.
+[00:08:46.500 --> 00:08:55.440] The scientific theory is is kept is true in the sense that lots of people have tried to demonstrate it is false and
+[00:08:55.440 --> 00:09:02.130] they've not been able to so they've not been able to reject the know that this particular scientific theory is true.
+[00:09:02.670 --> 00:09:09.479] And so so it's the the strength of all these, in a sense, attached to it that makes it, in a sense, true.
+[00:09:09.480 --> 00:09:16.500] But it's not proof that it could be some person in the future will actually come up with just the right experiment that shows actually,
+[00:09:16.500 --> 00:09:20.819] no, this this scientific theory is wrong. And then that would be overturned.
+[00:09:20.820 --> 00:09:27.840] So it's no there's no sense of proving. It's just failing to reject is the formal way in which to reason about this.
+[00:09:31.180 --> 00:09:35.020] So we have essentially two outcomes.
+[00:09:35.020 --> 00:09:43.270] We have the null and the alternate, and then we have once we do not spam, we have reject or fail to reject.
+[00:09:43.270 --> 00:09:46.270] So there's basically four different possible outcomes.
+[00:09:47.230 --> 00:09:53.320] We have a null that happens to be true and we fail to reject.
+[00:09:54.010 --> 00:10:03.490] That's perfect. We have a null, which is false, and we we reject the false and then that's perfect.
+[00:10:04.570 --> 00:10:09.100] That's correct outcome. Then we have the two ones where we get it wrong.
+[00:10:09.100 --> 00:10:15.970] So where we say the null is true, but we but we do actually reject it.
+[00:10:16.300 --> 00:10:22.530] So that's called a type one error. And the other version is the null is actually false and we fail to reject it.
+[00:10:22.560 --> 00:10:33.820] Just type two error. And these are of concern and sometimes depending on the scenario, one is more more damaging than the other.
+[00:10:33.820 --> 00:10:40.180] So these need to be taken into account when you're making a decision with these these when you make your final decision.
+[00:10:42.770 --> 00:10:46.430] So other terminology false, positive and false negative.
+[00:10:47.270 --> 00:10:53.299] So if we say that the type one error is where we have the knowledge.
+[00:10:53.300 --> 00:10:56.540] True. And rejecting, we're saying it's full.
+[00:10:56.540 --> 00:11:03.529] In a sense, we're saying it's false. So that's a false positive. And the other way around is we have a negative.
+[00:11:03.530 --> 00:11:09.470] We're saying that when the eight when the null is false, we're saying it's traces of false negative.
+[00:11:13.440 --> 00:11:21.089] So in more formal definition, if we look down the bottom here, we have a conditional probability.
+[00:11:21.090 --> 00:11:26.220] So the type one error probability, we reject the null,
+[00:11:26.250 --> 00:11:31.290] given that the null is true and that is a number which we can actually define
+[00:11:31.310 --> 00:11:38.160] as as alpha the property we fail to reject the null when the null is false.
+[00:11:38.760 --> 00:11:46.260] That's called beta and finally one minus beta, which is the alternate version.
+[00:11:46.260 --> 00:11:52.890] So probably if we reject the null when the null is false, this is often called the power of a test.
+[00:11:52.890 --> 00:11:59.670] So this is a thing that we often are interested in. We like to have a high power test if it's not very good.
+[00:12:00.290 --> 00:12:07.410] But when the thing when the low is false, we'd like to have a measurement that actually does have a very high probability of rejecting it.
+[00:12:07.410 --> 00:12:17.250] That's the top thing we'd like to have, but there are consequences with that will affect both alpha and beta, depending on how we specify our test.
+[00:12:21.280 --> 00:12:32.589] So how are they related? Alpha and beta. Well, the more data you have, the more certain you're going to be of your sample statistic.
+[00:12:32.590 --> 00:12:36.130] And so that's always going to improve both out from beta.
+[00:12:38.740 --> 00:12:45.099] Alpha is the one typically that gets set by the person, as you'll see shortly when you're creating your test.
+[00:12:45.100 --> 00:12:51.070] And that has that has an effect on on the on beta, basically.
+[00:12:52.390 --> 00:12:56.740] So the larger the critical the so-called critical value need to reduce alpha.
+[00:12:57.400 --> 00:13:01.689] We'll talk about what critical value means in the value set that can reduce
+[00:13:01.690 --> 00:13:07.390] alpha makes it hard to reject the null and which increases the risk of beta.
+[00:13:07.400 --> 00:13:19.330] So basically they're the are they all related? So what typically happens when you're designing a hypothesis test?
+[00:13:19.340 --> 00:13:25.970] You are the one who sets alpha. You want to have a level of probability of getting it, in a sense, getting it wrong,
+[00:13:26.750 --> 00:13:35.060] and that will then what the value of Beatle actually will be is a consequence of the actual distributions involved and
+[00:13:35.060 --> 00:13:47.330] the how easily separable the the samples from the actual from the actual underlying true distribution in the sense.
+[00:13:51.970 --> 00:13:53.080] It's a bit more terminology.
+[00:13:53.080 --> 00:14:01.239] The statistical hypothesis is the statement about the value of the population premature, interested in OC and a mean of proportion,
+[00:14:01.240 --> 00:14:10.330] whatever, and the test is a decision and has fit into mutually exclusive and exhaustive hypotheses about that parameter.
+[00:14:12.280 --> 00:14:22.630] So the parameter which will always be denoted with a zero subscript zero is a mean or proportion nu for main PI for proportion.
+[00:14:23.560 --> 00:14:27.370] These things don't get defined by the evidence.
+[00:14:27.550 --> 00:14:34.480] They come from somewhere else. They could become from some understanding of the problem.
+[00:14:34.600 --> 00:14:39.400] It could be previous values of a particular statistic.
+[00:14:39.700 --> 00:14:45.700] Maybe a machine has a running temperature. We know that this working one in temperatures is is 60 degrees.
+[00:14:45.820 --> 00:14:52.600] That could be our null. And we want to check that the machine isn't kind of going wrong because the temp is going too high.
+[00:14:52.870 --> 00:15:01.749] And so we want to see what the average temperature, average daily temperature, for example, is not above the working temperature,
+[00:15:01.750 --> 00:15:10.770] for example, might be an idea, but where we get the now from is not from the subsequent evidence that we're trying to collate.
+[00:15:10.780 --> 00:15:21.610] That's the that's the issue here. So when we think about a mean or just any parameter, we've got a value for the null,
+[00:15:21.640 --> 00:15:25.110] we could say there's basically there's three ways we can we can look at it.
+[00:15:25.120 --> 00:15:35.980] One, we can say it's the value has to be precisely a certain fixed value at 60 degrees, and then the alternate will be anything other than 60 bits.
+[00:15:35.980 --> 00:15:43.850] It can be greater than or less than the value. Other versions would be what that's called a so-called two tailed test.
+[00:15:43.870 --> 00:15:49.120] Other ones are to do with the alternate being only one side of the distribution,
+[00:15:49.120 --> 00:15:54.910] so a left tailed test would be null is a particular value 60 and above.
+[00:15:55.300 --> 00:16:00.250] Then the alternate would be 60 and below and the converse of the right tailed test.
+[00:16:00.460 --> 00:16:05.830] So an example of this is is a nice example, which is to do with right on gas.
+[00:16:06.730 --> 00:16:12.190] So the level of right of gas which is considered safe is 4.0.
+[00:16:12.460 --> 00:16:21.610] Peaker carries per litre of air. So a person would come to the house and do several tests, maybe over several days in several rooms, take the average.
+[00:16:22.060 --> 00:16:27.490] And what we want to know is, well, we'll get a score.
+[00:16:28.240 --> 00:16:36.880] Now, is the is it consistent with bound by having an average of four or is it we don't care if it's lower than four.
+[00:16:37.060 --> 00:16:42.760] Lower than four is brilliant. What we're concerned that is greater than four is the average greater than four.
+[00:16:43.210 --> 00:16:45.310] That would be an issue.
+[00:16:45.400 --> 00:16:52.449] And really what we're trying to say is that we might get a value which above slightly above four, but that could just be just a random variation.
+[00:16:52.450 --> 00:17:00.760] That's that's the thing that we're trying to capture here that is still consistent with four on average a in a home.
+[00:17:02.350 --> 00:17:09.370] And what we want to say is, well, how far away do we want to be from four for us to say, actually, no, no,
+[00:17:09.370 --> 00:17:17.710] this is this is significantly different and we will reject the null of this is four or below in this House on average.
+[00:17:20.650 --> 00:17:28.360] So graphically. It looks like this. If you if you've measured a statistic, I'm taking the average of them multiple times will get,
+[00:17:28.600 --> 00:17:33.550] as we've known from last, we will get to get a Gaussian shape distribution.
+[00:17:34.180 --> 00:17:46.460] And for the example we just had, we've whatever the value is, we we're assuming the knowledge that it's an average of four and that's fine as well.
+[00:17:46.480 --> 00:17:49.570] This would be just what you zero zero would be.
+[00:17:51.520 --> 00:18:01.060] We will reject when we decide on what so-called critical value this value here, which alpha is, then the area,
+[00:18:01.060 --> 00:18:09.280] which is the probability that we're concerned with probability that our significance that we will reject the the the null.
+[00:18:11.140 --> 00:18:16.150] And so this greater than this particular value, we will reject it.
+[00:18:17.620 --> 00:18:23.290] But if it's less than we don't so it doesn't have to be precise yet for them and those there is then a lot of leeway
+[00:18:23.470 --> 00:18:32.020] depending on on the spread that would be consistent with um with right on gas at the level of four you know that's what,
+[00:18:32.650 --> 00:18:34.990] that's what the way this distribution come from.
+[00:18:35.490 --> 00:18:43.180] Now the opposite direction, if we wanted something which is less than would be on the left hand side and finally the two tailed tip,
+[00:18:43.210 --> 00:18:46.750] we split the alpha between the two halves.
+[00:18:46.920 --> 00:18:53.930] This is two parts. It's half of each, and the grey areas are all equal in size, in all, in total.
+[00:18:53.930 --> 00:19:01.590] And all three pictures. Okay.
+[00:19:03.000 --> 00:19:08.670] So the critical value then is actually what is the actual value for the statistic
+[00:19:08.880 --> 00:19:16.080] that corresponds to a probability of that The property will be greater than that.
+[00:19:17.490 --> 00:19:25.500] If you have a value that is consistent with the, the null will be greater than that, that value by portion alpha.
+[00:19:26.460 --> 00:19:32.460] That's what's going on here and that's what we use to calibrate our decision to say no.
+[00:19:32.940 --> 00:19:36.240] There's a for example, you put it at 95%.
+[00:19:36.240 --> 00:19:42.899] If this is just 5% of the total area, this is a probability distribution.
+[00:19:42.900 --> 00:19:48.180] So this corresponds to one so that we say this this area is 5%.
+[00:19:48.360 --> 00:19:53.910] That would mean that there's a one in 20 chance that like a consistent reading will be considered,
+[00:19:54.750 --> 00:19:58.860] we will reject the null, which means will will get it wrong.
+[00:20:00.390 --> 00:20:05.190] Typically that's that's one of the standard thresholds people use one in 20.
+[00:20:05.820 --> 00:20:11.250] But what that corresponds to, what does one in 20 correspond to on the measurement that you've made?
+[00:20:11.400 --> 00:20:22.200] That's what the critical value is. And so the critical value is defined by, by firstly defining your alpha, the one you you'll accept.
+[00:20:23.190 --> 00:20:28.890] And the decision rule is that basically that is effectively saying what is the significance you need
+[00:20:29.460 --> 00:20:35.220] for you to make your reject the null and then that then you can compute with a critical value is.
+[00:20:41.620 --> 00:20:46.960] In the next video, we'll actually put this all together and we will go through an example.
+[00:20:46.960 --> 00:20:52.660] And then you may want to come back to this video to to work through these concepts.

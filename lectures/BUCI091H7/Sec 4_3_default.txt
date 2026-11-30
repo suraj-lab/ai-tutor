@@ -1,0 +1,249 @@
+[00:00:02.160 --> 00:00:17.069] In this last lecture, we're going to discuss regression and which is effectively to do with the relationship between multiple variables.
+[00:00:17.070 --> 00:00:21.990] And in our case, we're going to be looking at simple regression, which just will focus on just two.
+[00:00:23.310 --> 00:00:28.470] Now, if you recall from the first week of the statistics part of this module,
+[00:00:28.830 --> 00:00:38.070] we had to look at scatter plots and also some standard summary statistics, including correlation, particularly linear correlation.
+[00:00:38.820 --> 00:00:48.000] So the value of a linear correlation and is between a value in minus one and +10, meaning there's no correlation minus one,
+[00:00:48.000 --> 00:00:53.760] meaning a very strong negative correlation and plus one meaning very strong positive correlation.
+[00:00:56.600 --> 00:01:00.430] We've seen this formula in that first week to.
+[00:01:03.600 --> 00:01:05.250] So graphically.
+[00:01:05.520 --> 00:01:20.639] What we've noticed is the the absolute value tends to one as the points, the scatter points tend towards a line and a strongly positive.
+[00:01:20.640 --> 00:01:26.700] As when X increases, so does Y strongly negative as as X increases, Y decreases.
+[00:01:28.650 --> 00:01:34.020] And we have when we have a correlation of zero, there is no linear correlation.
+[00:01:34.020 --> 00:01:37.800] So there's many ways in which you can have a correlation of zero.
+[00:01:39.010 --> 00:01:45.360] Ideally, only in the case where there's complete no pattern at all as we've shown in this image.
+[00:01:45.660 --> 00:01:52.080] But often there can be some structure which a linear correlation can't pull out.
+[00:01:52.950 --> 00:02:01.710] But there is some some clear pattern. The assumption with linear correlation is that either there is a clear linear pattern or there's nothing at all,
+[00:02:02.430 --> 00:02:06.780] and that there are other techniques that can deal with non-linear correlations.
+[00:02:06.780 --> 00:02:17.910] But that's outside the scope of this module. So the former here as we can just briefly look at it again.
+[00:02:17.940 --> 00:02:25.830] H There's a we get a power or values index by an X and a Y value that correspond to one another.
+[00:02:26.880 --> 00:02:35.440] And here we're looking at the difference between the value and the mean of all the values of X and its corresponding Y and its difference to the mean,
+[00:02:35.450 --> 00:02:37.890] the values of Y multiplied together.
+[00:02:37.920 --> 00:02:46.770] So intuitively, thinking about if if all the values are if a value is to the left of of the mean is less than the mean,
+[00:02:47.160 --> 00:02:54.479] then this value is going to be negative if its corresponding y is also two less than the mean, this will also be negative.
+[00:02:54.480 --> 00:02:55.950] So this turns out to be positive.
+[00:02:56.460 --> 00:03:04.110] If the both to the larger than the mean it's going to be that these are going to be positive again if one of them is below the main,
+[00:03:04.110 --> 00:03:06.330] the other ones above mean it becomes negative.
+[00:03:06.690 --> 00:03:13.740] So so we get some idea of whether spatially located in relation to one of the relating to the location of the means.
+[00:03:15.810 --> 00:03:25.350] Now this is often written in this shorthand notation here sum of squares is the SS and this is the SS,
+[00:03:25.680 --> 00:03:36.150] where the x y is simply the pattern of x i minus its mean multiplied the y minus the mean of y.
+[00:03:36.870 --> 00:03:45.629] X x means x y minus x by mean subtract mean multiply by itself to get this squared.
+[00:03:45.630 --> 00:03:52.560] So this is just a shorthand way of writing this formula we might be using a bit later on.
+[00:03:57.330 --> 00:04:03.540] Okay. Now we can compute a correlation coefficient for efficient find.
+[00:04:03.540 --> 00:04:06.960] We can compute perhaps a value of 0.9.
+[00:04:08.340 --> 00:04:13.110] But one issue is, well, how much can we believe that correlation coefficient?
+[00:04:13.320 --> 00:04:19.650] If we had just three data points, okay, you know, it could look like a line, but do we really believe it?
+[00:04:19.650 --> 00:04:22.680] If we have 10,000 data points, we get a value of 2.9.
+[00:04:22.860 --> 00:04:27.660] It probably be more will be more certain that there genuinely is a correlation going on there.
+[00:04:28.110 --> 00:04:39.569] So we can reformulate this issue as one of a hypothesis test and we can see later in the form what the null is that there is no correlation.
+[00:04:39.570 --> 00:04:47.520] So we say R is zero and we will want to compute something about our data related to our
+[00:04:47.640 --> 00:04:52.650] correlation coefficient as a test statistic and see whether or not we can reject the null.
+[00:04:54.750 --> 00:04:57.990] And don't say that. Actually no, there is some correlation going on there.
+[00:05:00.490 --> 00:05:10.180] So in so many cases, statisticians have investigated very specific problems and identified what it is you should measure.
+[00:05:10.660 --> 00:05:16.450] And consequently from that test statistic, what distribution you should have given.
+[00:05:16.450 --> 00:05:21.250] The null is true, and and this is one classic example.
+[00:05:21.910 --> 00:05:27.129] So what we what is being found out to be the best thing to actually measure as
+[00:05:27.130 --> 00:05:31.150] a test statistic is we take the your estimate of the correlation coefficient.
+[00:05:31.390 --> 00:05:36.760] Oh we know this and data points and minus two divided by one minus all squared
+[00:05:36.760 --> 00:05:43.360] square root eight times R is the test statistic that is used for this case.
+[00:05:43.780 --> 00:05:49.089] And that's because it actually generates a very specific distribution called a student T distribution,
+[00:05:49.090 --> 00:05:53.590] which is so that we don't we won't go any further in investigating.
+[00:05:54.760 --> 00:06:03.190] It's called that because the guy's name is student, not for any other reason and the form of it,
+[00:06:03.190 --> 00:06:10.419] it needs a number of degrees of freedom, which is an minus two and a four.
+[00:06:10.420 --> 00:06:19.030] The formula for this well, if you want the just the the level of significance, which would be alpha,
+[00:06:19.810 --> 00:06:25.060] we can just plug that into a into the formula for the statistics we just put in here.
+[00:06:26.440 --> 00:06:32.110] We can just look at panic. So you would actually give you the actual values, right. In a similar fashion we did for the for the normal distribution.
+[00:06:32.110 --> 00:06:37.599] So we don't have to worry about that. So in general, for all these hypothesis tests,
+[00:06:37.600 --> 00:06:41.620] you'll have a test statistic and a corresponding distribution for which you can
+[00:06:41.620 --> 00:06:49.270] actually get these critical values for any any level of significance that you want.
+[00:06:49.480 --> 00:06:57.580] Or if you want to do the P value approach, there's actually a very specific one for if you wish to do a tutorial test,
+[00:06:57.580 --> 00:07:02.380] which is what we're going to do, a very specific one for this particular distribution.
+[00:07:02.800 --> 00:07:11.860] And it's just, just give it the value of your test statistic and the number of degrees of freedom, and it will give you the value, the value out that.
+[00:07:14.830 --> 00:07:19.270] So an example would be this data set here.
+[00:07:20.290 --> 00:07:27.220] So this is about verbal schools versus quantitative schools in a test.
+[00:07:27.640 --> 00:07:34.870] There's only 30 data points. It does look like there is a correlation going on there and we have a coefficient of 4.356.
+[00:07:35.110 --> 00:07:40.240] Is it significant? Is there a genuine, significant linear relationship there?
+[00:07:40.600 --> 00:07:52.150] So now this should be h one here and NULL is that the actual population of question coefficient is zero and 24 isn't zero.
+[00:07:54.760 --> 00:08:02.500] If we want a significance of 0.05 and because it's either zero or not, we're doing a two tailed.
+[00:08:02.920 --> 00:08:15.440] So we are looking at a value of till of 0.0 to 5 is half of that, which gives us a a critical value of 2.048.
+[00:08:15.460 --> 00:08:24.640] So if our measured t statistic is greater than 2.048, well, it's less than -2.0, right?
+[00:08:24.910 --> 00:08:29.020] We reject the null, which is that there is no linear relationship.
+[00:08:30.610 --> 00:08:42.010] So plugging our values in, we've got and we know and which is 30 we've got a value for our which put it in as well and we end up with 2.561,
+[00:08:42.520 --> 00:08:45.690] which is greater than our 2.04.
+[00:08:45.690 --> 00:08:53.310] Right. So we can reject the null and we can do a similar fashion idea with use just a p value approach where we get a value,
+[00:08:53.770 --> 00:08:59.890] the P value for this specific t statistic of 0.0161.
+[00:09:00.160 --> 00:09:05.260] So there's a probability of having something more extreme than the value.
+[00:09:05.260 --> 00:09:09.700] We have a .0161, which is a lot less than 0.05.
+[00:09:09.700 --> 00:09:19.690] So this is actually would be also rejected of four as saying that the this is no linear correlation.
+[00:09:20.830 --> 00:09:24.520] So there's a lot of flexibility in these approaches.
+[00:09:24.520 --> 00:09:32.020] But they you know, they're very helpful in giving an idea of whether or not something really there is a real pattern here,
+[00:09:32.020 --> 00:09:36.670] rather than just, you know, selling by I that you've you can see.
+[00:09:40.380 --> 00:09:44.520] Now. With more data.
+[00:09:45.710 --> 00:09:51.920] As a sample size increases the the location nature of this critical value will change.
+[00:09:52.250 --> 00:10:00.350] And so that allows you to actually be able to identify correlations which are getting closer and closer to zero.
+[00:10:00.360 --> 00:10:02.780] And that that makes sense for you.
+[00:10:03.080 --> 00:10:12.979] You would need a lot if you wanted to, if you had computed a correlation coefficient of 0.1 that looks very close to no correlation at all.
+[00:10:12.980 --> 00:10:18.049] So you need a lot more data to be able to be reasonably confident that there is
+[00:10:18.050 --> 00:10:22.400] something happening there which is just not just an artefact of random noise.
+[00:10:26.370 --> 00:10:32.830] Moving on now to actually building regression models and what would we like to use them for effectively?
+[00:10:32.840 --> 00:10:40.190] We have two variables. One, which we can be calling the dependent variable and the other called a predictor.
+[00:10:40.190 --> 00:10:44.540] There's various other names that are used for it, but we use we the,
+[00:10:44.900 --> 00:10:53.450] the ideas that we can use to predict a variable to estimate depend a variable for values you've not seen before.
+[00:10:53.450 --> 00:10:58.519] This basically can use it for prediction. So how does it look?
+[00:10:58.520 --> 00:11:00.500] It's simply it's a straight line.
+[00:11:00.800 --> 00:11:12.580] We the dependent response variable is the y axis of y is equal to the value at X times by some slope value plus a white value.
+[00:11:12.660 --> 00:11:21.880] So there's only two parameters in this. And just be aware that the predictor variable is x the and it's not the thing that you're predicting,
+[00:11:21.890 --> 00:11:25.280] it's the thing that used to predict with is the predictor variable.
+[00:11:29.170 --> 00:11:34.450] And this. Some examples. Let's look at this one down here.
+[00:11:36.400 --> 00:11:44.590] The rent, how much you pay for rent is to $150 plus 1.05 times the number of square feet.
+[00:11:45.070 --> 00:11:56.560] So every time you add another square foot to the apartment where the rent goes up by $1.5 monthly, that's a very cheap rent.
+[00:11:56.890 --> 00:12:01.150] But we can see that the relationship then is this is positive as as the number of square,
+[00:12:01.480 --> 00:12:06.070] square feet increases, the rent increases and it increases faster than the number of square feet.
+[00:12:07.570 --> 00:12:13.580] But knowing notice that the range of applicability isn't the whole line.
+[00:12:13.900 --> 00:12:16.990] This defines not the line going from -72 plus infinity.
+[00:12:17.980 --> 00:12:20.990] You can't use it for the whole range of domain. Rather.
+[00:12:21.010 --> 00:12:25.660] The for example here a square footage of zero.
+[00:12:26.950 --> 00:12:32.529] It would suggest that you would be renting out $150, but you wouldn't be renting a room,
+[00:12:32.530 --> 00:12:37.990] which has no space, for example, so that there's a limited domain that these things actually work in.
+[00:12:38.830 --> 00:12:49.990] Similarly, with the idea of the fuel efficiency, miles per gallon is 4.9 times 9.22 -0.07, nine times the horsepower.
+[00:12:50.290 --> 00:12:56.409] Now, as a horsepower increases, the the miles per gallon that should decrease is now,
+[00:12:56.410 --> 00:13:01.000] I can imagine, a very large horsepower, which is so large, it's much bigger than 49.2.
+[00:13:01.000 --> 00:13:04.530] Do this. We might get negative miles per gallon, which doesn't make any sense.
+[00:13:04.580 --> 00:13:13.060] Again, you know, there's a there's a range of applicability. And so that needs to be used with caution.
+[00:13:14.320 --> 00:13:25.360] But the whole idea is that the the the predictive variable, how it changes it can either change positively or negatively with the response,
+[00:13:25.360 --> 00:13:31.450] the dependent variable, and the amount to which the dependent variable changes with respect to it.
+[00:13:31.840 --> 00:13:37.350] A can can be scaled in different ways is one. It is it goes fractionally on the top on here.
+[00:13:37.420 --> 00:13:47.080] It goes much faster. I mean, it's almost ten. Every time you add one two adds is seven times more is adds into sales, for example.
+[00:13:50.970 --> 00:13:59.370] We've mentioned this before, but the idea of cause and effect using one variable to predict another, that's all we're doing.
+[00:13:59.370 --> 00:14:05.280] We're just using. And the idea there is a correlation between them to allow us to to predict a value.
+[00:14:05.700 --> 00:14:13.680] This makes no statement about whether or not the value is predicting the other, what is causing the other variable.
+[00:14:14.070 --> 00:14:21.840] So that is not an interpretation that you should keep in mind as an example of what his crime rate is related to unemployment rate.
+[00:14:23.490 --> 00:14:27.690] But it doesn't mean that the unemployment rate causes quite an increase in employment.
+[00:14:27.690 --> 00:14:37.709] Unemployment causes increases in crime, that there are things which are called confounding variables which may be causing both, you know, for example.
+[00:14:37.710 --> 00:14:41.160] So we can't we can't make those determinations from here.
+[00:14:45.150 --> 00:14:48.930] Right. So the main use of regression is for prediction.
+[00:14:49.320 --> 00:14:55.650] So we have pairs of X and Y values and say, well, okay, here's an X value we've never seen before.
+[00:14:55.650 --> 00:15:00.030] What values should I give supply to Y? That's all we use it for.
+[00:15:00.720 --> 00:15:06.240] And we do that by first taking our dataset, which will be pairs of x y values.
+[00:15:06.510 --> 00:15:12.390] Fitting a circle best fit line and then using that line to make these predictions with.
+[00:15:14.500 --> 00:15:21.580] So back to the formers we had in a few slides previously.
+[00:15:24.340 --> 00:15:33.280] If we have this formula, we can then use it, provided we are using it sensibly in the sensible domain what the likely outcome would be.
+[00:15:33.280 --> 00:15:45.880] So for the sales is £268 in terms of £68 million in sales plus 7.37 times the ad expense expenditure in millions of pounds dollars.
+[00:15:46.390 --> 00:15:51.930] So if the firm spends 10 million on advertising, the predicted sales would be ten.
+[00:15:52.360 --> 00:16:02.620] This is all done in millions ten times 7.37 plus 268 ends up with $341.7 million in sales.
+[00:16:02.830 --> 00:16:10.630] So we can then use that to try out some ideas of what we're likely to achieve depending on our budget.
+[00:16:15.430 --> 00:16:17.870] So how do we actually build one of these models?
+[00:16:17.890 --> 00:16:25.750] Well, conceptually, what we assume that there is a genuine population priorities, which are called beta zero,
+[00:16:25.750 --> 00:16:32.170] beta one for the y intercept and and on the slope we also assume there's actually
+[00:16:32.170 --> 00:16:42.129] some random noise included in this and which I'll just briefly jump to Slide 74,
+[00:16:42.130 --> 00:16:51.490] just to give you the reason why the red line here is our best fit progression line.
+[00:16:52.000 --> 00:16:56.230] The data doesn't actually fit is not actually residing on that line.
+[00:16:56.470 --> 00:17:00.070] Most data points are off that line. So what we're assuming that for each data point,
+[00:17:00.700 --> 00:17:10.540] actually there is a distribution associated with it conditional on the value of X and it's a Gaussian and we use that.
+[00:17:10.540 --> 00:17:18.430] And so so we're trying to fit the line too with respect to these Gaussian distributions at each location,
+[00:17:18.880 --> 00:17:26.530] but each data points location and we minimise the error with regard, with respect to that.
+[00:17:28.330 --> 00:17:34.899] So y actually considered as a random variable of a very fixed x, although we've got this value here,
+[00:17:34.900 --> 00:17:41.140] we assume there is actually a distribution associated with it and that happens just to be a sample from that distribution.
+[00:17:42.070 --> 00:17:50.379] And more specifically, we actually assume that the this distribution is a is a normal distribution and the data
+[00:17:50.380 --> 00:17:56.380] point happens to be the way very happens to be the the mean of that normal distribution.
+[00:17:56.710 --> 00:18:01.630] We don't have to specify the standard deviation. It just has to be.
+[00:18:04.280 --> 00:18:07.550] It just has to be the same standard deviation for everything.
+[00:18:07.850 --> 00:18:12.500] It just makes sense. There has to be some way of measuring distances, basically.
+[00:18:12.560 --> 00:18:18.180] This allows you to do that. And each datapoint has the same way of measuring distance, right?
+[00:18:19.880 --> 00:18:29.030] So yeah. So the data we have these curves, they strictly should be coming out of the page.
+[00:18:29.180 --> 00:18:35.659] They're not really in the on the long x axis. We just seem as if you consider them towards your face instead.
+[00:18:35.660 --> 00:18:39.170] And with that's the distribution where we think the,
+[00:18:39.770 --> 00:18:50.530] the value of Y should be for X and what we have the the actual value that we've got for this particular location,
+[00:18:50.570 --> 00:18:56.900] which is just some estimates recentering our Gaussians on normal distributions on those particular locations.
+[00:18:58.100 --> 00:19:03.230] But the the standard deviation actually turns out to be about just the same for each one.
+[00:19:06.190 --> 00:19:15.129] And so the formula then comes Y equals B zero plus B one times X, and where the Y hat means the expected value of Y.
+[00:19:15.130 --> 00:19:17.470] Given x, this is what this thing is saying here.
+[00:19:17.730 --> 00:19:26.800] Given x well, given x one here, the expected expected value is the main expected value from this distribution given we at this location X.
+[00:19:31.140 --> 00:19:44.310] Once we have a line with specified B0 and B1, well, we can then see how far away each datapoint is from its it's true.
+[00:19:44.580 --> 00:19:49.290] The true location is from the actual line. And this gives you a notional residual.
+[00:19:49.300 --> 00:19:55.780] So it's the for each we have all the data points indexed by say it is either 1 to
+[00:19:55.780 --> 00:20:04.860] 10 we take that in this case is Y and two y to four for the x location x two.
+[00:20:04.860 --> 00:20:13.919] We'll have a prediction y hat which will be here and subtract it from the true value.
+[00:20:13.920 --> 00:20:18.150] So y my minus y had I gives you the distance.
+[00:20:18.390 --> 00:20:27.400] That's a residual. That's basically an error. How to put one of these lines onto Excel.
+[00:20:27.400 --> 00:20:30.850] Very easy. Just make a scatterplot and put it in a trend line.
+[00:20:30.850 --> 00:20:37.839] And if you've got some data, you will actually provide you with the actual line here, you know, And so it is a compromise.
+[00:20:37.840 --> 00:20:44.710] I mean, the points mostly don't provide settled on the line and there is a bit of spread around it.
+[00:20:44.980 --> 00:20:52.629] And what we're going to look at is this this error, these are the distances from a line will be reasoning about,
+[00:20:52.630 --> 00:20:58.810] well, what does that mean and how good a fit is this line given, given that spread?
+[00:21:00.540 --> 00:21:04.080] But first, let's just see how actually we get to the result.
+[00:21:04.560 --> 00:21:12.030] Well, it turns out that if we add up all our errors, they end up to be equal to zero.
+[00:21:12.540 --> 00:21:22.230] What's actually more interesting is the sum of squared errors. So we for each each one of these, we get the distance.
+[00:21:22.500 --> 00:21:27.210] Some of them are negative, some of them are positive. We just square the values that are all positive and add them up.
+[00:21:27.570 --> 00:21:39.930] Now closer than this is to zero. The better the fit and this is all this is the actual observed value of the data point.
+[00:21:39.930 --> 00:21:46.100] This is our prediction. We can replace that with the actual formula.
+[00:21:46.140 --> 00:21:54.300] This is the observed value of x. This is our estimate of the slope and the intercept we plot those in will get an error.
+[00:21:54.390 --> 00:21:56.550] We can then change these values of be there and be one,
+[00:21:56.790 --> 00:22:02.550] and we can just do lots of different versions and take the one which has the smallest value for some of the squared error.
+[00:22:03.030 --> 00:22:08.610] But it turns out that through a bit of algebra and a bit of calculus,
+[00:22:08.610 --> 00:22:14.940] it actually turns out there is actually a very specific formula for that to minimise, to minimise this formula.
+[00:22:17.160 --> 00:22:21.540] This is the value for B one which looks similar to correlation.
+[00:22:23.850 --> 00:22:29.760] The sum of squares of x, y divided by the sum of the squares of x x that gives you B one.
+[00:22:30.090 --> 00:22:42.570] Given we've got the slope, then we plug it into the mean minus the actual mean of y, minus the line of x times what the slope gives you the intercept.
+[00:22:42.960 --> 00:22:48.330] And in fact it's always the case for these type of models that the main of the data
+[00:22:48.330 --> 00:22:53.970] of X and the mean of Y is actually a point on the on the actual regression line.
+[00:22:57.060 --> 00:23:02.190] So these are the former sexy generate the actual line for yourself.
+[00:23:02.190 --> 00:23:07.469] So this is against other methods like logistic regression which fit doesn't fit a line if
+[00:23:07.470 --> 00:23:13.860] it's something else that needs a genuine optimisation procedure which takes a bit more time.
+[00:23:15.930 --> 00:23:22.050] Okay, so let's look at an example. What is the relationship between the number of hours a student studies on his or her exam?
+[00:23:22.440 --> 00:23:26.040] We can estimate the regression line for these two variables using a sample ten students.
+[00:23:26.190 --> 00:23:35.070] So the dataset. I would like you to go to section 12.4 of the course text, see the data, and it also shows the computation in detail.
+[00:23:35.850 --> 00:23:45.180] And here's the data, the blue squares, the lines correspond to the residuals, and the red line is our best fit.
+[00:23:45.180 --> 00:23:52.470] And what we get is, is this formula here Y equals 4.40 9.477 plus 1.9641 times x.
+[00:23:52.620 --> 00:23:56.759] So what does all that mean? Well, it means x is in our studies.
+[00:23:56.760 --> 00:24:03.420] Y is the exam school. So pretty much every hour extra study you get two more marks.
+[00:24:04.080 --> 00:24:14.729] And given the the the domain of this is very close to zero a big fan of to extrapolate XY to zero and assume that you know if you
+[00:24:14.730 --> 00:24:23.520] didn't know studying you'll get around 49% and you could probably get an idea of how much more study we need to do to get near 200%.
+[00:24:24.060 --> 00:24:30.390] But extrapolation is a bit tricky and you shouldn't extrapolate too far in either side of these type of models.
+[00:24:33.510 --> 00:24:38.370] But have a look at the Section 12.4 has the data set.
+[00:24:38.640 --> 00:24:45.000] It has a table where it does the computation and particularly does compute these some squares.
+[00:24:45.270 --> 00:24:53.220] So you can actually compute the actual value that you can compute the slope and consequently the the intercept.
+[00:24:57.960 --> 00:25:04.710] One final thing, then it's about what we would like to talk about is what's so called our square statistic,
+[00:25:05.460 --> 00:25:16.500] which will often be displayed when you're doing linear regression and multivariate in your question when you have more than two variables in play.
+[00:25:19.460 --> 00:25:24.380] So we just want to discuss that and this will be the end of this section.
+[00:25:24.770 --> 00:25:34.440] So. One thing we can look at is we can look at the variance of of the y value, just the driver itself.
+[00:25:34.590 --> 00:25:37.740] No prediction, just the pure y values of our observed data.
+[00:25:38.610 --> 00:25:44.000] This is not quite the variance. We haven't standardised that we're divided by and we don't need it.
+[00:25:44.010 --> 00:25:47.129] Actually, we'll find out. We don't actually need it. So this is a bit of a bit simpler.
+[00:25:47.130 --> 00:25:53.490] It's just a sum of the squares of the differences between the base of Y and the means, how much spread there is.
+[00:25:54.780 --> 00:25:59.850] So the total variation variation rather means there's not quite the variance.
+[00:26:01.470 --> 00:26:07.590] Turns out we can then split this into the variation explained by the regression and an unexplained error.
+[00:26:08.700 --> 00:26:11.830] So what is the regression sum of squares?
+[00:26:11.850 --> 00:26:16.950] Well, I'll look at this. We're using this is the actual sample mean.
+[00:26:18.330 --> 00:26:21.930] But what we're looking at now is the differences of our predictions.
+[00:26:22.170 --> 00:26:28.800] So for each observed data point, we have the actual value we've observed.
+[00:26:29.100 --> 00:26:36.870] We also have, because we've got our line, a line that we fitted, we've actually got an estimate for that, which are our prediction.
+[00:26:37.290 --> 00:26:43.770] So we can look at the prediction, how much of a spread that is around the actual observed mean.
+[00:26:45.030 --> 00:26:57.410] And also we can look at the difference between the actual true observed value at a particular location of x, y and the prediction.
+[00:26:57.420 --> 00:27:03.000] We have that difference and this is the error. Ideally, we would like this to be as small as possible.
+[00:27:03.600 --> 00:27:09.990] If this was zero. That means updates are perfect 100% accuracy on predicting each value.
+[00:27:10.680 --> 00:27:13.500] That's unlikely. As you've seen, there's always a spread around a line,
+[00:27:13.740 --> 00:27:22.740] but so this some squared errors plus some squared regression equals to some slight total variation.
+[00:27:23.440 --> 00:27:28.080] We won't go into proving that's the case, which is what we assume that's the case.
+[00:27:31.170 --> 00:27:36.420] What we can do is if we divide all this formula by the sum of the squared,
+[00:27:36.450 --> 00:27:43.530] total sum of the squared variation as we've done here, the left hand side becomes one.
+[00:27:44.100 --> 00:27:51.350] These two things then, because these are now ratios, we've actually got rid of the,
+[00:27:51.780 --> 00:28:02.360] the concern that with some of end points and also if there's any scale involved, one issue is that the variance is scale, very iffy.
+[00:28:02.540 --> 00:28:09.620] If you measure something in miles, the variance will be in miles squared and if you mention kilometres you've got different result units.
+[00:28:09.640 --> 00:28:17.520] But by doing a doing a ratio this way we could make it even less and it just doesn't resolve the issue.
+[00:28:19.170 --> 00:28:27.899] So we end up with SSR divided by 60, which is actually now called the coefficient of determination squared.
+[00:28:27.900 --> 00:28:31.860] And this is the thing you'll see very often displayed with any regression model.
+[00:28:32.640 --> 00:28:37.590] So what does that mean? Well, actually we look at the twin effect.
+[00:28:38.070 --> 00:28:47.549] If we subtract as a C of a state from both sides, we get one minus SC divide by T equals our coefficient of variation after termination.
+[00:28:47.550 --> 00:29:01.320] So I should say, and this one is actually the one that it's actually more helpful to reason about if our, if we have a perfect fit.
+[00:29:01.590 --> 00:29:05.880] So this error would be zero, then this entire ratio would be zero.
+[00:29:06.090 --> 00:29:13.950] So R-squared would be one. If on the other hand method that there was no no pattern involved,
+[00:29:13.950 --> 00:29:25.349] that the variation in Y has no relation with X, then this will become as equal to sustained the total variation.
+[00:29:25.350 --> 00:29:31.380] It can't be any more than the total variation and one minus that will then just be zero.
+[00:29:31.410 --> 00:29:33.450] So also it goes from 0 to 1.
+[00:29:34.800 --> 00:29:42.990] And what's interesting it gives you the proportion is a proportion of the variation, total variation explained by the regression model.
+[00:29:43.260 --> 00:29:49.320] So in the exam example, turns out that R-squared is 0.3941.
+[00:29:49.890 --> 00:29:59.550] And what that means we can say that 39.41% of the variation in the exam scores can be explained by that regression model,
+[00:29:59.700 --> 00:30:08.250] but it's to do with that spread surrounding the line. The more time it fits to a line, the more the line explains that variation basically.
+[00:30:08.520 --> 00:30:16.680] So and also the the angle of which the direction of the slope actually is involved in that as well.
+[00:30:17.370 --> 00:30:25.830] So what that means is that there's a lot of the variation is unexplained 60.59 that could be from other places and it could be the.
+[00:30:25.980 --> 00:30:31.410] Case that you might need to fit a more sophisticated model that can actually had more of that variation.
