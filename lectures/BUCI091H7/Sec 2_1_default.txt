@@ -1,0 +1,155 @@
+[00:00:01.140 --> 00:00:06.510] In this lecture, we are going to put the notion of property on a more formal footing.
+[00:00:08.820 --> 00:00:17.300] Now, so far, we've been looking at descriptive statistics, which are basically measurements of data sets just as facts about specific datasets,
+[00:00:17.310 --> 00:00:21.600] or we can use those potentially in make inferences about populations.
+[00:00:22.470 --> 00:00:28.530] But what we can't do at this stage is reason about our uncertainty, and this is what properties useful.
+[00:00:30.970 --> 00:00:37.090] And the way in which we go about this is we come up with the first thing with the idea of random experiments.
+[00:00:37.090 --> 00:00:42.700] So in words here, a random experiment is an observational process whose results cannot be known in advance.
+[00:00:42.700 --> 00:00:48.189] So what does that mean? We perform an experiment. If we know the outcome of an experiment, we don't need to do it.
+[00:00:48.190 --> 00:00:55.660] And we don't actually do anything to interfere with the experiment. We allow it to evolve, to have an outcome, and we can measure that outcome.
+[00:00:55.930 --> 00:01:04.060] So the most simplest random experiment you can do is get a coin and flip it and come back and live with the outcome is heads, you know.
+[00:01:04.600 --> 00:01:11.460] So to make this in a bit more fitting, in more the gaps here we perform a random experiment.
+[00:01:12.070 --> 00:01:15.180] There are a collection of possible outcomes.
+[00:01:15.190 --> 00:01:21.370] Now this is called the sample space. All possible outcomes experiment should be enumerated and defined.
+[00:01:21.370 --> 00:01:25.090] So with the coin, there are two outcomes either heads or tails.
+[00:01:25.360 --> 00:01:31.450] As we can see on this line here s is our sample space, which is the set of all possible outcomes.
+[00:01:31.450 --> 00:01:38.560] The little squiggly lines brackets here denote a set and the elements hair heads and tails.
+[00:01:38.710 --> 00:01:45.910] So a set then is effectively a list of items where the order doesn't matter and all the items have to be unique.
+[00:01:46.180 --> 00:01:50.200] So. So this is all sample space for a random experiment.
+[00:01:50.650 --> 00:01:58.900] There could be others of other sizes. And in the example here, a supermarket has four possible payment methods.
+[00:01:59.230 --> 00:02:03.730] A random experiment could be about what the customer might use.
+[00:02:06.570 --> 00:02:11.610] Classic dice has six outcomes denoted here nicely.
+[00:02:11.620 --> 00:02:19.800] Visually, if you are to throw two dice, for example, we would have 36 possible outcomes.
+[00:02:19.890 --> 00:02:26.520] So the sample size would be 36. Of example, we could have the first die gets thrown, we get to the second one, we get a five.
+[00:02:26.520 --> 00:02:36.440] So this would be this entry here so we can see that in a sample sizes can be can grow quite large if we have multiple moving parts,
+[00:02:36.440 --> 00:02:46.580] you know, and I'll experiment. Now they can get a much larger if you can if you can't enumerate them all manually,
+[00:02:46.590 --> 00:02:51.390] We can use other notation to define effectively infinite size sets.
+[00:02:51.720 --> 00:02:55.320] And here we have s is the calibration calibrations.
+[00:02:55.320 --> 00:02:58.559] All of x such as X is greater than or equal to zero.
+[00:02:58.560 --> 00:03:07.680] This means any number greater than zero. And this would be a sample space safe for using for determining the length of cell phone calls.
+[00:03:07.680 --> 00:03:14.070] Now, this is effectively an infinite set to probably don't need to as large as that, but that's one example.
+[00:03:14.760 --> 00:03:18.180] A discrete one would just be just the counting numbers.
+[00:03:18.180 --> 00:03:26.470] If this example sample space of number of hits on YouTube gain doesn't know if something doesn't matter if we define it,
+[00:03:26.590 --> 00:03:33.570] the sum slightly larger than we actually need. As we'll see later, we can assign zero probabilities to the ones we're not interested in.
+[00:03:33.840 --> 00:03:39.210] But here we've actually got other infinite set. This is actually strictly the the countable internet set.
+[00:03:40.020 --> 00:03:45.510] The smallest infinity that you can have is this one here. 012 unless the positive integers.
+[00:03:48.970 --> 00:03:54.959] Uh, one more thing about this. You may see this notation almost similarly in Python.
+[00:03:54.960 --> 00:04:04.160] It was the inspiration of the list comprehension. So when you do use list conventions in Python, it was actually inspired by this type of notation.
+[00:04:05.660 --> 00:04:10.370] Okay, so we have a collection of outcomes, the set of outcomes.
+[00:04:10.460 --> 00:04:13.730] We perform our random experiment. Well, one of them will happen.
+[00:04:13.730 --> 00:04:16.880] That's cool or something will happen. That's called an event.
+[00:04:17.150 --> 00:04:24.440] Now, the simple event is just one of those specific outcomes occurring, but an event could be multiple or multiples of these.
+[00:04:24.440 --> 00:04:29.270] Just any kind of situation involves more than one simple event.
+[00:04:29.360 --> 00:04:40.300] It's called a compound event. So and in the case of the simple discrete space, the set of all simple events is basically the sample space, you know,
+[00:04:40.340 --> 00:04:47.450] So that is just there's the very into almost interchangeable idea that, you know, you've got these individual possible outcomes.
+[00:04:47.450 --> 00:04:59.029] One of them is going to happen in the simple version. And so if and so the set of all possible individual simple events is just in entire space.
+[00:04:59.030 --> 00:05:06.600] That's that's the idea that. So why do we need to go through those steps?
+[00:05:06.630 --> 00:05:11.820] Is that what we want to do now is to define property in terms of these these so-called events.
+[00:05:12.150 --> 00:05:16.470] So we have we have a random experiment. We then have an event.
+[00:05:16.920 --> 00:05:21.719] What we want is a sign, a value to that event, a value between zero and one.
+[00:05:21.720 --> 00:05:31.440] And that's what we're going to denote probability and by definition, by design, a probability of zero means the event cannot occur.
+[00:05:32.070 --> 00:05:35.280] Property one means is absolutely certain to occur.
+[00:05:35.610 --> 00:05:40.620] Now, there's a good reason why the values of property go 15, zero and one.
+[00:05:40.950 --> 00:05:50.459] It's, as you will see later, it allows us to use addition and multiplication to do logical collectives of odds and ends,
+[00:05:50.460 --> 00:05:54.690] which are very useful in reasoning about uncertainty.
+[00:05:58.640 --> 00:06:02.330] So now we have the idea that probability of one means is absolutely certain.
+[00:06:02.330 --> 00:06:07.880] If you think of the case of simple events. One of them is going to have to occur.
+[00:06:08.240 --> 00:06:15.890] So that means that if we add them all up, the sum has to add to ones that something actually has them.
+[00:06:15.920 --> 00:06:19.760] We can't have a situation where the probabilities will be assigned. How have we done it?
+[00:06:20.720 --> 00:06:25.550] If they don't all add up to one, that means there's a possibility that none of the events can occur.
+[00:06:25.880 --> 00:06:31.070] So this normalisation step is often is often one of the standard things you would
+[00:06:31.070 --> 00:06:35.780] end up doing when you have a certain set of outcomes which don't add up to one.
+[00:06:35.990 --> 00:06:41.510] We can just divide through to some of them and divide to get them into into effectively probabilities.
+[00:06:41.790 --> 00:06:50.180] The example here at the bottom is that we got counts of usages of of credit cards and different payment methods.
+[00:06:50.420 --> 00:06:52.700] We put them into proportions and percentages,
+[00:06:53.540 --> 00:07:01.159] effectively making sure they add up to one is is the way to effectively turn them into probabilities rather than just simple.
+[00:07:01.160 --> 00:07:08.060] Yes proportions. But that's the relationship between proportions and and probabilities that the probabilities sum to one.
+[00:07:08.360 --> 00:07:13.370] So divide by the overall sum and then then you'll get them into it, into probabilities.
+[00:07:14.030 --> 00:07:17.389] We haven't actually said anything about how we actually create a probability for real.
+[00:07:17.390 --> 00:07:27.800] But, you know, this is this is one way if we assume that these proportions are useful for us to assign properties, which is what we'll come to next.
+[00:07:29.300 --> 00:07:36.920] So how do we assign a probability? Well, there's basically three ways this empirical way, which is to do with our random experiment method,
+[00:07:37.220 --> 00:07:44.090] where we do actually repeat the random experiment many, many times and collate all the outcomes.
+[00:07:44.100 --> 00:07:45.920] And this is called a frequentist approach.
+[00:07:46.190 --> 00:07:54.019] Another approach was classical, which is effectively using logical deduction to tell you what the probability should be.
+[00:07:54.020 --> 00:07:57.200] And then finally is a subjective way, which is based on informed opinion.
+[00:07:58.100 --> 00:08:06.070] We'll talk about that at the very end. So the more interesting one is the so-called empirical frequentist approach.
+[00:08:06.520 --> 00:08:10.180] So we run our random experiment, we get an outcome.
+[00:08:10.480 --> 00:08:16.260] Then we run again another company. We just keep going and follow specific outcomes that we're interested in.
+[00:08:16.270 --> 00:08:21.880] We just count how many times that has occurred over the total number of experiments that we've done.
+[00:08:22.450 --> 00:08:27.640] And this will give us our probability estimate, a probability estimate.
+[00:08:27.700 --> 00:08:32.559] So example here is of a barcode scanner.
+[00:08:32.560 --> 00:08:38.800] We want to look at how vulnerable it is we use it. So our expense would be just using the the scanner.
+[00:08:39.160 --> 00:08:42.610] Does it work? Did it, did it scanning correctly? Did it miss the scan and we.
+[00:08:42.910 --> 00:08:45.340] Yes. No. You know, so it's a simple binary version.
+[00:08:45.670 --> 00:08:53.140] We count how many times Mr. scan over the number of times that he tried it and it will give us all probability estimate.
+[00:08:56.580 --> 00:09:00.719] Other examples then would be let's look at the scenario.
+[00:09:00.720 --> 00:09:05.760] An industrial components manufacturer interviewed 280 production workers before hiring 70 of them.
+[00:09:06.360 --> 00:09:12.420] So imagine you saw that 290 people and you pick one out at random.
+[00:09:13.110 --> 00:09:24.870] What's a poor person who was hired? Well, there's 70 of them and 280 possible children, 80 candidates.
+[00:09:24.870 --> 00:09:28.679] It's 70 over 291 in full chance.
+[00:09:28.680 --> 00:09:40.140] If you pick one person out, that person was hired on another and notice the notation had pave the probability and the event is in the brackets there.
+[00:09:41.790 --> 00:09:47.070] And that's the notation you use to say this is the probability of of a specific event.
+[00:09:48.390 --> 00:09:54.030] And now and in another example, which is slightly harder to say how this would actually work out,
+[00:09:54.040 --> 00:10:01.830] but let's say on average 2118 out of 100,000 members live to an 800 age 100 or older.
+[00:10:02.490 --> 00:10:05.940] See, it was the event that a randomly chosen American lives 100 older.
+[00:10:05.940 --> 00:10:13.310] Well, if you were to pick one that you won't know, you'll have to wait until they they die to see if the outcome is correct.
+[00:10:13.320 --> 00:10:23.100] But in principle, the selecting a particular American and saying, well, will they live to 100 or not they pay.
+[00:10:23.100 --> 00:10:26.100] And the event in bracket C is just the frequency.
+[00:10:26.520 --> 00:10:33.870] 220 on June 18 divided by 100,000 can make it a point to 118 value.
+[00:10:38.680 --> 00:10:46.270] One issue with all of this sudden we go back to the idea of the scanning, is that the more we scan,
+[00:10:46.660 --> 00:10:52.170] the more items we've scanned, probably the better the outcomes, the more likely you will get a better estimate.
+[00:10:52.930 --> 00:10:54.550] We'll come back to that in a moment.
+[00:10:55.060 --> 00:11:02.290] But one thing, if we do a lot of these experiments and when you have when you do an experiment more than once, you repeat it.
+[00:11:02.500 --> 00:11:10.870] These are now called trials. And the more so, the more trials we do, the more it's going to go towards what effectively is the true probability.
+[00:11:12.360 --> 00:11:17.240] Well, we'll look at that in a moment. Fact we'll look at it right now.
+[00:11:17.260 --> 00:11:22.659] Let's have a look at the data that I'll put up so you can actually look at your leisure to check.
+[00:11:22.660 --> 00:11:26.980] This is true is to do with this. The outcomes of coin flips are the heads or tails.
+[00:11:27.310 --> 00:11:33.480] So this plot then in the top left hand corner here is the first flip was the heads.
+[00:11:33.480 --> 00:11:37.840] So we'll talk about how the proportion of head. So I flipped it once and it was head.
+[00:11:37.840 --> 00:11:45.280] So the proportion is one divided by one, which is one. We flip it again, it's heads again and we get two, Tom said.
+[00:11:45.280 --> 00:11:49.479] And none of the times you've it is two. So it's still one game.
+[00:11:49.480 --> 00:11:54.160] We get a third flip and it's against the heads and it's three out of three.
+[00:11:54.160 --> 00:12:04.450] So we still get a portion of what now we flip that we've got a tail and so we've got three heads out of four, which is then three quarters.
+[00:12:04.600 --> 00:12:12.650] We get a tail gain on the flip number five, that is, we've got three heads out of five flip.
+[00:12:12.670 --> 00:12:16.030] So that's 60%, 6.6 and so forth.
+[00:12:16.030 --> 00:12:26.620] We can see it's starting to go down and this red line corresponds to a half, which would be, you know what, our expected portion.
+[00:12:28.540 --> 00:12:33.300] And we're hits exactly half at the ten. But that's kind of more luck than judgement.
+[00:12:33.310 --> 00:12:39.100] Here we go on this slide here on this graph here on the top right hand side,
+[00:12:39.970 --> 00:12:44.950] this is based on the first ten is in the first left that we just keep it going for another
+[00:12:44.950 --> 00:12:50.830] ten and we can say that it starts go back up and it starts to dance around point five,
+[00:12:52.750 --> 00:13:00.820] still even more experiments. So the first 20 corresponds to this top right hand graph.
+[00:13:01.210 --> 00:13:09.010] We can see that it's starting to diverge. This is completely random and it starts to go back down again.
+[00:13:09.210 --> 00:13:12.670] It's getting closer, going up to 200.
+[00:13:12.670 --> 00:13:16.210] We can see it's starting to converge even better to the actual value.
+[00:13:16.420 --> 00:13:23.649] And you could run it 2000 200,000 and then the fluctuations will be really, really tiny, around 0.5.
+[00:13:23.650 --> 00:13:31.600] So the the fluctuations will go down as as a number of number of trials increases.
+[00:13:34.180 --> 00:13:40.330] Another aspect of the law in large numbers is that if you've got a really low probability event,
+[00:13:41.740 --> 00:13:48.220] which is really unlikely to occur, it will of the probability that a genuine will occur and one of your expense will increase.
+[00:13:48.550 --> 00:13:54.400] So the example we've got here is that if I buy a lottery ticket,
+[00:13:54.400 --> 00:14:00.700] I don't know what the probability is that roughly one in I guess 50 million that win the lottery or maybe less than that.
+[00:14:02.920 --> 00:14:06.940] Unlikely. Okay. That's not when I if I buy a ticket, it's going to be No.
+[00:14:07.150 --> 00:14:16.150] But the fact that several million people do buy lottery tickets is equivalent to a repeated trial of several million times.
+[00:14:16.150 --> 00:14:20.740] And in that case, the probability that this event occurs actually starts to increase.
+[00:14:20.740 --> 00:14:25.840] It starts to go towards once at least someone winning becomes very likely.
+[00:14:29.910 --> 00:14:35.549] Okay, So we looked at the frequentist approach. Now the classical approach is what's called the the Latin word.
+[00:14:35.550 --> 00:14:39.840] Okay. All right. Which is I saw the probabilities before doing anything.
+[00:14:39.840 --> 00:14:46.080] I don't need to do the experiment. I can actually just define it by pure logic.
+[00:14:46.350 --> 00:14:57.330] So an example would be if I already have done experiment with, say, a a dice and I know each of the faces, it has one sixth probability.
+[00:14:57.480 --> 00:15:05.580] Then I can say, Well, what about another experiment? I roll it twice and then add up the values of the of the two of the two roles.
+[00:15:05.580 --> 00:15:13.050] So instead of having to expend with one one plus roll is one the second one, this would add some to two.
+[00:15:13.860 --> 00:15:17.760] So what's the probability that of overall two dice it would actually add up to seven?
+[00:15:18.330 --> 00:15:23.670] Well, this is the the the table of all possible outcomes.
+[00:15:23.670 --> 00:15:29.610] And we see that there's only six possibilities a times that this actually occurs.
+[00:15:29.850 --> 00:15:38.250] It's the first value, first dice rolled one in the second, I sold six, first dice roll two, and the second I sold five and so forth.
+[00:15:38.460 --> 00:15:42.120] They will add up to seven, so there's only six out of 36.
+[00:15:42.120 --> 00:15:45.540] So we can do this without even doing the experiment.
+[00:15:45.930 --> 00:15:48.839] We can actually determine what the probability is going to be provided.
+[00:15:48.840 --> 00:15:55.650] The two roles are independent of each other, which we'll come to later, but this is then a very viable way of doing it.
+[00:15:55.860 --> 00:16:03.719] The classical approach can also be used to defining directly already a probability purely by using symmetry.
+[00:16:03.720 --> 00:16:11.850] If I just say that the dice has six sides, no side has preferred rolling, it makes no biasing at all.
+[00:16:12.030 --> 00:16:17.160] Then by just argument of symmetry you could say, well, it's a one in six chance and that's often how it's used.
+[00:16:19.720 --> 00:16:24.640] The subjective approach is basically someone making an informed opinion.
+[00:16:24.790 --> 00:16:28.990] This may feel as if it's a really bad way, but sometimes that's all you can do.
+[00:16:30.700 --> 00:16:36.669] A preferable approach, rather than just assigning a probability, would be signing a spread of probabilities.
+[00:16:36.670 --> 00:16:41.320] Because you say, I don't know if it's going to be 5.5 and it's going to be point four.
+[00:16:41.530 --> 00:16:44.920] I reckon it's somewhere between .1.9.
+[00:16:45.280 --> 00:16:51.280] Now you can assign a probability distribution that's actually underpins a whole array of Bayesian statistics.

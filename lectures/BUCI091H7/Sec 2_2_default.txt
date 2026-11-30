@@ -1,0 +1,181 @@
+[00:00:02.540 --> 00:00:07.130] Okay. Welcome to the second video of four for this session.
+[00:00:13.440 --> 00:00:24.060] We have in the previous video, we discussed how probabilities are assigned and we have a notion of what a probability is.
+[00:00:24.960 --> 00:00:32.550] So now in this section, we're going to be looking at relationships between events, probability events, joint events, and conditional events.
+[00:00:41.200 --> 00:00:46.029] So consider the diagram, which is a Venn diagram for you.
+[00:00:46.030 --> 00:00:51.160] Remember how they work that they are the box out of boxes, the whole universe, as it were.
+[00:00:51.430 --> 00:00:57.400] And we have sets inside those and that universe denoted by these circles.
+[00:00:58.480 --> 00:01:13.540] In our case, the box means the entire sample space, and in this case, A here is the set of all possible outcomes to do with that particular event.
+[00:01:13.560 --> 00:01:19.360] A Now a prime then is everything.
+[00:01:19.840 --> 00:01:23.280] All other outcomes which are not to do with a.
+[00:01:23.290 --> 00:01:33.489] So a simple example would be four simple events where the event equals with one outcome brought in the dice that say
+[00:01:33.490 --> 00:01:40.569] A is rolling a dice and then getting the value 1aa prime would be then rolling the dice and getting either two,
+[00:01:40.570 --> 00:01:49.750] three, four or five or six. So now, given that this covers the entire sample space and one of these outcomes has to happen,
+[00:01:49.750 --> 00:01:58.690] the probability of the whole lot has to be equal to one. So the probability of A and its and its complement then has to equal one.
+[00:01:58.690 --> 00:02:06.400] So this is what we have at the bottom here. And so you can define the complement as one minus the probability of any event they of interest to you.
+[00:02:09.310 --> 00:02:18.640] When we have two events, things become more interesting and we have a following just simple set theory.
+[00:02:18.940 --> 00:02:28.060] We can have the union of the two events, the union of all possible outcomes or the intersection which we can see in the bottom here.
+[00:02:29.050 --> 00:02:31.810] So the union basically means all of them, all possible events.
+[00:02:31.810 --> 00:02:35.740] And notice this is a set and we're going to talk a bit about the intersection in a moment,
+[00:02:37.690 --> 00:02:43.480] but the overlap in a moment and the intersection here is purely only the oh, only the overlap.
+[00:02:44.050 --> 00:02:49.270] So the probability of the intersection would be this one here.
+[00:02:49.270 --> 00:02:56.200] Probability of a this caps symbol means intersection based probably both A and B have occurred.
+[00:02:57.100 --> 00:03:05.050] The union is this this cup shape probably of a u you B means probably either A or B has occurred.
+[00:03:07.030 --> 00:03:16.240] So the formula then for if you have it, you already know the probabilities of of A and B occurring.
+[00:03:16.690 --> 00:03:19.210] They've been assigned value for these of these events.
+[00:03:19.600 --> 00:03:27.190] The property of either A or B occurring is a property of a plus a probability minus the intersection probability.
+[00:03:27.610 --> 00:03:34.300] The reason being that the property denotes all of these outcomes for almost all of these outcomes.
+[00:03:34.660 --> 00:03:44.320] So we've kind of double counted the intersection. So you have to subtract one of those in order to get the the full region of outcomes.
+[00:03:47.500 --> 00:03:51.280] It's an example, and this is the best way to think about it is with an example.
+[00:03:51.280 --> 00:03:57.610] If you have a pack of cards that's 52 cards in that there are four queens, half the pack is right.
+[00:03:57.610 --> 00:04:10.929] So this say if you would pick a card at random and as only four queens and that's a four over 52 chance of you picking a queen in contrast with a red,
+[00:04:10.930 --> 00:04:16.450] it's basically 26 over 50, which is half basically. So we get a 5050 chance of that.
+[00:04:17.350 --> 00:04:29.680] Now, the probability of selecting a queen, that is a card, which is both a queen and red is it is to a 52, because that's the intersection.
+[00:04:30.470 --> 00:04:34.300] And we know that there's only two red cards to red queens in the pack.
+[00:04:35.800 --> 00:04:40.900] So what about the probability of computing selecting?
+[00:04:41.140 --> 00:04:44.380] Either it's red or it's a queen. What's the probability of doing that?
+[00:04:44.410 --> 00:04:52.350] Well, for the queen, it's for 50 to 50 of getting a red card is half, which put it into stealth.
+[00:04:52.600 --> 00:05:03.700] But the denominator 52 that makes it easy to sum 26 of 52 and we subtract this intersection, we end up with 2850 over 52.
+[00:05:04.600 --> 00:05:10.600] So another way to think about it is really all the cards that satisfy the criterias that all are red ones,
+[00:05:10.990 --> 00:05:15.709] which is 26 and 52 and all the non red queens.
+[00:05:15.710 --> 00:05:19.840] There's only two of those and that's why we get to end up with 28 of 52.
+[00:05:20.440 --> 00:05:27.669] So think about that example and the reason why if you were just to add these 2 to 2 together, you're double counting the red queens.
+[00:05:27.670 --> 00:05:33.220] Basically that's what's going on there. So this is where why we need to have this subtraction of the intersection.
+[00:05:36.090 --> 00:05:43.830] Now, there are cases when there there is no intersection, and this is what's called mutually exclusive.
+[00:05:44.150 --> 00:05:49.440] And that makes things considerably simpler. So if you've got two events which can't happen together.
+[00:05:49.450 --> 00:05:55.260] So an example here would be someone has a customer age 1 to 21, the car, the event,
+[00:05:56.070 --> 00:06:03.300] the customer's age is over 60, or at the same time, a customer has one age a company both under 21 and over 65.
+[00:06:03.330 --> 00:06:12.210] So this gives you a scenario where you know for a fact that the intersection probability of the events A and B both occurring is zero.
+[00:06:12.690 --> 00:06:13.740] And if that's the case,
+[00:06:14.370 --> 00:06:27.180] the law of addition then of the union here reduces we can just remove the intersection passes as simply the sum of the two events.
+[00:06:29.040 --> 00:06:37.620] So if that's the case, then if we want to say, well, what is the probability of a person being either under 21 or over 65 with,
+[00:06:37.630 --> 00:06:41.490] you know, the probability of under 21 is 0.28 and over 65 is .12.
+[00:06:41.580 --> 00:06:47.280] We can just simply sum them. That gives us an overall result of .48 because there's no overlap, there's no intersection.
+[00:06:47.280 --> 00:06:52.690] So that makes it very simple. Some more terminology.
+[00:06:52.700 --> 00:07:03.130] If you have events which under the union cover the whole sample space, that means it's collectively exhaustive that that set of events,
+[00:07:03.460 --> 00:07:10.930] if you have mutually exclusive events and they are exhaustive, they basically if there's only two of them, it's a binary event.
+[00:07:10.930 --> 00:07:17.650] So a simple example that would be what we've got here with a car repairs either covered by warranty or not.
+[00:07:18.520 --> 00:07:22.620] Now you do a transactional credit card. Is that transaction fraud or not?
+[00:07:22.630 --> 00:07:30.280] There's a lot of these binary event scenarios that you'll find, but you can have more than two mutually exclusive.
+[00:07:30.280 --> 00:07:34.780] But binary comes so frequently that it's worth mentioning.
+[00:07:37.870 --> 00:07:46.300] But we can have more. I mean, if you know that all possible outcomes have been placed into law, into this set, then that the union of the supermarket,
+[00:07:46.780 --> 00:07:53.620] the supermarket customer, given there is only one, two, three, four, have five possible mechanisms of payment.
+[00:07:54.070 --> 00:07:57.129] The union of all these events is going to cover the whole space.
+[00:07:57.130 --> 00:08:06.700] I mean, that's that seems fairly reasonable. Conditional probability now moves on to the case of given that I No.
+[00:08:06.730 --> 00:08:11.740] One event has occurred. Well, how does that affect the probability of another event?
+[00:08:12.370 --> 00:08:23.380] So the notation we see here is read as probability of a given, B probability of the event occurring given that we know B has already occurred.
+[00:08:24.880 --> 00:08:28.390] And how is that computed? Well, is the probability.
+[00:08:29.920 --> 00:08:32.020] Well, we'll talk about a bit more in a minute,
+[00:08:32.020 --> 00:08:41.320] but the probability of both occurring divided by the probability of the one that's already occurred probably be has to be greater than zero.
+[00:08:42.970 --> 00:08:48.580] Basically, this would be infinite. Otherwise you can't divide by zero. But given the definition there has to have occurred.
+[00:08:48.580 --> 00:08:52.660] So p b can't have a probability of zero because that means it would never ever occur.
+[00:08:52.670 --> 00:09:00.100] So they'll be logically inconsistent with B actually has to have a small, maybe tiny probability occurs, but non-zero probability occurs.
+[00:09:00.340 --> 00:09:06.760] Then we can do the probability of the condition of probability. So why is that and why do we get that?
+[00:09:08.680 --> 00:09:17.020] We have these two. We have B has a set of outcomes and a set of outcomes.
+[00:09:18.490 --> 00:09:26.440] If we have B's occurred, the whole space changes, like in this case it will change, will will shrink down to this.
+[00:09:26.440 --> 00:09:30.550] L We know we all have outcomes have definitely not occurred.
+[00:09:30.760 --> 00:09:34.900] It's something in this region of B So this is actually to do with the overlap.
+[00:09:35.650 --> 00:09:42.760] That is what's left. What's left of of a basically is this overlap with B so it turns out that well
+[00:09:43.360 --> 00:09:48.760] the definition then is what proportion this is given the whole of this now.
+[00:09:50.940 --> 00:09:57.660] If we were to consider this whole box as having probability of one, which is the universe probability, they would be just the size of this.
+[00:09:58.700 --> 00:10:05.690] If I give them bigger than is the size of this divided by the size of this, which is the actual problem,
+[00:10:06.300 --> 00:10:12.120] the portion of what's remaining, given that we know that B has occurred because of all the other things definitely have not occurred.
+[00:10:12.480 --> 00:10:18.040] So that's the the concept behind and that's why we get this intersection and this divisions is the
+[00:10:18.090 --> 00:10:26.880] proportion of the overlap with the actual size of the probability of the of the particular of the of the B.
+[00:10:28.620 --> 00:10:35.450] So let's do an example. Conditional probably is helpful because it can give you more information.
+[00:10:35.460 --> 00:10:46.890] So here's an example of an example of a simple problem statement of the population of people between 16 and 21 and not in college.
+[00:10:46.890 --> 00:10:56.520] 13.5% unemployed, 29.2% are high school dropouts and 5.32% are both unemployed and a high school dropout.
+[00:10:57.030 --> 00:11:04.110] So when you read these things, you need to kind of put this into the into the correct numerical format.
+[00:11:04.350 --> 00:11:10.110] And the question is, what is the condition of poverty that a member of this population is unemployed, given that the person is a high school dropout?
+[00:11:10.680 --> 00:11:14.820] It's a lot of terminology being thrown at you here, though. Let's just go through it very slowly.
+[00:11:15.300 --> 00:11:18.450] First, we have a definition. Actually, we don't really care about.
+[00:11:18.450 --> 00:11:22.679] The 16 to 21 doesn't really make any difference to us in this question statement.
+[00:11:22.680 --> 00:11:28.079] But we do need to have we do say 13 and a half percent are unemployed.
+[00:11:28.080 --> 00:11:36.120] So let the event you the event the person is unemployed, the is the event that the person is a high school dropout.
+[00:11:36.120 --> 00:11:43.919] So we know Pew is 13 and a half, pay day is 29.05 and 5.3.
+[00:11:43.920 --> 00:11:47.850] 2% are unemployed high school dropouts.
+[00:11:47.850 --> 00:11:53.670] So they're both are unemployed, which is P, you intersect with B, which is their dropout.
+[00:11:53.970 --> 00:11:57.940] And by putting these into numbers, that will add up to one.
+[00:11:57.940 --> 00:12:04.799] So if is a percentage, you have to divide by 100 to make sure these are properties and this gives up 0.0532.
+[00:12:04.800 --> 00:12:16.379] So this is 5%, 6.05. So giving those those values and plug it into a form, the probability of being unemployed,
+[00:12:16.380 --> 00:12:20.820] given that you dropped out, is equal to the probability of the intersection,
+[00:12:20.820 --> 00:12:30.630] which is 0.532 divided by the probability of being of a dropout, which is .295 and it's now 0.1 eighth by light three one.
+[00:12:31.050 --> 00:12:44.030] So now. If we look back here, the probability of being unemployed in general over the entire population of these these these people is 0.135.
+[00:12:44.180 --> 00:12:49.500] But knowing that the person is a high school dropout, it actually increases 2.1831.
+[00:12:50.360 --> 00:12:57.290] So it say that conditioning actually provides you with more information, which can change the overall probabilities.
+[00:12:57.320 --> 00:13:05.040] So so as you say, in other words, knowing that someone is a high school dropout alters the probability that the person unemployed and actually makes.
+[00:13:05.090 --> 00:13:11.240] We now know that it makes it more likely that you can be unemployed if you are a high school dropout.
+[00:13:12.750 --> 00:13:21.590] Okay. With condition property, we can now create a form for multiplication.
+[00:13:21.610 --> 00:13:25.450] It's basically the same formula we've seen defined here.
+[00:13:25.990 --> 00:13:33.280] Just if we multiply both sides by PB, we end up with people on the left hand side and nobody on this side.
+[00:13:33.520 --> 00:13:43.870] So we end up with this form here. Probability of the joint and B occurring is probably a given the probability of the time to be as occurred.
+[00:13:46.790 --> 00:13:54.380] So an example of that. Then again, we need to read the paragraph and then write it in the correct notation space.
+[00:13:54.400 --> 00:14:03.200] 30% of video games are purchased as digital content of these games purchased as digital content, 47% acquired from a gaming website.
+[00:14:03.200 --> 00:14:08.540] What's the joint property that a video game was purchased as a digital content through a gaming website?
+[00:14:09.020 --> 00:14:14.149] Okay, so let's define D as the event that a video was purchased.
+[00:14:14.150 --> 00:14:18.350] Is this a content which then is point three? That's what we just said in the first sentence.
+[00:14:19.610 --> 00:14:25.669] Gee, the event, the video game was purchased through a gaming website that is 10.47 6.47.
+[00:14:25.670 --> 00:14:29.299] So given that some of the games purchases digital content, remember,
+[00:14:29.300 --> 00:14:36.800] so this is we know it's digital content that was bought through a gaming website, probably given day equals 0.47.
+[00:14:36.910 --> 00:14:41.870] It could go to a gaming website and actually buy a disc and get it post it to you.
+[00:14:41.870 --> 00:14:48.950] So that's where the difference is here. So we've got two facts overall probability of buying digital content.
+[00:14:49.670 --> 00:14:54.290] And then given that it's digital content, you got it from a gaming website.
+[00:14:55.970 --> 00:15:00.690] And what we want to compute is what's a joint property of the video game was purchased as digital content.
+[00:15:00.690 --> 00:15:09.380] So what's it probably here is that it was this content and this particular game was digital content and purchased from a video gaming website.
+[00:15:09.830 --> 00:15:17.360] It's then is the intersection of these two which is then from the multiplication largest those two multiple together as you .14.
+[00:15:17.390 --> 00:15:23.270] So 14.1% of video games are purchases of digital content through a gaming website.
+[00:15:24.110 --> 00:15:24.530] Okay.
+[00:15:29.180 --> 00:15:41.600] Moving back to the first slide, when we look at the complement, there's a way of writing probabilities which is often used in certain gambling places,
+[00:15:41.600 --> 00:15:46.430] but also in in statistics, we often hear things called log odds.
+[00:15:46.820 --> 00:15:50.030] So the odds are a very simple transformation.
+[00:15:50.570 --> 00:15:57.170] Whatever the probability is, you divide it by one month's probability, divided by the by sort by its.
+[00:15:57.170 --> 00:16:02.629] Let's go back to show us again the the complement.
+[00:16:02.630 --> 00:16:08.270] So this is why we think we divide this by the remaining region.
+[00:16:12.260 --> 00:16:19.249] Taking the logs actually makes it nice to match it in both positive and negative values for that.
+[00:16:19.250 --> 00:16:28.790] But I know we won't go into that, so this would be odds in favour as is normally the way the odds would be normally written.
+[00:16:29.270 --> 00:16:33.650] But in gambling thing places the odds against would be the reciprocal of that.
+[00:16:35.660 --> 00:16:40.520] So normally you'll find all odds against winning.
+[00:16:40.520 --> 00:16:49.730] So if the odds against a an event is going to be two a, this is a formula A plus B is what they mean by that.
+[00:16:50.180 --> 00:16:53.420] And then you can just compute from there what the actual probability would be.
+[00:16:53.690 --> 00:17:02.719] So for two one odds against would be one of four plus one places of faith, which is point to 20%.
+[00:17:02.720 --> 00:17:06.260] But I mean, for me I prefer to keep it as between zero and one.
+[00:17:06.260 --> 00:17:12.530] I don't particularly like writing probabilities as percentages. Okay.
+[00:17:14.360 --> 00:17:19.750] Going back to conditional probability, we had an idea that, you know, given that, you know,
+[00:17:19.760 --> 00:17:25.999] so that the we've seen that this notation had probability of a given that B's
+[00:17:26.000 --> 00:17:32.750] occurred and we have happened to simply probably be given a um if the value if this,
+[00:17:32.810 --> 00:17:41.120] if these are different than the school dependency, independent events occur when we go to the bottom here,
+[00:17:41.120 --> 00:17:44.570] that knowing that basically it doesn't affect at all.
+[00:17:45.470 --> 00:17:55.620] So an example would be when I come to work with I take the tube all the way to work or they walk part the way I believe is independent.
+[00:17:55.640 --> 00:17:59.150] What kind of sock somewhere. And so knowing I'm wearing blue socks today,
+[00:17:59.480 --> 00:18:06.950] the event that I'm wearing blue socks are able to be a B has no impact on whether I take the tube all the way or whether I walk.
+[00:18:07.160 --> 00:18:11.120] So knowing about independent events is also very important.
+[00:18:11.300 --> 00:18:17.030] And when you look at when you'll be looking in in other models that night, Bayes classifiers,
+[00:18:17.030 --> 00:18:22.340] they always assume some sort of conditional independence in a very specific way.
+[00:18:25.770 --> 00:18:35.080] So if we know the events are independent, that means they pay a given be just equals pay.
+[00:18:35.100 --> 00:18:42.090] We just get this very simple formula that you just multiply the two probabilities together and that gives you the everybody of both events occurring.
+[00:18:43.980 --> 00:18:49.440] So let's have a look at an example based on past data.
+[00:18:49.920 --> 00:18:55.229] Probably a customer will order dessert, which we'll call event D is points.
+[00:18:55.230 --> 00:18:57.810] All right. So it's probability of these points. All right.
+[00:18:58.290 --> 00:19:06.749] The probably the casual order bottle beverage, which it will be is .14 have a go probably based on one four and the joint probably the custom order,
+[00:19:06.750 --> 00:19:10.400] both a dessert and a bottle beverage is 0.0112.
+[00:19:10.410 --> 00:19:13.710] Here we go. So probably the intersection B is fully and B.
+[00:19:14.340 --> 00:19:18.750] Okay, so now the question is, is order in the independent ordering bottle beverage?
+[00:19:18.960 --> 00:19:24.750] This would be interesting because if you know someone orders like a bottle of coke or something at a meal,
+[00:19:25.410 --> 00:19:31.770] it might be evidence that they're going to buy a dessert, you know, So we want to be able to say, well, are these things independent or not?
+[00:19:31.770 --> 00:19:37.080] If they are independent, we can't make any judgement of whether the person is going to buy a dessert or not,
+[00:19:37.380 --> 00:19:40.830] given that they purchased a bottle or a bottled beverage.
+[00:19:41.310 --> 00:19:50.370] But let's see. Probability times probably a B is 0.08 times one four, which gives you .0112, which is what we've got here.
+[00:19:50.380 --> 00:19:56.370] So we can see that they are simply multiplied to knowing something about the.
+[00:19:56.820 --> 00:20:05.430] But purchasing the beverage gives you no actual information about whether they're going to buy a dessert or not.
+[00:20:09.530 --> 00:20:17.059] Now, one interesting aspect of independence, and if you can be certain you have independence,
+[00:20:17.060 --> 00:20:21.080] it can be very useful for redundant components in devices.
+[00:20:21.440 --> 00:20:28.520] So if you have a situation where an example here, a computer on a on the space shuttle fails,
+[00:20:28.700 --> 00:20:34.490] you may think it's three in every 100 missions, 2.03 probability that it's going to fail.
+[00:20:34.910 --> 00:20:41.059] Well, if you put two computers in there, probably they both fail the points zero three times .03.
+[00:20:41.060 --> 00:20:46.610] And if you put three computers in 3.0 to a two cubed, basically it comes out to be a really tiny number.
+[00:20:46.610 --> 00:20:50.360] So these things grow quite literally exponentially.
+[00:20:51.320 --> 00:20:57.650] And so the group becomes far more robust. But the crucial thing about this, that they have to be independent.
+[00:20:58.040 --> 00:21:04.669] And is that the case? I mean, the reality is if you read through this that it probably isn't you know,
+[00:21:04.670 --> 00:21:11.750] if there's a if all the computers are connected to the same electrical power source, if the power source goes, then they all fail together.
+[00:21:11.750 --> 00:21:19.010] So there is some dependency. So it's the redundancy is ideal if you can ensure independence.
+[00:21:19.280 --> 00:21:22.099] But it's no it's very difficult in order to achieve that.
+[00:21:22.100 --> 00:21:29.690] And it's probably going to be a this will then be a very optimistic view of what the probability of failure would be.

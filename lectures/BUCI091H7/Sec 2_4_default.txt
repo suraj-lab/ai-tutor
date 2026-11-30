@@ -1,0 +1,179 @@
+[00:00:03.990 --> 00:00:06.390] We are now going to talk about Bayes Theorem.
+[00:00:10.510 --> 00:00:21.940] So base theorem which is shown here P be given a equals pi can be times PB divided API is a fundamental formula,
+[00:00:22.300 --> 00:00:27.880] but dating or beliefs which are basically in the form of properties with new evidence.
+[00:00:28.270 --> 00:00:34.570] Now might look a little bit odd but actually can be derived fairly easily.
+[00:00:34.810 --> 00:00:40.450] So we know that general all multiplication, which is the probability of A and B occurring,
+[00:00:40.450 --> 00:00:44.800] is equal to the property of A current given that B has occurred.
+[00:00:45.250 --> 00:00:52.090] Tom So popular because now we can actually swap this to swap the letters around to give us P,
+[00:00:53.470 --> 00:00:58.510] probably a P and a occurring is equal to to probably be a current given A s occurred
+[00:00:58.510 --> 00:01:03.250] times of 40 of a so all of them just swap the letters around is entirely equivalent.
+[00:01:03.460 --> 00:01:09.070] But the issue is that p the probability of A and B occurring is the same as will be an anchor.
+[00:01:09.070 --> 00:01:11.920] And there's no actual difference between that. It's just the same thing.
+[00:01:12.190 --> 00:01:20.980] So we're going to equate these two conditional formulas together, so we end up with P given a thumbs peak.
+[00:01:21.080 --> 00:01:30.190] I equals pagan V times p b. If we divide both sides by P, we end up with the actual formula, divide by this by P,
+[00:01:30.190 --> 00:01:37.989] we end up with p p be given a which is this side and in this part by p we end up with this part.
+[00:01:37.990 --> 00:01:43.600] So simply take the general multiplication, swap the letters around,
+[00:01:44.000 --> 00:01:50.020] equate the two formulas together and then divide by pi and then you get the actual formulas.
+[00:01:50.020 --> 00:01:54.460] It's, it's not difficult to get to, but it's an extremely powerful idea.
+[00:01:55.780 --> 00:02:01.329] Now, the typically we don't have many sisters.
+[00:02:01.330 --> 00:02:11.500] We don't actually have a self the actual this particular event so we can do in an expanded form is still conditional on B so
+[00:02:11.500 --> 00:02:22.209] p a given B times PB plus P8 Given this complement all other versions of B times A probability of that occurring as well.
+[00:02:22.210 --> 00:02:30.130] The the comparable B occurring. So this, this will be, this is equivalent to probability of a right.
+[00:02:30.580 --> 00:02:34.540] So best way to see how this all works is to use it.
+[00:02:34.840 --> 00:02:45.370] And so this goes straight to an example and we'll do it in sort of a vaguely ad hoc way and then we'll see how to do it, how it works with Bayesian.
+[00:02:45.370 --> 00:02:53.649] So let's look the example. Suppose that 10% of women who purchase over-the-counter pregnancy tests are actually pregnant.
+[00:02:53.650 --> 00:02:57.490] So a person, a woman by the pregnancy test is one in ten chances pregnant.
+[00:02:57.490 --> 00:03:00.790] That's an assumption we're going to make for a particular brand of kit.
+[00:03:00.790 --> 00:03:09.369] If a woman is pregnant, the test will yield a positive result, saying, yes, she's pregnant 96% of the time and 4% of times say, no, she's not.
+[00:03:09.370 --> 00:03:17.259] She'll get it wrong. That's called a false negative. Conversely, if she's not pregnant, she'll get a positive result.
+[00:03:17.260 --> 00:03:20.530] 5% positive meaning is claiming she's pregnant.
+[00:03:20.530 --> 00:03:26.860] This is called a false positive. And 95% I'll give the actual answer that she is negative.
+[00:03:26.860 --> 00:03:31.509] Okay. So it looks like this this particular kit is quite accurate.
+[00:03:31.510 --> 00:03:35.350] 96% of time, if the woman is pregnant, will say she is.
+[00:03:35.860 --> 00:03:39.069] And 95% of the time when she's not pregnant, so say she isn't.
+[00:03:39.070 --> 00:03:46.810] So it looks good. Okay. But what if a woman buys on these tests and then it comes up positive?
+[00:03:47.560 --> 00:03:51.610] Is she pregnant? Lots of property. She's pregnant or not. And that's where Bayesian comes in.
+[00:03:51.910 --> 00:03:59.229] But we're going to do this in a more brute force way. So let's assume there's a thousand women and they all buy the tests.
+[00:03:59.230 --> 00:04:03.340] And under our assumption, assuming that 100 of them actually are pregnant.
+[00:04:03.340 --> 00:04:09.520] So we start with a thousand women, we branch into 2 to 2 possibilities.
+[00:04:09.640 --> 00:04:13.000] First one is she actually is pregnant. There's a hundred of those.
+[00:04:13.150 --> 00:04:19.780] And conversely, those 900 are not pregnant. Now, of 200, we know that from the test.
+[00:04:19.780 --> 00:04:27.159] It says for people who are generally pregnant, 96% of the time it will get the correct result and full percentage point.
+[00:04:27.160 --> 00:04:34.540] So 96% of the of them will get a positive test, which is the correct answer, 4% of them,
+[00:04:34.540 --> 00:04:38.739] which is cuts to fall, people will get a negative result, which is actually the wrong answer.
+[00:04:38.740 --> 00:04:44.209] So these will get wrong. These will get right of the women who are not pregnant.
+[00:04:44.210 --> 00:04:53.110] There's 900 of them. And we now also know that 95% of the time, 95 of them will get a the correct negative response.
+[00:04:53.590 --> 00:05:04.330] So that's 95% of 900 to 855 and the remainder will get full steal, say that they're pregnant, 6.05 900 as 45 of those.
+[00:05:04.630 --> 00:05:08.820] So we end up with all these outcomes now these four outcomes. So now.
+[00:05:09.700 --> 00:05:17.110] But given that we have a positive test, the only states where we have that here and here.
+[00:05:17.560 --> 00:05:28.800] So there's actually 45 plus 96 people who will actually get a positive test, which equates to 141 people, of which 96 generally are pregnant.
+[00:05:28.810 --> 00:05:32.620] So the actual probability that the person is pregnant,
+[00:05:32.620 --> 00:05:42.579] given they've got a test is actually 6.6809 is roughly just over two thirds of the people would be pregnant.
+[00:05:42.580 --> 00:05:49.750] So the test. So the test isn't anywhere near 90% as you might think.
+[00:05:50.170 --> 00:05:59.530] The the now the idea, the probability the person is pregnant has gone from point one up 2.68.
+[00:05:59.800 --> 00:06:02.140] So it has substantially increased,
+[00:06:02.470 --> 00:06:14.350] but it still isn't anywhere near what the the actresses have shown on the the these are true actresses of the system of 96 and 95%.
+[00:06:14.560 --> 00:06:25.990] But you don't get to that level. Your evidence doesn't your beliefs don't increase by that amount just by through just by taking the test.
+[00:06:26.350 --> 00:06:30.489] And the issue has to do with what's called the base base case.
+[00:06:30.490 --> 00:06:39.309] This base rate, rather, there's because the charity people aren't pregnant, they're going to start dominating.
+[00:06:39.310 --> 00:06:49.270] Even though there's far fewer false positives, they start to dominate the whole of the proportion of people who actually are who will test positive.
+[00:06:49.660 --> 00:07:02.050] So if there were 50, 5500 pregnant published, non pregnant, you'll get you'll get back to these original proportions equivalent to the accuracies.
+[00:07:02.860 --> 00:07:10.530] But if, for example, 990 were non-pregnant and ten were pregnant, the false positives will absolutely dominate.
+[00:07:10.540 --> 00:07:19.360] So this is the base rate needs to be taken to account whenever you do any of these tests.
+[00:07:20.440 --> 00:07:26.860] Okay. But let's see how to do it more fully, more formally with the formula.
+[00:07:27.370 --> 00:07:32.680] Well, here's our contingency table. It's the same information we have for pregnant.
+[00:07:32.920 --> 00:07:39.819] There's 100 people non-pregnant 900 positive, pregnant and positive is 96%.
+[00:07:39.820 --> 00:07:44.560] 96 for pregnant, negative, negative for same result as before.
+[00:07:45.160 --> 00:07:49.630] And we can convert those into into probabilities.
+[00:07:50.080 --> 00:07:57.219] Noting that the A prime is just one minus eight a probability can be a problem is 0.04,
+[00:07:57.220 --> 00:08:00.010] which is this is one minus that and it's the same for all of these.
+[00:08:01.300 --> 00:08:10.990] Plugging it directly into the formula A given B positive test given pregnant .96 positive be positive.
+[00:08:10.990 --> 00:08:14.200] Being pregnant is point one and so forth.
+[00:08:14.200 --> 00:08:18.130] Just put all the values in it. We just compute 2.6809.
+[00:08:18.140 --> 00:08:21.850] So it's exactly the same as the technique we've just done here.
+[00:08:23.740 --> 00:08:28.150] And as I've said, the there's there. Well, that's actually the terminology is often used.
+[00:08:28.300 --> 00:08:35.470] The prior is your belief before the test of this, of this if there's one in ten to begin with,
+[00:08:36.100 --> 00:08:40.090] supportive of being pregnant after taking test what's called a posterior
+[00:08:40.750 --> 00:08:48.760] property of probably being pregnant given a positive test increases 2.60.6809.
+[00:08:48.760 --> 00:08:54.909] So this is nowhere near 0.9. Even though these were the actresses of the of the system,
+[00:08:54.910 --> 00:09:04.899] they would go that it's a they're in that and this I should say so again this is very
+[00:09:04.900 --> 00:09:10.300] powerful approach and this really is the only formal way to improve your belief.
+[00:09:10.310 --> 00:09:16.030] So this is your belief in being pregnant has increased given the evidence of the of the test.
+[00:09:17.440 --> 00:09:25.390] Now, this is where an example of that was just two outcomes pregnant, non-pregnant, plenty of situations that that occurs.
+[00:09:25.480 --> 00:09:29.170] There's only two cases for all non-food. Yes. No there's lots.
+[00:09:29.170 --> 00:09:33.760] And but of the like there can be situations where there's more than two outcomes,
+[00:09:34.540 --> 00:09:40.540] in which case you'd have to compute the probability of the outcome into the each individual outcome individually.
+[00:09:40.900 --> 00:09:50.470] Obviously the is if there's any of them I want to and but for the specific if one you're interested in the numerator will be different.
+[00:09:50.710 --> 00:09:58.690] The correspond to I the don't know the denominator sums over all of the n categories is to
+[00:09:58.690 --> 00:10:08.620] be given v one given B to b three up to be an example of that would be with three on three.
+[00:10:08.760 --> 00:10:17.460] Hospitals they have, they take 50%, 32% of all cases together.
+[00:10:18.840 --> 00:10:25.730] The probability of a case resulting in a malpractice suit in each of the three hospitals is 0.001.005.8.
+[00:10:26.340 --> 00:10:31.200] If a malpractice suit is filed, what is the probability that it is originated in a hospital once?
+[00:10:31.290 --> 00:10:35.730] Here's a classic example with more than two cases.
+[00:10:36.030 --> 00:10:39.180] The output is the property of the hospital. So either one, two or three.
+[00:10:39.600 --> 00:10:44.400] So we have two events event, a probably event that practice suit is filed.
+[00:10:44.910 --> 00:10:48.930] Then be I event. The patient was treated at the trauma centre.
+[00:10:49.380 --> 00:11:00.450] One, two or three. Okay. So from the information we've got here, the probability that the patient, a patient came from hospital 1.5.
+[00:11:01.150 --> 00:11:04.350] Those are the 2.3 possible 3.2.
+[00:11:04.860 --> 00:11:14.700] Probability of a malpractice suit given is from possible B one is .001 and so forth is a 5.008.
+[00:11:15.840 --> 00:11:24.030] So this is all the the text been summarised into into simple probabilities and conditional probability probabilities.
+[00:11:26.070 --> 00:11:33.570] Okay. So plugging it all in probability that B one which is one one given the A which is a malpractice.
+[00:11:33.600 --> 00:11:37.710] Just plug all the values in. We end up with .1389.
+[00:11:37.890 --> 00:11:44.490] So the probability the malpractice suit was filed in hospital one is 1389 or 13.89%.
+[00:11:45.870 --> 00:11:49.199] So also one sees the vast majority of the patients,
+[00:11:49.200 --> 00:11:52.679] but it's a much lower probability that there'll be a suit against it because
+[00:11:52.680 --> 00:11:59.040] it's got it's much better and it's a and it's it doesn't get so many suits.
+[00:12:00.240 --> 00:12:05.370] It's about five times fewer suits than the hospital, two and eight times fewer seats than this one.
+[00:12:05.550 --> 00:12:09.270] But that but it's still there's still an increase that we can see.
+[00:12:09.270 --> 00:12:14.100] It's up to it's it's not Yeah. So yeah, that's one thing to say about that.
+[00:12:14.640 --> 00:12:20.610] Now you can compute the others. Well once you've got the denominator, the denominator this part computed,
+[00:12:20.610 --> 00:12:28.349] it's very easy just to plug in by given pp2 times p two so forth and you can compute all the others.
+[00:12:28.350 --> 00:12:36.569] And so this, this should add up to one. And here are all the steps just to do the computation.
+[00:12:36.570 --> 00:12:43.230] Again, just from the the probability of this is the information that we've been given,
+[00:12:44.430 --> 00:12:54.629] the probability that the where the the case has been done while the actual patient's come from should say this is the probability
+[00:12:54.630 --> 00:13:05.820] of the of a high malpractice suit given the hospital joint probability of the two and then we can get our posterior some of that.
+[00:13:07.910 --> 00:13:11.930] So to visualise it, to see what's going on.
+[00:13:13.400 --> 00:13:21.320] If you think of this, this rectangle as being all of the patients and this is the proportion that have gone to the hospital,
+[00:13:21.320 --> 00:13:24.860] one which is half of it, Hospital two and hospital three.
+[00:13:25.060 --> 00:13:32.960] Okay, so we see that 37 20%. The sliver here would be 0.01 of this tie size.
+[00:13:33.140 --> 00:13:45.890] This one will be. Point was I don't recall the number .005 of this size and this 1.003 of one together, one punch is there are eight of this one here.
+[00:13:46.430 --> 00:13:50.120] So that gives you the the sizes of each of these these yellow slivers.
+[00:13:50.690 --> 00:13:53.659] Then this then this is conditional on this.
+[00:13:53.660 --> 00:14:04.400] So now what we want is taking this this little rectangle itself and saying, well, what's the proportion of this slice given this is the size of this.
+[00:14:04.820 --> 00:14:12.710] Then again, the size of this, given the whole of this, that's what we're trying to compute, and that's basically the entire technique.
+[00:14:13.160 --> 00:14:18.590] So it's not trivial and it's not so immediately obvious and certainly do need to compute these things.
+[00:14:19.440 --> 00:14:23.840] You know, intuitions don't really help in these cases unless you've really thought these see these through.
+[00:14:24.020 --> 00:14:24.620] In particular,
+[00:14:24.620 --> 00:14:34.700] going back to the the original tree version and convincing yourself this is correct is the underpinning of understanding of Bayes Theorem.
+[00:14:37.130 --> 00:14:45.680] I want my last topic, which is about counting and the number of possibilities of things.
+[00:14:46.340 --> 00:14:54.500] Typically, when you want to calculate a probability, we need to see how many possible outcomes are and how many of those are going to be in an event.
+[00:14:54.740 --> 00:14:58.760] And often they and so often there's a combinatorial part to it.
+[00:14:58.760 --> 00:15:02.360] So let's see how this complex all parts work.
+[00:15:02.630 --> 00:15:11.209] So let's look if an event A can occur and one ways and event B concur and two ways then events and B can occur
+[00:15:11.210 --> 00:15:18.320] in by C modulus multiplied and set across five and one times in two ways and in general things and things,
+[00:15:18.620 --> 00:15:22.280] each one having a certain number of possible ways they can occur.
+[00:15:22.700 --> 00:15:24.049] You just have to multiple them all together.
+[00:15:24.050 --> 00:15:32.000] So this multiplication, multiplying lots of things together occurs often in probability and the numbers get large very quickly.
+[00:15:32.390 --> 00:15:39.260] So an example would be how many unique stock keeping unit labels can the chain of hardware stores create by using two
+[00:15:39.260 --> 00:15:49.910] letters ranging from Double-A to Double Z and followed by four number digits so that 26 possibilities for the first letter,
+[00:15:50.360 --> 00:15:51.950] 26 possibilities for the next letter,
+[00:15:52.130 --> 00:16:03.560] ten for the third for the third part, 1010 and ten so multiplied together 26 for the first letter times 26 times ten times ten times ten,
+[00:16:03.800 --> 00:16:15.080] it gives you 6,760,000 possible combinations of this kind of form, two letters and three four digits, so that it grows very, very quickly indeed.
+[00:16:16.340 --> 00:16:23.600] And that what you have is a stock keeping unit one depends on would help for Amazon, but any normal shop would.
+[00:16:24.020 --> 00:16:33.230] That's more than enough stock keeping units to to use the labels to use four for a simple supermarket.
+[00:16:36.190 --> 00:16:42.880] But we can see that it grows very quickly, adding another digit at the end with multiplied by ten to make it 67 million.
+[00:16:43.090 --> 00:16:46.420] Adding another letter add multiply by 26. You know, so.
+[00:16:47.000 --> 00:16:53.380] So we got some easy ways to convert them all to letters are giving far more possibilities.
+[00:16:54.190 --> 00:16:57.790] All of these tens it all then become 26 which will make it much, much bigger.
+[00:17:00.670 --> 00:17:12.250] So the factorial is kind of the the standard mathematical operation you'll see in a lot of these controlled permutations of issues.
+[00:17:12.760 --> 00:17:17.820] And and factorial is basically all the numbers one, two and multiplied together.
+[00:17:17.830 --> 00:17:22.719] So let's look down here three factor is three times two times on just six four factorial
+[00:17:22.720 --> 00:17:27.040] before times three times two times one which is basically four times six is 24.
+[00:17:27.370 --> 00:17:34.480] And it rapidly goes up, you know, so 70 factorial would if you just got a standard calculator, 70 factor would be too big to fit on it.
+[00:17:35.620 --> 00:17:43.120] So it grows very, very quickly indeed. Now, when do we have those situations?
+[00:17:43.120 --> 00:17:47.559] Well, here's an example. A home appliance service truck must make three stops.
+[00:17:47.560 --> 00:17:53.530] How many different ways can they make three stops? Well, they can either go to A or B or C first.
+[00:17:53.980 --> 00:18:02.290] So there's three possibilities for the first one. Once we've said it's A, for example, well, we've got either B or C next.
+[00:18:02.320 --> 00:18:04.030] So there's two possibilities for that.
+[00:18:04.030 --> 00:18:09.730] Once you've got set it for four one of those, then you got one left worth it, set it to be so we only got one left.
+[00:18:10.060 --> 00:18:13.270] So it's this is where the multiplication comes in.
+[00:18:16.000 --> 00:18:29.170] Oh you might want to enumerate them. Also all possible ways of arranging A, B and C you know it starting with A, we'll have the B, C and CB.
+[00:18:29.350 --> 00:18:38.200] Then you said we'll start with B, then you've got A, C and C, I didn't have C ab and b A,
+[00:18:38.200 --> 00:18:41.640] So all the possibilities, all, all six possibilities are way.
+[00:18:46.140 --> 00:18:53.280] Winick So that's basically an effect. Also, if you've got any items you want to see every single possibility, it's n factorial.
+[00:18:54.000 --> 00:18:59.880] If you want a subset of that, say I've got end things but only want to have sight of five of them.
+[00:19:01.560 --> 00:19:06.450] That's the six items, but only five things. Five slots.
+[00:19:06.450 --> 00:19:12.500] I want to put them in its n factorial, divided by and minuses.
+[00:19:12.510 --> 00:19:17.490] A number of items that you actually want to keep, any of the slots you want to have.
+[00:19:18.870 --> 00:19:26.189] If you don't care about the ordering of them, you multiply by the number of of of items as well.
+[00:19:26.190 --> 00:19:30.270] So that's that's a key difference here. But let's look at an example.
+[00:19:32.330 --> 00:19:40.370] Five home appliance customers. ABC Do you need a need service calls and the feel to this you can only service three of them.
+[00:19:40.760 --> 00:19:46.400] So how many different possible combinations of permutations are there?
+[00:19:46.610 --> 00:19:51.320] That of selecting three from this?
+[00:19:51.680 --> 00:19:58.430] And the order of matters. So that would be a five factorial divided by five minus three.
+[00:19:58.730 --> 00:20:08.780] This gives us 60 different possibilities. Now, if we don't care about the ordering of the selection, it's basically as a three of them.
+[00:20:08.790 --> 00:20:16.730] We don't care about a three factorial different ordering. So we can multiply, we can divide that by three factorial,
+[00:20:16.760 --> 00:20:30.220] which sets us down to 2/10 as any ten unique kind of ordering and then ten unique selections from which we don't care if we selected if we selected,
+[00:20:30.230 --> 00:20:36.410] for example, ABC, BCA and C, B A or couldn't all the same four.
+[00:20:37.010 --> 00:20:39.229] As far as we're concerned, said combinations,
+[00:20:39.230 --> 00:20:44.960] we don't care about the ordering from selection permutations when we absolutely need to keep the ordering from selection.
