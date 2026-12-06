@@ -1,0 +1,77 @@
+{
+  "sources": [
+    {
+      "video": "/home/suraj/Downloads/Functional programming and list comprehension expressions_default.mp4",
+      "sha256": "93a8a4654972526e1fb46ab65ffc34ac81caedacc9cc9a677d2e6ab6d1f968da",
+      "frame_seconds": [
+        460,
+        610,
+        640,
+        675,
+        760,
+        820,
+        980,
+        1120,
+        1145
+      ]
+    },
+    {
+      "video": "/home/suraj/Downloads/Higher order functions_default.mp4",
+      "sha256": "d5b1775ad8780b659848b06900db7fd4e39c9350e7c1b43de6dcb91020945988",
+      "frame_seconds": [
+        300,
+        420,
+        550,
+        560,
+        720,
+        950,
+        1250,
+        1380,
+        1460,
+        1580,
+        1685
+      ]
+    },
+    {
+      "video": "/home/suraj/Downloads/Iterators_default.mp4",
+      "sha256": "e0e3ec035e0b3dc18a2a85465e2b6e56ab2b1cc7af02acc274a7d6b05522d956",
+      "frame_seconds": [
+        85,
+        280,
+        435,
+        540,
+        680,
+        755,
+        825
+      ]
+    },
+    {
+      "video": "/home/suraj/Downloads/Map_ filter and other built-in higher-order functions_default_12c28a3a.mp4",
+      "sha256": "714fa1c4dc6db2c579bf22d354067f171dc3765db139e29df8177f7499e239d6",
+      "frame_seconds": [
+        170,
+        300,
+        410,
+        490,
+        500,
+        630,
+        668,
+        735,
+        790
+      ]
+    }
+  ],
+  "method": "Embedded subtitles extracted with ffmpeg; selected original video frames. Not continuous playback.",
+  "delegation": [
+    {
+      "task": "functional-lecture-evidence-audit",
+      "agent": "scout",
+      "kind": "recon",
+      "node": "cloud",
+      "model": "openai-codex/gpt-5.3-codex-spark",
+      "status": "launch-failed",
+      "scope": "clean",
+      "notes": "Model absent from active registry; no child ran; source review performed directly."
+    }
+  ]
+}

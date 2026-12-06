@@ -1,0 +1,207 @@
+[00:00:01.690 --> 00:00:09.850] In this lecture, we're going to discuss another important concept in functional programming, that of the higher order function.
+[00:00:09.850 --> 00:00:13.390] So before we start discussing high order functions in detail,
+[00:00:13.390 --> 00:00:19.900] let's return to the list comprehension expressions that we discussed in the previous lecture.
+[00:00:19.900 --> 00:00:27.070] We will see how list comprehension expressions feed into our discussion on higher order functions and why list comprehension
+[00:00:27.070 --> 00:00:34.810] expressions are often considered as being part of the functional programming support in the Python programming language.
+[00:00:34.810 --> 00:00:45.460] We can consider our list comprehension expression as a function that returns a list or we had a set comprehension expression.
+[00:00:45.460 --> 00:00:57.620] It would return a sense. In the simple case of a list comprehension expression where the expression part and the conditional part does not
+[00:00:57.620 --> 00:01:07.220] contain a function of this comprehension expression can be considered as a function that has a single input parameter,
+[00:01:07.220 --> 00:01:18.090] a collection. And that could be any of the collection of data types in Python, a list, a set or a dictionary and so on.
+[00:01:18.090 --> 00:01:23.070] But if we extend our list comprehension expression to the general case,
+[00:01:23.070 --> 00:01:31.680] we can also have a function in the in the expression part of the list comprehension in this particular case, fun one.
+[00:01:31.680 --> 00:01:42.870] And we can also have a function in the conditional part of of our list comprehension expression.
+[00:01:42.870 --> 00:01:52.710] So conceptually, we can view our list comprehension and expression as a function that takes three input parameters in the general case,
+[00:01:52.710 --> 00:01:56.790] it takes a collection day to type that the Falu operates on,
+[00:01:56.790 --> 00:02:06.930] and it takes two functions from one, which is the expression part and artist comprehension expression and fun to which is the conditional part.
+[00:02:06.930 --> 00:02:10.800] Now fun one on fun to have input and output parameters themselves.
+[00:02:10.800 --> 00:02:17.100] And in the case of fun one, it can be any, any data type or object as, as the input and the output.
+[00:02:17.100 --> 00:02:25.770] But for fun too, because it's the conditional part of the list comprehension expression, the return type and fun to must be a boolean.
+[00:02:25.770 --> 00:02:37.820] That's to say true or false. A function where one or more of the parameters is a function itself is known as a higher order function.
+[00:02:37.820 --> 00:02:46.590] So the list comprehension expression, we can consider that as a higher order function.
+[00:02:46.590 --> 00:02:53.250] But a high order function doesn't have to be a list comprehension expression, it can be any function that we write ourselves as well.
+[00:02:53.250 --> 00:02:54.640] So let's just summarise this.
+[00:02:54.640 --> 00:03:03.000] We've got classical functions that we covered earlier on in the module, which just take data as some sort of input and output,
+[00:03:03.000 --> 00:03:07.590] some sort of data optionally remember the fruitful and the non fruitful functions.
+[00:03:07.590 --> 00:03:17.520] Where is a high order function? Is some function in this particular case function A that takes one or more other functions in this particular example,
+[00:03:17.520 --> 00:03:25.320] function B as A as an input parameter. It can have other input parameters as well that are not functions.
+[00:03:25.320 --> 00:03:33.480] By introducing the concept of the higher order function, we can consider a function as being what we call a first class citizen.
+[00:03:33.480 --> 00:03:38.280] That simply means that a function can be considered just like any other data type,
+[00:03:38.280 --> 00:03:44.740] like an integer or a string or a list in the python programming language.
+[00:03:44.740 --> 00:03:57.850] And we can perform operations on that function. So let's look at an example of the use of a higher order function and why it can be really useful,
+[00:03:57.850 --> 00:04:04.090] particularly with the functional programming paradigm. So let's look at the following programme.
+[00:04:04.090 --> 00:04:10.750] We want to write a function called some underscore, underscore vector that takes as an input parameter, a vector.
+[00:04:10.750 --> 00:04:18.940] A vector in the context of this problem is just a one dimensional matrix, a matrix with a single column or a single row.
+[00:04:18.940 --> 00:04:26.990] And therefore we can represent a vector very easily in Python with a list as follows here.
+[00:04:26.990 --> 00:04:31.970] What we want our function to do here is to perform an operation on each of the
+[00:04:31.970 --> 00:04:38.210] elements and then add those at the results of each of those operations together.
+[00:04:38.210 --> 00:04:42.890] So in this particular case, we want it to double each of the each of the elements here.
+[00:04:42.890 --> 00:04:50.200] So it'll be one plus four plus six plus eight.
+[00:04:50.200 --> 00:04:54.190] And so we've used the nested a nested function here,
+[00:04:54.190 --> 00:05:02.020] say we're calling a function from within a function simple for loop to achieve this and what the function here does,
+[00:05:02.020 --> 00:05:09.910] it doubles the value of this past to it. Very straightforward. So let's just run that, make sure it runs as expected.
+[00:05:09.910 --> 00:05:22.080] And the answer is 20. So that's one plus four plus six plus eight.
+[00:05:22.080 --> 00:05:33.040] So now let's consider what changes we would have to make to this code if we wanted to add a function that did exactly the same as some double vector,
+[00:05:33.040 --> 00:05:38.700] except rather than doubling each element in squares, each element.
+[00:05:38.700 --> 00:05:47.880] Well, using the approach we've taken so far, we would have to duplicate most of the code, these two at these two functions here.
+[00:05:47.880 --> 00:05:57.150] And we could do something like this so we could make this square.
+[00:05:57.150 --> 00:06:02.960] And this would be X times X rather than two times X.
+[00:06:02.960 --> 00:06:20.260] And then we'd implement another function of perhaps some square underscore vector, and we'd call this function from here rather than double.
+[00:06:20.260 --> 00:06:44.970] And. Then I can just duplicate this line here with the but call the new function which was written and let's just call that result to.
+[00:06:44.970 --> 00:06:49.780] So let's just run that coat.
+[00:06:49.780 --> 00:07:03.340] And we get 20 hours before and then we get 30 for this for this second result from our some square vector, which is one plus four plus nine plus 16.
+[00:07:03.340 --> 00:07:10.810] So that's all very well it works, doesn't it, using using functions as we've understood them up until now.
+[00:07:10.810 --> 00:07:15.580] But we've got this redundancy of code, we've got this duplication of code.
+[00:07:15.580 --> 00:07:22.540] And whenever you see duplication of code, you should always consider, is there a better way of doing this?
+[00:07:22.540 --> 00:07:31.690] So, for example, what would happen if we wanted to implement another version of our function here, that rather square or double the numbers?
+[00:07:31.690 --> 00:07:36.160] It halves each of the numbers in our vector before adding them together.
+[00:07:36.160 --> 00:07:38.530] We'd have to write another two functions.
+[00:07:38.530 --> 00:07:49.570] And so you can quickly see that this approach is not very scalable if we wanted to add lots of similar functionality.
+[00:07:49.570 --> 00:07:58.600] So let's look at how we would tackle this problem using higher order functions in Python.
+[00:07:58.600 --> 00:08:07.390] So, again, we've implemented our double function that doubles the value per pastorate, which could be an extra offloads,
+[00:08:07.390 --> 00:08:15.970] and we've implemented a new function now called from some undisclosed double underscore that we've called it some underscore function,
+[00:08:15.970 --> 00:08:25.520] underscore vector. And you'll see as well as the vector we've taken in an additional parameter F.
+[00:08:25.520 --> 00:08:38.480] And we're doing here we're passing in a function as a parameter, so in the example here, we've got our vector and we're producing some,
+[00:08:38.480 --> 00:08:45.430] which is equal to some underscore function, underscore vector, and we're passing it the name.
+[00:08:45.430 --> 00:08:51.660] Of the function that is going to operate on each of the elements.
+[00:08:51.660 --> 00:09:04.300] So rather than explicitly calling the double function and are for loop here, what we're doing is calling the function that is been passed in.
+[00:09:04.300 --> 00:09:17.980] So let's run that and see if it works. We just need to put a print statement on the Internet because it didn't output anything, someone.
+[00:09:17.980 --> 00:09:28.930] Let's run that again. And you say it's output, the correct value 20.
+[00:09:28.930 --> 00:09:39.160] So now we want to add a version of our some vector function that rather than doubling the values, we're going to square the values.
+[00:09:39.160 --> 00:09:46.900] All we need to do is to add a function in here as before.
+[00:09:46.900 --> 00:09:55.650] Death Square X.
+[00:09:55.650 --> 00:10:04.930] Return X times X. I just to make the indentation consistent that.
+[00:10:04.930 --> 00:10:10.420] And now. We don't have to implement this function here,
+[00:10:10.420 --> 00:10:18.430] we just posit a different function for the operation that we're going to perform on each of our vector elements.
+[00:10:18.430 --> 00:10:27.730] So what we can do here is. Some to the same function, we're not having to create a new function anymore.
+[00:10:27.730 --> 00:10:34.950] We just passed this function called Square.
+[00:10:34.950 --> 00:10:42.680] And print that out, that's from that.
+[00:10:42.680 --> 00:10:52.710] And it's produced the right value, Fasi. So at this point, hopefully, we're seeing the power of using higher order functions,
+[00:10:52.710 --> 00:11:06.570] it reduces redundancy and allows us to do so in the functional programming manner using functional programming paradigm in Python.
+[00:11:06.570 --> 00:11:14.610] So we could define lots of functions up here that we can pass to us some underscore vector function, we could have a higher function, for instance,
+[00:11:14.610 --> 00:11:33.350] or we could pass it functions that already exist in in one of the libraries, for instance, the maths library, if we could put some three, is equal to.
+[00:11:33.350 --> 00:11:43.100] And maths don't square root accessing the square root function from the maths library or the maths library.
+[00:11:43.100 --> 00:11:56.360] And pass that live actor as well. Am I going to need to import maths?
+[00:11:56.360 --> 00:12:07.790] The result of that about. And run that coat.
+[00:12:07.790 --> 00:12:22.700] And you'll see it's a floating point number now, and that's the sum of each of the elements, square root it.
+[00:12:22.700 --> 00:12:33.950] Now, let's run this piece of code in the in the Kodjo visualiser or Python Chuter and see what's actually happening on the stack and the heap.
+[00:12:33.950 --> 00:12:43.470] This is really important. So we understand how a higher order functions are interacting with the memory model in Python.
+[00:12:43.470 --> 00:12:54.140] So we're going to import the massive ivory and then we're going to define this function double.
+[00:12:54.140 --> 00:13:04.820] And we skipped over this when we looked at our visualiser examples in in an earlier topic, but now this is quite important what's happening here.
+[00:13:04.820 --> 00:13:17.000] We haven't actually run any code, but what has happened, it's created an object on the on the on the heap here that corresponds to the function.
+[00:13:17.000 --> 00:13:22.100] So the code for the function, there's a reference to the function on in this object here.
+[00:13:22.100 --> 00:13:28.070] And this is pointed to by the name of the function, which is on a global frame here.
+[00:13:28.070 --> 00:13:34.840] Remember, this is the stack and the same thing happens with the square function.
+[00:13:34.840 --> 00:13:44.260] So we're essentially creating variables with the names of the functions here on the stack, and they point to an object,
+[00:13:44.260 --> 00:13:54.570] a function object on the heap, which will then indirectly point to the code that corresponds to each of these functions.
+[00:13:54.570 --> 00:13:59.700] Same thing happens for some school function under Scoppetta.
+[00:13:59.700 --> 00:14:08.540] So we haven't actually run any code, but we've declared three functions.
+[00:14:08.540 --> 00:14:18.970] So. Now we declare our verbal victor underscore X as a vector, which is a list of four elements in the normal way.
+[00:14:18.970 --> 00:14:28.090] Again, this is by reference. The list isn't actually on the stack because it's a collection of heavyweight data type.
+[00:14:28.090 --> 00:14:35.690] And now we call our first function here.
+[00:14:35.690 --> 00:14:44.340] And we've created. A frame on our stack that corresponds to some underscore function, underscore vector.
+[00:14:44.340 --> 00:14:54.160] We've got two parameters that we passed in. One is F and notice now that points to the function.
+[00:14:54.160 --> 00:15:04.100] That is called double. So, again, we're we're treating a function as a first class citizen and then in the normal way,
+[00:15:04.100 --> 00:15:10.670] we've got Victor also as the second parameter on the stack here.
+[00:15:10.670 --> 00:15:23.880] So let's step through this function. Local variable to the function created on in the static frame for this function and.
+[00:15:23.880 --> 00:15:27.900] Then local rebel X, that's our control variable in our Foldit,
+[00:15:27.900 --> 00:15:36.170] and then we're going to be adding to the sum variable each time around this loop by calling.
+[00:15:36.170 --> 00:15:52.600] The function F, which is. Which is double function and passing that function, the the value X here, which first time around the loop is one.
+[00:15:52.600 --> 00:16:00.600] And you'll see it's now calling the double function, so it's creating a new static frame where X equals one.
+[00:16:00.600 --> 00:16:07.350] And it's returning double that value, so showing us what the return value is, the visualises doing that very nicely for us,
+[00:16:07.350 --> 00:16:12.930] showing us what the return value before we return control to this function here.
+[00:16:12.930 --> 00:16:23.040] And this that frame will disappear. And some is now equal to two and so on for each of the four elements.
+[00:16:23.040 --> 00:16:28.560] Now, this demo is encoded under the demo problems for this topic.
+[00:16:28.560 --> 00:16:40.080] So I encourage you to run this in the visualiser and to go through this step by step and understand exactly what's happening in the python memory.
+[00:16:40.080 --> 00:16:50.230] So there's the four elements. So now we're returning to the second line, the second line of our code down here,
+[00:16:50.230 --> 00:17:02.280] where we're going to call some underscore function, underscore vector with a square function, the double function.
+[00:17:02.280 --> 00:17:11.970] So now, if which is the function that we're passing to our some undisclosed function underscore, Vetter is pointing to square rather than double.
+[00:17:11.970 --> 00:17:18.600] So the execution of the code then proceeds exactly as before, except when we get to this line 12 here,
+[00:17:18.600 --> 00:17:31.180] it's calling the function square rather than the function W with the value X, the control variable from the forward.
+[00:17:31.180 --> 00:17:39.840] And so on. So I've just moved forward now to where we're calculating some three and just to notice that
+[00:17:39.840 --> 00:17:47.670] the only difference here on this line is the F rather pointing to an object on the heap,
+[00:17:47.670 --> 00:17:53.910] a function object, it's actually pointing to an important function, square root.
+[00:17:53.910 --> 00:18:03.380] That's the only difference when we come to calculate some three.
+[00:18:03.380 --> 00:18:07.400] So we now understand what a higher order function is in Python.
+[00:18:07.400 --> 00:18:14.960] It's a function that takes in another function as one of its input parameters.
+[00:18:14.960 --> 00:18:24.890] What we can also extend our understanding of higher order functions, because we can also return a function from a python function,
+[00:18:24.890 --> 00:18:29.870] and if a function returns a function, it is also a higher order function.
+[00:18:29.870 --> 00:18:41.950] So in this particular example here, we've got a function B as an input parameter and we've got function C as a return parameter.
+[00:18:41.950 --> 00:18:48.940] So now let's consider a problem that utilises a higher order function, that returns another function.
+[00:18:48.940 --> 00:18:54.940] This is a variant on the problem we considered earlier on in this lecture.
+[00:18:54.940 --> 00:19:00.130] So let's firstly consider the problem without using higher order functions.
+[00:19:00.130 --> 00:19:08.410] So once again, we've defined a function called double text parameter X, and it doubles that value.
+[00:19:08.410 --> 00:19:12.970] And then we've written a function that takes as a parameter, a vector.
+[00:19:12.970 --> 00:19:19.390] Again, vector being a one dimensional matrix that we're going to represent is a list.
+[00:19:19.390 --> 00:19:26.740] Now, this time, instead of summing the elements after we've called the function on each of the elements,
+[00:19:26.740 --> 00:19:39.460] what we're going to do now is apply this function double to each of the elements and return a new vector or a list.
+[00:19:39.460 --> 00:19:43.960] So what's happening here using the principles of functional programming?
+[00:19:43.960 --> 00:19:47.560] Remember, we don't want mutating data in our functions,
+[00:19:47.560 --> 00:19:54.670] so that's why we're creating a new list and we're then iterating over our vector and populating
+[00:19:54.670 --> 00:19:59.360] the elements in our new list by calling our double function on each of the elements.
+[00:19:59.360 --> 00:20:04.690] So hopefully that's fairly straightforward to understand. So we've got a little bit of test code here.
+[00:20:04.690 --> 00:20:12.730] We've got an example vector with four elements and then we're just going to call our function.
+[00:20:12.730 --> 00:20:18.890] And what please return from that is a new vector or a new list with four elements on it.
+[00:20:18.890 --> 00:20:23.860] So let's just run that, make sure it works.
+[00:20:23.860 --> 00:20:35.390] And you can see it returns a list of with values to four, six and eight, so we can clearly see that that's worked in the way we expect it to.
+[00:20:35.390 --> 00:20:39.440] So once again, let's consider what code we would have to write,
+[00:20:39.440 --> 00:20:49.160] not using higher order functions if we wanted to have a version of our vic underscored double function that rather than double each of the elements,
+[00:20:49.160 --> 00:20:59.330] squares each of the elements. So it's going to be more or less the same as we did with the with the previous problem.
+[00:20:59.330 --> 00:21:11.620] We're going to create a new function. Square.
+[00:21:11.620 --> 00:21:23.530] It squares the element or the value passed in rather than doubling it, and then we're going to have to create a whole new function here.
+[00:21:23.530 --> 00:21:36.910] So this is going to be very underscore. And the only difference between dysfunction and dysfunction is that we're going to call R-squared function.
+[00:21:36.910 --> 00:21:41.830] So immediately you're seeing a lot of redundancy in here, a lot of repeated code.
+[00:21:41.830 --> 00:21:45.010] Really doesn't seem like a very nice way to do this, doesn't it?
+[00:21:45.010 --> 00:21:53.830] It's certainly not elegant. It works, but we should be thinking how we can do this better to reduce duplication of code and redundancy.
+[00:21:53.830 --> 00:22:04.150] So let's just put the rest of the code in, point out the result of and let's call as well,
+[00:22:04.150 --> 00:22:08.650] two results coming back from underscore and Underscore Square.
+[00:22:08.650 --> 00:22:18.470] And let's just run that. And you can see the second result coming back is the square of each of the elements as expected.
+[00:22:18.470 --> 00:22:24.560] So let's look at an approach now to this problem where we can remove all that duplication
+[00:22:24.560 --> 00:22:31.480] and redundant code by using a higher order function that returns a function.
+[00:22:31.480 --> 00:22:38.200] So as before, what we've got are two functions that operate on the elements double and square,
+[00:22:38.200 --> 00:22:43.060] and then we've declared a new function called vectorised and that takes.
+[00:22:43.060 --> 00:22:52.000] So this is a higher order function itself in that it takes it takes a function as a parameter and then notice what's what's happening here.
+[00:22:52.000 --> 00:23:00.040] We've actually defined and declared a function within the function and we haven't seen this before.
+[00:23:00.040 --> 00:23:08.680] So take careful note of the the indentation here to see which lines of code belong to which block structure.
+[00:23:08.680 --> 00:23:16.660] So these these lines of code belong to the function that we're defining, declaring within our vectorised function.
+[00:23:16.660 --> 00:23:24.730] So it's important to realise the scope of variables. New func, he's just like any other variable, is a first class citizen.
+[00:23:24.730 --> 00:23:38.190] And therefore the scope of this new underscore function function is restricted to within the vectorised function.
+[00:23:38.190 --> 00:23:46.980] So let's look at the code in our function that we're going to return from vectorised, it's more or less the same as we just wrote a few minutes ago,
+[00:23:46.980 --> 00:23:59.350] except that when we're appending to our list or to our vector, we call the function that has been passed in to the vectorised function.
+[00:23:59.350 --> 00:24:05.590] So now when we look at lines 15 and 16, where we're going to see whether this bit of code works, what we're doing,
+[00:24:05.590 --> 00:24:12.880] we're calling the vectorised function with different functions as a parameter double or square,
+[00:24:12.880 --> 00:24:16.120] and we're assigning that to a variable, remember,
+[00:24:16.120 --> 00:24:23.020] because rectories returns a function and a function is can be considered as a first class citizen, we can assign it to a variable.
+[00:24:23.020 --> 00:24:27.880] So Veck underscored double and Veck Underscore Square are functions.
+[00:24:27.880 --> 00:24:31.840] They're they're not integers. They're not any other data type.
+[00:24:31.840 --> 00:24:34.780] They're functions.
+[00:24:34.780 --> 00:24:43.810] So let's quickly look at how this works in the visualiser so we can see what's happening on the stack in terms of frames and objects,
+[00:24:43.810 --> 00:24:52.290] and you can find this for the topic topic topic nine as demo to.
+[00:24:52.290 --> 00:25:01.980] So as before, we're declaring these two functions and we've got pointers to a function object type on the heap,
+[00:25:01.980 --> 00:25:10.020] and these are declared on the global frame, on the stack, and then we're going to do the same for the vectorised function.
+[00:25:10.020 --> 00:25:20.170] So that's going to point to the vectorised function object. And then let's see what happens when we call vectorised here.
+[00:25:20.170 --> 00:25:30.870] So we're passing in a parameter in this particular case that points to the double function object.
+[00:25:30.870 --> 00:25:43.890] And then we're declaring a new function, you underscore funk, and that is pointing to a new funk vector and you can see this parents equals EF1.
+[00:25:43.890 --> 00:25:53.430] That's denoting that we're pointing at this higher order function here that's been annotated on our stack for us.
+[00:25:53.430 --> 00:25:59.630] And then it's going to return that new funk, which is a pointer to this this object here.
+[00:25:59.630 --> 00:26:07.680] Then we're going to create this stack for him will disappear at this point, then we're going to create Veck Underscore Square.
+[00:26:07.680 --> 00:26:14.450] This is a pointed to the square function in this particular case for the for the input parameter F.
+[00:26:14.450 --> 00:26:24.770] We're going to create new Frank and NHTSA says parent equals F2, so it's a different it's a different version of the vectorised function.
+[00:26:24.770 --> 00:26:32.480] So we've got to objets for our new underscore function function.
+[00:26:32.480 --> 00:26:41.990] So then it's just a case of following the code through when we call back, underscore double.
+[00:26:41.990 --> 00:26:54.250] We're passing it this list here and. See how it then calls this version of the here new underscore from parents equals one,
+[00:26:54.250 --> 00:27:02.210] which is the version of vectorised that points to the double function.
+[00:27:02.210 --> 00:27:11.120] So I encourage you to go through this in detail for for the other call to the version of vectorised,
+[00:27:11.120 --> 00:27:21.990] where we're squaring the elements in our vector to understand what's happening on the stack and on the heap.
+[00:27:21.990 --> 00:27:33.450] And finally in this lecture, just a few words about type painting with with higher order functions, you can use type painting in the same way you can.
+[00:27:33.450 --> 00:27:42.630] As for other data types, you'll need to import put this important line in here to make sure that you can access this functionality.
+[00:27:42.630 --> 00:27:47.100] Remember, this doesn't change the way the code runs in any time, in any way whatsoever.
+[00:27:47.100 --> 00:27:54.240] But it does allow your development environment to do some sort of static checking before it actually runs your code.
+[00:27:54.240 --> 00:27:59.820] And the syntax for a higher order function is here.
+[00:27:59.820 --> 00:28:10.140] The Kolon in the normal way specifies the the type pinche for this variable F, which is a higher order function or a function,
+[00:28:10.140 --> 00:28:22.960] and we use callable and then in square brackets we've got the input parameters in on the left hand side of the comma and that might,
+[00:28:22.960 --> 00:28:27.630] might have multiple values, hence the nesting of the square brackets here.
+[00:28:27.630 --> 00:28:34.550] And the second hint here after the comma is the return data type.
+[00:28:34.550 --> 00:28:42.340] So this is the complete type hint for this function here.
+[00:28:42.340 --> 00:28:45.850] So that completes our discussion of higher order functions,
+[00:28:45.850 --> 00:28:56.920] we've seen how a higher order function is a function that takes another function as an input parameter or as the return value.
+[00:28:56.920 --> 00:28:59.185] Thank you.

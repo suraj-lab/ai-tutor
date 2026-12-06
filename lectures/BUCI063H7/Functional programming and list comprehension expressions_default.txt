@@ -1,0 +1,147 @@
+[00:00:00.690 --> 00:00:08.730] In the first lecture of this topic, we're going to talk about in detail what functional programming is and then we're going to introduce
+[00:00:08.730 --> 00:00:16.620] the first to the Python language features that helps us use the functional programming paradigm.
+[00:00:16.620 --> 00:00:23.640] Now, as we discussed in the introduction to this topic, there are a number of different programming paradigms that exist.
+[00:00:23.640 --> 00:00:31.500] And in the first six topics of this module, we talked about Loop's, we talked about if statements,
+[00:00:31.500 --> 00:00:40.050] we talked about global variables which are normally associated with what we call the imperative programming paradigm.
+[00:00:40.050 --> 00:00:46.920] Then we introduce functions which kind of introduce some concepts from the procedural programming paradigm.
+[00:00:46.920 --> 00:00:55.920] And then we've talked about object oriented programming, which is where we consider objects and the states and behaviour of objects.
+[00:00:55.920 --> 00:01:02.160] So we're not going to introduce another programming paradigm that's supported by the Python programming language.
+[00:01:02.160 --> 00:01:10.080] And this is called functional programming. So the first property of functional programming is that the output of functions
+[00:01:10.080 --> 00:01:16.020] is dependent only on the input parameters that are passed to the function.
+[00:01:16.020 --> 00:01:22.530] So our function is not going to be referencing any global variables from outside of that function.
+[00:01:22.530 --> 00:01:29.780] So each function is completely independent of the other functions.
+[00:01:29.780 --> 00:01:40.670] The next property of functions in functional programming is that we minimise the use of loops and the aim is to eliminate them entirely, really,
+[00:01:40.670 --> 00:01:47.420] and this is particularly important for while loops, as we'll see when we talk about comprehensions,
+[00:01:47.420 --> 00:01:53.770] there is a place for for loops within the functional programming paradigm.
+[00:01:53.770 --> 00:02:06.920] So how do we implement Loop's, we're going to implement Loop's using something called recursion, which we will look at in detail in topic 10.
+[00:02:06.920 --> 00:02:12.260] The next property of functions in functional programming is that we minimise the use of variables,
+[00:02:12.260 --> 00:02:19.910] we've already mentioned that we're not going to be looking at global variables at all and our functions,
+[00:02:19.910 --> 00:02:27.370] but we also minimise the use of local variables wherever possible as well.
+[00:02:27.370 --> 00:02:35.680] So let's now consider the motivations, the reasons for using functional programming or the functional programming paradigm,
+[00:02:35.680 --> 00:02:45.270] as opposed to some of the other paradigms that we've come across. The first of these is the functional programme that.
+[00:02:45.270 --> 00:02:53.520] Much easier to verify for correctness now we've come across this concept of correctness when we wrote unique tests using test.
+[00:02:53.520 --> 00:03:02.310] So when you got a function that's completely independent of any other variables or data structures in your programme,
+[00:03:02.310 --> 00:03:08.550] hopefully you will be able to easily see that it is easier to test them.
+[00:03:08.550 --> 00:03:16.890] If we applied the principles of functional programming so we minimise the loops and we minimise the number of variables,
+[00:03:16.890 --> 00:03:26.850] if a if a function doesn't behave as expected, it's a lot easier to identify where the problem or the bug is.
+[00:03:26.850 --> 00:03:34.230] Now, the next two considerations on why we're using functional programming are actually interrelated.
+[00:03:34.230 --> 00:03:42.390] You will see that as we write larger and larger functional programmes, that we're introducing additional functions all the time.
+[00:03:42.390 --> 00:03:57.200] And this approach can be considered scalable. So we can extend our approach using functional programmes to much larger problems.
+[00:03:57.200 --> 00:04:01.670] Now, an important consideration with the functional programming paradigm is it is
+[00:04:01.670 --> 00:04:09.470] much easier to make or take full advantage of parallel computing resources,
+[00:04:09.470 --> 00:04:16.940] such as microprocessors with multiple cores or multiple processors and even multiple computers.
+[00:04:16.940 --> 00:04:25.580] And the way to think of this, because we've been writing each of our functions so that they are completely independent of each other,
+[00:04:25.580 --> 00:04:35.460] you can hopefully see that you can allocate different functions to different processes.
+[00:04:35.460 --> 00:04:44.760] An important example of this is the well-known map reduce framework from Google that some of you may have heard of.
+[00:04:44.760 --> 00:04:50.400] Now, the whole one of the whole principles of this framework is to allow parallel computing.
+[00:04:50.400 --> 00:04:57.690] And the framework has been developed based on functional programming principles.
+[00:04:57.690 --> 00:05:05.010] So let's turn to the first Python programming language feature that will help us with our functional programming paradigm,
+[00:05:05.010 --> 00:05:11.060] and this is the list comprehension expression.
+[00:05:11.060 --> 00:05:17.480] So initially, this is going to look like some abbreviated syntax in Python four for Loop,
+[00:05:17.480 --> 00:05:22.010] but as we will see later on when we start talking about higher order functions,
+[00:05:22.010 --> 00:05:28.950] we will see how this actually will relates to the functional programming paradigm.
+[00:05:28.950 --> 00:05:35.580] List comprehension expressions were originally implemented in the Haskell programming language,
+[00:05:35.580 --> 00:05:40.200] which is a pure functional programming language and are now included in some
+[00:05:40.200 --> 00:05:47.020] other programming languages such as Python that support functional programming.
+[00:05:47.020 --> 00:05:54.850] Now, experienced Python developers and programmers utilise list comprehension expressions extensively,
+[00:05:54.850 --> 00:06:04.370] and they're really useful for transforming a collection data type into another collection data type.
+[00:06:04.370 --> 00:06:14.090] So let's remind ourselves how we implement a for loop using one of the collection data types that we can regard as an iterable such as a list,
+[00:06:14.090 --> 00:06:16.220] a set or a chuckle.
+[00:06:16.220 --> 00:06:31.170] So I'm going to declare a variable collection, underscore I and initialise that to a chapel containing them integers one, two and three.
+[00:06:31.170 --> 00:06:38.580] You'll recall the syntax to avoid us having to index into into our collection data type, since it's inexorable,
+[00:06:38.580 --> 00:06:56.960] we can just do something like this, have a controversial X and in specify an interval here, and then we can just print our control verbal.
+[00:06:56.960 --> 00:07:04.470] And it will print out each of the elements in our chapel.
+[00:07:04.470 --> 00:07:10.020] So let's consider our first very simple example of a list comprehension.
+[00:07:10.020 --> 00:07:15.690] We want you to take this Tupperware and convert it into a list with exactly the same elements.
+[00:07:15.690 --> 00:07:25.830] How would we do that? Well, we could create a variable and create a new list and assign each element to the list within our for loop here.
+[00:07:25.830 --> 00:07:31.500] But there's a much, much neater way to do that, using a list comprehension.
+[00:07:31.500 --> 00:07:37.900] And what we can do here is to create a variable called List A.
+[00:07:37.900 --> 00:07:44.200] And in a single line of code, we specify a list comprehension and our list comprehension is going to be in square
+[00:07:44.200 --> 00:07:51.010] brackets and we specify what would be our control variable and our full loop here,
+[00:07:51.010 --> 00:07:57.790] X for X in collection.
+[00:07:57.790 --> 00:08:09.100] Underscore A. And now if reprints list underscore a.
+[00:08:09.100 --> 00:08:17.050] And look at the type of list underscore a we can say we created a list, so what this is,
+[00:08:17.050 --> 00:08:24.250] is a shorthand or sometimes we call this syntactic sugar when we're looking at programming languages.
+[00:08:24.250 --> 00:08:31.860] It's a nice short syntax for collapse in this for loop into a single line of code.
+[00:08:31.860 --> 00:08:37.450] And that is the essence of what a list comprehension is.
+[00:08:37.450 --> 00:08:42.820] Now, I will introduce another little bit of terminology here in this for Loop here,
+[00:08:42.820 --> 00:08:49.780] when we were going around the for loop, we were processing each element in turn.
+[00:08:49.780 --> 00:08:58.240] In this particular example here with the list comprehension, what we're actually doing is what we call materialising our list.
+[00:08:58.240 --> 00:09:05.110] So at least underscore a with the elements. One, two and three is actually being materialised in memory.
+[00:09:05.110 --> 00:09:14.530] In this particular case on the heap. It'll create an object called list, underscore A and set the elements of that list to one, two and three.
+[00:09:14.530 --> 00:09:23.980] So that's the term materialisation. When we actually create the object in memory, sometimes we can do it on the fly, as we did in this for loop here.
+[00:09:23.980 --> 00:09:32.510] And in this particular case, we're not actually materialising. The the collection underscore a as a list.
+[00:09:32.510 --> 00:09:38.780] Now, although we commonly call these list comprehension expressions doesn't actually have to be a list we can create,
+[00:09:38.780 --> 00:09:49.160] we can create a sense, for instance. So if I were to take this line of code here and create a variable called set,
+[00:09:49.160 --> 00:10:11.100] underscore a perhaps not surprisingly, rather than square brackets, we put curly brackets in here.
+[00:10:11.100 --> 00:10:18.310] So this is an example of a set comprehension, but there's a generally speaking in the Python programming language,
+[00:10:18.310 --> 00:10:23.880] this particular notation, we have all the data types, we tend to call them least comprehensions.
+[00:10:23.880 --> 00:10:27.750] That's a sort of generic syntax that we're using here.
+[00:10:27.750 --> 00:10:32.820] So now let's extend our syntax for this comprehension so we can do something a little bit more interesting,
+[00:10:32.820 --> 00:10:36.000] because at the moment all we've done is converted a chapel to at.
+[00:10:36.000 --> 00:10:41.760] We can actually put a condition in our expression, a list comprehension expression here.
+[00:10:41.760 --> 00:10:50.490] So going back to this example here, we can add a condition in here using an if statement and we can check for each
+[00:10:50.490 --> 00:10:58.320] element that we process in order for it to see whether X is greater or equal to two,
+[00:10:58.320 --> 00:11:08.730] for example. And if we now Prince list on this score, I.
+[00:11:08.730 --> 00:11:17.190] You'll see that it's effectively transformed the chapel into a list with this condition,
+[00:11:17.190 --> 00:11:23.630] so it's checking that each element is greater than equal to two.
+[00:11:23.630 --> 00:11:30.080] You can also use a list comprehension expressions with multiple collections, so I've declared a second collection here,
+[00:11:30.080 --> 00:11:38.930] which is a list of strings A, B and C. So what I'm going to do now is to create a list comprehension.
+[00:11:38.930 --> 00:11:45.110] And, um, well, initialise this to list underscore C,
+[00:11:45.110 --> 00:11:56.000] and we're going to assign that to a list comprehension that creates a list of tuples with two elements in each tuple.
+[00:11:56.000 --> 00:12:12.320] And I'm going to put two volumes in here. Collection underscore I and four Y in the collection underscore B.
+[00:12:12.320 --> 00:12:23.090] I've got a little typo in there, haven't I? Let's just fix that. Azpeitia and Friend List underscore, see,
+[00:12:23.090 --> 00:12:31.670] and let's have a look to see what's happened here so you can actually consider this effectively as nested for loops here,
+[00:12:31.670 --> 00:12:39.560] only because for every X and collection, I is going to create a tuple for all of the Wisen collection.
+[00:12:39.560 --> 00:12:42.640] Be safe for Element Zero and collection.
+[00:12:42.640 --> 00:12:55.670] We've got one A, one B and one see tuples corresponding to that and so on for the remaining of the elements that.
+[00:12:55.670 --> 00:13:01.820] Now, on the left hand side of our list list, comprehension expression here, where we got X or X and Y,
+[00:13:01.820 --> 00:13:09.210] in this particular case, we can put any arbitrary arithmetic expression in here and we could put a function in here even.
+[00:13:09.210 --> 00:13:21.860] But let's just give an example of that. We could create a list, underscore D is equal to X squared.
+[00:13:21.860 --> 00:13:32.800] Four eggs in a collection underscore a.
+[00:13:32.800 --> 00:13:40.690] And you'll see that it's taken each of the elements in our collection underscore and squared them here, so we've got just any expression here,
+[00:13:40.690 --> 00:13:48.550] but we could also put some sort of function in here if we declared a function called fun, for instance,
+[00:13:48.550 --> 00:13:58.150] we could say from X and X can do can be a function that performs any operation on our value X then.
+[00:13:58.150 --> 00:14:03.280] So you can see the flexibility in these list comprehension expressions.
+[00:14:03.280 --> 00:14:07.330] And when you start doing some of the Kodjo problems for this for this topic,
+[00:14:07.330 --> 00:14:12.880] you'll see how useful these can be and how succinctly you can write your code.
+[00:14:12.880 --> 00:14:24.130] You can collapse several lines of code down to a single line of code and it takes a little bit of experience and practise to be able to achieve that.
+[00:14:24.130 --> 00:14:33.820] Now, you'll recognise at this point with any comprehension expression, you can code it as a form or nested for loops instead,
+[00:14:33.820 --> 00:14:42.010] and I recommend you practise doing that until you get the hang of least comprehension expressions, but not necessarily the other way around.
+[00:14:42.010 --> 00:14:49.000] If you've got a set of four loops or nested for loops, sometimes you will be able to implement that as a list comprehension, but not always.
+[00:14:49.000 --> 00:14:55.060] And it's worth having to think about the scenarios where you can do that and the scenarios where you can't.
+[00:14:55.060 --> 00:15:01.720] So let's look at a slightly more complicated example of a list comprehension expression where we're going
+[00:15:01.720 --> 00:15:11.200] to have a function on the left hand side of our expression and also function as the iterable in our Falu.
+[00:15:11.200 --> 00:15:16.780] So let's have a verbal nums, which is going to be assigned to a list comprehension.
+[00:15:16.780 --> 00:15:21.340] So then we're going to call the X function.
+[00:15:21.340 --> 00:15:31.210] If you remember, that takes a string and converts the string to an integer implement fully for X in and then the iterable we're going to
+[00:15:31.210 --> 00:15:41.570] call the input method that takes input from the keyboard by default and they're going to call the split method on that.
+[00:15:41.570 --> 00:15:54.470] And remember what the split method does, it takes a string that's returned from the input function and it splits it into a list of
+[00:15:54.470 --> 00:16:02.150] a list of strings where each of this from the input that came from the input function,
+[00:16:02.150 --> 00:16:09.080] we use the space as a separator. So let's have a look to see how that works.
+[00:16:09.080 --> 00:16:19.970] So if I were to put three, five, two and six in there.
+[00:16:19.970 --> 00:16:25.180] You can see that the result is a list of.
+[00:16:25.180 --> 00:16:29.900] Each of the numbers that we input from the keyboard remember the input function,
+[00:16:29.900 --> 00:16:41.700] which sends a string and we split this into a list of strings based on the space separator in our input string and assigned it to nums.
+[00:16:41.700 --> 00:16:49.230] So if you tried to do that without a list comprehension expression, fairly easy to do, but you'd end up writing quite a few lines of code there.
+[00:16:49.230 --> 00:16:58.080] So it's very good practise in Python to use list comprehension expressions wherever you can to make your code as succinct as possible.
+[00:16:58.080 --> 00:17:04.950] And you'll see examples of this in Ontario. But you can you can actually nest your list comprehension expressions as well.
+[00:17:04.950 --> 00:17:14.340] It does come a point where you become pretty opaque or unreadable if you next list comprehension expressions too much.
+[00:17:14.340 --> 00:17:21.920] So there's always a little bit of a judgement call to be made between succinct code and readability.
+[00:17:21.920 --> 00:17:22.130] Now,
+[00:17:22.130 --> 00:17:31.640] let's just consider a further example of a list comprehension expression where the conditional part of the list comprehension is calling a function,
+[00:17:31.640 --> 00:17:37.160] and that function, when you use it in the conditional part, must return a boolean value.
+[00:17:37.160 --> 00:17:45.320] So let's just create a function is underscore even very simple function that returns true if the number,
+[00:17:45.320 --> 00:17:50.920] the input parameter X is even and force if not.
+[00:17:50.920 --> 00:18:00.160] So was just going to change the result of the boolean expression text to zero.
+[00:18:00.160 --> 00:18:16.940] And now let's define. A list with some one, two, three, four in and a list comprehension.
+[00:18:16.940 --> 00:18:23.550] She's going to be. Ex.
+[00:18:23.550 --> 00:18:40.900] Perplexingly stay, then we're going to put a conditional in here calling our function that we've defined is underscore even X.
+[00:18:40.900 --> 00:18:49.150] B, and you'll see what's happened here in the conditional part for each element in our forelimb,
+[00:18:49.150 --> 00:18:56.080] it's calling this function and checking to make sure that this function returns true.
+[00:18:56.080 --> 00:18:59.590] If the Element X, if the Element X,
+[00:18:59.590 --> 00:19:10.090] that it's processing from the iterable is going to be included in the list generated by the list comprehension expression.
+[00:19:10.090 --> 00:19:12.910] That brings us to the end of our discussion on functional programming and less
+[00:19:12.910 --> 00:19:17.050] comprehension expressions at the beginning of the next lecture where I pick up,
+[00:19:17.050 --> 00:19:18.790] pick up where we left off,
+[00:19:18.790 --> 00:19:32.615] and we'll be looking at why we can consider a list comprehension expressions as a building block that we can use for functional programming in Python.

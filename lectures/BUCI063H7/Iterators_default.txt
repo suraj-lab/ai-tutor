@@ -1,0 +1,111 @@
+[00:00:01.050 --> 00:00:07.950] In this lecture, we're going to look at iterators, we've already discussed what an iterable is in a previous topic,
+[00:00:07.950 --> 00:00:15.510] and iterable is simply something that we can put in a for loop and return values from one or the time.
+[00:00:15.510 --> 00:00:23.160] Examples of an example are any of the collection data types like lists, sets and so on, string's or iterable.
+[00:00:23.160 --> 00:00:36.210] And also what's return from the range builtin function is an insurable iterator is an object that can be iterated on.
+[00:00:36.210 --> 00:00:49.200] Let's look at a problem to motivate why we need iterators. Not to motivate why we need iterators, I'm going to present a simple problem here.
+[00:00:49.200 --> 00:00:59.370] What we have is a list of numbers and we want our programme to do is to check, to see whether the square of any of those numbers is nine.
+[00:00:59.370 --> 00:01:12.050] So basically, does it contain the number three? So what we have here is perhaps a naive implementation of how we might achieve that.
+[00:01:12.050 --> 00:01:21.230] The first thing we've done is to use a list comprehension to create a new list with a square of all the numbers in list, underscore X.
+[00:01:21.230 --> 00:01:27.290] And we've assigned that to a variable Y and then we've got a simple while loop that just iterates
+[00:01:27.290 --> 00:01:33.440] over our new list to check to see whether any of those elements is nine and if the elements is nine.
+[00:01:33.440 --> 00:01:50.380] It true? So we can quickly run that code, make sure it runs and yes, the number three or the square, one of the numbers is nine, as we expect.
+[00:01:50.380 --> 00:02:00.580] So let's consider if this approach is actually scalable by scalable, is it going to work efficiently if our list becomes much larger?
+[00:02:00.580 --> 00:02:05.290] Now, we can simulate this by using the range built in function. You remember what that does?
+[00:02:05.290 --> 00:02:14.860] It creates a list with the elements being values, energy, values between zero and the second and the second argument minus one.
+[00:02:14.860 --> 00:02:25.800] What's actually happening in this bit of code when we're creating this list comprehension line eight and assigning that to the variable Y?
+[00:02:25.800 --> 00:02:28.890] We're creating a new version of Underscore X.
+[00:02:28.890 --> 00:02:38.670] So not only is list underscore X very large, we're creating a new object Y that is the same size in terms of the number of elements.
+[00:02:38.670 --> 00:02:43.380] Now, that's really inefficient in terms of the memory your programmes get to use.
+[00:02:43.380 --> 00:02:54.720] And if you actually try to run this with much larger, much larger values in here, you'll actually find your programme will will effectively terminate.
+[00:02:54.720 --> 00:03:00.240] And what's happening? The Python interpreter is actually saying not enough memory to do that.
+[00:03:00.240 --> 00:03:03.270] So also, what's happening in the world loop?
+[00:03:03.270 --> 00:03:12.420] We're processing every single element in why we're going from the beginning to the end to see whether it contains this value.
+[00:03:12.420 --> 00:03:21.020] Nine. So we've got to think about is there a more is there a more efficient way of doing this,
+[00:03:21.020 --> 00:03:27.790] both in terms of performance and in terms of the memory that your programme is going to use?
+[00:03:27.790 --> 00:03:35.710] So let's now consider an alternative implementation using an iterator in Python.
+[00:03:35.710 --> 00:03:39.910] These are writers are an interesting feature, very relevant to functional programming,
+[00:03:39.910 --> 00:03:48.810] and you can find them present in many other languages as well as Python.
+[00:03:48.810 --> 00:03:55.770] So here's our new implementation using an iterator.
+[00:03:55.770 --> 00:04:03.680] Now the code looks fairly similar, and so we get to this line of code here rather than a list comprehension.
+[00:04:03.680 --> 00:04:11.840] What we're doing where and declaring availability, underscore squares, underscore X as an iterator,
+[00:04:11.840 --> 00:04:18.920] and rather than using square brackets here, we've swapped our square brackets for round brackets.
+[00:04:18.920 --> 00:04:26.030] And what that means is that we're creating an illiterate iterator based on this syntax here.
+[00:04:26.030 --> 00:04:38.140] That is the same as for a list comprehension. Now, the important difference here is that we are not materialising a new object here.
+[00:04:38.140 --> 00:04:42.820] This is an iterator that operates over this expression.
+[00:04:42.820 --> 00:04:47.770] So we're not creating a new list with all the squares of the values in the list.
+[00:04:47.770 --> 00:04:57.250] Underscore X in. So now what's happening and our wound up a little bit similar to the previous wallet,
+[00:04:57.250 --> 00:05:05.700] but we're now calling this next function that takes as a parameter and iterator.
+[00:05:05.700 --> 00:05:15.230] And what this does it reach the next value from this comprehension expression here?
+[00:05:15.230 --> 00:05:27.290] So what is happening in this implementation is that the values are being created one by one from our list comprehension type syntax here on the fly.
+[00:05:27.290 --> 00:05:36.680] We're not materialising the values, so we're not having to find the memory for complete new objects here.
+[00:05:36.680 --> 00:05:47.070] This means that this implementation is much, much faster and also much, much more efficient on memory.
+[00:05:47.070 --> 00:05:59.020] We can understand this line of code here with the next call to our iterator as saying, get me the next item from this expression here.
+[00:05:59.020 --> 00:06:06.860] That next item is only going to be created in memory when we call the next function.
+[00:06:06.860 --> 00:06:16.330] So we consider it underscores underscore X is being a virtual representation of this expression.
+[00:06:16.330 --> 00:06:25.070] Now, notice in our wallet now, because the definition states that we print true when we find the value nine.
+[00:06:25.070 --> 00:06:33.050] That it actually terminates from the wall the moment we find that value that is sometimes called lazy evaluation,
+[00:06:33.050 --> 00:06:37.220] so we only go as far as we need to in order to solve the problem.
+[00:06:37.220 --> 00:06:44.150] So we haven't gone through all the other values by calling the next function on our iterator.
+[00:06:44.150 --> 00:06:48.020] Right the way to the end of this expression. We've only gone as far as we need to.
+[00:06:48.020 --> 00:06:55.740] So that's a lazy evaluation. Now let's just run our code to make sure it works.
+[00:06:55.740 --> 00:07:06.840] And it returns true pretty much instantaneously. Now, what would happen if none of the numbers in this list when squared is nine?
+[00:07:06.840 --> 00:07:14.520] So we could do that by just making sure the number three is not in there, by just making putting a step two in their search and even numbers in there.
+[00:07:14.520 --> 00:07:22.160] And you might expect that this would send an output that something interesting happens here.
+[00:07:22.160 --> 00:07:30.410] We actually gets an exception here, we get a stop iteration exemption, so let's have a look to see what's happened there.
+[00:07:30.410 --> 00:07:35.750] What what's actually happened is we've gone on calling next and it's got to the point where there are
+[00:07:35.750 --> 00:07:45.680] no numbers left to process in our in our list comprehension type expression here in our iterator.
+[00:07:45.680 --> 00:07:50.830] And at that point, it throws that stop iteration exemption.
+[00:07:50.830 --> 00:07:57.440] So if we're going to process the entire list, we're going to need to handle that in some way.
+[00:07:57.440 --> 00:08:00.230] So there are two ways around this problem, really,
+[00:08:00.230 --> 00:08:08.480] the first being you could catch that exception and handle it in the way we described when we discussed exceptions in an earlier topic.
+[00:08:08.480 --> 00:08:16.610] Or we can use a for loop and a folder or handle that exception for us.
+[00:08:16.610 --> 00:08:23.640] So we can simply rewrite while as a group like this.
+[00:08:23.640 --> 00:08:33.790] For, um. Why in it square x?
+[00:08:33.790 --> 00:08:38.950] Then the body of the code is going to be very similar to what we have here,
+[00:08:38.950 --> 00:08:45.120] except we don't need to call the next function because the fall it looks after all that housekeeping for us,
+[00:08:45.120 --> 00:08:49.410] it calls the next function each time round the for loop.
+[00:08:49.410 --> 00:08:54.750] And it's also checks for that stop iteration exception. And the fall will come to an end.
+[00:08:54.750 --> 00:09:02.850] It will terminates when when when that exception actually occurs internally in the Python interpreter.
+[00:09:02.850 --> 00:09:07.800] So you can see the iterators really work really nicely with for loops.
+[00:09:07.800 --> 00:09:12.330] So let's just in this particular case, this is not going to be next value.
+[00:09:12.330 --> 00:09:20.480] It's going to be we're going to be checking for Y, so let's just run that bit of code.
+[00:09:20.480 --> 00:09:28.990] Check this out, Sidiq, which is true. And now if we.
+[00:09:28.990 --> 00:09:43.180] Two in. So there is no result, so the returned there's no square of any value here that he's nine before we got that stop iteration exception.
+[00:09:43.180 --> 00:09:49.320] This time we don't it just terminates cleanly.
+[00:09:49.320 --> 00:10:02.880] So you can see that an iterator is a very efficient way of of handling memory and resources when we want to iterate over a very large data type,
+[00:10:02.880 --> 00:10:07.500] saves a lot of resources, but it does have very limited functionality.
+[00:10:07.500 --> 00:10:12.060] The only thing you can do is use a for loop or call the next function on it.
+[00:10:12.060 --> 00:10:21.780] So just to remind remind yourself, when we when we declare an iterator, we use the round brackets here.
+[00:10:21.780 --> 00:10:26.550] So if we see an expression like this, it's going to be an iterator.
+[00:10:26.550 --> 00:10:34.410] If it's square brackets or curly brackets, it's a list, a list comprehension or a set comprehension.
+[00:10:34.410 --> 00:10:39.450] By the way, you may wonder why, why, why you can't have a double comprehension,
+[00:10:39.450 --> 00:10:51.510] but that actually doesn't make any sense because a tuple is immutable and that's the reason why you can't have a double comprehension.
+[00:10:51.510 --> 00:10:57.850] So now let's consider some of the useful applications of iterators.
+[00:10:57.850 --> 00:11:08.020] If we've got an iterator and we want to create or materialise in any form of collection, we can do it as follows.
+[00:11:08.020 --> 00:11:16.240] We've got examples, have a list sets and tuples. So in the example we had before of EITE on the squares, underscore X.
+[00:11:16.240 --> 00:11:27.820] And now you'll recall this is an iterator with the square of the values of the collection.
+[00:11:27.820 --> 00:11:32.420] We can also go the other way round if we've got a materials collection in this example here,
+[00:11:32.420 --> 00:11:40.170] we've got two sets containing elements one, two and three if we want to create an iterator from that.
+[00:11:40.170 --> 00:11:49.300] We can use the itte are built in function that takes as a parameter a collection and creates an iterator from it,
+[00:11:49.300 --> 00:11:56.330] so it underscore over underscore X is a type iterator.
+[00:11:56.330 --> 00:12:04.910] So as I suggested a few moments ago, iterators can be really useful for converting between the different types of collections.
+[00:12:04.910 --> 00:12:09.200] So if we wanted to convert a set to a list, if X is a set,
+[00:12:09.200 --> 00:12:18.110] we can just use the built in function list and that will convert your set to a list and assign it to the value to the variable y here.
+[00:12:18.110 --> 00:12:26.120] But we need to be aware that what's actually happening in the Python interpreter, the code is actually really running is this line of code here.
+[00:12:26.120 --> 00:12:28.820] This is simply a shorthand for this line of code here.
+[00:12:28.820 --> 00:12:39.540] So what's actually happening is creating an iterator on that on that collection data type and then converting it to the data type that you want.
+[00:12:39.540 --> 00:12:46.860] So there's going to be some materialising and rematerialize of your objets here, and for that reason,
+[00:12:46.860 --> 00:12:59.420] as we as we've seen earlier, if you've got a very large collection sizes and you should be converting as little as possible.
+[00:12:59.420 --> 00:13:04.730] So finally, just a word on type hints, when we're using iterators, as with higher order functions,
+[00:13:04.730 --> 00:13:10.040] we can use type since I remember these don't change the way your code runs in any way.
+[00:13:10.040 --> 00:13:11.870] The Python interpreter ignores them.
+[00:13:11.870 --> 00:13:20.450] They're there to improve the readability of your code and to allow your development environments to do some static type checking.
+[00:13:20.450 --> 00:13:22.820] So the syntax is simply after the colon,
+[00:13:22.820 --> 00:13:33.050] as usual with type hints is iterator and then in square brackets the data type error which the iterator operates on.
+[00:13:33.050 --> 00:13:38.570] So the range builtin function, for instance, that is necessary to operate several integer.
+[00:13:38.570 --> 00:13:49.730] And similarly, in this second example here, this comprehension type expression where we've created an iterator,
+[00:13:49.730 --> 00:14:02.360] this is going to return introduce a list of introduced to iterate over and so the type iterator with in square brackets again.
+[00:14:02.360 --> 00:14:05.360] So that completes our discussion of iterators,
+[00:14:05.360 --> 00:14:15.380] just a reminder that iterators were a very efficient way of iterating over an incurable and most importantly,
+[00:14:15.380 --> 00:14:25.010] they help us to write efficient code in terms of the speed at which your code runs and also the resources and the memory that your programme requires.
+[00:14:25.010 --> 00:14:26.699] Thank you.

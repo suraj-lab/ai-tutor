@@ -29,6 +29,10 @@
 | 42 | [[42 Inheritance]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ notes only, not taught. |
 | 43 | [[43 Polymorphism]] | OOP recording; course-topic number unconfirmed | ✅ | ❌ notes only, not taught. |
 | 44 | [[44 Extra features of classes]] | OOP recording (class constants, `__str__`, `None`); course-topic number unconfirmed | ✅ | ❌ notes only, not taught. |
+| 45 | [[45 Functional programming and comprehensions]] | Functional programming and list comprehension expressions | ✅ | ❌ prepared, not taught. [[Worksheet 45 comprehensions]] |
+| 46 | [[46 Higher-order functions]] | Higher order functions | ✅ | ❌ prepared, not taught. [[Worksheet 46 higher-order functions]] |
+| 47 | [[47 Iterators]] | Iterators | ✅ | ❌ prepared, not taught. [[Worksheet 47 iterators]] |
+| 48 | [[48 Map filter and built-in functions]] | Map, filter and other built-in higher-order functions | ✅ | ❌ prepared, not taught. [[Worksheet 48 built-in functions]] |
 
 ## Codio problems
 | # | Problem | Status |
@@ -171,3 +175,7 @@ Big-project sessions only. Each row says what was done alone, what needed help, 
 ## New OOP recordings — preparation only
 
 Five new lecture notes (36–40), five blank worksheets, and [[41 Objects and classes teaching prep]] are ready. All remain **not taught**. When choosing OOP, start at [[Worksheet 36 objects and classes]]; this does not replace the existing Battleships and functions priorities above. No claim about learner understanding was made. The course map was left unchanged to preserve its pre-existing edits.
+
+## Functional programming recordings — preparation only
+
+Four lecture notes (45–48), four blank worksheets and [[49 Functional programming teaching prep]] are ready. Each revision note has timestamped source methods, worked examples and ten reveal-answer practice questions. Complete embedded subtitles and selected video frames were reviewed; source discrepancies are explicitly marked. All remain **not taught**. If choosing this sequence next session, begin at [[Worksheet 45 comprehensions]] and link it before teaching. Existing functions/Battleships priorities above are unchanged; no learner-performance or mastery claim was added.

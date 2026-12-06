@@ -1,0 +1,104 @@
+[00:00:01.500 --> 00:00:10.290] In this lecture, we're going to look at some of the useful built in functions in the Python standard library that are commonly used by programmers,
+[00:00:10.290 --> 00:00:13.440] some of the people have already come across some of these functions.
+[00:00:13.440 --> 00:00:18.810] When you've been looking at the readings and the other and the other module resources,
+[00:00:18.810 --> 00:00:25.630] some of these functions, such as map and filter, are actually higher order functions.
+[00:00:25.630 --> 00:00:32.290] Now, the first of the built in functions that we're going to look at is the map function.
+[00:00:32.290 --> 00:00:41.410] Now, this takes in a number of parameters, the first of which is a function which we've called fun in this particular example.
+[00:00:41.410 --> 00:00:46.690] So we can immediately identify this is a higher order function.
+[00:00:46.690 --> 00:00:56.770] So we then take in a number of data types, all of which must be iterable, typically collection data types, list sets and tuples and so on.
+[00:00:56.770 --> 00:01:02.950] And the number of these arguments after the after the function that we've passed in must
+[00:01:02.950 --> 00:01:11.080] correspond to the number of arguments that are function here in our first argument takes in.
+[00:01:11.080 --> 00:01:17.110] So let's have a look at an example so we can understand how this works in detail.
+[00:01:17.110 --> 00:01:22.780] So let's consider an example, piece of code to see how the map built in function works.
+[00:01:22.780 --> 00:01:30.530] We're going to define a function called Plus that takes two arguments, X and Y and just returns the sum of those two arguments.
+[00:01:30.530 --> 00:01:32.170] So it's a fruitful function.
+[00:01:32.170 --> 00:01:40.510] We're going to initialise two lists and assign them to rebuild A and B, you remember, this notation is just a shorthand notation.
+[00:01:40.510 --> 00:01:45.310] It allows us to declare and initialise two variables in a single line.
+[00:01:45.310 --> 00:01:51.130] It's the equivalent to A is equal to the list containing the three elements one, two and three.
+[00:01:51.130 --> 00:02:00.460] And B is equal to the list containing the three integer elements, five or six and seven.
+[00:02:00.460 --> 00:02:07.390] Now you'll recall from our definition of the map built in function that the first argument here is a function.
+[00:02:07.390 --> 00:02:11.490] So MAP is a higher order function and then we're going to pass it.
+[00:02:11.490 --> 00:02:21.460] A number of iterable data types in these particular case lists and the number of of data types that we pass here must
+[00:02:21.460 --> 00:02:29.890] correspond to the number of arguments that the plus the plus function here has seven plus function has two arguments.
+[00:02:29.890 --> 00:02:43.060] So the map function here must have three arguments, the function itself and the two group or collection data type arguments.
+[00:02:43.060 --> 00:02:52.630] So let's just run this piece of code and see how that runs and we get six, eight and 10.
+[00:02:52.630 --> 00:03:05.830] So what's actually happens here? What it's done, it's taken the zero element from A zero B and it's passed those two those two element values.
+[00:03:05.830 --> 00:03:15.790] The interest is one and five to the plus function. So it's produced six as the first element in our result or the zero element in our result.
+[00:03:15.790 --> 00:03:27.370] Then it does the same thing for the first element, two and six, as I'm together to give eight and then three and seven to give us the value ten.
+[00:03:27.370 --> 00:03:33.640] So what is returned from the map function? Well, we can regard it as being an iterable.
+[00:03:33.640 --> 00:03:51.810] Now, I would just caution at this point that if you actually did something like this to see what data type this is, you will find.
+[00:03:51.810 --> 00:03:55.230] That it's actually a class map, so it doesn't say it's in its report says it's a map.
+[00:03:55.230 --> 00:04:03.030] So there is a specific data type in Python called a map, but it is an iterable.
+[00:04:03.030 --> 00:04:19.860] So if we were to at this point, just try to print it and I'll just comment up these two lines of code temporarily.
+[00:04:19.860 --> 00:04:26.910] One thing we can observe here, that when we pass an iterable to a print statement,
+[00:04:26.910 --> 00:04:35.220] all it does is say that it's a map object at a particular well, this is actually a particular location in memory, so that's not very useful.
+[00:04:35.220 --> 00:04:43.380] So in order to print out our results and pass it as an argument to the print built in function, we're going to need to convert it to a list first.
+[00:04:43.380 --> 00:04:53.040] And you'll recall that from our previous lecture that involves materialising the Iterator as a concrete list in memory.
+[00:04:53.040 --> 00:05:03.360] And we're going to assign that to the variable result and we can now print it out.
+[00:05:03.360 --> 00:05:08.510] So that's how the how the map function works.
+[00:05:08.510 --> 00:05:18.110] So let's now consider our second built in function, the filter function in this particular case with this particular problem,
+[00:05:18.110 --> 00:05:27.050] we've declared a function called E underscore even it takes an integer parameter X and simply returns a boolean result.
+[00:05:27.050 --> 00:05:31.700] True, if the value X is even otherwise, it returns false.
+[00:05:31.700 --> 00:05:37.010] It's old. And so let's have a look at what's going on in this code here.
+[00:05:37.010 --> 00:05:44.810] We're initialising a list A as a list containing five elements one, two, three, four and five.
+[00:05:44.810 --> 00:05:50.720] And then we're calling the filter function with two parameters in this particular case, the function.
+[00:05:50.720 --> 00:05:58.190] So it's a high order function. Again, the filter function and our collection data type A.
+[00:05:58.190 --> 00:06:04.640] So again, the result return from the filter function is an iterable.
+[00:06:04.640 --> 00:06:11.330] And what's happening here is for every element in the collection data type that we pass.
+[00:06:11.330 --> 00:06:17.630] The second parameter here, A, it's running this function.
+[00:06:17.630 --> 00:06:25.580] If the result of this function on that element is true, then the results will contain that element.
+[00:06:25.580 --> 00:06:34.610] If the result of the function is underscore, even on the element is false, then it will not be contained in the results.
+[00:06:34.610 --> 00:06:42.320] So again, we're converting we're converting our iterator to a list to materialise it so we can print it.
+[00:06:42.320 --> 00:06:50.940] Let's just run that code and see what the output is. It's giving us two and four so you can see what's happening here.
+[00:06:50.940 --> 00:07:01.970] It's basically only including in the results, the elements in our in our list here where this function returns.
+[00:07:01.970 --> 00:07:05.930] True. I even values two and four.
+[00:07:05.930 --> 00:07:09.500] So you can see where the filter, the name of this function is coming from.
+[00:07:09.500 --> 00:07:20.610] We're able to filter out the results according to the boolean results of this function that we're passing here.
+[00:07:20.610 --> 00:07:25.450] So the next voting function we're going to consider is the enumerate function
+[00:07:25.450 --> 00:07:30.210] now all enumerates means is that we're going to associate an integer value,
+[00:07:30.210 --> 00:07:37.830] a unique integer value with each element in our collection data type that we pass to this function.
+[00:07:37.830 --> 00:07:43.380] So it just takes a single single argument here. It does actually take an optional argument,
+[00:07:43.380 --> 00:07:51.900] which is the start where we start in our collection data type that we were passing to the enumerate function.
+[00:07:51.900 --> 00:07:57.300] You can look up all the details of the full details of these voting functions on the Python,
+[00:07:57.300 --> 00:08:02.010] the official Python documentation website at Python dot org.
+[00:08:02.010 --> 00:08:08.850] In these lectures, we're only showing you the most common scenarios on how we might use these functions.
+[00:08:08.850 --> 00:08:13.110] So let's just run that to see what see what the result is.
+[00:08:13.110 --> 00:08:20.640] And you can see it returns a list with three elements in each of those elements is a tuple.
+[00:08:20.640 --> 00:08:26.730] Now, the zeroth elements in the tuple is the enumeration zero, one and two.
+[00:08:26.730 --> 00:08:39.480] And the first element is the element from the collection data type that you passed to the to the enumerate function.
+[00:08:39.480 --> 00:08:42.810] So now we're going to look at the zip built in function.
+[00:08:42.810 --> 00:08:50.760] So in this example, we've got two variables, X and Y, and we've initialise initialise those two lists, each containing three elements,
+[00:08:50.760 --> 00:09:02.340] notes how each of those each of these collection data types or attributes that we're passing to our basic function have the same number of elements.
+[00:09:02.340 --> 00:09:09.960] So the easiest way to see what happens is to actually run this little bit of code.
+[00:09:09.960 --> 00:09:20.110] And you can see that it's returned. Alist again, it's enterable, but we converted it to a list to materialise it so we can print it.
+[00:09:20.110 --> 00:09:28.660] It contains a list with three tuples in there, so that corresponds to the number of elements in X and in Y.
+[00:09:28.660 --> 00:09:39.280] And what's happened here, it's taken this zeroth element of X and the elements of Y and created a tuple from those two values, eight and zero.
+[00:09:39.280 --> 00:09:45.550] And that's the zero element in the list that's returned from howzit function and so on.
+[00:09:45.550 --> 00:09:57.080] The first element in X and the first element in Y, B and one and C and two.
+[00:09:57.080 --> 00:10:02.810] So we could also extend this, so there was a third collection day to check on here.
+[00:10:02.810 --> 00:10:17.490] Let's put another listin. And we can put five, six and seven in here and add another argument to our function.
+[00:10:17.490 --> 00:10:23.440] Let's see what happens there.
+[00:10:23.440 --> 00:10:36.040] Now you can see it's creating tuples with three elements in each tuple, so the zero element from X, Y and Z element composite and so on.
+[00:10:36.040 --> 00:10:45.610] So you can have any arbitrary number of lists or collection data types that you can pass arguments to the zip function here,
+[00:10:45.610 --> 00:10:51.160] gain returns inexorable where materialising into a list so we can print it.
+[00:10:51.160 --> 00:10:57.940] What happens if there were different lengths? Let's just make this list here have only two elements.
+[00:10:57.940 --> 00:11:12.860] Let's run that. It actually ignores the the one that this this particular this particular list here in why?
+[00:11:12.860 --> 00:11:26.410] Because it's not the same length as X and Z, so it will only zip together collection data types that have the same length.
+[00:11:26.410 --> 00:11:31.900] So another very useful built in function is the sorted to function in this particular example.
+[00:11:31.900 --> 00:11:37.630] We're passing a list of five integers to the sorted function and what happens here?
+[00:11:37.630 --> 00:11:42.940] It doesn't mutate X, so X remains exactly the same,
+[00:11:42.940 --> 00:11:54.550] but it returns a new object with the values of the element sorted into in this particular case because they're integers sorted into numeric order.
+[00:11:54.550 --> 00:12:04.290] So let's just run this. And you can see it's returns a list with one three, five, seven and eight,
+[00:12:04.290 --> 00:12:12.170] and I put this line of code here just to demonstrate that unlike the other building functions that we've looked at, it's not returning inexorable.
+[00:12:12.170 --> 00:12:20.740] It's actually returning and materialised object in this particular case.
+[00:12:20.740 --> 00:12:22.060] Now, you might be wondering at this point,
+[00:12:22.060 --> 00:12:30.730] what's the difference between the sort of built in function and actually calling the source method on the list itself?
+[00:12:30.730 --> 00:12:43.900] Let's demonstrate this. If if I print X here, you can see that result is the sorted the sorted list.
+[00:12:43.900 --> 00:12:48.040] So it's a new object where an X hasn't been changed at all.
+[00:12:48.040 --> 00:12:52.060] So there was no mutation of the original object going on there.
+[00:12:52.060 --> 00:13:05.060] If I were to call the source method on X and then print X.
+[00:13:05.060 --> 00:13:13.640] It's actually mutated the original Object X, so that's the difference between using sorted and sort sorted as a built in function
+[00:13:13.640 --> 00:13:18.890] and which means a new object with the sorted list or sorted collection data type,
+[00:13:18.890 --> 00:13:27.180] whereas the source method will mutate the object on which it's called upon.
+[00:13:27.180 --> 00:13:35.580] So that brings us to the end of our discussion on some commonly used built in functions in the Python standard library.
+[00:13:35.580 --> 00:13:37.399] Thank you.
