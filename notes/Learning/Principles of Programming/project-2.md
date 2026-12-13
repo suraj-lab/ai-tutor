@@ -76,6 +76,25 @@ Order follows the "Hints: use …" lines in the brief: each function only uses o
 | 18 | `main` | — | input loops [[04 Loops]]; `try`/`except` so nothing crashes [[29 Modules and exceptions]] |
 | — | `test_hive.py` | — | `assert`, `test_` names, test first [[31 Unit tests and test driven development]], [[32 Pytest and TDD demo]] |
 
+### Every hint in the brief (checked 13/12)
+
+The brief: "Instructions marked with Hint or Hints are not the part of the specification and may be ignored without effect on your mark." We follow them anyway.
+
+| Function | Brief's hint | Status |
+|---|---|---|
+| `rel2coords` | use `get_piece` | planned (next) |
+| `coords2rel` | use `piece_at`, `piece2repr` | planned |
+| `Queen.can_follow_steps`, `Spider.can_follow_steps` | use `can_step`, `is_one_hive` | planned |
+| `Queen.generate_move` | use `can_step`, `is_one_hive` | planned |
+| `Spider.generate_move` | use `can_step`, `is_one_hive`; Additional hints: 1-step paths → 2-step (6×6) → 3-step, then pick one the spider can follow | planned |
+| `is_one_hive` | Additional hints: start from any piece, grow the reachable collection one step at a time, stop when nothing new is added, compare with all pieces | planned |
+| `exists_white_move`, `get_black_move` | use `generate_move` | planned |
+| `endgame` | use `is_surrounded`, `exists_white_move`, `get_black_move` | planned |
+| `main` | start with `filename = input("File name for initial configuration: ")` | planned |
+| tests | several correct answers → `assert result in [...]` | planned |
+
+`get_piece`, `piece2repr`, `piece_at`, `is_surrounded`, `can_step`, `move_to`, `read_board`, `save_board`, `conf2str` have no hint in the brief.
+
 Type hints such as `Piece | None` and `list[tuple[int,int]]` are explained in [[30 Type hints basics]].
 
 > [!note] Not from the lecture
@@ -134,6 +153,26 @@ From [[Battleships feedback - next-project checklist]]. That feedback was on pro
 3. Hints only. I only give an answer if you're properly stuck or nearly there.
 4. You run `pytest` and the program yourself. I read the result rather than trusting "it passed".
 
+## Schedule (made Sun 13/12)
+
+Due **Sun 3 Jan**, same day as an exam. Decision (13/12): **finish by Sun 20 Dec, cut depth**, so 21 Dec – 2 Jan is exam revision (week after Christmas is off work).
+
+**Cut depth means:** short functions skip the hand-traced paper item unless something goes wrong; the tutor gives a skeleton with blanks sooner (after one hint, not three); pass 3 tidy is minimal. **Not cut:** you type every line of `hive.py` and `test_hive.py` (AI policy), 5 tests per function, never-crash in `main`.
+
+| When | Target |
+|---|---|
+| Sun 13 (tonight, optional) | `rel2coords`, `coords2rel` |
+| Mon 14 evening | `is_surrounded`, `can_step` |
+| Tue 15 evening | `move_to`, `save_board`, `conf2str` |
+| Wed 16 evening | `read_board` (+ bad-file tests) |
+| Thu 17 (day off) | `is_one_hive`, `Queen.can_follow_steps`, `Queen.generate_move` |
+| Fri 18 (day off) | `Spider.can_follow_steps`, `Spider.generate_move` |
+| Sat 19 | `exists_white_move`, `get_black_move`, `endgame`, start `main` |
+| Sun 20 | finish `main`, run every scenario, minimal tidy, final commit |
+| 21 Dec – 2 Jan | exam revision |
+
+If an evening is missed, Thu/Fri/Sat absorb it. Spider + `main` are the riskiest; if Sat ends behind, Mon 21 evening is the only overflow.
+
 ## Current state and next step
 
 - `hive.py`: constructors and `piece_at` done. `test_hive.py`: `test_piece_at` (5 asserts).
@@ -141,7 +180,12 @@ From [[Battleships feedback - next-project checklist]]. That feedback was on pro
 - ✅ [[Worksheet 01 directions]] — the six neighbours as `(x, y)` changes.
 - ✅ [[Worksheet 02 constructors]] — `Piece`, `Queen`, `Spider` constructors written and run.
 - ✅ [[Worksheet 03 piece_at]] — written, plus 5 tests in `test_hive.py` (passing). Decision: write each function's tests straight after it (TDD habit).
-- **Next:** Worksheet 04 `get_piece` (`'s2'` → piece). Using only the brief's picture and its two given directions, work out the `(x, y)` change for all six neighbours. Then check them against the brief's `B1` example.
+- ✅ [[Worksheet 04 get_piece]] — written + `test_get_piece` (5 asserts). Uses `sorted(..., key=lambda ...)`: **not from the lecture**, revisit.
+- ✅ [[Worksheet 05 piece2repr]] — written + `test_piece2repr` (5 asserts).
+- ✅ [[Worksheet 06 rel2coords]] — written + `test_rel2coords` (5 asserts). `python -m pytest`: 4 passed (13/12, tutor-run).
+- **Next:** Worksheet 07 `coords2rel` (hint: `piece_at`, `piece2repr`; must not refer to `ex`), then `is_surrounded`, `can_step` (Mon 14 plan).
+- Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
+- **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
 
 
 I've rewritten `project-2.md` in Obsidian, so it's ready if you refresh the note.
