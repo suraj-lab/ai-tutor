@@ -1,6 +1,7 @@
 {
   "chat.disableAIFeatures": true,
   "editor.inlineSuggest.enabled": false,
+  "twinny.enabled": false,
   "terminal.integrated.env.windows": {
     "PI_CLEAR_ON_SHRINK": "1"
   }
