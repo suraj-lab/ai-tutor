@@ -739,3 +739,52 @@ I couldn't see whether you typed rows 1–2 or ran pytest afterwards. `~/Project
 
 ---
 ---
+
+
+I've updated the progress note to say you typed rows 1–2, and that my pytest run showed the `wq2` typo. Both notes are pushed.
+
+Tomorrow starts with test rows 3–5, then `is_surrounded` and `can_step`. Good work tonight: `coords2rel` is done, and the idea that each string names an adjacent cell will come up again in `can_step` and `move_to`.
+
+---
+I haven't seen your pytest run after the fix. `project-ii` still has no git commits.
+
+---
+---
+
+
+You're right, we're behind. It's 21:40, and tonight took about 1 h 45 for one short function plus two test rows. Here's where things stand:
+
+| | Plan (made 13/12) | Actual |
+|---|---|---|
+| Sun 13 + Mon 14 | `rel2coords`, `coords2rel`, `is_surrounded`, `can_step` | `rel2coords`, `coords2rel` (tests 3 of 5 still to do) |
+| Left before Sun 20 | — | **15 functions** + their tests |
+
+The pace is the bigger problem. The plan assumes 2–3 functions per weekday evening, and tonight was 1. At this pace, the 15 remaining functions don't fit in Tue–Sun.
+
+**What helps:**
+- **`is_surrounded` uses tonight's pattern:** the six neighbours plus `piece_at`. It should be quick. `can_step` and `move_to` also reuse the adjacent-cell idea.
+- **The four days off (Thu–Sun) are where the real time is.** The hard ones (`is_one_hive`, Spider `generate_move`, `read_board`, `main`) belong there anyway.
+
+**Realistic re-plan:**
+
+| Day | Work |
+|---|---|
+| Tue 15 | test rows 3–5, `is_surrounded`, `can_step` |
+| Wed 16 | `move_to`, `conf2str`, `save_board` |
+| Thu 17 | `read_board`, `is_one_hive` |
+| Fri 18 | Queen `can_follow_steps` + `generate_move`, Spider `can_follow_steps` |
+| Sat 19 | Spider `generate_move`, `exists_white_move`, `get_black_move`, `endgame` |
+| Sun 20 | `main`, run the scenarios |
+| Mon 21 | overflow, tidy, final commit |
+
+This only works if each function goes faster than tonight. That means more scaffolding up front from me: a skeleton straight after the plan, no paper table when the pattern repeats, and tests set up as a fill-in table. The cost is that more of the session ratings will say "skeleton given".
+
+**Which way do you want to go?**
+1. **Faster scaffolding, keep 20 Dec (+ Mon 21 overflow).** This is my recommendation, because it protects your exam revision.
+2. **Same depth as tonight, let it run into 22–24 Dec**, which eats into revision.
+
+---
+I haven't changed the schedule in `project-2.md` yet. I'll do that once you pick. The time estimates come from tonight's single session only.
+
+---
+---

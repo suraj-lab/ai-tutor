@@ -159,19 +159,29 @@ Due **Sun 3 Jan**, same day as an exam. Decision (13/12): **finish by Sun 20 Dec
 
 **Cut depth means:** short functions skip the hand-traced paper item unless something goes wrong; the tutor gives a skeleton with blanks sooner (after one hint, not three); pass 3 tidy is minimal. **Not cut:** you type every line of `hive.py` and `test_hive.py` (AI policy), 5 tests per function, never-crash in `main`.
 
+**Cut depth, step by step (written 14/12 because the 14/12 session didn't follow it):**
+1. The contract in one plain line, plus one concrete B1 case (one question).
+2. Straight away: a skeleton in the worksheet with `?` blanks; you fill them in `hive.py`.
+3. Tutor runs a quick check; a paper table or picture **only** if a blank goes wrong twice or you say "not sure".
+4. Tests: tutor picks the 5 calls; you fill in the expected values and type the asserts.
+
+14/12 went the slow way (six one-row questions on a reversed table before any code): about 1 h 45 for `coords2rel` + 2 test rows. Target with cut depth: about 45 min per short function.
+
+**Re-plan (made Mon 14/12, one evening behind):**
+
 | When | Target |
 |---|---|
-| Sun 13 (tonight, optional) | `rel2coords`, `coords2rel` |
-| Mon 14 evening | `is_surrounded`, `can_step` — **done instead: `coords2rel` (carried from Sun); these two slip to Tue** |
-| Tue 15 evening | `move_to`, `save_board`, `conf2str` |
-| Wed 16 evening | `read_board` (+ bad-file tests) |
-| Thu 17 (day off) | `is_one_hive`, `Queen.can_follow_steps`, `Queen.generate_move` |
-| Fri 18 (day off) | `Spider.can_follow_steps`, `Spider.generate_move` |
-| Sat 19 | `exists_white_move`, `get_black_move`, `endgame`, start `main` |
-| Sun 20 | finish `main`, run every scenario, minimal tidy, final commit |
-| 21 Dec – 2 Jan | exam revision |
+| ~~Sun 13~~ / Mon 14 | ✅ `rel2coords`, ✅ `coords2rel` (test rows 3–5 left) |
+| Tue 15 evening | test rows 3–5, `is_surrounded` (same six-neighbour pattern as `coords2rel`), `can_step` |
+| Wed 16 evening | `move_to`, `conf2str`, `save_board` |
+| Thu 17 (day off) | `read_board` (+ bad-file tests), `is_one_hive` |
+| Fri 18 (day off) | `Queen.can_follow_steps`, `Queen.generate_move`, `Spider.can_follow_steps` |
+| Sat 19 | `Spider.generate_move`, `exists_white_move`, `get_black_move`, `endgame` |
+| Sun 20 | `main`, run every scenario |
+| Mon 21 evening | overflow, minimal tidy, final commit |
+| 22 Dec – 2 Jan | exam revision |
 
-If an evening is missed, Thu/Fri/Sat absorb it. Spider + `main` are the riskiest; if Sat ends behind, Mon 21 evening is the only overflow.
+Mon 21 is now planned in, not spare. If Tue or Wed slips, Thu absorbs it; if Sat ends behind, the overflow runs into revision time, so say so early.
 
 ## Current state and next step
 
