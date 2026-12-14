@@ -171,8 +171,8 @@ Due **Sun 3 Jan**, same day as an exam. Decision (13/12): **finish by Sun 20 Dec
 
 | When | Target |
 |---|---|
-| ~~Sun 13~~ / Mon 14 | ✅ `rel2coords`, ✅ `coords2rel` (test rows 3–5 left) |
-| Tue 15 evening | test rows 3–5, `is_surrounded` (same six-neighbour pattern as `coords2rel`), `can_step` |
+| ~~Sun 13~~ / Mon 14 | ✅ `rel2coords`, ✅ `coords2rel` + all 5 tests (pytest 5 passed) |
+| Tue 15 evening | `is_surrounded` ([[Worksheet 08 is_surrounded]]), `can_step` ([[Worksheet 09 can_step]]) — both pre-built in cut-depth format; then `move_to`, `conf2str`, `save_board` if time allows (else Wed) |
 | Wed 16 evening | `move_to`, `conf2str`, `save_board` |
 | Thu 17 (day off) | `read_board` (+ bad-file tests), `is_one_hive` |
 | Fri 18 (day off) | `Queen.can_follow_steps`, `Queen.generate_move`, `Spider.can_follow_steps` |
@@ -193,8 +193,8 @@ Mon 21 is now planned in, not spare. If Tue or Wed slips, Thu absorbs it; if Sat
 - ✅ [[Worksheet 04 get_piece]] — written + `test_get_piece` (5 asserts). Uses `sorted(..., key=lambda ...)`: **not from the lecture**, revisit.
 - ✅ [[Worksheet 05 piece2repr]] — written + `test_piece2repr` (5 asserts).
 - ✅ [[Worksheet 06 rel2coords]] — written + `test_rel2coords` (5 asserts). `python -m pytest`: 4 passed (13/12, tutor-run).
-- 🟡 [[Worksheet 07 coords2rel]] — function written (14/12), six blocks, round-trips through `rel2coords` on B1 (tutor-checked). `test_coords2rel`: rows 1–2 given in chat for you to type; **rows 3–5 still to do** (cells `(0,-1)`, `(-2,0)` with `ex=ws2`; `(1,0)` with `ex=bq1`), using the neighbour table in the worksheet.
-- **Next (Tue 15):** finish `test_coords2rel` rows 3–5 + run pytest (expect 5 passed), then `is_surrounded`, `can_step` (slipped from Mon 14), then Tue's own `move_to`, `save_board`, `conf2str`. Thu 17 absorbs whatever doesn't fit.
+- ✅ [[Worksheet 07 coords2rel]] — function written + `test_coords2rel` (5 asserts, rows 3–5 answers given by tutor). `python -m pytest`: **5 passed** (14/12, tutor-run).
+- **Next (Tue 15):** [[Worksheet 08 is_surrounded]], then [[Worksheet 09 can_step]] — start at §2's one question, go straight to the skeleton in §3. Then `move_to`, `conf2str`, `save_board` if time allows.
 - Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
 - **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
 
