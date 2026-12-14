@@ -713,3 +713,29 @@ Rows 3–5 work the same way: a neighbour table like the one you just did, about
 
 ---
 ---
+
+
+I've saved tonight's progress and pushed it as `2026-12-14 progress: Hive coords2rel`.
+
+**Tonight:**
+- ✅ **`coords2rel` is finished.** It has six blocks. I checked it on B1: for 5 cells, each with and without `ex = S2`, the result fed back into `rel2coords` gives the original cell.
+- 🟡 **`test_coords2rel` still needs writing.** Before you close, type rows 1–2 from my last message into the file and run `python -m pytest`. You should see 5 passed.
+- You're now **one evening behind**. `coords2rel` was Sunday's optional item, and `is_surrounded` and `can_step` didn't get done.
+
+**Tomorrow (Tue 15):**
+1. Test rows 3–5 (about 5 minutes):
+   - `coords2rel(0, -1, B1, ws2)`
+   - `coords2rel(-2, 0, B1, ws2)`
+   - `coords2rel(1, 0, B1, bq1)`
+
+   Use one neighbour table each, the same as row 2.
+2. `is_surrounded` and `can_step`.
+3. Tuesday's own `move_to`, `save_board` and `conf2str`. Thu 17 takes whatever doesn't fit.
+
+The session rating in `00 Progress.md` records that rows 1–2 of the test were given to you as full code.
+
+---
+I couldn't see whether you typed rows 1–2 or ran pytest afterwards. `~/Projects/project-ii` still has **no git commits**, and the brief says your earlier versions are reviewed, so commit `hive.py` soon. The 5 worksheets and 2 practice folders from earlier sessions are still uncommitted, and I left them alone.
+
+---
+---
