@@ -162,7 +162,7 @@ Due **Sun 3 Jan**, same day as an exam. Decision (13/12): **finish by Sun 20 Dec
 | When | Target |
 |---|---|
 | Sun 13 (tonight, optional) | `rel2coords`, `coords2rel` |
-| Mon 14 evening | `is_surrounded`, `can_step` |
+| Mon 14 evening | `is_surrounded`, `can_step` — **done instead: `coords2rel` (carried from Sun); these two slip to Tue** |
 | Tue 15 evening | `move_to`, `save_board`, `conf2str` |
 | Wed 16 evening | `read_board` (+ bad-file tests) |
 | Thu 17 (day off) | `is_one_hive`, `Queen.can_follow_steps`, `Queen.generate_move` |
@@ -183,7 +183,8 @@ If an evening is missed, Thu/Fri/Sat absorb it. Spider + `main` are the riskiest
 - ✅ [[Worksheet 04 get_piece]] — written + `test_get_piece` (5 asserts). Uses `sorted(..., key=lambda ...)`: **not from the lecture**, revisit.
 - ✅ [[Worksheet 05 piece2repr]] — written + `test_piece2repr` (5 asserts).
 - ✅ [[Worksheet 06 rel2coords]] — written + `test_rel2coords` (5 asserts). `python -m pytest`: 4 passed (13/12, tutor-run).
-- **Next:** Worksheet 07 `coords2rel` (hint: `piece_at`, `piece2repr`; must not refer to `ex`), then `is_surrounded`, `can_step` (Mon 14 plan).
+- 🟡 [[Worksheet 07 coords2rel]] — function written (14/12), six blocks, round-trips through `rel2coords` on B1 (tutor-checked). `test_coords2rel`: rows 1–2 given in chat for you to type; **rows 3–5 still to do** (cells `(0,-1)`, `(-2,0)` with `ex=ws2`; `(1,0)` with `ex=bq1`), using the neighbour table in the worksheet.
+- **Next (Tue 15):** finish `test_coords2rel` rows 3–5 + run pytest (expect 5 passed), then `is_surrounded`, `can_step` (slipped from Mon 14), then Tue's own `move_to`, `save_board`, `conf2str`. Thu 17 absorbs whatever doesn't fit.
 - Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
 - **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
 
