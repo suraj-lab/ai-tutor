@@ -788,3 +788,42 @@ I haven't changed the schedule in `project-2.md` yet. I'll do that once you pick
 
 ---
 ---
+
+
+You're right: we decided on faster scaffolding on 13/12, and I didn't stick to it tonight. Before you wrote any code, I took you through the six-row symbol table one question at a time. That's why `coords2rel` took about 1 h 45.
+
+So no, we're not quite on track. We're one evening behind: `is_surrounded`, `can_step` and test rows 3–5 for `coords2rel` didn't get done tonight. I've re-planned the rest of the week, and it's in `project-2.md` under Schedule and pushed:
+
+| Day | Work |
+|---|---|
+| Tue 15 | test rows 3–5, `is_surrounded`, `can_step` |
+| Wed 16 | `move_to`, `conf2str`, `save_board` |
+| Thu 17 | `read_board`, `is_one_hive` |
+| Fri 18 | Queen `can_follow_steps` + `generate_move`, Spider `can_follow_steps` |
+| Sat 19 | Spider `generate_move`, `exists_white_move`, `get_black_move`, `endgame` |
+| Sun 20 | `main`, run the scenarios |
+| Mon 21 | overflow, tidy, final commit (now part of the plan, not spare) |
+
+I've also written down what faster scaffolding means in steps, so the next session follows it:
+1. One plain line on what the function does, plus one example on B1.
+2. A code outline with blanks straight away, and you fill them in.
+3. A paper table or picture only if a blank goes wrong twice, or if you say "not sure".
+4. For tests, I pick the 5 calls and you fill in the expected values.
+
+The aim is about 45 minutes per short function. Tomorrow's `is_surrounded` reuses tonight's six-neighbour pattern, so it should be a quick first test of that pace.
+
+---
+The 45-minute target is a guess based on one session. Whether you finish by the 20th depends on keeping that pace on Spider `generate_move` and `main`, and I can't predict that yet.
+
+---
+---
+
+
+The pace is on me. "Cut depth" was already in the notes, I didn't follow it, and that cost you most of the evening.
+
+The tests are a different matter, though. The same note sets out what doesn't get cut: *"you type every line of `hive.py` and `test_hive.py` (AI policy), 5 tests per function."* So writing them for you wasn't part of the faster plan. You decided that on 13/12. Where I went wrong with the tests was the time it took: I explained the idea in several steps when I could have handed you a fill-in table straight away. Step 4 of the new rules fixes that.
+
+Tomorrow I'll follow the written steps from the first question. If I slip back into one-row-at-a-time questioning, say "cut depth" and I'll go straight to the code outline.
+
+---
+---

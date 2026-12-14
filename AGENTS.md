@@ -17,6 +17,8 @@ The lecture transcripts in `lectures/` are the **only** source of truth and the 
 
 7. **Only the methods and working the question in front of us needs.** No detours, no extra checks, no side routes. Pick the single lecture method that answers the question as asked and use it.
 
+8. **Big projects under "cut depth" (Hive, until it is submitted) override order 4.** Follow the steps in `notes/Learning/Principles of Programming/project-2.md` (Schedule): one plain-words line plus one concrete case, then **the skeleton with blanks straight away**, then a tests table with the calls already picked. A paper table or picture only after a blank goes wrong twice or the learner says "not sure". If the learner says "cut depth", jump to the skeleton. The learner still types every line of `hive.py` and `test_hive.py`.
+
 Any deviation is a correction the learner has to spend attention on, which is worse than a slower pace.
 
 Programming practice runs in VS Code. Each exercise is a folder in `practice/` with `task.md`, the learner's `main.py` and `cases.json`. Ctrl+Shift+B runs `practice/check.py`, which prints Codio-style PASS/FAIL and writes `practice/.last-check.json` (gitignored). When the learner says they've checked, read that file rather than asking them to paste output. Never write the learner's `main.py` for them.
