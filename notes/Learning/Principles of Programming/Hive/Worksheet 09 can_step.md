@@ -621,3 +621,24 @@ Tonight's plan is finished: `is_surrounded` and `can_step` are both written and 
 
 ---
 ---
+
+
+Good place to stop. You're on track: tonight's two functions are done, and `move_to`, `conf2str` and `save_board` were always planned for Wed if tonight ran short.
+
+**Tonight:**
+- `is_surrounded` and `can_step` are written, each with 5 tests. I ran `pytest` myself and got **7 passed**.
+- The session rating in `00 Progress.md` is honest. You typed `is_surrounded` correctly first time, and you got rows 4–5 of `can_step` right with the correct reasons. But you needed a lot of help:
+  - I gave you the full `can_step` block to type.
+  - I gave you all five asserts for `is_surrounded`.
+  - I explained `can_step` three times.
+  - Your typed `can_step` had two typos (`from`/`to` and `i+1`/`i-1`). Neither you nor pytest caught them; I found them when I read the code.
+
+**Next session (Wed 16):** `move_to`, then `conf2str` and `save_board`. I'll build their worksheets in the same cut-depth format when we start.
+
+The notes are committed and pushed (`d746312`). I left out the older uncommitted changes: Worksheets 05, 06, 07, 29 and the two Data Science practice papers.
+
+---
+This closing message gets appended to Worksheet 09 after the commit, so that file will show one small uncommitted change. `project-ii` still has no git commits, so `hive.py` exists only on this disk. I'd make a first commit there soon.
+
+---
+---
