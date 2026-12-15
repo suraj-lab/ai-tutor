@@ -175,13 +175,13 @@ Due **Sun 3 Jan**, same day as an exam. Decision (13/12): **finish by Sun 20 Dec
 | Tue 15 evening | `is_surrounded` ([[Worksheet 08 is_surrounded]]), `can_step` ([[Worksheet 09 can_step]]) — both pre-built in cut-depth format; then `move_to`, `conf2str`, `save_board` if time allows (else Wed) |
 | Wed 16 evening | `move_to`, `conf2str`, `save_board` |
 | Thu 17 (day off) | `read_board` (+ bad-file tests), `is_one_hive` |
-| Fri 18 (day off) | `Queen.can_follow_steps`, `Queen.generate_move`, `Spider.can_follow_steps` |
-| Sat 19 | `Spider.generate_move`, `exists_white_move`, `get_black_move`, `endgame` |
-| Sun 20 | `main`, run every scenario |
-| Mon 21 evening | overflow, minimal tidy, final commit |
+| Fri 18 | **off — Dune 3** (re-planned 15/12) |
+| Sat 19 | `Queen.can_follow_steps`, `Queen.generate_move`, `Spider.can_follow_steps` |
+| Sun 20 | `Spider.generate_move` (hardest part), `exists_white_move`, `get_black_move`, `endgame` |
+| Mon 21 | `main`, run every scenario, final commit |
 | 22 Dec – 2 Jan | exam revision |
 
-Mon 21 is now planned in, not spare. If Tue or Wed slips, Thu absorbs it; if Sat ends behind, the overflow runs into revision time, so say so early.
+Re-planned 15/12 for Fri off: no spare day left. Any slip from Sat on runs into revision time (22 Dec+), so say so the same day. Sun is the heaviest day.
 
 ## Current state and next step
 
