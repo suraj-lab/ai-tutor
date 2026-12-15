@@ -194,7 +194,9 @@ Mon 21 is now planned in, not spare. If Tue or Wed slips, Thu absorbs it; if Sat
 - ✅ [[Worksheet 05 piece2repr]] — written + `test_piece2repr` (5 asserts).
 - ✅ [[Worksheet 06 rel2coords]] — written + `test_rel2coords` (5 asserts). `python -m pytest`: 4 passed (13/12, tutor-run).
 - ✅ [[Worksheet 07 coords2rel]] — function written + `test_coords2rel` (5 asserts, rows 3–5 answers given by tutor). `python -m pytest`: **5 passed** (14/12, tutor-run).
-- **Next (Tue 15):** [[Worksheet 08 is_surrounded]], then [[Worksheet 09 can_step]] — start at §2's one question, go straight to the skeleton in §3. Then `move_to`, `conf2str`, `save_board` if time allows.
+- ✅ [[Worksheet 08 is_surrounded]] — written + `test_is_surrounded` (5 asserts). `python -m pytest`: **6 passed** (15/12, tutor-run).
+- ✅ [[Worksheet 09 can_step]] — written + `test_can_step` (5 asserts). `python -m pytest`: **7 passed** (15/12, tutor-run). Two typos on first entry (from/to on line 24, `i+1`/`i-1` on line 31), fixed after review.
+- **Next (Wed 16):** `move_to`, `conf2str`, `save_board` (no worksheets yet).
 - Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
 - **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
 
