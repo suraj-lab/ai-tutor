@@ -196,7 +196,14 @@ Re-planned 15/12 for Fri off: no spare day left. Any slip from Sat on runs into 
 - ✅ [[Worksheet 07 coords2rel]] — function written + `test_coords2rel` (5 asserts, rows 3–5 answers given by tutor). `python -m pytest`: **5 passed** (14/12, tutor-run).
 - ✅ [[Worksheet 08 is_surrounded]] — written + `test_is_surrounded` (5 asserts). `python -m pytest`: **6 passed** (15/12, tutor-run).
 - ✅ [[Worksheet 09 can_step]] — written + `test_can_step` (5 asserts). `python -m pytest`: **7 passed** (15/12, tutor-run). Two typos on first entry (from/to on line 24, `i+1`/`i-1` on line 31), fixed after review.
-- **Next (Wed 16):** `move_to`, `conf2str`, `save_board` (no worksheets yet).
+- ✅ [[Worksheet 10 move_to]] — `Piece.move_to` (deepcopy, lookup at `self.x, self.y`). Test 3 (`B1` unchanged) rules out `copy.copy`. 18/12, tutor-run: `python -m pytest` **8 passed**.
+- ✅ [[Worksheet 11 conf2str]] — written + `test_conf2str` (5 asserts, row 1 = brief example). 18/12, tutor-run: `python -m pytest` **9 passed**.
+- ✅ [[Worksheet 12 save_board]] — written; exempt from tests. File for `B1` matches the expected string (18/12, tutor-run). First try had `piece2repr` without `[0]` and no space between `x` and `y`.
+- 🟡 [[Worksheet 13 read_board]] — pass 1 started (rules 1–5 skeleton, §3 not typed yet). Rules 6–8 and the pieces are pass 2. Rules 7 and 8 need `is_one_hive` and `exists_white_move`, so the function can't be fully finished until those exist.
+- ❌ `is_one_hive` — not started (Thu item).
+- **Status 18/12:** Wednesday's items are done. Behind the plan by the Thursday items (`read_board`, `is_one_hive`). Still to do after those: `Queen.can_follow_steps`, `Spider.can_follow_steps`, `Queen.generate_move`, `Spider.generate_move`, `exists_white_move`, `get_black_move`, `endgame`, `main`.
+- **Decision open:** keep the Mon 21 Dec finish, or move it to Wed 23 Dec (3 Jan stays the due date). Decide after timing `read_board` pass 1.
+- **Next (Sat 19):** type `read_board` §3 skeleton and fill its blanks, then run `python -m pytest` and tell me the result.
 - Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
 - **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
 
