@@ -203,7 +203,7 @@ Re-planned 15/12 for Fri off: no spare day left. Any slip from Sat on runs into 
 - ✅ Worksheet 13 read_board rules 1–6 + `test_read_board` (8 rows) — 20/12, tutor-run: `python -m pytest` **10 passed**. Rules 7–8 wait on `is_one_hive` / `exists_white_move`.
 - 🟡 [[Worksheet 14 is_one_hive]] — function written and checked 20/12 (tutor-run; `[]` crash fixed). **Left:** `test_is_one_hive` (5 calls picked, expected values not chosen), then rule 7 in `read_board`.
 - **Status 19/12:** `read_board` rules 1–5 done; paused before its tests. Behind the plan by about two days of items (`read_board` tests + rules 6–8, `is_one_hive`). Still to do after those: `Queen.can_follow_steps`, `Spider.can_follow_steps`, `Queen.generate_move`, `Spider.generate_move`, `exists_white_move`, `get_black_move`, `endgame`, `main`.
-- **Decision open:** keep the Mon 21 Dec finish, or move it to Wed 23 Dec (3 Jan stays the due date).
+- **Decision (20/12):** target finish is now **Wed 23 or Thu 24 Dec** (3 Jan stays the due date). Revision starts after that; any slip past Thu 24 eats into 25 Dec – 2 Jan.
 - **Resume (next session, 20/12 evening):** Worksheet 14 §4: choose expected values and type `test_is_one_hive`; then add rule 7 to `read_board` (+ a test row); then `Queen.can_follow_steps`. Rule 8 waits on `exists_white_move` / `get_black_move`. **Make sure the desktop has the laptop's `hive.py` and `test_hive.py`** (no git, no remote).
 - Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
 - **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
