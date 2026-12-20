@@ -209,15 +209,29 @@ Tests to add at the end of `test_read_board`:
 | 6 | white queen surrounded (case above) | `read_board('bad.txt')` | `IOError` (rule 6) |
 | 7 | black queen surrounded | `read_board('bad.txt')` | `IOError` (rule 6) |
 | 8 | white queen with one gap | `read_board('bad.txt')` | a board, no error |
+| 9 | `Q 0 0`, `q 5 5`, `s 0 1` (rule 7, §6) | `read_board('bad.txt')` | `IOError` |
 
 Answers filled in §4 (20/12): `?1 = 5` (one piece per line), `?2 = True` (capital `Q` = White; first answer was `False`), `?3 = Spider` (`S` → `Spider`). `pytest` is already imported at the top of `test_hive.py`.
+
+## 6. Next pass — rule 7: the pieces are one hive
+After the surrounded-queen check and before `return B`:
+```python
+  if not is_one_hive(B):
+    raise IOError("not one hive")
+```
+Test row added to `test_read_board` (row 9):
+| # | file contents | call | expected |
+|---|---|---|---|
+| 9 | `Q 0 0`, `q 5 5`, `s 0 1` | `read_board('bad.txt')` | `IOError` (rule 7) |
+The file is `Q 0 0` and `s 0 1` touching, `q 5 5` alone: both queens present, neither surrounded, so only rule 7 can raise.
 
 ## Done
 
 - 19/12: `read_board` pass 1 — rules 1–5 typed and checked. Brief example → 5 pieces, `conf2str` matches; duplicate `(n, m)`, missing queen, two white queens, two black queens all raise `IOError` (tutor-run).
 - 20/12: §4 blanks answered (`5`, `True`, `Spider`) — typed into `test_hive.py` and checked.
 - 20/12: `test_read_board` typed (rows 1-5) and passing. Rule 6 typed in `read_board` (both queens, one `if ... or ...`); first try dropped `return B` (TypeError on `len(None)`, fixed). Rule 6 tests rows 6-8 typed (white surrounded, black surrounded, one gap -> 6 pieces). `python -m pytest`: **10 passed**; with rule 6 switched off row 6 fails (tutor-run). Slips: said `False` for the capital `Q` (White); wrote `is_surrounded` without the queen and `B` at first.
-- Still to do: rules 7-8 (need `is_one_hive`, `exists_white_move`, `get_black_move`).
+- 20/12: rule 7 typed (`if not is_one_hive(B): raise IOError('not one hive')`) + test row 9 (`Q 0 0` / `q 5 5` / `s 0 1`). `python -m pytest`: **11 passed**; with rule 7 removed the row fails (tutor-run).
+- Still to do: rule 8 (needs `exists_white_move`, `get_black_move`).
 
 
 `read_board` is started. The worksheet is linked: open **Learning/Principles of Programming/Hive/Worksheet 13 read_board** in Obsidian. It's the first of two passes.
