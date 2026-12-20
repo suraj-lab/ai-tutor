@@ -200,10 +200,11 @@ Re-planned 15/12 for Fri off: no spare day left. Any slip from Sat on runs into 
 - ✅ [[Worksheet 11 conf2str]] — written + `test_conf2str` (5 asserts, row 1 = brief example). 18/12, tutor-run: `python -m pytest` **9 passed**.
 - ✅ [[Worksheet 12 save_board]] — written; exempt from tests. File for `B1` matches the expected string (18/12, tutor-run). First try had `piece2repr` without `[0]` and no space between `x` and `y`.
 - 🟡 [[Worksheet 13 read_board]] — rules 1–5 typed and checked (19/12, tutor-run): brief example → 5 pieces, `conf2str` matches; duplicate cell, missing/two queens, bad letter, bad int, short line all raise `IOError`. `python -m pytest`: 9 passed. **Left:** `test_read_board` (§4, paused 19/12 at `?1`) and rules 6–8 (rule 6 ready via `is_surrounded`; rules 7–8 wait on `is_one_hive` and `exists_white_move`).
-- ❌ `is_one_hive` — not started (Thu item).
+- ✅ Worksheet 13 read_board rules 1–6 + `test_read_board` (8 rows) — 20/12, tutor-run: `python -m pytest` **10 passed**. Rules 7–8 wait on `is_one_hive` / `exists_white_move`.
+- 🟡 [[Worksheet 14 is_one_hive]] — function written and checked 20/12 (tutor-run; `[]` crash fixed). **Left:** `test_is_one_hive` (5 calls picked, expected values not chosen), then rule 7 in `read_board`.
 - **Status 19/12:** `read_board` rules 1–5 done; paused before its tests. Behind the plan by about two days of items (`read_board` tests + rules 6–8, `is_one_hive`). Still to do after those: `Queen.can_follow_steps`, `Spider.can_follow_steps`, `Queen.generate_move`, `Spider.generate_move`, `exists_white_move`, `get_black_move`, `endgame`, `main`.
 - **Decision open:** keep the Mon 21 Dec finish, or move it to Wed 23 Dec (3 Jan stays the due date).
-- **Resume (next session):** answer `?1` in Worksheet 13 §4 and type `test_read_board`; then `read_board` rules 6–8 (rule 6 now, rules 7–8 with `is_one_hive` / `exists_white_move`); then `is_one_hive`.
+- **Resume (next session, 20/12 evening):** Worksheet 14 §4: choose expected values and type `test_is_one_hive`; then add rule 7 to `read_board` (+ a test row); then `Queen.can_follow_steps`. Rule 8 waits on `exists_white_move` / `get_black_move`. **Make sure the desktop has the laptop's `hive.py` and `test_hive.py`** (no git, no remote).
 - Open: malformed names (`''`, `'Sx'`) crash `get_piece`; decide the guard when writing `main`.
 - **Files:** Linux `~/Projects/project-ii`, Windows `C:\Users\suraj\Documents\project-ii`. Git repo on `main`, no commits and no remote yet (13/12).
 

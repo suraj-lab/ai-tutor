@@ -139,9 +139,9 @@ def test_read_board():
     f.write("Q 1 2\ns 0 2\nS 0 1\nq -1 1\nS -1 0\n")
     f.close()
     B = read_board('ok.txt')
-    assert len(B) == ?1
-    assert piece_at(1, 2, B).side == ?2
-    assert type(piece_at(0, 1, B)) == ?3
+    assert len(B) == 5
+    assert piece_at(1, 2, B).side == True
+    assert type(piece_at(0, 1, B)) == Spider
     f = open('bad.txt', 'w')
     f.write("X 0 0\n")
     f.close()
@@ -164,10 +164,60 @@ def test_read_board():
         read_board('bad.txt')
 ```
 
+## 5. Next pass — rule 6: a queen is surrounded
+
+Rule 6 (brief, "Valid and invalid board configurations"): a file is invalid if one of the queens is surrounded.
+
+**Plain words (one line):** after the queen-count check, ask each queen `is_surrounded(B)`; if either says `True`, raise `IOError`.
+
+**One case.** A file like this:
+
+```
+Q 0 0
+S 1 0
+S 0 1
+S -1 1
+S -1 0
+S 0 -1
+q 1 -1
+```
+
+White queen at `(0, 0)`, black queen at `(1, -1)`.
+
+**Question:** is the white queen surrounded? Is the black queen?
+
+Skeleton — the blank goes after the queen-count check in `read_board`:
+
+```python
+  white_queens = [p for p in B if p.side == True and type(p) == Queen]
+  black_queens = [p for p in B if p.side == False and type(p) == Queen]
+  if len(white_queens) != 1 or len(black_queens) != 1:
+    raise IOError('missing or duplicate queen')
+  if ?1:
+    raise IOError('a queen is surrounded')
+  return B
+```
+
+| blank | what goes there |
+|---|---|
+| ?1 | rule 6: true when either queen is surrounded — a method already written on `Queen` |
+
+Tests to add at the end of `test_read_board`:
+
+| # | file contents | call | expected |
+|---|---|---|---|
+| 6 | white queen surrounded (case above) | `read_board('bad.txt')` | `IOError` (rule 6) |
+| 7 | black queen surrounded | `read_board('bad.txt')` | `IOError` (rule 6) |
+| 8 | white queen with one gap | `read_board('bad.txt')` | a board, no error |
+
+Answers filled in §4 (20/12): `?1 = 5` (one piece per line), `?2 = True` (capital `Q` = White; first answer was `False`), `?3 = Spider` (`S` → `Spider`). `pytest` is already imported at the top of `test_hive.py`.
+
 ## Done
 
 - 19/12: `read_board` pass 1 — rules 1–5 typed and checked. Brief example → 5 pieces, `conf2str` matches; duplicate `(n, m)`, missing queen, two white queens, two black queens all raise `IOError` (tutor-run).
-- Still to do: `test_read_board` (§4; paused 19/12 before typing it — `?1` (`len(B)` for the brief example) is the open question) and rules 6–8 (rule 6 can use `is_surrounded` now; rules 7–8 need `is_one_hive`, `exists_white_move`, `get_black_move`).
+- 20/12: §4 blanks answered (`5`, `True`, `Spider`) — typed into `test_hive.py` and checked.
+- 20/12: `test_read_board` typed (rows 1-5) and passing. Rule 6 typed in `read_board` (both queens, one `if ... or ...`); first try dropped `return B` (TypeError on `len(None)`, fixed). Rule 6 tests rows 6-8 typed (white surrounded, black surrounded, one gap -> 6 pieces). `python -m pytest`: **10 passed**; with rule 6 switched off row 6 fails (tutor-run). Slips: said `False` for the capital `Q` (White); wrote `is_surrounded` without the queen and `B` at first.
+- Still to do: rules 7-8 (need `is_one_hive`, `exists_white_move`, `get_black_move`).
 
 
 `read_board` is started. The worksheet is linked: open **Learning/Principles of Programming/Hive/Worksheet 13 read_board** in Obsidian. It's the first of two passes.
@@ -642,6 +692,646 @@ Re-ran the checks: brief example → 5 pieces, `conf2str` matches the brief; dup
 The rules 6–8 note is right and matches the worksheet: they wait on `is_one_hive` and the move functions.
 
 Next is `test_read_board` (§4 skeleton in the worksheet). **Question:** in `assert len(B) == ?1` for the brief's example file, what is `?1`?
+
+---
+---
+
+
+Yes — your laptop is up to date with the desktop.
+
+**Sync check**
+- `git fetch`: nothing new. Your local `main` = `origin/main` = `6fb01c2` — the desktop's last push, *"2026-12-19 progress: Hive read_board rules 1-5; paused at tests"*.
+- Your code at `C:\Users\suraj\Documents\project-ii` matches that: `hive.py` has `read_board` with rules 1–5, `test_hive.py` has 9 tests and no `test_read_board` yet. `python -m pytest` → **9 passed**.
+
+**Two things I noticed but left alone**
+- `Hive/Worksheet 03 piece_at.md` has 18 uncommitted lines tacked on the end (a session summary from 11/12). Not committed, not touched.
+- 14 other notes show as modified but are only CRLF line-ending noise — no content change.
+
+Linked note: open `notes/Learning/Principles of Programming/Hive/Worksheet 13 read_board.md` in Obsidian.
+
+We stopped at §4, `test_read_board`, before typing it. The chain in that test:
+
+```python
+B = read_board('ok.txt')
+assert len(B) == ?1
+assert piece_at(1, 2, B).side == ?2
+assert type(piece_at(0, 1, B)) == ?3
+```
+
+`ok.txt` holds:
+
+```
+Q 1 2
+s 0 2
+S 0 1
+q -1 1
+S -1 0
+```
+
+**Question:** what goes in `?1` — how many pieces are in `B` after reading that file?
+
+---
+---
+
+
+`?1 = 5` — right, one piece per line, no blanks in the file.
+
+Next blank in the same test:
+
+```python
+B = read_board('ok.txt')
+assert len(B) == 5
+assert piece_at(1, 2, B).side == ?2
+assert type(piece_at(0, 1, B)) == ?3
+```
+
+The first line of `ok.txt` is `Q 1 2`, and in your `Piece` class `side` is `True` for White, `False` for Black.
+
+**Question:** what does `piece_at(1, 2, B).side` equal — `True` or `False`?
+
+---
+---
+
+
+Not quite. Look at the first character of the line: `Q` — a capital. And in that test file the lowercase lines are the black pieces (`s 0 2`, `q -1 1`), which is also what your own line does:
+
+```python
+side = words[0] == 'Q' or words[0] == 'S'
+```
+
+**Question:** so what does `piece_at(1, 2, B).side` equal — `True` or `False`?
+
+---
+---
+
+
+`?2 = True` — the capital `Q` makes it White.
+
+Last blank in the same test:
+
+```python
+B = read_board('ok.txt')
+assert len(B) == 5
+assert piece_at(1, 2, B).side == True
+assert type(piece_at(0, 1, B)) == ?3
+```
+
+The line for `(0, 1)` is `S 0 1`. Your `read_board` turns `'Q'`/`'q'` into `Queen` and `'S'`/`'s'` into `Spider`.
+
+**Question:** what class goes in `?3` — so that `type(piece_at(0, 1, B))` equals it?
+
+---
+---
+
+
+Worksheet §4 is filled in. Now type `test_read_board` at the end of `Documents/project-ii/test_hive.py` exactly as it stands in the worksheet:
+
+```python
+def test_read_board():
+    f = open('ok.txt', 'w')
+    f.write("Q 1 2\ns 0 2\nS 0 1\nq -1 1\nS -1 0\n")
+    f.close()
+    B = read_board('ok.txt')
+    assert len(B) == 5
+    assert piece_at(1, 2, B).side == True
+    assert type(piece_at(0, 1, B)) == Spider
+    f = open('bad.txt', 'w')
+    f.write("X 0 0\n")
+    f.close()
+    with pytest.raises(IOError):
+        read_board('bad.txt')
+    f = open('bad.txt', 'w')
+    f.write("S a 0\n")
+    f.close()
+    with pytest.raises(IOError):
+        read_board('bad.txt')
+    f = open('bad.txt', 'w')
+    f.write("S 0 0\nS 0 0\nQ 1 2\nq -1 1\n")
+    f.close()
+    with pytest.raises(IOError):
+        read_board('bad.txt')
+    f = open('bad.txt', 'w')
+    f.write("Q 1 2\nS 0 0\ns 0 1\n")
+    f.close()
+    with pytest.raises(IOError):
+        read_board('bad.txt')
+```
+
+`pytest` is already imported at the top of that file. Then run `python -m pytest` in `Documents/project-ii` and tell me what it says.
+
+---
+---
+
+
+Verified — `python -m pytest` here gives **10 passed** (`test_read_board` at line 146 of `test_hive.py`). And yes, `ok.txt` and `bad.txt` are the files the test writes and reads in `Documents/project-ii`; they're leftovers, safe to ignore.
+
+Worksheet 13 now has a §5 for the next pass. **Rule 6:** a file is invalid if one of the queens is surrounded. `is_surrounded` already exists on `Queen`.
+
+One concrete case first — the file:
+
+```
+Q 0 0
+S 1 0
+S 0 1
+S -1 1
+S -1 0
+S 0 -1
+q 1 -1
+```
+
+That's a white queen at `(0, 0)` and a black queen at `(1, -1)`.
+
+**Question:** is the white queen surrounded? And is the black queen?
+
+---
+---
+
+
+Here's `test_read_board` — it's the same 4-step shape repeated five times: **write a file → close it → call `read_board` on it → check what happened.**
+
+**Part 1 — the good file (lines 1–8)**
+
+| line | code | what it does |
+|---|---|---|
+| 1 | `def test_read_board():` | pytest runs any function whose name starts with `test_`. |
+| 2 | `f = open('ok.txt', 'w')` | `'w'` = write mode (lecture 28, 00:08:10). Creates the file, or wipes it if it already exists. |
+| 3 | `f.write("Q 1 2\ns 0 2\nS 0 1\nq -1 1\nS -1 0\n")` | `\n` puts each piece on its own line, because `read_board` reads one line at a time with `readline`. Note the trailing `\n` on the last line too. |
+| 4 | `f.close()` | Closes the file (lecture 28, 00:15:36) so the written text is on disk before we read it back. |
+| 5 | `B = read_board('ok.txt')` | Now read it as a board. If `read_board` wrongly raised here, the test would error out. |
+| 6 | `assert len(B) == 5` | Five lines → five pieces. |
+| 7 | `assert piece_at(1, 2, B).side == True` | The `Q 1 2` line made a White piece. |
+| 8 | `assert type(piece_at(0, 1, B)) == Spider` | The `S 0 1` line made a `Spider`, not a `Queen`. |
+
+**Part 2 — the four bad files (lines 9–28)**
+
+Each block does the same three things: open `bad.txt` in write mode, write one invalid file, close it. Then this pair:
+
+```python
+with pytest.raises(IOError):
+    read_board('bad.txt')
+```
+
+| block | file written | what it tests |
+|---|---|---|
+| 9–13 | `X 0 0` | rule 2 — `X` is not one of `S s Q q` |
+| 14–18 | `S a 0` | rule 2 — `a` is not an integer; `int('a')` raises `ValueError`, your `except` turns it into `IOError` (lecture 29, 00:11:36) |
+| 19–23 | `S 0 0` twice | rule 3 — two pieces on one cell |
+| 24–28 | `Q 1 2`, `S 0 0`, `s 0 1` | rule 4 — no black queen. Also no white queen here! |
+
+- **`with pytest.raises(IOError):`** — **not in the recordings I have.** It means "the next line must raise `IOError`; if it returns normally instead, the test fails." The indented line under it is the call being checked. The body of the `with` is `read_board('bad.txt')` only — nothing else, so nothing else can be blamed for the error.
+
+**One thing to notice:** line 24–28's file has *no* white queen and *no* black queen. Your code checks `len(white_queens) != 1 or len(black_queens) != 1`, and the `or` shortcut stops at the white one — so this row tests rule 4 via the white queen, not the black one. The black-queen case isn't covered by a separate row. Worth knowing, not urgent.
+
+Back to the pending question, restated. The file is:
+
+```
+Q 0 0
+S 1 0
+S 0 1
+S -1 1
+S -1 0
+S 0 -1
+q 1 -1
+```
+
+**Question:** is the white queen surrounded? And is the black queen?
+
+---
+---
+
+
+**Capitals are White, lowercase are Black:**
+
+| letter | piece |
+|---|---|
+| `Q` | white **Queen** |
+| `q` | black **Queen** |
+| `S` | white Spider |
+| `s` | black Spider |
+
+So in the file, line 1 `Q 0 0` is the **white** queen at `(0, 0)`, and the last line `q 1 -1` is the **black** queen at `(1, -1)`.
+
+Restating the file:
+
+```
+Q 0 0
+S 1 0
+S 0 1
+S -1 1
+S -1 0
+S 0 -1
+q 1 -1
+```
+
+**Question:** is the white queen surrounded? And is the black queen?
+
+---
+---
+
+
+Yes — the white queen at `(0, 0)` has all six neighbours taken:
+
+```
+        (0,1)=S   (-1,1)=S
+(1,0)=S      Q(0,0)      (-1,0)=S
+        (1,-1)=q  (0,-1)=S
+```
+
+Wait — `(1,-1)` is the black queen, not a spider, but it still occupies the cell, and `is_surrounded` only asks whether the neighbour cell is `None` or not. So all six are occupied.
+
+Second half of the question, restated: the black queen sits at `(1, -1)`. Its six neighbours are `(2,-1)`, `(1,0)`, `(0,0)`, `(0,-1)`, `(1,-2)`, `(2,-2)`.
+
+**Question:** is the black queen surrounded?
+
+---
+---
+
+
+Yes, it is. The last line of the file, `q 1 -1`, is a lowercase `q`, so it's the black queen at `(1, -1)`. My diagram and my "Wait" were muddled. I drew the top and bottom rows in the wrong order, and that made it look as if I'd contradicted myself.
+
+Here is the corrected picture. East is `(+1, 0)` and north-east is `(0, +1)`:
+
+```
+    (-1,1) S    (0,1) S
+(-1,0) S    Q(0,0)    (1,0) S
+    (0,-1) S    (1,-1) q
+```
+
+All six cells around the white queen are occupied, so it is surrounded. That part of my answer stands.
+
+The black queen at `(1, -1)` has these six neighbours:
+
+| neighbour | what's there |
+|---|---|
+| `(2, -1)` | ? |
+| `(1, 0)` | `S` |
+| `(0, 0)` | `Q` |
+| `(0, -1)` | `S` |
+| `(1, -2)` | ? |
+| `(2, -2)` | ? |
+
+**Question:** looking at the file, are `(2, -1)`, `(1, -2)` and `(2, -2)` occupied? So is the black queen surrounded?
+
+---
+---
+
+
+Right. Three of the black queen's neighbours are empty, so it is not surrounded. The white queen is, so rule 6 makes this whole file invalid. The brief says a file is invalid if *one* of the queens is surrounded, so one is enough.
+
+Here is the skeleton, placed after the queen-count check in `read_board`:
+
+```python
+  white_queens = [p for p in B if p.side == True and type(p) == Queen]
+  black_queens = [p for p in B if p.side == False and type(p) == Queen]
+  if len(white_queens) != 1 or len(black_queens) != 1:
+    raise IOError('missing or duplicate queen')
+  if ?1:
+    raise IOError('a queen is surrounded')
+  return B
+```
+
+`white_queens` and `black_queens` are lists, each with exactly one queen by this point. Your `Queen.is_surrounded(B)` method takes the board and returns `True` or `False`.
+
+**Question:** what goes in `?1`, so the `if` is true when either queen is surrounded?
+
+---
+---
+
+
+Right idea, but it needs more around it. `is_surrounded` is a method on a queen, so we have to say *which* queen and pass it the board. Look at how you called it in your tests:
+
+```python
+bq1.is_surrounded(B1)
+```
+
+The queens are in the lists `white_queens` and `black_queens`. Each list holds exactly one queen, so the queen is the item at position `0`.
+
+```python
+  if ?1:
+    raise IOError('a queen is surrounded')
+```
+
+**Question:** write the call that asks the white queen, using `white_queens` and `B`. We'll add the black one after.
+
+---
+---
+
+
+Your rule 6 line works. I ran the surrounded file from the case and it raised `IOError: queen is surrounded`. You also wrote both queens in one go, which is what the rule needs.
+
+`pytest` now shows **1 failed, 9 passed**:
+
+```
+FAILED test_hive.py::test_read_board - TypeError: object of type 'NoneType' ...
+```
+
+`test_read_board` passed before this edit, so the edit caused it. Here is how your function ends now:
+
+```python
+  if len(white_queens) != 1 or len(black_queens)!=1:
+    raise IOError("missing or duplicate queen")
+  if white_queens[0].is_surrounded(B) or black_queens[0].is_surrounded(B):
+    raise IOError("queen is surrounded")
+  
+```
+
+The test does `len(B)` on what `read_board` gives back. The error says that value is `None`.
+
+**Question:** what line is missing at the end of `read_board`?
+
+---
+---
+
+
+Yes, `return B`. Without it the function hands back `None`, and `len(None)` is the `TypeError`. It's back and `pytest` shows **10 passed**.
+
+Next are the tests for rule 6. These are the three rows already in Worksheet 13 §5:
+
+| # | file contents | call | expected |
+|---|---|---|---|
+| 6 | white queen surrounded (the case we just did) | `read_board('bad.txt')` | `IOError` |
+| 7 | black queen surrounded | `read_board('bad.txt')` | `IOError` |
+| 8 | white queen with one gap | `read_board('bad.txt')` | a board, no error |
+
+Row 6 is the file we just worked through:
+
+```
+Q 0 0
+S 1 0
+S 0 1
+S -1 1
+S -1 0
+S 0 -1
+q 1 -1
+```
+
+Add it at the end of `test_read_board`, copying the pattern of your existing bad-file blocks (open `bad.txt` for writing, write, close, then `with pytest.raises(IOError):`).
+
+**Question:** what string goes inside `f.write(...)` for row 6? Use `\n` between lines.
+
+---
+---
+
+
+Those are the right lines in the right order. But `f.write(...)` takes one string in quotes, not separate lines. Look at how you wrote the earlier ones:
+
+```python
+f.write("Q 1 2\ns 0 2\nS 0 1\nq -1 1\nS -1 0\n")
+```
+
+Each `\n` marks where one line ends, and the string finishes with a `\n` too.
+
+**Question:** write row 6's whole `f.write(...)` line, in one piece, with those seven lines inside it.
+
+---
+---
+
+
+Row 6 is in and `pytest` shows **10 passed**. That test now only passes because of rule 6. The file is otherwise valid: one white queen, one black queen, no duplicate cell.
+
+Row 7 is the mirror case, with the **black** queen surrounded and the white queen not surrounded:
+
+| piece | where |
+|---|---|
+| black queen `q` | `(0, 0)` |
+| its six neighbours | `(1,0)`, `(0,1)`, `(-1,1)`, `(-1,0)`, `(0,-1)`, `(1,-1)` |
+
+The file needs exactly one white queen, so make one of those six neighbours the white queen `Q`. The other five are spiders.
+
+**Question:** write row 7's `f.write(...)` line. Put `Q` at `(1, 0)` and use `S` for the other five neighbours.
+
+---
+---
+
+
+Row 7 is right, and I checked it. The black queen at `(0, 0)` has all six neighbours occupied, and the white queen at `(1, 0)` has gaps. So the `IOError` comes from rule 6, and only from the black queen. `pytest` shows **10 passed**.
+
+Row 8 is the "no error" case, and it checks that rule 6 doesn't reject files it shouldn't. Take the white-queen-surrounded file from row 6 and change it so one neighbour is empty:
+
+```
+Q 0 0
+S 1 0
+S 0 1
+S -1 1
+S -1 0
+S 0 -1
+q 1 -1
+```
+
+Remove one line, so the white queen has exactly one gap. The file must still contain both queens.
+
+**Question:** which line can you remove, and which can't you? Say why.
+
+---
+---
+
+
+Yes, any one of the five `S` lines. Not `Q` or `q`, because the file needs one of each (rule 4). Removing an `S` gives the white queen one gap, so rule 6 no longer fires. The file stays valid and all remaining pieces still touch the queen.
+
+Row 8 expects **no error**, so there is no `pytest.raises` this time. It follows the shape of the good-file part at the top of your test:
+
+```python
+f = open('bad.txt', 'w')
+f.write(...)
+f.close()
+B = read_board('bad.txt')
+assert len(B) == ?
+```
+
+**Question:** write the whole block for row 8. Remove the `S 1 0` line, and fill in what `len(B)` should equal.
+
+---
+---
+
+
+Row 6's line is already in your file. Row 8 is that same string with one piece cut out.
+
+Row 6's string, split at each `\n`:
+
+| piece of the string | line of the file |
+|---|---|
+| `Q 0 0\n` | white queen |
+| `S 1 0\n` | spider, the one we remove |
+| `S 0 1\n` | spider |
+| `S -1 1\n` | spider |
+| `S -1 0\n` | spider |
+| `S 0 -1\n` | spider |
+| `q 1 -1\n` | black queen |
+
+For row 8, delete the `S 1 0\n` piece and keep the other six pieces in the same order.
+
+**Question:** what is the `f.write(...)` line for row 8?
+
+---
+---
+
+
+Correct. That's exactly row 6's string without `S 1 0\n`. The file now has 6 lines, so 6 pieces.
+
+Here is row 8's block. The write line is yours, and the rest follows the good-file pattern at the top of the test:
+
+```python
+f = open('bad.txt', 'w')
+f.write("Q 0 0\nS 0 1\nS -1 1\nS -1 0\nS 0 -1\nq 1 -1\n")
+f.close()
+B = read_board('bad.txt')
+assert len(B) == ?
+```
+
+**Question:** what goes in `?` — how many pieces does `read_board` return for that file?
+
+---
+---
+
+
+Yes, 6. Six lines make six pieces, and nothing is rejected.
+
+Type this block at the end of `test_read_board`, after row 7's `with` block. It needs no `with`, so keep it at the same indent as `f = open(...)`:
+
+```python
+    f = open('bad.txt', 'w')
+    f.write("Q 0 0\nS 0 1\nS -1 1\nS -1 0\nS 0 -1\nq 1 -1\n")
+    f.close()
+    B = read_board('bad.txt')
+    assert len(B) == 6
+```
+
+Then run `python -m pytest`. **Question:** what does it print?
+
+---
+---
+
+
+`read_board` now does rules 1–6, and `test_read_board` has 8 rows. The 20/12 notes for Worksheet 13 and `project-2.md` are updated. I haven't committed anything yet. I'll do that when we finish for the day.
+
+**Next: `is_one_hive`.** It checks that every piece is connected to the others. Rule 7 of `read_board` depends on it, and so does `main`. It has no worksheet yet, so I'll build it in the cut-depth format: one plain line, one case, then the skeleton.
+
+One decision for you first. We're still behind the plan by about two days. Do you want to:
+1. **Keep going with `is_one_hive` now**, or
+2. **Stop here** and I commit tonight's notes?
+
+---
+---
+
+
+Here is the whole test again. It still repeats one shape: **write a file, close it, call `read_board`, check the result.** The test now has 8 rows.
+
+**Correction to what I told you earlier.** I said the rule 4 file (`Q 1 2`, `S 0 0`, `s 0 1`) has no white queen. That was wrong. It has the white queen `Q 1 2` and no black queen, because `s` is a black *spider*. So that row does test the black-queen check.
+
+**Good file (row 1)**
+
+| code | what it does |
+|---|---|
+| `def test_read_board():` | pytest runs any function named `test_...`. |
+| `f = open('ok.txt', 'w')` | `'w'` is write mode (lecture 28, 00:08:10). It creates the file, or empties it if it exists. |
+| `f.write("Q 1 2\ns 0 2\nS 0 1\nq -1 1\nS -1 0\n")` | Each `\n` ends a line, because `read_board` reads one line at a time. This is the brief's example. |
+| `f.close()` | Closes the file (00:15:36) so the text is saved before it is read back. |
+| `B = read_board('ok.txt')` | Reads it as a board. If this raised an error, the test would fail. |
+| `assert len(B) == 5` | One piece per line, so five. |
+| `assert piece_at(1, 2, B).side == True` | `Q 1 2` is a capital, so White. |
+| `assert type(piece_at(0, 1, B)) == Spider` | `S 0 1` made a `Spider`. |
+
+**Bad files (rows 2–7)**
+
+Each row writes a different invalid file to `bad.txt` (open, write, close). The check on each is this pair:
+
+```python
+with pytest.raises(IOError):
+    read_board('bad.txt')
+```
+
+`pytest.raises` is not in the recordings I have. It means the indented line must raise `IOError`. If it returns normally, the test fails.
+
+| row | file | rule |
+|---|---|---|
+| 2 | `X 0 0` | 2: `X` is not `S s Q q` |
+| 3 | `S a 0` | 2: `int('a')` fails, and your `except` turns it into `IOError` |
+| 4 | `S 0 0` twice | 3: two pieces on one cell |
+| 5 | `Q 1 2`, `S 0 0`, `s 0 1` | 4: no black queen |
+| 6 | `Q 0 0` with six pieces around it | 6: white queen surrounded |
+| 7 | `q 0 0` with `Q 1 0` and five spiders around it | 6: black queen surrounded |
+
+**The good file again (row 8)**
+
+```python
+f = open('bad.txt', 'w')
+f.write("Q 0 0\nS 0 1\nS -1 1\nS -1 0\nS 0 -1\nq 1 -1\n")
+f.close()
+B = read_board('bad.txt')
+assert len(B) == 6
+```
+
+It's the row 6 file with `S 1 0` removed. The white queen now has a gap, so there's no error and no `with`. The `assert` checks that all 6 pieces were read. It guards against rule 6 rejecting a valid file. The file is still called `bad.txt`, but the name doesn't matter. `bad.txt` is just the scratch file for every row after the first.
+
+**Question:** in your own words, why does row 8 have no `with pytest.raises(...)`?
+
+---
+---
+
+
+Yes. Row 8 is a valid file, so `read_board` should return normally. If we wrapped it in `pytest.raises` and no error came, the test would fail.
+
+Rows 2–7 are the opposite. They are bad files, so *not* raising is the failure.
+
+**Question:** do you want to go on with `is_one_hive` now, or stop here so I can commit tonight's notes?
+
+---
+---
+
+
+It tests the other side of rule 6. The spec says a file is invalid if a queen is **surrounded**, which means all six neighbours are occupied. So a queen with five neighbours and one gap must be **valid**. Row 8 is that boundary case: a queen one cell short of surrounded, and `read_board` must accept it.
+
+Rows 6 and 7 can't catch a rule that is too strict. A `read_board` that raised `IOError` for *any* queen with neighbours would pass both of them. Row 8 fails that version.
+
+Row 1 also expects a valid board, but its queens are barely touched, so it never goes near the rule 6 boundary.
+
+Row 8 only covers rules 1–6, because rules 7 and 8 aren't coded yet. Rule 7 is connectedness, and that file is connected. Rule 8 is "neither side has a legal move", and I haven't checked that for this file. We'll recheck row 8 when rule 8 goes in.
+
+**Question:** do you want to go on with `is_one_hive` now, or stop here so I can commit tonight's notes?
+
+---
+---
+
+
+`test_bad_config.txt` appears nowhere in your local project or my notes. So the failing test is not the one we just wrote. The message is the code doing what it should, but the test around it is something I haven't seen.
+
+- `OSError` is the same thing as `IOError` in Python 3. Your `read_board` raised it on purpose, from the line `raise IOError('two pieces on one cell')`.
+- The test then failed because it didn't expect that error. A test of a bad file normally wraps the call in `with pytest.raises(IOError):`. Without that wrapper, the error escapes and the test fails.
+
+Before I can say whether the problem is the test or the code, I need to see the test. Could you paste the top of the failure report? It's the part just **above** `filename = 'test_bad_config.txt'`, the part that starts with `def test_read_board` and shows the lines up to the `read_board(...)` call. I also need to know where `test_bad_config.txt` is, and what's in it.
+
+**Question:** in Codio, which file is `test_read_board` in? Is it your `test_hive.py`, or a test file Codio supplied?
+
+---
+---
+
+
+Good. That fits what the error said: `read_board` raised `IOError` on a file with two pieces on one cell, which is its job. Only the test data was wrong.
+
+Your Codio `hive.py` runs the same `read_board` as your laptop copy. So the Codio and laptop copies are in sync for this function.
+
+**Question:** do you want to go on with `is_one_hive` now, or stop here so I can commit tonight's notes?
+
+---
+---
+
+
+Yes, you're right. `read_board` is not finished. It checks rules 1–6 only. The two missing checks are:
+
+| rule | invalid when | needs | status |
+|---|---|---|---|
+| 7 | the pieces aren't all connected | `is_one_hive` | not written |
+| 8 | neither side has a legal move | `exists_white_move`, `get_black_move` | not written |
+
+I took rules 7 and 8 from Worksheet 13, which got them from the brief. I haven't re-read the brief's wording tonight.
+
+That is why Worksheet 13 stays 🟡 (partly done) and `project-2.md` says "rules 7–8 wait on `is_one_hive` / `exists_white_move`". The 10 passing tests only show that rules 1–6 are right. They would also pass for a file with two separate groups of pieces. So `read_board` still accepts some invalid files.
+
+The order to finish it:
+1. `is_one_hive`, then add rule 7 to `read_board` and its tests.
+2. The move functions, then rule 8 and its tests. This also means rechecking row 8 of `test_read_board`.
+
+**Question:** do you want to start `is_one_hive` now, or stop here so I can commit tonight's notes?
 
 ---
 ---
