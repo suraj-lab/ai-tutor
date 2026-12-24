@@ -567,3 +567,21 @@ Next is `get_piece`, which turns a name like `'s2'` into the actual piece. Do yo
 
 ---
 ---
+
+
+That's a good place to stop. Your notes are saved and pushed (commit `44eb091`).
+
+**What you did today:**
+- Worked through the game's rules: 10 checks, two of which needed a second look.
+- Worked out the six hex directions as `(x, y)` changes.
+- Wrote all three constructors, including the `super()` call.
+- Wrote `piece_at` and its first 5 tests in `test_hive.py`. `python -m pytest` gives **1 passed**.
+
+**Next time:** we start with `get_piece`, which turns a name like `'s2'` into the actual piece. It uses the spider-numbering rule: bottom row first, then left to right. This is the first item under "Next session" in `00 Progress.md`, with a rating row for today.
+
+**Two things to know:**
+- I only committed this session's notes: the Hive worksheets, `project-2.md` and `00 Progress.md`. There are 14 other modified files in `ai-tutor` from earlier work, and I left them unstaged.
+- Your code in `project-ii` has **no git history**. The brief says earlier versions of your files get reviewed. When you sync to Codio, please commit there or set up git in that folder so your progress is recorded.
+
+---
+---

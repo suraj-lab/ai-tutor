@@ -443,3 +443,24 @@ Back to the question. For `exists_white_move` on `B1`, which pieces would you as
 
 ---
 ---
+
+
+Enjoy your meal. I've saved where we stopped, and the notes are committed and pushed.
+
+**State:**
+- `Spider.generate_move` and `test_spider_generate_move` are done. `python -m pytest` gives 15 passed.
+- Next is `exists_white_move`, with Question 1 still open: which white pieces would you ask, and what would you do with each answer?
+- The other notes in `notes/Learning/` that were already modified before this session are still uncommitted. I left them alone.
+
+**Still to do today:**
+1. `exists_white_move` and `get_black_move`, with 5 tests each.
+2. `read_board` rule 8.
+3. `endgame`, with 5 tests.
+4. `main`.
+5. Run every scenario in the brief.
+6. Copy the files to Codio.
+
+When you're back, just answer Question 1 and we carry on. At the end I'll add the session rating to `00 Progress.md`.
+
+---
+---
