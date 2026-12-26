@@ -444,3 +444,41 @@ Do you want to start it now, or pause here? If we pause I'll commit and push wha
 
 ---
 ---
+
+
+Paused. Everything is saved and pushed (`d6e4a3c`).
+
+**Where we are:** every function in the brief is written and tested except `main`. `python -m pytest` gives **18 passed**.
+
+Done this session: `exists_white_move`, `get_black_move`, `read_board` rule 8, `endgame`, and their tests. Worksheets 19 to 21 are updated with what went right and the slips.
+
+**Left:**
+- `main`: input loop, move parsing, PASS, QUIT, saving, never crashing on bad input. About 1.5 to 2 hours.
+- Run every scenario in the brief, including bad inputs.
+- Copy both files to Codio and confirm green there.
+- A small tidy: a missing space at `hive.py` line 197.
+
+When you're back we start on `main`.
+
+---
+---
+
+
+I've saved that hint in `project-2.md` and pushed it (`4f7c144`).
+
+It fits what we already planned. I'll build `main` in those five stages, one at a time, in this order:
+
+| stage | what we write | what it uses |
+|---|---|---|
+| 1. Load and display | ask for the file name, `read_board`, print with `conf2str`; bad file → say so and ask again; `QUIT` ends | `read_board`, `conf2str` |
+| 2. White's input | read a line: a move, `PASS`, or `QUIT` | `can_follow_steps`, `exists_white_move`, `move_to` |
+| 3. Black's turn | find Black's move and print the new board, or print the pass message | `get_black_move`, `move_to` |
+| 4. Game over | check after each move | `endgame` |
+| 5. Repeat | wrap the stages in a loop | all of the above |
+
+I'll also suggest two helper functions, as the hint allows: one that parses White's typed move into a piece and its steps, and one for save-and-quit. Each stage is then small enough to test on its own.
+
+Whenever you're back, we start with stage 1.
+
+---
+---

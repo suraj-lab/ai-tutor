@@ -998,3 +998,19 @@ Everything on the required list is done. Want to start the exam revision, or che
 - Played the game on Codio with `test_good_config.txt` (queens swapped vs the brief's board): brief's move is illegal there (`/q1` is S1's start cell), `S1 /S2 S2\ S2-` is legal; a position where White has no legal move and `PASS` is accepted; `QUIT` + save + reload works.
 - Codio AI raised three points: save-path retry (already done), a spider "return to start" test (the Codio copy of the test file was missing a `-1`; fixed by the learner), an endgame "neither side can move" test (not needed per lecturer; unreachable on legal boards).
 - Status: Hive complete apart from the final Codio pytest run. Next: exam revision (data analytics, Sun 3 Jan).
+
+
+That explains it. The Codio AI was reading your Codio test file, where the `-1` was missing. The file on my side had it, so I couldn't see the problem. Your row now matches mine, and it does visit `(-1,-1)`.
+
+Run `pytest test_hive.py` on Codio once more. It should say **19 passed**, the same as here.
+
+Because the files can drift apart like that, here is a quick way to check the whole thing. Paste your Codio `test_hive.py` into the chat, and I'll compare it to my copy and flag any difference. It's optional, but it takes a minute and catches any other slip like the `-1`.
+
+I've also logged today's work in the worksheet notes and pushed it (`c14f353`). The notes cover the comments on `main`, the Codio play-test, and the three Codio AI points and how each was settled.
+
+Hive is complete once Codio's pytest is green. The desktop copy is still the older version, which doesn't matter for submission. I can sync it when the machine is on.
+
+After that, the next job is revision for your data analytics exam on Sunday 3 Jan. It's open book, so I'd suggest we plan a short, well-organised printed sheet. Do you want to start on that now, or take a break first?
+
+---
+---
