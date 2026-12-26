@@ -32,6 +32,20 @@ Use this when asked for "all satisfying assignments", or whether two formulas ar
 5. Add a last column for the whole formula.
 6. Answer in words: "The satisfying assignments are $A=1, B=0, C=1$ and …"
 
+**The layout** (4.1, 00:22:50 and 00:23:15): variables first, then the helper columns, then the answer.
+
+```text
+  A  B  C │ ¬A  ¬B  ¬C │  φ1  φ2  φ3 │  ψ
+  0  0  0 │            │             │
+  0  0  1 │            │             │      C: 0,1,0,1,…   blocks of 1
+  0  1  0 │            │             │      B: 0,0,1,1,…   blocks of 2
+  0  1  1 │            │             │      A: 0,0,0,0,1,… blocks of 4
+  1  0  0 │            │             │
+  1  0  1 │            │             │
+  1  1  0 │            │             │
+  1  1  1 │            │             │
+```
+
 To check **equivalence**, put both formulas in one table. They are equivalent only if their last columns match in **every** row.
 
 > [!example] Lecture example (4.1, 00:23:31): is $\neg X\vee Y$ the same as $X\to Y$?
@@ -88,8 +102,17 @@ Work column by column from the right, exactly as in decimal (Lecture 5 Part 1, 0
 3. Keep the answer to 4 bits.
 4. Check it by converting both numbers to decimal.
 
-> [!example] Lecture example
-> `1000 − 0101 = 0011`, that is 8 − 5 = 3. The borrow travels left through the zeros.
+> [!example] Lecture example: 8 − 5
+> ```text
+> place value        8   4   2   1
+> top (8)            1   0   0   0
+> after borrowing    0   1   1   2    ← the 1 in the 8s column is passed right;
+>                                       each step to the right is worth 2
+> bottom (5)       − 0   1   0   1
+>                  ───────────────
+> answer (3)         0   0   1   1
+> ```
+> Column by column from the right: 2 − 1 = 1, 1 − 0 = 1, 1 − 1 = 0, 0 − 0 = 0. Check: 8 − 5 = 3 = `0011`.
 
 ## Convert between binary and decimal
 
@@ -98,6 +121,19 @@ Each place is worth twice the place to its right: … 8, 4, 2, 1, then ½, ¼, �
 - **Binary to decimal:** add up the place values where there is a 1. For example, $1001.1001_2 = 8+1+\tfrac12+\tfrac1{16} = 9.5625$.
 - **Whole number to binary:** divide by 2 repeatedly. Read the remainders **from the bottom up** (Part 1, 00:12:00).
 - **Fraction to binary:** multiply by 2 repeatedly. Write down the whole-number part, and carry on with the fraction only. Read the digits **from the top down** (Part 2, 00:16:09).
+
+> [!example] Lecture examples: the two layouts
+> ```text
+> 123 to binary (÷ 2)              0.6875 to binary (× 2)
+>  123 ÷ 2 = 61  rem 1  ↑           0.6875 × 2 = 1.375  → 1  ↓
+>   61 ÷ 2 = 30  rem 1  │           0.375  × 2 = 0.75   → 0  │
+>   30 ÷ 2 = 15  rem 0  │           0.75   × 2 = 1.5    → 1  │
+>   15 ÷ 2 =  7  rem 1  │ read      0.5    × 2 = 1.0    → 1  │ read
+>    7 ÷ 2 =  3  rem 1  │ upwards                              ↓ downwards
+>    3 ÷ 2 =  1  rem 1  │
+>    1 ÷ 2 =  0  rem 1  │           0.6875 = 0.1011₂
+> 123 = 1111011₂
+> ```
 
 ## Read a two's complement word
 
@@ -108,14 +144,29 @@ Use this when told the bits are a "two's complement integer" (Lecture 5 Part 2, 
 3. Add 1.
 4. Convert to decimal and put a minus sign in front.
 
-> [!example] Sample paper
-> `111…11101`: flip to `000…00010`, add 1 to get `000…00011` = 3. The answer is **−3**.
+> [!example] Lecture layout (4 bits), then the sample paper
+> ```text
+> +2          0010           111…11101   (top bit 1: negative)
+> flip        1101    flip   000…00010
+> add 1     + 0001    add 1  000…00011  = 3
+>             ────
+> −2          1110           answer: −3
+> ```
 
 With 4 bits the range is −8 to +7. A carry out of the top bit is **not** an overflow. Overflow is when two positives give a negative, or two negatives give a non-negative (Part 2, 00:10:54).
 
 ## Encode a number in IEEE 754 single precision
 
 The layout is: 1 sign bit, then 8 exponent bits, then 23 fraction bits (Lecture 5 Part 3). The exponent is stored with **127 added**. The 2026 papers print the hint "127 is 01111111".
+
+```text
+ ┌──────┬──────────────┬────────────────────────────┐
+ │ sign │   exponent   │             fraction              │
+ │ 1 bit│    8 bits    │             23 bits               │
+ └──────┴──────────────┴────────────────────────────┘
+  0 = +       e + 127      the bits after the leading 1
+  1 = −                    (the 1 itself is not stored)
+```
 
 1. **Sign:** positive → 0, negative → 1.
 2. **Binary:** write the number in binary. For the fraction part, use the multiply-by-2 method above.
@@ -176,6 +227,17 @@ Write the left matrix on the left and the next one above and to its right. The a
 > ```
 > For example, the 9 in the middle is $(-3)(1)+(-3)(-4) = -3+12$.
 
+**Matrix times vector** uses the same layout: the vector goes above and to the right (Rev 00:24:31).
+
+> [!example] Sample paper 2(a)ii
+> ```text
+>                  [ -3 ]
+>                  [ -1 ]
+>                  [  3 ]
+>   [  3  3 -3 ]   [ -21 ]   ← 3(−3) + 3(−1) + (−3)(3) = −9 − 3 − 9
+>   [ -2  2 -3 ]   [  -5 ]   ← (−2)(−3) + 2(−1) + (−3)(3) = 6 − 2 − 9
+> ```
+
 A dot product gives **one number**: multiply matching entries and add. A number in front can be applied at the end (1.1, 00:17:06; Rev 00:22:47).
 
 ## Find the eigenvalue of a given eigenvector
@@ -201,6 +263,16 @@ Use this when the eigenvalue is given and you need the eigenvectors (2.3, 00:09:
 5. Check that $A\mathbf v=\lambda\mathbf v$.
 
 **Gauss–Jordan** (2.2, 00:11:16): divide the pivot row so the pivot becomes 1. Then clear the rest of that column, above and below, by taking multiples of the pivot row away. Move on to the next pivot.
+
+> [!example] Numbers mine: $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $\lambda=3$
+> ```text
+>  (A − 3I | 0)       R1 ÷ (−1)          R2 − R1
+>  [ −1   1 | 0 ]    [ 1  −1 | 0 ]     [ 1  −1 | 0 ]    x1 − x2 = 0
+>  [  1  −1 | 0 ] →  [ 1  −1 | 0 ]  →  [ 0   0 | 0 ]    ← zero row: x2 is free, call it t
+>
+>  x2 = t, x1 = t   →   eigenvectors t(1, 1), t ≠ 0;   with t = 1:  v = (1, 1)
+> ```
+> Check: $A(1,1)=(3,3)=3\,(1,1)$.
 
 > [!warning] Common slips
 > - For $\lambda=-2$, you **add** 2 to the diagonal.
@@ -240,11 +312,32 @@ For $A^5+3A^3$, compute $P\,(D^5+3D^3)\,P^{-1}$.
 
 > $U$ is a square $m\times m$ orthogonal matrix ($U^TU=I$). Its columns are the left singular vectors. $\Sigma$ is an $m\times n$ rectangular diagonal matrix. Its diagonal holds the singular values in order, and every other entry is 0. $V$ is a square $n\times n$ orthogonal matrix. Its columns are the right singular vectors, which means they are the rows of $V^T$. Each set $(\mathbf u_i, \mathbf v_i, \sigma_i)$ belongs together: $M\mathbf v_i=\sigma_i\mathbf u_i$.
 
+Then add the picture. Felix: "I'm happy if you draw me a picture like this" (Rev 00:43:51). Σ has the same size as $M$, and the sizes of $U$ and $V$ follow from that (Rev 00:36:26).
+
+```text
+    M      =       U            Σ            Vᵀ
+  (m×n)          (m×m)        (m×n)        (n×n)
+               ┌ u1 u2 … ┐  ┌ σ1        ┐  ┌ — v1ᵀ — ┐
+               │ │  │    │  │    σ2     │  │ — v2ᵀ — │
+               └ │  │    ┘  └  0    0    ┘  └    …    ┘
+
+  triple i:  column i of U   +   σi   +   row i of Vᵀ
+```
+
 **To compute M** (Rev 00:45:00):
 1. Use $M=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\dots$
 2. Columns of $U$ that have no matching $\sigma$ drop out.
 3. Take a common factor out of each vector, so whole numbers are left.
-4. Each $\mathbf u\mathbf v^T$ is a column times a row: entry $(i,j)$ is $u_i\times v_j$.
+4. Each $\mathbf u\mathbf v^T$ is a column times a row: entry $(i,j)$ is $u_i\times v_j$. Felix uses the product layout for it: $\mathbf v^T$ above, $\mathbf u$ on the left (Rev 00:53:39).
+
+> [!example] Felix's layout (sample paper, $\mathbf u_1=(0,1,-1)$, $\mathbf v_1^T=(-1,\ 1)$, scalars taken out)
+> ```text
+>              [ −1   1 ]    ← v1ᵀ
+>    [  0 ]    [  0   0 ]    ← 0×(−1), 0×1
+>    [  1 ]    [ −1   1 ]    ← 1×(−1), 1×1
+>    [ −1 ]    [  1  −1 ]    ← (−1)×(−1), (−1)×1
+>     u1          u1 v1ᵀ
+> ```
 
 **When a singular value is set to zero:** its term disappears. $M-M_1$ is the dropped term. Its largest absolute entry measures how good the approximation $M_1$ is (3.3, 00:21:42; Rev 01:06:26).
 
@@ -273,13 +366,17 @@ Give **both**, each with a reason. A bare answer is marked as a guess (Rev 01:44
 - **Discrete numerical:** counts: 0, 1, 2, …
 - **Continuous numerical:** measured, so it can take any value in a range.
 
-**Level of measurement** (Stats 1.1, 00:12:02). Ask these in order:
+**Level of measurement** (Stats 1.1, 00:12:02). This is the lecture's flowchart (slide 2-15):
 
-| Question | If no | If yes |
-|---|---|---|
-| Is there a natural order? | **nominal** | ask the next |
-| Are the gaps equal and meaningful? | **ordinal** | ask the next |
-| Does 0 mean "none"? | **interval** | **ratio** |
+```mermaid
+flowchart LR
+    Q1{"Natural order?"} -->|no| N["NOMINAL<br/>counting only"]
+    Q1 -->|yes| Q2{"Equal, meaningful gaps?"}
+    Q2 -->|no| O["ORDINAL<br/>+ rank order"]
+    Q2 -->|yes| Q3{"Does 0 mean none?"}
+    Q3 -->|no| I["INTERVAL<br/>+ sums, differences"]
+    Q3 -->|yes| R["RATIO<br/>everything"]
+```
 
 > [!example] Model answers
 > - "Speed in km/h: continuous numerical, ratio. It is measured, and 0 km/h means no speed."
@@ -299,6 +396,26 @@ First, check which averages the level of measurement allows (Stats 1.1):
 3. **Mean:** add the values and divide by how many there are. In a frequency table, use $\sum f x\div\sum f$.
 4. Say whether each one is sensible. With skew or outliers, the median describes the data better than the mean.
 
+## Sketch a box plot and describe its shape
+
+A box plot draws the five numbers: minimum, $Q_1$, median, $Q_3$, maximum (Stats 1.3, 00:28:20). A sketch is enough, with no ruler needed (Rev 01:46:28).
+
+1. Draw an axis, mark the five values, and **label it**.
+2. Draw the box from $Q_1$ to $Q_3$, with a line at the median.
+3. Draw whiskers out to the minimum and the maximum.
+4. Move the median far enough off-centre to show the shape (Rev 01:50:21).
+5. Name the shape, with the reason: a median to the right of the centre means skewed **left**.
+
+> [!example] David's sketch (sample paper: 42, 61, 77, 85, 96)
+> ```text
+>                        ┌───────────────┬───────┐
+>     ───────────────────┤               │       ├───────────
+>                        └───────────────┴───────┘
+>     ├──────────────────┼───────────────┼───────┼──────────┤  Score
+>     42                 61              77      85         96
+> ```
+> Skewed left: the median is to the right of the centre.
+
 ## Fill in a contingency table with missing entries
 
 A contingency table counts how many fall in each row-and-column combination (Stats Sec 2.3, 00:00:06).
@@ -311,7 +428,15 @@ A contingency table counts how many fall in each row-and-column combination (Sta
 6. For any conditional probability from the table: divide the cell by the total of the **condition's** row or column.
 
 > [!example] Lecture example (Sec 2.3, 00:05:30)
-> The executive MBA row is 6, 16 and **15**, with a total of **37**. So $P(\text{High}\mid\text{Executive})=15/37=0.405$. Divide by 37, not by the grand total of 360.
+> ```text
+>                  Low   Medium   High │ Total
+>  Full time       210     20       5  │  235
+>  Part time        64     17       7  │   88
+>  Executive  ▶      6     16     [15] │ [37]  ◀ the condition is "Executive":
+>  ────────────────────────────────────┼──────     divide by its total
+>  Total           280     53      27  │  360
+> ```
+> $P(\text{High}\mid\text{Executive})=15/37=0.405$. Divide by 37, not by the grand total of 360.
 
 ## Reverse a conditional probability (Bayes)
 
@@ -335,7 +460,19 @@ Use this when you're given $P(D\mid A)$ but asked for $P(A\mid D)$ (Stats Sec 2.
 - **Skew is named by its tail.** With right skew, mode < median < mean. On a box plot, a median to the right of the centre means skewed **left** (Stats 1.2, 1.3).
 - **Chebyshev:** at least $1-1/k^2$ of any data lies within $k$ standard deviations. For normal data it's 68%, 95% and 99.7% for 1, 2 and 3 standard deviations (Stats 1.3, 00:18:30).
 - **Complement:** $P(\text{not }A)=1-P(A)$. **Independent** means $P(A\mid B)=P(A)$ (Sec 2.2).
-- **Tree diagram:** the first branches are plain probabilities and the second are conditional. Multiply along a path (Sec 2.3, 00:07:23).
+- **Tree diagram:** the first branches are plain probabilities and the second are conditional. Multiply along a path (Sec 2.3, 00:07:23). The lecture's fund example (44 funds) is below. The leaves add up to 1.
+
+```mermaid
+flowchart LR
+    S(("44 funds")) -- "P(Bond) = 21/44" --> B["Bond"]
+    S -- "P(Stock) = 23/44" --> T["Stock"]
+    B -- "P(Low | Bond) = 11/21" --> BL["Bond and Low = 11/44 = .25"]
+    B -- "P(Med | Bond) = 7/21" --> BM["Bond and Med = 7/44"]
+    B -- "P(High | Bond) = 3/21" --> BH["Bond and High = 3/44"]
+    T -- "P(Low | Stock) = 3/23" --> TL["Stock and Low = 3/44"]
+    T -- "P(Med | Stock) = 9/23" --> TM["Stock and Med = 9/44"]
+    T -- "P(High | Stock) = 11/23" --> TH["Stock and High = 11/44"]
+```
 - **Counting:** multiply the choices for each position. If the order matters it's a permutation; if not, a combination (Sec 2.4).
 
 ---
@@ -345,6 +482,15 @@ Use this when you're given $P(D\mid A)$ but asked for $P(A\mid D)$ (Stats Sec 2.
 ## Sort scatterplots by correlation
 
 The correlation $r$ runs from −1 to +1 (Stats 1.3, 00:32:00).
+
+```text
+  r ≈ −1        r < 0, loose     r ≈ 0          r > 0, loose     r ≈ +1
+  •              •   •           •    •             •  •              •
+    •             •  •  •          •  •  •         •  •  •           •
+      •          •   •   •        •   •  •      •  •   •          •
+        •              •  •        •  •  •      •  •             •
+  tight fall     loose fall       no pattern     loose rise       tight rise
+```
 
 1. Look at the **direction**: falling means negative, rising means positive.
 2. Look at **how tight** the points are: a tight line is near ±1, a loose cloud is near 0.
@@ -363,6 +509,17 @@ The null hypothesis $H_0$ always contains the "equals" part. The company's worry
 | either way: "exactly 500", "on target" | $\mu=500$ | $\mu\ne500$ | $|z|\ge1.96$ |
 
 For other values of α, use the critical-value table on page 2 of the formula sheet.
+
+**Where the rejection region sits** (the same pictures are on page 2 of the formula sheet):
+
+```text
+  LEFT-TAILED  (H1: μ < μ0)      TWO-TAILED  (H1: μ ≠ μ0)       RIGHT-TAILED  (H1: μ > μ0)
+        .-"""-.                         .-"""-.                         .-"""-.
+      /         \                     /         \                     /         \
+  ███/           \___           ███/           \███           ___/           \███
+  reject │                       reject │         │ reject                   │ reject
+      −1.645                        −1.96     +1.96                       +1.645
+```
 
 ## Find the sample size needed to reject
 
@@ -395,6 +552,21 @@ Use this when $\sigma$ is known (Stats Sec 4.2).
 ## Read and compare straight lines
 
 A line is $y=b_0+b_1x$ (Stats Sec 4.3, 00:10:26).
+
+```text
+   y │                 ╱
+     │               ╱ │ rise           slope b1 = rise ÷ run
+     │             ╱───┘                  = change in y per 1 unit of x
+     │           ╱  run
+     │         ╱
+     │       ╱
+     │     ╱
+     │   ╱
+  b0 ●╱                                intercept b0 = y where the line
+     │                                   crosses the y-axis (x = 0)
+     └──────────────────────────── x
+     0
+```
 
 - **Slope $b_1$:** how much $y$ changes for each extra 1 unit of $x$. "Charges more per mile" means the bigger slope.
 - **Intercept $b_0$:** the value of $y$ when $x=0$. It is meaningful only if $x=0$ is realistic and inside the data.
