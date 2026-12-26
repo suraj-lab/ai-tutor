@@ -1,0 +1,1111 @@
+[00:00:04.160 --> 00:00:10.640]   Okay, I should I start then? So welcome to the very last session of the Analytic Foundations of Data Science.
+[00:00:11.800 --> 00:00:19.400]   Today what we're going to do is just go through one sample exam for you to have a look at and what's going to go through it.
+[00:00:19.720 --> 00:00:25.480]   So let's go through this part. I'll go through mine. And any questions you have to ask as we go along.
+[00:00:25.720 --> 00:00:31.320]   And that'll be the best way. What I think maybe what I should do first is actually show the exam before Felix takes over.
+[00:00:31.600 --> 00:00:34.920]   So? So I might have to. So I'd share you and share my screen.
+[00:00:35.600 --> 00:00:39.200]   I can show you the first one you want. Yeah.
+[00:00:39.400 --> 00:00:42.560]   That's what the first page here. Yeah. We just, uh.
+[00:00:45.120 --> 00:00:56.200]   Yeah, a little bit. So here's the rubric for the exam, which will be on your, um, and here comes, you have to attempt there's four questions.
+[00:00:56.520 --> 00:01:04.740]   You have to do them all. Um, so open book. That means you can bring anything you like, uh, painting with paper to your exam.
+[00:01:05.620 --> 00:01:08.780]   Um, but best not to bring too much with you.
+[00:01:08.900 --> 00:01:15.820]   I mean, so what I've got in the. If you looked in the in the tile, there's my little cheat sheet for some formulas.
+[00:01:16.300 --> 00:01:19.580]   That's like the basic one that you can add to. You can add some more paint on.
+[00:01:19.860 --> 00:01:23.660]   It's not a good idea to come with one of those. It's been there trying to read your notes during the exam.
+[00:01:23.900 --> 00:01:29.460]   It's not going to be there's not that much space on the desks and it's not going to it's not going to be helpful.
+[00:01:29.860 --> 00:01:36.460]   And if you're there trying to study at the you only got two hours, it's better to go in there when you're reading it.
+[00:01:36.740 --> 00:01:39.740]   Anything else you want think you need to write down? Write it down.
+[00:01:39.940 --> 00:01:44.780]   Also, writing things down help when you're actually studying anyway just helps you to consolidate
+[00:01:45.420 --> 00:01:48.860]   what you've been reading by writing a few things down so that your notes would be ideal.
+[00:01:49.940 --> 00:01:59.760]   Uh, obviously not that to you. It's your own exam and we recommend that you go through the exam, read it through to see what's expected of you.
+[00:02:00.000 --> 00:02:05.160]   Once we got the whole big picture and start where you think it's the easiest, that would be.
+[00:02:05.360 --> 00:02:14.640]   My advice is to get yourself going. Um, simplicity and clarity of expression rights is important issue here is that, you know, um, writing.
+[00:02:15.360 --> 00:02:19.400]   Writing clearly is very helpful for when you're when you're just being very blunt about what you want to say.
+[00:02:19.520 --> 00:02:24.280]   But that doesn't have to be perfectly grammatically correct. But it has to be clear in what you're trying to to say.
+[00:02:25.200 --> 00:02:29.840]   Um, and, well, we get quite used to writing, reading people's handwriting.
+[00:02:30.440 --> 00:02:33.560]   This the standard, um, exam handwriting is panicked handwriting.
+[00:02:34.080 --> 00:02:38.320]   We get quite good at reading that, so. But if you can't make it clear, it'll be helpful for me.
+[00:02:39.080 --> 00:02:44.960]   Um, and if you're going to cross anything out, it's a good idea not to cross out too thoroughly,
+[00:02:45.480 --> 00:02:48.280]   because I'd like to read it to you because sometimes you might have done something correctly,
+[00:02:49.240 --> 00:02:52.680]   decided midway through that this is wrong, and then do something wildly incorrect.
+[00:02:53.320 --> 00:02:58.490]   I at least give you some marks. I don't aim to mark you down. I'm always trying to find things to mark you up with.
+[00:02:58.690 --> 00:03:01.850]   So just cross it out line. So it's clear that you don't want it anymore.
+[00:03:02.690 --> 00:03:06.970]   So it's not ambiguous and that I know which one was the one you intended.
+[00:03:07.330 --> 00:03:09.890]   But I can see if there's anything I can award marks for.
+[00:03:10.730 --> 00:03:18.890]   Um, and yeah, with regards to pens, um, don't use red or green because that's what we use for marking.
+[00:03:19.530 --> 00:03:24.290]   And don't use pencil because it has to be something which is permanent on the page.
+[00:03:24.690 --> 00:03:29.890]   So. Black baa baa baa baa ideal. No type X and just cross things out.
+[00:03:30.170 --> 00:03:32.730]   It doesn't have and it doesn't have to be neat. You know. That's the thing.
+[00:03:33.130 --> 00:03:37.530]   But it just has to be clear enough that I can read it and I'll be reading it carefully.
+[00:03:38.130 --> 00:03:43.410]   So okay. And finally, I think the paper is not going to be released on the day.
+[00:03:43.610 --> 00:03:48.570]   So that's the first time you'll see it. Okay. So that's on the first page.
+[00:03:48.850 --> 00:03:52.570]   And then you can see the marking scheme for the question to be exactly the same marking scheme.
+[00:03:53.650 --> 00:03:57.030]   Um On your exam? 20% of the first question.
+[00:03:57.390 --> 00:04:00.790]   32nd. 25. 25 for the last two. And they follow vaguely.
+[00:04:01.270 --> 00:04:04.510]   Follow the pattern of the the of the module.
+[00:04:05.350 --> 00:04:12.670]   Um, so the last two are certainly mine. Uh, on statistics and one question one and most a whole question of most.
+[00:04:12.870 --> 00:04:18.550]   The question one is. So but as we'll see, we'll see as we go into the, the module to the exam.
+[00:04:19.150 --> 00:04:23.910]   So uh, I think over to you, Felix. Then for part one.
+[00:04:24.270 --> 00:04:31.150]   Okay. Yes. Um, so I would like this to be a little bit interactive.
+[00:04:32.190 --> 00:04:37.670]   Um, but I cannot see anyone in the room, so, uh, people who are with David right now,
+[00:04:37.950 --> 00:04:42.310]   you will have to just be a bit chaotic and just shout into the room if you want to participate.
+[00:04:43.390 --> 00:04:46.510]   And please do so, because I wanted to have a little bit of interactivity here.
+[00:04:46.670 --> 00:04:53.690]   This is not just me trying to present your solutions. Um, let's let's structure this more like a regular kind of lecture.
+[00:04:54.290 --> 00:04:57.450]   Yeah. So if you don't want to.
+[00:04:58.010 --> 00:05:02.570]   I'll do the same thing. Just put your hand up and I'll leave. That's wonderful.
+[00:05:03.290 --> 00:05:06.810]   So in particular here this this first test if you remember logic.
+[00:05:07.330 --> 00:05:12.970]   This should be easy. But of course I understand this has been a few weeks, so we might need a bit of a refresher.
+[00:05:13.730 --> 00:05:18.170]   So we are asked which of these boolean expressions are in DNF form.
+[00:05:18.490 --> 00:05:24.170]   Who remembers what DNF stands for? Disjunctive.
+[00:05:25.530 --> 00:05:29.450]   Normal. Uh. Normal format. Is that a normal? Yes.
+[00:05:30.210 --> 00:05:36.490]   Disjunctive normal format, I think. Let me know if I've got that long, normal form of a normal form.
+[00:05:36.730 --> 00:05:41.450]   That's like a thing in mathematics, and all of them disjunctive. And a disjunction is in or.
+[00:05:42.330 --> 00:05:49.290]   Right. So we can describe a disjunctive normal form as an or of ans.
+[00:05:51.010 --> 00:05:55.470]   Yeah. The outermost operator is in awe. This is where the disjunctive comes from.
+[00:05:56.510 --> 00:06:01.470]   Um, and we discussed these normals form, right, that they usually have the structure of this.
+[00:06:02.150 --> 00:06:06.150]   There's some parentheses with something simple in it. And then they're connected by something.
+[00:06:06.950 --> 00:06:10.830]   Right. And we call these these parentheses.
+[00:06:11.590 --> 00:06:16.790]   We also call these clauses. Yeah. Um okay.
+[00:06:17.070 --> 00:06:22.590]   And so we have to now recognise whether a given formula is in disjunctive normal form.
+[00:06:22.830 --> 00:06:26.790]   So what we expect is that there's only ands inside of the clauses.
+[00:06:28.070 --> 00:06:32.190]   The clauses are connected by ORS. There's no nesting going on.
+[00:06:32.510 --> 00:06:37.510]   Right. Inside each of these parentheses we only have variables. And the variables are allowed to be negated.
+[00:06:38.750 --> 00:06:48.270]   Um, but nothing else is allowed to be negated. So with that very quick brush up very quickly is the first formula.
+[00:06:48.790 --> 00:06:57.800]   Is this in DNF or is this is not in DNF. Yes.
+[00:06:58.240 --> 00:07:01.720]   So this is DNF right? So we recognise we have three clauses.
+[00:07:02.360 --> 00:07:06.600]   In every clause we have ands. We only have variables in these clauses.
+[00:07:07.160 --> 00:07:11.680]   Some of them appear negated. That is fine. And then the clauses are connected by ORS.
+[00:07:12.320 --> 00:07:18.720]   So that's exactly what we describe. So this would be DNF. Um and we would be done with our answer.
+[00:07:19.000 --> 00:07:25.840]   We would just say yeah formula one is in DNF. Um, we also have to give a brief reason for our answers in general.
+[00:07:26.800 --> 00:07:31.280]   Um, here we can just say this is in DNF. There's no further reason to be given here.
+[00:07:32.000 --> 00:07:36.960]   Uh, although it's always good if you briefly outline like what is the DNF form?
+[00:07:37.880 --> 00:07:42.000]   Uh, don't spend too much time on that, but it's, uh, and it's not necessarily for me.
+[00:07:42.280 --> 00:07:48.780]   It's more for you. Because if you write it down like semi-formal first, uh, it's often easier to remember things,
+[00:07:50.220 --> 00:07:54.300]   then just staring at something and trying to remember what you have to figure out.
+[00:07:54.460 --> 00:07:57.780]   So kind of have a plan of attack, right? So you know what you're looking for.
+[00:07:58.300 --> 00:08:02.740]   And if you write it down briefly, it usually sharpens your memory a little bit.
+[00:08:03.820 --> 00:08:08.500]   Now with that said number two. Is this DNF or is this not DNF?
+[00:08:09.860 --> 00:08:13.020]   Not the. Could you repeat that.
+[00:08:13.180 --> 00:08:16.700]   Sorry. Not be in it. This is not DNF.
+[00:08:17.340 --> 00:08:20.460]   And here we have to give a quick reason. So why is this not DNF.
+[00:08:23.300 --> 00:08:27.460]   It knows x or X or mark.
+[00:08:28.660 --> 00:08:42.340]   That's not the problem here said. Yeah. So uh so the formula uses the XOR connective and that's not part of DNF.
+[00:08:43.460 --> 00:08:49.360]   Yeah. Very good. And that reason would be enough right. Just point out there's an exo here that's not part of the DNA.
+[00:08:50.920 --> 00:08:54.000]   What about formula? Three.
+[00:08:58.000 --> 00:09:01.440]   Is DNF very good? It is DNF.
+[00:09:01.880 --> 00:09:03.280]   This is a slightly tricky one.
+[00:09:04.360 --> 00:09:11.840]   Um, so you wouldn't have to give any reasons, but let me give you give everyone a reason here because you might be saying, hold on.
+[00:09:12.200 --> 00:09:20.800]   There's just ends in here. There's no ors. The way to parse this as DNF is to say, well, we have this is a DNF formula with a single clause.
+[00:09:21.800 --> 00:09:25.440]   Yeah. So that's kind of the reason here.
+[00:09:26.440 --> 00:09:30.040]   Um, let me maybe also point out we discussed this in the lecture at some point.
+[00:09:30.680 --> 00:09:37.720]   There's the kind of opposite example. If we have something like A or B or C is that now DNF.
+[00:09:42.720 --> 00:09:49.140]   Is that the conjunctive normal form. Um, no, let's not muddy the water.
+[00:09:49.420 --> 00:09:53.260]   The answer would be yes, but, uh, yeah, for for DNF.
+[00:09:53.940 --> 00:10:00.100]   There's also an answer here that which is a bit surprising, um, because this is also DNF.
+[00:10:01.900 --> 00:10:07.940]   And here the reason is that we have essentially three clauses, but every clause contains only a single variable.
+[00:10:09.060 --> 00:10:13.020]   Yeah. And if you have a single variable of course you can't have any connectives between them.
+[00:10:13.460 --> 00:10:16.860]   But this is also DNF which can be a bit confusing right.
+[00:10:18.300 --> 00:10:24.740]   So in essence, the both kind of trivial formulas which only contains ORS or only can contains ands.
+[00:10:26.100 --> 00:10:31.700]   Those are both DNF. Yeah. Okay.
+[00:10:32.740 --> 00:10:37.340]   That's I think like the one tricky case. Um, how about formula.
+[00:10:37.940 --> 00:10:52.310]   Number four is this DNF? Isn't it?
+[00:10:52.470 --> 00:10:55.790]   No. Right. Because the knot would need to be nested in the clause.
+[00:10:57.190 --> 00:11:01.510]   Yes, sir. By the way, I think someone in the room said something.
+[00:11:01.830 --> 00:11:07.870]   I think you might have to answer slightly longer. It takes a little while before the Microsoft microphone picks you up.
+[00:11:08.190 --> 00:11:11.750]   And then I sometimes just see, like the last, like, word or something.
+[00:11:12.470 --> 00:11:20.150]   So maybe say something nonsensical at the beginning of your answer and then answer, uh, just so it's a bit longer, and then I think it'll work.
+[00:11:20.670 --> 00:11:31.670]   Yes. But here this is not DNF because we have a negated clause that is not part of the DNF format.
+[00:11:33.350 --> 00:11:37.350]   All right. And finally, number five. Is this DNF or not.
+[00:11:44.930 --> 00:11:48.370]   It is. It is. Very good. Yes.
+[00:11:48.770 --> 00:11:53.930]   Very good. This is TNF. We have some negations, but now they only appear in front of variables.
+[00:11:54.810 --> 00:11:59.090]   We have three clauses inside the clauses only ends outside the clauses that are connected by or's.
+[00:12:00.290 --> 00:12:07.930]   Perfectly fine. All right. Very good. Seems like a lot of you still remembered the logic lessons.
+[00:12:08.370 --> 00:12:14.130]   So that's, uh. I'm very happy to see that. Um, good.
+[00:12:14.490 --> 00:12:19.210]   So that was the warm up. Now, um, for.
+[00:12:20.250 --> 00:12:24.410]   Oh. First of all, are there any questions about DNF? Because we're going to leave DNF behind us now.
+[00:12:24.770 --> 00:12:40.950]   So if you have a question about DNF, please ask me now. All right.
+[00:12:41.150 --> 00:12:44.630]   I'll. I'll take that as a no. Very good.
+[00:12:46.390 --> 00:12:51.710]   Okay. In, um, task one B, we're given a Boolean formula.
+[00:12:52.230 --> 00:12:55.350]   Let's maybe also give this a name. Let's maybe call this psi.
+[00:12:56.630 --> 00:13:05.670]   Um, with three variables x, y, and z. And we are asked to find all satisfying assignments by using a truth table.
+[00:13:07.350 --> 00:13:14.310]   Good. Let me bring this over here. I'll have to pull this up on my my small screen.
+[00:13:14.670 --> 00:13:19.070]   Just the problem of not having a dual screen setup here.
+[00:13:19.270 --> 00:13:34.350]   So the formula was x and y and x x, z and z implies why am I using read?
+[00:13:34.630 --> 00:13:41.530]   I'm still in marking mode. Sorry about that. Um okay so let us write down a truth table.
+[00:13:43.010 --> 00:13:47.610]   I think I have a line tool somewhere, but I always forget what's here.
+[00:13:52.290 --> 00:13:58.250]   Okay. Very good. So we have our three variables.
+[00:13:58.650 --> 00:14:02.250]   And. Well, if you design a truth table, um, you can kind of freestyle.
+[00:14:03.770 --> 00:14:08.770]   But of course, if you do it a bit more fine grained, then it's easier to, uh, not make mistakes.
+[00:14:09.730 --> 00:14:16.730]   Yeah. So here I think what is a good compromise between being, you know, two detailed and, uh,
+[00:14:17.570 --> 00:14:23.690]   not detailed enough, I would say is, of course, we have to have one column for every variable.
+[00:14:24.130 --> 00:14:30.210]   That's not negotiable. Um, but then this formula kind of has three clauses, doesn't it?
+[00:14:30.650 --> 00:14:40.270]   And I think they are simply simple enough that we can just have one column for each of these three clauses,
+[00:14:40.710 --> 00:14:44.910]   and then we put them together in the very end. Plus y.
+[00:14:46.390 --> 00:14:52.790]   Okay. And if we design a truth table, a lot of you did this really well in the, um, in the coursework.
+[00:14:53.310 --> 00:15:00.470]   I was very happy to see that, um, you all, almost all of you followed this.
+[00:15:01.030 --> 00:15:03.790]   The pattern of, um. Sorry.
+[00:15:04.350 --> 00:15:12.830]   That's a I'm saying that as I'm writing down the wrong pattern, the a pattern that is, uh, I would say the easiest to remember.
+[00:15:16.150 --> 00:15:20.350]   For how we do, how we enumerate all possible assignments.
+[00:15:23.070 --> 00:15:26.350]   Yeah. So we have the rightmost variable alternate between false and true.
+[00:15:27.150 --> 00:15:30.790]   Then the the next one has two two false two true and so on.
+[00:15:31.710 --> 00:15:34.790]   Yeah. And some people write it the other way around.
+[00:15:35.070 --> 00:15:42.200]   But true first. But you know, I'm a computer scientist. I start with zero. Okay, so now that we have that, uh, we can go.
+[00:15:43.040 --> 00:15:47.680]   Yeah, it should be. Instead of X and Z, it should be x and y.
+[00:15:49.200 --> 00:15:53.720]   Oh, sorry. I might have copied this wrong. Let me, let me thank you for catching that so early.
+[00:15:54.480 --> 00:15:57.920]   Yeah, you're absolutely right. I copied this wrong x and y.
+[00:16:00.320 --> 00:16:03.880]   Yeah. Very good.
+[00:16:04.320 --> 00:16:08.720]   This. These are exactly the mistakes that are most likely to happen in an exam setting as well.
+[00:16:09.960 --> 00:16:14.560]   So very good. Maybe double check exactly those things. So now this matches what I have up here.
+[00:16:14.920 --> 00:16:20.840]   Very good. Okay. And now if you remember x and y when is x and y true.
+[00:16:21.240 --> 00:16:26.160]   That is probably the easiest way to fill out this table. In what in what rows will x and y be true?
+[00:16:29.920 --> 00:16:33.920]   Or do the values of x and y have to be two?
+[00:16:35.700 --> 00:16:39.700]   I think I heard that. Yeah. Both of them have to be true. And that's only the case down here.
+[00:16:40.060 --> 00:16:48.700]   Right in these two. In these two rows. So we can put a one here and then just put zeros everywhere else.
+[00:16:51.900 --> 00:16:56.300]   Um, now now we're talking about x and z.
+[00:16:56.620 --> 00:17:01.620]   So it's very important that we don't, you know, accidentally read off the wrong column.
+[00:17:01.900 --> 00:17:08.020]   That's also very easy mistake to make. So if x if we have x x or z what are we looking for?
+[00:17:08.300 --> 00:17:13.980]   What makes this true? What do the values of x that have to be?
+[00:17:18.500 --> 00:17:22.900]   The only one in some or and true of both of them?
+[00:17:23.380 --> 00:17:26.460]   Yes. Yes. We have to have different values, right? One of them has to be true.
+[00:17:26.620 --> 00:17:30.220]   One of them has to be false. So in the top row this would be false.
+[00:17:31.020 --> 00:17:34.760]   Then it would be true. Then we have false again.
+[00:17:35.320 --> 00:17:40.080]   Then we have true again. Down here we have true, then false.
+[00:17:41.800 --> 00:17:45.040]   Then true, then false. Yeah. Please.
+[00:17:45.440 --> 00:17:49.000]   Also someone check me. But I think I did this correctly.
+[00:17:51.360 --> 00:17:55.280]   Um, okay. And finally we are talking in the last column.
+[00:17:55.680 --> 00:17:59.520]   We're talking about z and y and we have z implies y.
+[00:17:59.720 --> 00:18:06.680]   The implication is always a bit of a tricky one to remember. Can someone tell me when is the implication false?
+[00:18:09.240 --> 00:18:16.800]   When is z implies that is the easier one because there's only one case.
+[00:18:19.560 --> 00:18:24.680]   Y is zero. One implies zero.
+[00:18:24.960 --> 00:18:28.040]   Did I hear this correctly? Yeah. Yeah. Yes.
+[00:18:28.520 --> 00:18:35.540]   So this is the only case in which it's false. So we are looking for z equals one and y equals zero.
+[00:18:36.140 --> 00:18:41.620]   And then it's false. So okay so let's look for that. We want to have z equals one.
+[00:18:42.100 --> 00:18:46.340]   So for example here and then y equals zero. So here we have this case.
+[00:18:47.580 --> 00:18:51.780]   So that's going to be false. Then we can skip everything.
+[00:18:52.300 --> 00:18:55.420]   That's not one here. That's one plus one. That's fine.
+[00:18:55.740 --> 00:18:59.500]   Zero and plus zero is also fine. Here we have another one.
+[00:19:00.420 --> 00:19:05.940]   So this is also false. And then the rest should be true. And so yeah we can fill out the rest.
+[00:19:07.020 --> 00:19:15.540]   Now that we've saved out the false ones I find this approach of kind of looking for when is this formula false or when is it true.
+[00:19:15.700 --> 00:19:23.500]   Depending on what it is often easier than going through every single pair of values because that tires you out very quickly, doesn't it?
+[00:19:24.180 --> 00:19:27.180]   If you look at these things. Um, so.
+[00:19:27.460 --> 00:19:32.870]   Yeah. Um, okay. And the final, uh, task is now to look at size.
+[00:19:33.390 --> 00:19:40.750]   Of size. Just an end of all of these. So now we're simply looking for a row that has all once.
+[00:19:41.350 --> 00:19:44.670]   And there's only a single one here. Yeah.
+[00:19:46.310 --> 00:19:50.270]   You can fill up the rest with zeros. And that gives us our answer.
+[00:19:51.950 --> 00:19:55.390]   Yeah. So let's not forget that we have to answer this question as well.
+[00:19:56.390 --> 00:20:02.630]   The only satisfying assignment.
+[00:20:06.910 --> 00:20:15.310]   Is and here I would recommend to just write it out as like x equals one y equals one z equals zero.
+[00:20:16.590 --> 00:20:21.070]   Yeah. Is everyone happy with that?
+[00:20:26.190 --> 00:20:27.630]   Very good. Yeah.
+[00:20:28.730 --> 00:20:37.330]   Um, truth tables take a bit, uh, take a while to write down, so, you know, try to not be too slow, but, uh, also, don't do it too quickly.
+[00:20:38.730 --> 00:20:46.690]   I know that's not very helpful. Um. It's worthwhile kind of go after if you've written it down, going over it again and just checking it.
+[00:20:47.370 --> 00:20:53.490]   Um, because it's very easy to make silly, small mistakes that you can easily catch by kind of checking your work again.
+[00:20:54.050 --> 00:21:00.370]   Yeah. Okay. So that was B.
+[00:21:01.730 --> 00:21:06.210]   Um, so I will leave C and D to David because that's in his ballpark.
+[00:21:07.290 --> 00:21:10.690]   I would I would not be able to solve this. Uh, maybe the c I would be able.
+[00:21:11.050 --> 00:21:15.330]   D I've tried it. Uh, I don't remember the floating point stuff.
+[00:21:16.690 --> 00:21:20.850]   Um. All right, so are there any questions about logic?
+[00:21:21.610 --> 00:21:31.790]   Because otherwise we can move on to linear algebra. Very good.
+[00:21:33.910 --> 00:21:37.110]   All right. So two A is a bit of a warm up for us.
+[00:21:38.270 --> 00:21:46.350]   Um, we are solving some simple, uh, computations involving matrices and vectors.
+[00:21:47.830 --> 00:21:51.390]   Um, so yeah, let's just quickly recall what we have in front of us.
+[00:21:51.830 --> 00:21:55.190]   So here we have two vectors with a dot product between them.
+[00:21:56.430 --> 00:21:59.150]   Uh, how do we compute the dot product again? Can someone tell me.
+[00:22:04.470 --> 00:22:11.190]   Um, multiply every position for one vector for the same position on the other one, and then some products.
+[00:22:12.350 --> 00:22:14.550]   Very good. This was a slightly odd operation, right?
+[00:22:14.790 --> 00:22:24.310]   We saw we multiply entries from like coordinates and then sum it up so we could zero times minus one plus minus three times three.
+[00:22:27.130 --> 00:22:34.730]   Felix. One question. Yeah. Yeah. You're assuming that someone has a priority over the scalar product.
+[00:22:35.170 --> 00:22:38.930]   Are they good? That's. That's a given.
+[00:22:39.290 --> 00:22:46.330]   Or you can. Well, I hope you remember that the scalar product.
+[00:22:47.570 --> 00:22:53.330]   Um. It shouldn't. Yeah. That shouldn't it? It commutes and it is associative with these operations.
+[00:22:53.930 --> 00:22:57.450]   So we can imagine it as this. This is the associativity right.
+[00:22:57.730 --> 00:23:01.370]   So we can change the order in which we compute stuff. You can use these things.
+[00:23:02.250 --> 00:23:10.330]   Um as you like, like if this simplifies your computation uh, in these types of very simple tasks, you don't even have to justify that.
+[00:23:10.530 --> 00:23:15.170]   Like, okay, that's completely fine. Um, so what is this?
+[00:23:15.370 --> 00:23:19.890]   So we have a zero here. Here we have a minus nine and here we have a minus three.
+[00:23:20.330 --> 00:23:24.510]   So that's a -12. So this should be 24. Yeah.
+[00:23:25.110 --> 00:23:30.030]   Multiplied by minus two. All right. Any questions about the dot product?
+[00:23:31.150 --> 00:23:35.430]   Otherwise we can move on to some vector. Yes.
+[00:23:36.750 --> 00:23:40.670]   Please go ahead. Thank you sir.
+[00:23:41.990 --> 00:23:45.870]   I said I don't have any questions. Ah. You don't have any questions okay.
+[00:23:46.110 --> 00:23:51.710]   Yeah. I thought you had a question. Very good. Okay. Now, here for number two.
+[00:23:52.350 --> 00:23:56.510]   Maybe let me move that to the side simply because we're doing a slightly longer product here.
+[00:23:57.430 --> 00:24:02.350]   Um, let's go over here. I'll write down.
+[00:24:02.910 --> 00:24:09.510]   So there was a. So we're doing a matrix vector product.
+[00:24:14.710 --> 00:24:24.920]   Make sure that I copy it correctly. Three and then we're adding a vector at the end.
+[00:24:25.560 --> 00:24:30.960]   So let's do the the product first. And here I would recommend.
+[00:24:31.920 --> 00:24:35.840]   For all matrix multiplications or matrix vector multiplications.
+[00:24:37.160 --> 00:24:43.600]   It's always good to use this notation where we. Write the two operands like this.
+[00:24:44.200 --> 00:24:49.120]   Like shift it because that very easily gives us the shape of the result.
+[00:24:49.520 --> 00:24:53.960]   So what we expect here is that the final vector should have two entries.
+[00:24:54.400 --> 00:24:58.040]   So dimension two that matches with the operation that we have over here.
+[00:24:58.280 --> 00:25:04.640]   So that's good. And now what we need to do of course is just a dot product between each row of the matrix and the vector itself.
+[00:25:06.120 --> 00:25:09.360]   That probably warrants writing it down.
+[00:25:10.440 --> 00:25:16.000]   Um, on some side calculation, because it's very easy to make mistakes even if you use a calculator.
+[00:25:17.360 --> 00:25:21.700]   Uh, it's good practice to just write these things down, Right?
+[00:25:21.940 --> 00:25:26.380]   And then you can check yourself. Then you can check your work later if you have more time.
+[00:25:27.020 --> 00:25:32.420]   So this should be minus nine. This should be minus three and this should be minus nine.
+[00:25:34.060 --> 00:25:37.580]   So this should be -21 if I'm not mistaken.
+[00:25:42.220 --> 00:25:51.060]   And then for the second row minus two times three plus two times one one.
+[00:25:54.020 --> 00:25:58.220]   So minus six minus two minus nine.
+[00:26:00.220 --> 00:26:03.820]   That's true. I thought they should be. Oh yeah. No, this is of course.
+[00:26:04.660 --> 00:26:12.980]   Oh, yeah. The minus three. I did this incorrectly. This should be six minus two.
+[00:26:13.300 --> 00:26:16.300]   Minus nine. It should be minus five.
+[00:26:18.220 --> 00:26:22.800]   Yeah. See, this is exactly these types of mistakes that you will make as well.
+[00:26:23.760 --> 00:26:27.160]   Um, well, and then we can add the vector one zero over here.
+[00:26:27.480 --> 00:26:32.840]   So that should be -20 minus five. So make sure that you that you write somewhat legibly.
+[00:26:33.360 --> 00:26:41.240]   Not like me here particular when it comes to minus signs just like big minus signs because uh, that's the number one source of errors.
+[00:26:41.520 --> 00:26:45.320]   I would say, uh, in these types of calculations. Any questions about that?
+[00:26:49.200 --> 00:26:56.080]   Okay, good. This should all look very familiar. Um, let me do one of these.
+[00:26:56.520 --> 00:26:59.560]   Not both of them, uh, simply because it's exactly the same.
+[00:27:00.160 --> 00:27:05.840]   Yeah. So we're multiplying three matrices here. Um, I mean, there's no big trick to that.
+[00:27:06.480 --> 00:27:18.100]   Maybe the one small point of efficiency when we multiply matrices in kind of a chain, then we can be somewhat efficient with the space in our paper.
+[00:27:18.420 --> 00:27:23.740]   So you have to write a little less. So if you write this is the first go.
+[00:27:24.660 --> 00:27:29.180]   This is the first matrix minus three minus three.
+[00:27:29.900 --> 00:27:34.220]   And then the second one. I'll write up here because of course we're doing the multiplication.
+[00:27:36.500 --> 00:27:41.900]   One minus two, minus four minus one. And the third one I'll also write here.
+[00:27:42.220 --> 00:27:48.380]   And the idea is that we'll compute a result here. And then we can continue the multiplication with third matrix over there.
+[00:27:49.820 --> 00:27:54.820]   So this is going to be minus four three minus four one.
+[00:27:55.860 --> 00:28:01.420]   Yeah. So if we do the first multiplication here so we have minus one times one is minus one.
+[00:28:01.860 --> 00:28:04.860]   And then there's a zero here. So that's just going to be minus one.
+[00:28:05.660 --> 00:28:10.460]   The same here right. It's minus one times minus two. And then a zero for the second term.
+[00:28:10.700 --> 00:28:16.020]   So that's just going to be two. Down here we have minus three and minus three.
+[00:28:16.270 --> 00:28:22.910]   So it's minus three. Uh, plus 12, minus three.
+[00:28:23.270 --> 00:28:28.430]   So that should be nine. And here we have minus three times minus two.
+[00:28:28.790 --> 00:28:32.150]   That's six. And then we're adding three to that.
+[00:28:32.430 --> 00:28:35.510]   Minus three times one. Yeah. So that's also nine. Yeah.
+[00:28:36.390 --> 00:28:41.070]   That's just. Okay. That's fairly simple enough that I can do it in my head in an exam.
+[00:28:41.470 --> 00:28:45.750]   Just write things down like don't rely on your on your brain too much.
+[00:28:46.150 --> 00:28:49.230]   Try to write everything down. It helps a lot. It also helps us with marking.
+[00:28:49.630 --> 00:28:54.470]   If we see that you attempted the right thing and we can trace the error, it helps us give you more points.
+[00:28:55.150 --> 00:28:59.790]   Yeah. So here. Okay. So we're doing this row in this column now.
+[00:29:00.070 --> 00:29:07.270]   So we have minus one times minus four. So that's four minus eight four minus h minus four.
+[00:29:09.270 --> 00:29:15.450]   Um here we have minus one times three minus Three plus two.
+[00:29:15.770 --> 00:29:20.450]   Minus three plus two should be minus one. Uh, okay.
+[00:29:20.770 --> 00:29:24.130]   So nine times four is 36. Yeah.
+[00:29:24.290 --> 00:29:28.490]   So we have -36 and then another -36. That should be -72.
+[00:29:32.250 --> 00:29:35.890]   And here we have three times nine is 27 plus nine.
+[00:29:36.170 --> 00:29:39.970]   So that's four times 36. And that should be it.
+[00:29:40.290 --> 00:29:43.290]   That should be our fun matrix. Let me check. Yeah that's what I have.
+[00:29:43.490 --> 00:29:48.530]   My answer sheets. Any questions about doing matrix multiplication like that.
+[00:29:49.610 --> 00:29:54.730]   Um, you could do this in two steps, but then you have to copy this matrix once over to do the second multiplication.
+[00:29:56.250 --> 00:30:00.010]   Yeah. I hope you can all see what's going on here. Yeah.
+[00:30:00.810 --> 00:30:06.450]   Are we good? Yes. Very good.
+[00:30:07.010 --> 00:30:13.990]   Okay. So as I said, I will skip this one because it's the same exact same computation with different numbers.
+[00:30:14.270 --> 00:30:19.670]   Yeah. So there's nothing new here. All right. Uh, yeah.
+[00:30:20.990 --> 00:30:24.870]   So here, uh, it has to be. We're given a matrix,
+[00:30:26.030 --> 00:30:36.230]   and we are told maybe let's call this matrix A that this matrix has three eigenvalues and the eigenvalues are minus three, three and one.
+[00:30:38.270 --> 00:30:44.110]   And we are told that this matrix actually has an eigen decomposition.
+[00:30:44.790 --> 00:30:48.310]   Right. Remember not every matrix has position, but this one apparently has.
+[00:30:49.390 --> 00:30:56.550]   Um, and now keep reading because you might be tempted to try to compute this eigen decomposition or something like that.
+[00:30:56.670 --> 00:31:00.270]   But that's not what's asked here. It's much simpler. What's being asked here?
+[00:31:01.030 --> 00:31:05.950]   Note also that it only gives you three marks, which should give you some indication of how much work you should be doing.
+[00:31:06.510 --> 00:31:12.210]   Yeah. We are simply asked to write down the matrix D and explain how you constructed it.
+[00:31:13.770 --> 00:31:16.810]   Does anyone remember what we find in this matrix?
+[00:31:17.450 --> 00:31:22.210]   D in an eigen decomposition. And you know, what size does this matrix have?
+[00:31:22.410 --> 00:31:29.330]   And so on. You only diagonalise the eigenvalues, right?
+[00:31:29.650 --> 00:31:33.810]   So instead of putting replace the identity matrix values of the eigenvalues.
+[00:31:35.690 --> 00:31:41.210]   Yes. So so one example would be we can.
+[00:31:41.490 --> 00:31:47.410]   So we put the we we write down the diagonal matrix of the same dimensions as a.
+[00:31:47.530 --> 00:31:55.090]   So it's going to be a three by three matrix. And on the diagonal we write down the eigen values that we were given.
+[00:31:56.490 --> 00:32:00.850]   And that's it. We we we didn't we weren't asked to compute p or p inverse.
+[00:32:01.330 --> 00:32:08.610]   All of which would be a lot of extra work right. We would have to compute eigenvectors for P and then invert the matrix and so on.
+[00:32:08.850 --> 00:32:14.460]   None of that is necessary. We only are supposed to write down D and then briefly explain what we did.
+[00:32:14.780 --> 00:32:18.740]   So what we'd has is a diagonal three by three matrix.
+[00:32:19.180 --> 00:32:22.940]   And on its diagonal it has the three highest three eigenvalues. That's it.
+[00:32:23.300 --> 00:32:28.220]   That's all we need. Yeah. Okay.
+[00:32:30.140 --> 00:32:33.660]   Now that was the warmup for decomposition.
+[00:32:34.460 --> 00:32:39.980]   So what happened here. Oh that's.
+[00:32:44.020 --> 00:32:49.580]   I see. Um. I lost the correct page.
+[00:32:55.060 --> 00:32:58.260]   Well, that's a that's a funny. I never had this book.
+[00:32:58.540 --> 00:33:02.420]   Okay. Um. Let's see.
+[00:33:03.060 --> 00:33:08.420]   Um, it's a new page, and UPF page pages.
+[00:33:10.520 --> 00:33:16.480]   Page. After. Page.
+[00:33:17.280 --> 00:33:24.240]   Why do I get a copy of that one? Uh, I think.
+[00:33:24.480 --> 00:33:27.920]   Okay. Let me. Yeah, I could fix this.
+[00:33:28.080 --> 00:33:34.160]   I could fix this. Just give me one second. Uh, this is, um.
+[00:33:37.280 --> 00:33:44.160]   So. Let me just take a screenshot.
+[00:33:46.640 --> 00:33:57.640]   Right. Um. Yeah.
+[00:33:58.360 --> 00:34:02.400]   Put that in there. All right.
+[00:34:02.680 --> 00:34:06.320]   Easily fix it. Okay. All right.
+[00:34:06.940 --> 00:34:10.020]   Well, okay. So this looks scary. Don't be scared. Yeah.
+[00:34:10.580 --> 00:34:16.940]   We're not going to give you anything unreasonable. Um, but when it comes to singular value decomposition, they always look a little bit scary.
+[00:34:17.420 --> 00:34:25.900]   Yeah. That's just the nature of these things. Um, so we are given a singular value decomposition, right?
+[00:34:26.340 --> 00:34:34.020]   And our first task is that we want to describe the properties of the three matrices which form the singular value decomposition.
+[00:34:34.940 --> 00:34:42.500]   And the usual convention is to call the left matrix U the middle one sigma and this one v transpose.
+[00:34:44.780 --> 00:34:49.500]   Um, but I have to caution you. We are supposed to describe this in general.
+[00:34:50.340 --> 00:34:55.220]   Yeah. So we're supposed to describe in general, uh, what are the, you know,
+[00:34:55.620 --> 00:35:02.820]   what are the properties of these three matrices in a singular value decomposition of size n by n, not just in this specific case.
+[00:35:03.700 --> 00:35:10.560]   Now I'll always be a bit cautious whether you're being asked to do something concrete right, with given values or something in general.
+[00:35:10.880 --> 00:35:17.600]   And if it says in general, please describe it in general. Most of you did this really nicely in the coursework, but there were a few people who stuck.
+[00:35:18.200 --> 00:35:21.840]   They would just describe things in terms of, say, the three given matrices here.
+[00:35:22.000 --> 00:35:25.080]   And that's not quite enough. Yeah, I mean it gives you some points but not often.
+[00:35:26.600 --> 00:35:36.200]   Okay. So so we remember that we have an M by n matrix M and then we have this as the singular value decomposition.
+[00:35:38.000 --> 00:35:43.760]   Can someone describe to me first of all what are the sizes of these three matrices.
+[00:35:46.400 --> 00:35:55.640]   Does anyone remember. If m is an m by n matrix, what can we say about u sigma and v transpose?
+[00:36:07.300 --> 00:36:13.540]   Who called to. Look on the air.
+[00:36:17.620 --> 00:36:21.220]   No one. I heard some noises, but that felt like that.
+[00:36:21.900 --> 00:36:25.300]   Sounds like background noises. Okay, so here's my tip.
+[00:36:26.260 --> 00:36:35.300]   What I like to remember is that sigma is always a matrix that has the same dimensions as your final matrix.
+[00:36:36.780 --> 00:36:43.940]   Yeah. And then you and V transpose, they are, um, quadratic matrices.
+[00:36:44.700 --> 00:36:52.220]   Sorry. Square matrices. Yeah. So now we just have to decide which of them is which of these two is an m by n matrix.
+[00:36:52.620 --> 00:37:02.310]   And which of these two is an n by n matrix. And if we remember that sigma is an m by n matrix, it's completely determined.
+[00:37:03.430 --> 00:37:08.390]   Because remember in matrix multiplication, if we multiply two matrices A and B.
+[00:37:09.430 --> 00:37:13.150]   Yeah. Then remember that.
+[00:37:13.910 --> 00:37:18.190]   We can only do that if these two dimensions match up.
+[00:37:19.950 --> 00:37:28.390]   Yeah. If the number of columns in A is equal to the number of rows in B,
+[00:37:29.630 --> 00:37:33.470]   and if you can't remember that, just remember how the matrix multiplication works right.
+[00:37:34.430 --> 00:37:39.990]   We're taking a dot product between this and this. So these two have to have the same dimension.
+[00:37:41.350 --> 00:37:47.950]   Yeah. And this is always so. And this is the second like you know this is n and this has to be n.
+[00:37:48.990 --> 00:37:53.270]   Yeah. So the, the height of the second matrix has to be the width of the first matrix.
+[00:37:55.070 --> 00:38:01.290]   And then you have to remember that this is rows by columns. That's that's sadly you have to remember that is very arbitrary.
+[00:38:02.810 --> 00:38:09.730]   Um, yeah. Anyway, so if we remember that, and we know that one of you and V has to be, both of them have to be square matrices,
+[00:38:10.650 --> 00:38:15.610]   then this has to be an n by n matrix for this, for this first multiplication to work.
+[00:38:16.010 --> 00:38:19.970]   And this has to be an n by n matrix for this multiplication to work.
+[00:38:20.610 --> 00:38:33.250]   Yeah. Okay. But what else can we say. So we already said u is a square m by n matrix.
+[00:38:36.730 --> 00:38:44.370]   And what else do we know about you. This is orthogonal diagonal and it is orthogonal.
+[00:38:49.330 --> 00:38:55.690]   Can someone remind me what it means for a matrix to be orthogonal? U times u transpose is the identity.
+[00:38:56.290 --> 00:39:00.070]   So its the transpose is its Sound in verse. Yes.
+[00:39:00.430 --> 00:39:03.790]   Very good. That means that you transpose. Times you or you.
+[00:39:04.110 --> 00:39:09.030]   Times you transpose. It doesn't matter. It's equal to the identity matrix, in fact.
+[00:39:09.630 --> 00:39:13.030]   And so I would be very happy with this answer so far.
+[00:39:14.030 --> 00:39:17.310]   Um. It is even.
+[00:39:18.510 --> 00:39:22.310]   And this is even better. But honestly, orthogonal is the thing that I would be looking for.
+[00:39:22.870 --> 00:39:29.590]   This is even orthonormal, which means that it's orthogonal and it's normal.
+[00:39:30.070 --> 00:39:36.750]   And normal meant that every row and every column in you has a length one.
+[00:39:37.470 --> 00:39:42.830]   If you take the Euclidean norm. Yeah okay. But that is not as important as this orthogonal part.
+[00:39:43.190 --> 00:39:47.150]   That is the part that I do really care about. Um what else?
+[00:39:47.510 --> 00:40:01.770]   How do you construct that? Can someone remind me? Is the, um, every row new is, um, the left single value vector.
+[00:40:02.490 --> 00:40:06.530]   The left is almost correct, but not quite. Yeah, it's not.
+[00:40:06.730 --> 00:40:10.770]   Single value is the more you said. Are that part.
+[00:40:11.570 --> 00:40:15.650]   Well it's the singular vectors that. That's fine. Singular because it's a left singular vector.
+[00:40:18.450 --> 00:40:22.570]   Um, yes. But it's the columns. Yeah. It's. Yeah, that's what I think I said.
+[00:40:22.850 --> 00:40:31.250]   Okay. So the columns of you are left singular vectors.
+[00:40:35.290 --> 00:40:40.050]   And then. Well if we write about V we can write almost the same thing.
+[00:40:40.250 --> 00:40:49.450]   Right. It's an n by n matrix. And of course it is also orthogonal or even orthonormal and the columns of V.
+[00:40:49.810 --> 00:40:54.090]   And importantly I'm talking about v here not V transpose. Yeah v transpose of what we use here.
+[00:40:54.490 --> 00:41:04.100]   But if you think about the matrix V by itself, then the columns of V are right singular vectors.
+[00:41:07.220 --> 00:41:10.660]   Yeah. Which leaves us with, uh, sigma.
+[00:41:11.180 --> 00:41:17.940]   What is sigma? Matrix.
+[00:41:18.780 --> 00:41:22.580]   And is is fundamentally the multiplier of the transformation.
+[00:41:25.140 --> 00:41:35.380]   Yeah. So so every element in the diagonal is a single value in the position that is single vectors.
+[00:41:36.060 --> 00:41:39.660]   So it's a rectangular diagonal matrix. Yeah.
+[00:41:40.620 --> 00:41:44.540]   That's the technical term for that. Rectangular diagonal means either this or this.
+[00:41:45.460 --> 00:41:49.060]   Right. There's zeros everywhere except on the diagonal and the diagonal.
+[00:41:49.540 --> 00:41:53.020]   Of course you know it. It's it stops.
+[00:41:54.020 --> 00:41:59.400]   So this is Sigma? Yeah. Yes. So the tag.
+[00:41:59.880 --> 00:42:08.080]   Oh, sorry. My handwriting is a bit bad. So this is sigma diagonal contains.
+[00:42:11.760 --> 00:42:24.280]   Singular values. In order corresponding to the left.
+[00:42:26.960 --> 00:42:31.280]   I can't spell it left. Right. Singular vectors.
+[00:42:34.840 --> 00:42:38.840]   In u and v. So that's important right?
+[00:42:39.080 --> 00:42:45.360]   Like this is the kind of thing that ties it together. The we have in a singular value decomposition.
+[00:42:45.920 --> 00:42:51.720]   We have these triplets, right. We have like a left singular vector. We have a right singular vector.
+[00:42:52.200 --> 00:42:56.460]   And then we have a singular value. These three things belong together, right?
+[00:42:56.660 --> 00:43:00.340]   We have a bunch of them. So we have u1, v1, sigma one.
+[00:43:01.060 --> 00:43:05.020]   And then we have u2 v2, Sigma two and so on.
+[00:43:05.140 --> 00:43:09.380]   So yeah. And the important thing in this construction is that in U.
+[00:43:10.500 --> 00:43:13.940]   So if U1 is my first column you to my second and then so on,
+[00:43:14.580 --> 00:43:20.900]   then of course sigma one has to be the first diagonal entry, and sigma two has to be the second one and so on.
+[00:43:21.420 --> 00:43:25.260]   And in V transpose now I'm talking about rows right.
+[00:43:25.740 --> 00:43:35.140]   The first row has to be v1 right. It has to be the one that that connects with with U1 via, you know, Sigma one and the second one.
+[00:43:35.500 --> 00:43:39.980]   Yeah. So that's that would be nice if that becomes somewhat clear in your description as well.
+[00:43:41.380 --> 00:43:46.500]   Um, yeah. This would be a very thorough description of the the singular value decomposition.
+[00:43:47.340 --> 00:43:51.080]   Yeah. Okay.
+[00:43:51.880 --> 00:43:54.920]   Um. Here. I'm happy. If you draw me a picture like this. Right?
+[00:43:55.880 --> 00:43:59.520]   Then it becomes clear from the indices that these three things belong together.
+[00:43:59.840 --> 00:44:05.600]   And I'm happy to to mark that as, like. Oh, yeah, you clearly understood that, you know, these three things belong together.
+[00:44:06.680 --> 00:44:11.480]   Um, and as you can see, if you try to describe it in text, it's a little bit, you know, awkward.
+[00:44:13.080 --> 00:44:17.560]   So maybe also draw a little picture that always helps your narrative.
+[00:44:19.520 --> 00:44:25.320]   All right. Now, um, any questions about the singular value decomposition on this level.
+[00:44:25.880 --> 00:44:29.400]   Right. On the general level before we go into actual computations.
+[00:44:39.600 --> 00:44:44.760]   I don't hear any questions. Are you sure this is certainly the most difficult topic.
+[00:44:46.960 --> 00:44:50.970]   No. All good. Oh, good. X okay.
+[00:44:51.930 --> 00:44:57.570]   Now. Okay. So now we're finally asked we want to compute the matrix N.
+[00:44:58.130 --> 00:45:00.090]   Yeah. So we have to do this computation.
+[00:45:00.810 --> 00:45:09.730]   But let me remind you that the purpose like we write down the singular value decomposition as three matrices because it's very compact.
+[00:45:10.170 --> 00:45:17.530]   But don't forget that the real the real thing that you need to remember is that if you have a singular value decomposition,
+[00:45:19.850 --> 00:45:26.850]   what this really does, if we kind of leave the nice matrix notation, this is really the the following product.
+[00:45:27.330 --> 00:45:33.810]   So we take our first singular value and then we take our first left um singular vector.
+[00:45:34.370 --> 00:45:38.650]   And we take the product with the first right singular.
+[00:45:39.370 --> 00:45:46.170]   And remember this is done in a way. So it's technically with the, with the uh, this is a row vector.
+[00:45:46.850 --> 00:45:50.190]   Yeah. So remember this is our the product looks like this.
+[00:45:51.510 --> 00:45:54.830]   So it gives us a matrix. Yeah.
+[00:45:55.110 --> 00:45:59.270]   Where we compute every entry by just multiplying two numbers.
+[00:45:59.630 --> 00:46:04.830]   Right. One from v1 and one from q1. We'll see an example of that if you don't quite remember that.
+[00:46:05.190 --> 00:46:09.710]   But this is the important thing right? This is the singular value decomposition as it really computes.
+[00:46:10.190 --> 00:46:15.230]   And if you do the matrix multiplication you do compute that. But you're not doing yourself a favour.
+[00:46:16.070 --> 00:46:19.630]   Yeah. And so for all this you're not doing yourself a favour.
+[00:46:19.950 --> 00:46:27.310]   If you do the matrix multiplication here, it's absolute [INAUDIBLE]. I will now show you how this is the nice way to compute it.
+[00:46:28.110 --> 00:46:33.910]   Yeah okay. For that I will need just the three.
+[00:46:34.270 --> 00:46:41.350]   Let me just take a screenshot of just the three matrices, because we need a bit of space to compute this.
+[00:46:42.950 --> 00:46:51.410]   I didn't need to do this. So I'm gonna have a page here that's completely empty.
+[00:46:57.130 --> 00:47:07.850]   It's not. Okay, I don't know why.
+[00:47:08.490 --> 00:47:15.650]   Okay. Okay, fine. Yeah. That works. Okay, let me bring in those matrices again a bit smaller.
+[00:47:18.530 --> 00:47:23.090]   Oh, zero. One.
+[00:47:25.010 --> 00:47:29.770]   So, like, my mouse is acting on my fingers acting up here.
+[00:47:30.970 --> 00:47:34.050]   Okay. Okay.
+[00:47:36.170 --> 00:47:40.850]   Now so let's try to, to do what I just said.
+[00:47:41.330 --> 00:47:45.590]   So what we're doing now is first of all okay. So let's see. We have hour.
+[00:47:47.070 --> 00:47:50.310]   So these are left singular vectors.
+[00:47:50.910 --> 00:47:54.350]   Yeah. So maybe this is one. This is your two.
+[00:47:54.870 --> 00:47:57.550]   This one doesn't matter. Why does it not matter.
+[00:47:57.790 --> 00:48:07.230]   Well it's going to be zeroed out because we only have as many products as we have, you know, pairs of singular vectors, and we only have two pairs.
+[00:48:08.230 --> 00:48:14.670]   Yeah. On the right side we have this singular vector.
+[00:48:15.110 --> 00:48:20.390]   So this is going to be v1. Let's call it v1 transpose because it's like a row vector isn't it.
+[00:48:21.150 --> 00:48:32.310]   And this is V2 transpose. Okay. And then of course we have our this is sigma one and this is sigma two.
+[00:48:34.670 --> 00:48:38.190]   Okay. So let's write this out as I just described.
+[00:48:39.030 --> 00:48:44.290]   So we have sigma one times uh, v1.
+[00:48:47.530 --> 00:48:54.090]   Sorry. U1. Yeah. So this is u1 times v1 transpose.
+[00:48:58.290 --> 00:49:06.890]   And I'll give you a good reason for why you should be doing that in just a second. Plus, and now we have Sigma two.
+[00:49:07.130 --> 00:49:15.250]   So that's the square root of three. And here we have you two.
+[00:49:25.730 --> 00:49:28.970]   I would want to do this computation precise. Yeah. We don't want to round anything.
+[00:49:29.370 --> 00:49:35.850]   We don't want to use a calculator that gives us like decimal values at the end.
+[00:49:38.370 --> 00:49:42.860]   And you'll see, even though it looks absolutely terrible right now, this all resolves quite nicely.
+[00:49:43.340 --> 00:49:47.540]   So you two okay. Is it clear so far what I did write?
+[00:49:47.780 --> 00:49:56.180]   This is just writing out. This is the same as what the matrix multiplication does, but we write it out, um, in, in a slightly different format.
+[00:49:57.820 --> 00:50:02.660]   And now what I want to do here to make my computation easier, look at these different vectors.
+[00:50:03.900 --> 00:50:10.300]   They usually have a, a nice scalar that we can factor out to make our life easier.
+[00:50:10.660 --> 00:50:15.860]   So here, uh, this vector clearly wants uh one over square root of two factor.
+[00:50:16.300 --> 00:50:25.460]   And this one wants also one over square root of two factor. This one probably wants one over six one over squared six uh factored out.
+[00:50:25.620 --> 00:50:29.340]   And we figure out what this is. And this one wants one over square two factor.
+[00:50:29.900 --> 00:50:38.780]   Yeah. So let's do that. So I'll leave away the one here with factoring out a one over squared of two in the first vector.
+[00:50:39.500 --> 00:50:46.240]   And then we have the vector zero one, minus one, which is certainly much nicer, wouldn't you agree?
+[00:50:47.440 --> 00:50:51.800]   For v1 transpose we want to also affect down one over squared of two.
+[00:50:51.960 --> 00:50:56.040]   And if we factor out one over square root of two. But let me just write it out twice.
+[00:50:56.400 --> 00:51:00.640]   Maybe we can simplify later. But we can already see this is going to simplify nicely right.
+[00:51:01.400 --> 00:51:06.000]   So this is the second factor that affected out for this vector.
+[00:51:06.960 --> 00:51:10.000]   And I'm collecting everything all the scalars I'm collecting here.
+[00:51:11.440 --> 00:51:15.080]   Okay. So this will be easy right. Like look at this. This is not going to be a difficult computation.
+[00:51:16.480 --> 00:51:18.360]   So here we have a square root of three.
+[00:51:18.880 --> 00:51:24.480]   And then we're going to factor some stuff out in the first vector we're going to factor out one over squared of six.
+[00:51:24.760 --> 00:51:30.400]   So we'll get a square root of six here. And okay these two entries are simple.
+[00:51:30.800 --> 00:51:38.400]   That's just going to be a one and a one. And then we just have to in some in a small calculation here let's figure out
+[00:51:38.640 --> 00:51:43.620]   well what happens if I factored one over six from square root of six over three?
+[00:51:44.020 --> 00:51:51.980]   And the simple recipe is like, okay, let me just multiply the denominator and the numerator by square root of six.
+[00:51:52.220 --> 00:51:58.940]   So I'm not making any changes right. So okay that's going to be six over three times one over square root of six.
+[00:51:59.180 --> 00:52:04.980]   So this year I'll keep because that's what I want to factor out. Well and okay six over three.
+[00:52:05.140 --> 00:52:09.340]   That's just two. Yeah. So what is left over minus two is left over.
+[00:52:09.620 --> 00:52:13.580]   If I factor out one over square root of six. Okay.
+[00:52:13.900 --> 00:52:18.580]   Is that clear? You can if you don't trust this just do the reverse right.
+[00:52:18.900 --> 00:52:24.580]   Just follow the computation in reverse and then figure out that what you end up with is indeed this value here.
+[00:52:25.180 --> 00:52:28.540]   Square root of six three. Um, okay.
+[00:52:29.020 --> 00:52:33.620]   And here for V2 transpose I want to factor out one over square root of two.
+[00:52:34.260 --> 00:52:40.760]   So we'll get another square root of two down here. And our vector is very simple.
+[00:52:42.160 --> 00:52:45.960]   Okay. All right. Let's quickly figure out. We get a one.
+[00:52:46.640 --> 00:52:51.400]   So this here is just one half. That's nice. Here what do we have.
+[00:52:51.640 --> 00:52:55.320]   We have squared of three over squared of two times square root of six.
+[00:52:56.560 --> 00:53:02.160]   And well one thing you could remember about squares is you can factor them of course.
+[00:53:03.000 --> 00:53:06.160]   So square root of six is the same as square root of two. Times square root of three.
+[00:53:06.880 --> 00:53:11.360]   We can divide out the threes. And that leaves us with one half.
+[00:53:12.000 --> 00:53:16.960]   All right. That's even nicer. Look, this scalar here and here are going to be the same.
+[00:53:18.520 --> 00:53:21.900]   So this leaves us with we have one half.
+[00:53:22.360 --> 00:53:25.880]   Let's factor that out. Yeah. And then we have these two matrices.
+[00:53:27.080 --> 00:53:32.920]   So why are there matrices. Well remember we're taking this product here.
+[00:53:33.480 --> 00:53:36.970]   Yeah. So this is going to be a matrix.
+[00:53:39.010 --> 00:53:44.650]   And then we're taking this product here. It's a slightly unconventional notation.
+[00:53:45.130 --> 00:53:49.650]   But I'll I'll allow you to use this because I'm using it here. Yeah.
+[00:53:52.330 --> 00:53:57.050]   And this is a very simple product because to compute this entry we multiply this and this.
+[00:53:57.250 --> 00:54:02.650]   So that's going to be zero. And it's going to be zero here for this entry multiplying these two numbers.
+[00:54:03.330 --> 00:54:08.450]   So that's minus one. And over here we get a one. Down here we have minus one.
+[00:54:08.850 --> 00:54:13.250]   Minus one is a one. And here we have one and minus one. And that's a minus one.
+[00:54:13.850 --> 00:54:17.970]   Let me just cross these out. So it's clear that this computation is done.
+[00:54:19.010 --> 00:54:23.770]   This side the same thing minus two times one is of course minus two.
+[00:54:23.970 --> 00:54:28.890]   And this is just going to repeat. In fact we can just say this one multiplies onto this.
+[00:54:29.170 --> 00:54:33.330]   So it just gives us this row this onto this gives us this sorry this column.
+[00:54:33.850 --> 00:54:37.190]   This gives us the same. Very simple. Right.
+[00:54:38.790 --> 00:54:44.510]   Okay. And then we can finally add these two matrices together so we get minus two minus two.
+[00:54:45.310 --> 00:54:51.630]   Here we have minus one and one. That's zero. Here we have one and one two we have one and one.
+[00:54:52.070 --> 00:54:55.830]   That's another two. And we have minus one at one that's a zero.
+[00:54:56.310 --> 00:55:03.270]   So the final matrix now we can factor in that one half and we get the following matrix.
+[00:55:05.190 --> 00:55:09.590]   And I will argue that none of these steps was particularly difficult.
+[00:55:10.070 --> 00:55:14.390]   Maybe handling the square roots. You need to remember how square roots work.
+[00:55:14.710 --> 00:55:18.670]   But apart from that this whole computation is relatively simple.
+[00:55:19.590 --> 00:55:26.110]   Whereas if I would have to do long multiplications between matrices like this or this, I think I would go with math.
+[00:55:26.910 --> 00:55:32.070]   Yeah. Is that fair? So I would urge you to do this.
+[00:55:32.390 --> 00:55:41.930]   And the big trick is the a factor. And factoring out common scalars, which you can always do in these in these types of exercises.
+[00:55:43.690 --> 00:55:49.810]   And then it makes the computation very simple. Yep. Any questions about this?
+[00:55:53.570 --> 00:55:57.530]   Nope. That sounds good.
+[00:55:58.810 --> 00:56:02.810]   David in the room. Anyone else? Any other questions?
+[00:56:06.530 --> 00:56:11.730]   They all have to do pretty well. Pretty good. Right.
+[00:56:12.050 --> 00:56:17.170]   All right. If you're happy, then I'm happy. Very good. All right.
+[00:56:17.730 --> 00:56:21.530]   So this was the the second task we were supposed to compute the matrix.
+[00:56:23.010 --> 00:56:28.210]   And now comes the slightly tougher task where you probably have to remember that we did this already.
+[00:56:28.650 --> 00:56:34.830]   So if you don't remember that, it's a bit It's a bit tougher and it really it looks a bit confusing at first.
+[00:56:35.830 --> 00:56:39.710]   Um, but we did this both in class and I think also on one exercise sheet.
+[00:56:40.990 --> 00:56:48.910]   So let's read this first. So let's sigma one B the matrix sigma with the entry square root of three at row two.
+[00:56:49.070 --> 00:56:57.350]   Column two set to zero. Okay. So if we if we picture this sigma one is the same matrix as sigma.
+[00:56:58.230 --> 00:57:02.070]   But we're replacing this squared of two by a zero. So it's going to look like this.
+[00:57:03.470 --> 00:57:12.270]   So far so good. Compute the matrix M one by replacing sigma with sigma one in the above decomposition.
+[00:57:14.030 --> 00:57:19.390]   So that is m one is you sigma one v transpose okay.
+[00:57:19.710 --> 00:57:23.710]   So we do the same as up here. But instead of having the square root of three here we put a zero.
+[00:57:25.670 --> 00:57:32.850]   And now we ask ask what is the entry with the largest absolute value in M minus M1.
+[00:57:34.050 --> 00:57:42.050]   Okay, let's take this one step at a time. At the time, and also we're supposed to, uh, argue why this might be an interesting value.
+[00:57:44.010 --> 00:57:49.330]   Okay, so, uh, if you haven't seen this before in the exercises, please go back and have a look.
+[00:57:50.210 --> 00:57:54.090]   Uh, we definitely discussed this more at length here, but I'll give you a quick overview again.
+[00:57:54.610 --> 00:57:59.210]   So first of all, let us think about how we compute M1.
+[00:57:59.730 --> 00:58:03.530]   So M1 is u sigma one V transpose.
+[00:58:05.530 --> 00:58:14.090]   Uh. And the only change to our previous computation up here is that this square root of three is replaced by a zero.
+[00:58:15.930 --> 00:58:29.220]   Well okay. But again if we use the fact that what we're really computing here is sigma one u1 V1.
+[00:58:30.060 --> 00:58:35.020]   Transpose plus sigma two. U1 v2 transpose.
+[00:58:36.100 --> 00:58:40.260]   Sorry, you two v2 transpose.
+[00:58:41.060 --> 00:58:45.500]   But now this thing here is a zero, right?
+[00:58:47.580 --> 00:58:52.380]   We were told this is zero. Well, that means that our result is just simply this part of the computation.
+[00:58:53.820 --> 00:58:59.220]   Yeah, but we've done this right. That's just so.
+[00:58:59.460 --> 00:59:03.020]   This part is what we need. That is just this part here.
+[00:59:03.740 --> 00:59:15.100]   Yeah. Because this was zeroed out. So we know from from from two above.
+[00:59:16.140 --> 00:59:21.740]   Yeah that this is equals two one half times this matrix.
+[00:59:22.580 --> 00:59:34.640]   Zero zero minus one one one minus one. And we can write this as zero zero minus one half, one half one half, minus one half.
+[00:59:35.320 --> 00:59:41.160]   Yeah. Okay. So now we know what M-1 is. But that was the second part of the question.
+[00:59:41.520 --> 00:59:47.160]   And the question was we were asked something about M minus m one.
+[00:59:49.720 --> 00:59:54.240]   Okay. Can we can quickly compute that.
+[00:59:54.400 --> 00:59:58.120]   Right. We know what m is. That's, um. So this was m here.
+[00:59:58.640 --> 01:00:06.760]   Yeah. Minus one minus one 0110. And then we said sorry we subtract from that our m one.
+[01:00:15.200 --> 01:00:26.940]   And this is going to be what minus one minus one minus one half one half plus plus Yeah.
+[01:00:27.220 --> 01:00:30.260]   This is plus one half here. I up here. Oh, yes. Yes.
+[01:00:30.700 --> 01:00:33.940]   Second row. Yes. Of course.
+[01:00:34.300 --> 01:00:38.220]   Thank you so much. Science. It's minus. Minus. Of course. Right. So this is one half.
+[01:00:38.900 --> 01:00:44.340]   This is one half. This is one half and this is one half here. Okay.
+[01:00:45.740 --> 01:00:50.140]   And then we were asked what is the largest absolute value in this matrix.
+[01:00:50.540 --> 01:00:55.300]   Well, largest absolute value simply means that we need to ignore signs.
+[01:00:55.940 --> 01:01:13.380]   So if we ignore the sign of these values then of course this is the so largest absolute value of m minus m one is one.
+[01:01:15.540 --> 01:01:19.260]   Okay. So we did all of the tasks that were asked. But we also said why?
+[01:01:19.540 --> 01:01:24.640]   Why is this interesting. Why are we doing this. And I think this is a good recap of the singular value decomposition.
+[01:01:25.720 --> 01:01:29.880]   What's. Why is this operation interesting?
+[01:01:30.760 --> 01:01:37.200]   Why? Why might we want to do that? Why might we want to take certain singular values and set them to zero?
+[01:01:37.880 --> 01:01:43.920]   What is the purpose of that? That you're getting like, um, simpler?
+[01:01:45.240 --> 01:01:51.840]   Um, it's not an equivalent to get a simple a like representation of the transformation of the original M.
+[01:01:52.120 --> 01:01:58.120]   No. So. Yes. Yes. So zeroing out.
+[01:02:01.320 --> 01:02:06.400]   Some usually small, uh, singular values.
+[01:02:11.160 --> 01:02:19.520]   In the SVD gives us an approximate.
+[01:02:22.850 --> 01:02:31.770]   Matrix. Well. Let's call this a matrix.
+[01:02:34.530 --> 01:02:42.330]   Let's call this maybe m tilde which approximating. M so m2.
+[01:02:42.730 --> 01:02:47.010]   This is supposed to be similar to m right.
+[01:02:47.450 --> 01:02:52.370]   The values shouldn't change that much. And the intuition is here that usually.
+[01:02:52.890 --> 01:03:03.930]   And of course it's not visible in this example here. But if we have this large sum of, um singular values let me write it maybe like this.
+[01:03:04.850 --> 01:03:16.850]   Um and singular vectors u1, v1, transpose z2, u2 two transpose z3, and so on.
+[01:03:22.910 --> 01:03:29.630]   So. And so on. Then usually. What? The way we order this is that Sigma one is the largest one.
+[01:03:30.230 --> 01:03:34.710]   Right. And then they these singular values become smaller and smaller.
+[01:03:36.070 --> 01:03:48.510]   And the argument is that these matrices here because what we're multiplying are two vectors whose length is at most is exactly one.
+[01:03:48.790 --> 01:03:52.470]   Because remember the u and v matrices are normal.
+[01:03:52.750 --> 01:03:56.270]   So that columns and and rows are normal as well.
+[01:03:56.590 --> 01:04:00.070]   So meaning that they have length one. So these matrices don't have large values.
+[01:04:00.870 --> 01:04:05.750]   They the largest value you can find in these is a one or a minus one in absolute terms.
+[01:04:06.710 --> 01:04:11.190]   So what really determines how much do they contribute to my final matrix.
+[01:04:11.750 --> 01:04:18.930]   Is this this singular value. And now if you imagine that maybe like you have a.
+[01:04:19.730 --> 01:04:29.730]   Your first singular value is 100. And then if you go down far enough, you have suddenly a singular value that's like 0.1, right?
+[01:04:30.170 --> 01:04:34.170]   This thing contributes a thousand times more to the matrix than this thing.
+[01:04:34.570 --> 01:04:40.290]   So at some point you might say, well, this part, this is so small, I don't care about this.
+[01:04:40.450 --> 01:04:49.970]   So all and all of the following singular values, they're so small. I'll just remove all of this and I'll use this as my my approximation.
+[01:04:51.570 --> 01:04:58.850]   Yeah. And the the benefit is well this is something that I've alluded to, but we haven't formalised this or anything,
+[01:04:59.410 --> 01:05:04.210]   but this M tilde will have a nicer structure in some deeper sense.
+[01:05:04.690 --> 01:05:07.730]   Yeah. Because we're adding fewer of these simple matrices together.
+[01:05:08.690 --> 01:05:15.250]   It will have a nicer structure. And the hope is that, um, like a machine learning algorithm will work better with that.
+[01:05:16.090 --> 01:05:21.950]   Yeah. Uh, we can think of this here as noise and machine learning algorithms don't like noise.
+[01:05:22.350 --> 01:05:30.190]   Right. So if we remove some noise from from our matrix, then probably machine learning algorithms will be better.
+[01:05:31.030 --> 01:05:35.390]   Yeah. But this is just, you know, this is just this motivation we have informed us.
+[01:05:36.590 --> 01:05:40.710]   So what we're seeing here is that M1 is an approximation.
+[01:05:46.710 --> 01:05:50.710]   Of M. Yeah. We have obtained M1 by zeroing out some eigenvalues.
+[01:05:51.630 --> 01:05:55.350]   So the final question is like why did we look at this here.
+[01:05:55.750 --> 01:06:00.790]   Why do we look at M minus M1 and looked at the largest absolute value.
+[01:06:01.150 --> 01:06:10.310]   What could this tell us. Can anyone tell me.
+[01:06:17.760 --> 01:06:21.080]   Fossil record. This is like an error.
+[01:06:21.960 --> 01:06:25.400]   This is how much? Yes, exactly. Correct.
+[01:06:26.680 --> 01:06:31.600]   Yeah. So this is a measure of similarity.
+[01:06:34.960 --> 01:06:43.160]   A similarity between M and M1.
+[01:06:44.200 --> 01:06:47.720]   Yeah. So this is one way how we could measure. How good is this approximation.
+[01:06:48.600 --> 01:06:53.640]   Right. What is the the biggest difference that I expect when I use m1 instead of M.
+[01:06:54.640 --> 01:07:00.760]   Of course in this toy example this is absolutely pointless, right? This is such a small matrix with so few values.
+[01:07:01.320 --> 01:07:08.080]   And our M1 is a ridiculous approximation. Right. The the error term here is is comparable to the size of entries.
+[01:07:08.520 --> 01:07:13.560]   But imagine if you do this for larger matrices and you keep a lot of the singular values here.
+[01:07:13.960 --> 01:07:21.020]   And you throw it very small ones. Only then this value you could see could become very small, which tells you, well,
+[01:07:21.260 --> 01:07:25.820]   your approximate matrix is very similar to the matrix that you originally started with.
+[01:07:26.940 --> 01:07:32.140]   And this would help you quantify that, right? You could quantify and say like I computed this approximation.
+[01:07:33.220 --> 01:07:38.020]   And the the error between this approximation is like, you know, 0.1 or whatever.
+[01:07:38.340 --> 01:07:45.260]   You get on that. Yeah. And it tells you maybe whether it was a good idea of cutting off at this specific singular value.
+[01:07:45.540 --> 01:07:51.220]   Or you could maybe choose one that's that smaller or larger depending on, um, how this value looks.
+[01:07:52.060 --> 01:07:56.140]   Does that make sense? Yeah. Okay.
+[01:07:58.060 --> 01:08:02.420]   So this and I think this concludes the topic of singular values.
+[01:08:04.140 --> 01:08:11.540]   Very good. Yeah. We've answered this question. Um, do you have any further questions for me.
+[01:08:11.740 --> 01:08:17.000]   Because otherwise I will now hand over to David for the remainder of the session.
+[01:08:21.200 --> 01:08:25.600]   Now we have a copy of this. Sorry, could you repeat that?
+[01:08:25.760 --> 01:08:29.320]   There were two people speaking at once. A copy of this?
+[01:08:30.040 --> 01:08:34.360]   Yes, yes, I'll upload a copy of this. Yeah. Thank you. This time? This time it won't be deleted.
+[01:08:34.680 --> 01:08:40.360]   When we did the session on Tuesday. I made a mistake. And then the file was gone because I wasn't using my laptop.
+[01:08:40.720 --> 01:08:45.000]   I was using the windows computer, and that was a mistake. But this one is safe.
+[01:08:45.320 --> 01:08:48.520]   And. Yeah, I'll upload it to to Moodle. Thank you.
+[01:08:50.200 --> 01:08:55.600]   Good, good. Um, so. Of course.
+[01:08:55.840 --> 01:09:00.680]   Part seven. I want to take a break. All right. Solutions to the coursework assignments.
+[01:09:01.280 --> 01:09:04.280]   Oh. Of course. Um, Felix, about the coursework.
+[01:09:06.120 --> 01:09:09.240]   Uh, yeah, I entered the marks today. They should be available.
+[01:09:10.240 --> 01:09:13.340]   Except for there were four very late submissions.
+[01:09:14.020 --> 01:09:18.500]   Like, literally like over a week late. Uh, those I haven't baulked at.
+[01:09:18.620 --> 01:09:22.700]   That's the limit table. But you should have received, uh, your marks.
+[01:09:23.100 --> 01:09:26.140]   Or there were a few students where I couldn't complete the marking.
+[01:09:26.620 --> 01:09:38.820]   And this is always a a sad thing, but, um, because of AI, if your submission looks somewhat suspicious, then I will have to invite you to a viva.
+[01:09:39.140 --> 01:09:42.940]   And I will have to talk to you to figure out whether you wrote this yourself or you used AI.
+[01:09:43.420 --> 01:09:51.620]   And, uh, this usually catches other people who use the AI, but it also catches students who just write very well and have very good solutions.
+[01:09:52.860 --> 01:10:00.220]   Uh, I this is not ideal, but it has to happen because in the age of, I have to make sure that marking is somewhat fair.
+[01:10:01.220 --> 01:10:03.860]   Uh, if that is the case, you should see a comment.
+[01:10:04.820 --> 01:10:11.160]   Uh, if you if you click on your submission, there should be like a comment under it that says, we couldn't complete your marking,
+[01:10:11.760 --> 01:10:17.600]   and then you should receive an email soon that tells you what the next steps are, how we organise the viva, and so on.
+[01:10:18.120 --> 01:10:29.160]   Yeah, everyone else should have gotten their mark today. So yeah, I'll, I'll send a copy of, uh, of my solutions and written solutions to you.
+[01:10:30.720 --> 01:10:34.000]   Okay. Yeah, I will have a look. Let's let's take this offline. We don't need to discuss.
+[01:10:34.440 --> 01:10:37.480]   Okay. Yes. Yeah. All right. Thanks.
+[01:10:38.200 --> 01:10:41.440]   Um, yeah. Just a quick question. Sorry for not understanding exactly.
+[01:10:42.280 --> 01:10:45.960]   My assignment. Reports are so great that when I. When I go to the greatest.
+[01:10:46.800 --> 01:10:50.880]   Great. Um, if you want to tab, it doesn't show anything.
+[01:10:51.280 --> 01:11:00.200]   Is that the normal thing or. I have the issue that I don't quite see what students see, so I'm not quite sure.
+[01:11:00.920 --> 01:11:05.800]   If you haven't received a mark yet, there should be a mark reported if you submit it late.
+[01:11:06.120 --> 01:11:10.450]   It's because of that I haven't gotten around or. Yeah, the status has graded.
+[01:11:11.050 --> 01:11:14.290]   So so I guess it was. But I cannot see the score.
+[01:11:14.730 --> 01:11:21.170]   So that that was my. But uh is there I guess there should be.
+[01:11:21.490 --> 01:11:24.530]   Does has anyone else. You don't need to say your mark obviously, but like,
+[01:11:24.730 --> 01:11:30.370]   has anyone else seen their mark and know that they've received it because there might be some Moodle setting that I'm not aware of.
+[01:11:30.610 --> 01:11:34.290]   Maybe that the marks are only released at a certain point in time.
+[01:11:34.970 --> 01:11:40.690]   I think Rodney has received a mark. Um, whoever just spoke.
+[01:11:40.970 --> 01:11:46.090]   Sorry, I didn't see your name. Um, send me a message. Um, yeah, I will do that.
+[01:11:46.290 --> 01:11:52.290]   And then, Luis, I'll try to figure it out. Uh, I it might take a few days because I have.
+[01:11:52.690 --> 01:11:58.850]   Well, not a few days, but. Well, I'm not sure I get around tomorrow. I have to finish marking before I anonymize everyone.
+[01:11:59.490 --> 01:12:03.890]   Right. So I have to finish the anonymous marking. And until that point, I don't know what your submission is.
+[01:12:04.370 --> 01:12:08.510]   Which one? Yeah. Thank you. I think. But we could clarify that.
+[01:12:09.430 --> 01:12:18.110]   All right. Any other questions about the coursework? All right.
+[01:12:19.030 --> 01:12:28.230]   Maybe also. Yeah. Don't forget. I sometimes get these questions, um, that the British marking scheme is that 80 is a very is like,
+[01:12:29.910 --> 01:12:33.230]   the best you can usually expect in mathematics is a little bit different, right.
+[01:12:33.510 --> 01:12:39.070]   So you can get slightly above 80. That's possible. But uh, it's very difficult to get 100 right.
+[01:12:39.270 --> 01:12:44.870]   100 is not just you solved everything perfectly, but also you wrote it down in a perfect manner.
+[01:12:45.710 --> 01:12:50.750]   Yeah. So if you have something that's between 70 and 80, that's a first, right?
+[01:12:51.190 --> 01:12:56.710]   In general that's. So aiming above that is usually unrealistic in coursework that can happen.
+[01:12:57.470 --> 01:13:00.710]   Uh, but in exams for example don't be disappointed if you get 80.
+[01:13:01.110 --> 01:13:04.770]   I get some international students who are disappointed because I said like, why didn't I get full marks.
+[01:13:05.530 --> 01:13:09.930]   Full marks is 88. Is that you? Absolutely satisfied all of our expectations.
+[01:13:10.810 --> 01:13:14.050]   And then there's headroom for you did even more than that.
+[01:13:14.650 --> 01:13:19.010]   Yeah. That's kind of how the British marks work. I had to get used to that myself. Um, yeah.
+[01:13:19.170 --> 01:13:24.970]   So 70 to 80 is the first. 60 to 70 is a I don't know, is the upper second.
+[01:13:25.290 --> 01:13:28.370]   What do you merit in distinction? It's a big distinction.
+[01:13:29.130 --> 01:13:33.050]   7012 and then 1677. Yeah.
+[01:13:34.890 --> 01:13:39.890]   So just so you have like some frame of reference because I don't want angry emails because someone got 75.
+[01:13:40.490 --> 01:13:43.730]   That's an absolute great mark. Don't be worried about that.
+[01:13:44.130 --> 01:13:47.650]   Yeah. All right. Good.
+[01:13:48.610 --> 01:13:53.890]   Then I will I will know leave you as well. I will check on the chat later on in case there's any questions coming up.
+[01:13:54.770 --> 01:13:58.770]   Uh, on my parts of the exam. Otherwise, have a nice evening.
+[01:14:00.330 --> 01:14:06.870]   Okay. Bye bye. Right?
+[01:14:07.470 --> 01:14:10.890]   Okay. So do you want to take a break for five, ten minutes?
+[01:14:11.150 --> 01:14:14.950]   Yeah. Yeah, it's been overwhelming. So then we'll we'll start at 730.
+[01:14:15.870 --> 01:14:24.810]   Maybe. Let's do a bit of a moment. A bit of a breather. Ten minutes.
+[01:14:26.390 --> 01:14:48.270]   Okay. Yeah.
+[01:14:48.590 --> 01:14:51.630]   Perfect. Because I think I can sort it out.
+[01:14:53.550 --> 01:14:58.630]   It hasn't been done yet. Okay. So. I missed a couple of them.
+[01:14:58.830 --> 01:15:02.600]   Very irritating in my system. One of the ones that should be so straightforward.
+[01:15:09.680 --> 01:15:18.320]   What about you guys? Yeah.
+[01:26:21.400 --> 01:26:26.040]   Okay. Let's continue. And now we're going to move on to.
+[01:26:29.880 --> 01:26:39.600]   My part of the module. And we're going to discuss. The last part of question one which is about numerical representation.
+[01:26:42.200 --> 01:26:48.860]   And then we're going to go over to. Mission three, which is based on the first two.
+[01:26:51.340 --> 01:26:55.820]   Broadly speaking, the first two lectures and then the last two lectures on one question.
+[01:26:58.060 --> 01:27:00.540]   That's what we need to look at today, and then we'll be done with the exam.
+[01:27:01.500 --> 01:27:13.860]   And also just bear in mind that bring up the fact that we've got the formula sheet to recommend you print out and take it with you.
+[01:27:14.500 --> 01:27:19.460]   There's 1 to 2 pages by now. You should have seen this formula before.
+[01:27:20.820 --> 01:27:24.980]   Also has some tables as well for doing hypothesis testing by then,
+[01:27:25.700 --> 01:27:32.380]   getting at the critical values and all the forms of regression and type one errors and whatnot, it's all there for you to use.
+[01:27:32.740 --> 01:27:36.740]   So but anything else you want to add in? Um, up to you.
+[01:27:36.820 --> 01:27:44.270]   You can add more in. So like for example, on the numerical representation you can put your own bits together for that and Felix's part.
+[01:27:44.590 --> 01:27:49.950]   Anything that you need to have written down about linear algebra and put that in as well.
+[01:27:50.350 --> 01:27:54.910]   So how about those activated handwritten notes or whatever?
+[01:27:56.430 --> 01:27:59.790]   Okay, so back to the first question.
+[01:28:00.270 --> 01:28:03.670]   Then let's make it a bit bigger. You can see this.
+[01:28:06.950 --> 01:28:13.990]   So now on one C. This is given a machine 32 bit word.
+[01:28:14.550 --> 01:28:21.590]   So it's 32 bits. And that one let's do numbers on that decimal number represented by this word.
+[01:28:22.190 --> 01:28:27.750]   Assuming it's a complement integer you need to remember what a two's complement integer is.
+[01:28:28.190 --> 01:28:38.150]   And it all comes down to this about how you deal with positive and negative values and whether it's positive or negative in the first place.
+[01:28:38.710 --> 01:28:43.450]   So in this case You always look up the most what's called the most significant bit.
+[01:28:43.650 --> 01:28:47.290]   This one here. That one. The one that means it's negative.
+[01:28:48.130 --> 01:28:57.330]   So now we've got the whole procedure of what to do when you have a negative number and it's a, um, a it's a um a two's complement integer.
+[01:28:57.770 --> 01:29:06.410]   And in that case we can easily flip the bits and add one. So take this number here and say um, the one b.
+[01:29:09.850 --> 01:29:19.490]   I can just say something like most significant battle, um, the way you want to say at all that might split.
+[01:29:19.810 --> 01:29:24.570]   How do you want to identify is one. Therefore the number is negative.
+[01:29:29.450 --> 01:29:37.530]   Um, and you need to split the bits and add one.
+[01:29:39.870 --> 01:29:47.150]   Okay. And that that produces our puts it into a sort of binary binary form that you can
+[01:29:47.310 --> 01:29:51.950]   execute and convert into into a number and then put a negative value in front of it.
+[01:29:52.390 --> 01:29:57.510]   So this then is convenient linked to ones apart from here.
+[01:29:57.910 --> 01:30:13.110]   It's 101. So it's basically so you know the number is 0.....00 or whatever one um one zero adding one.
+[01:30:19.630 --> 01:30:23.270]   Else you don't even need all the other bits one one.
+[01:30:24.230 --> 01:30:32.910]   So in decimal. This is two to the power.
+[01:30:38.850 --> 01:30:49.130]   Two to the power. One. Power squared plus.
+[01:30:49.810 --> 01:30:56.010]   Two to the power. One. Equals three.
+[01:30:59.010 --> 01:31:04.610]   So number is minus three.
+[01:31:05.490 --> 01:31:17.170]   Okay. We just flipped the bits.
+[01:31:17.450 --> 01:31:21.410]   Added one two. It's adding one. Just flips up or just adds one to that makes it one one.
+[01:31:22.210 --> 01:31:26.130]   Nothing else changes. So most of the bits all disappear. You don't have to worry about it.
+[01:31:27.690 --> 01:31:32.370]   And it gives you a minus three. Any questions.
+[01:31:33.010 --> 01:31:37.420]   Just in a definition and how to use. So quite a few things going on there.
+[01:31:37.820 --> 01:31:48.980]   Remembering the definition of the, uh, two's complement, how to, uh, add, uh, how to put the bits and how to add in in binary and then convert it.
+[01:31:52.780 --> 01:31:57.460]   Is part C I should say not. But fine.
+[01:31:57.900 --> 01:32:07.940]   Can move on to. B which then is compute the I to be simpler for representation of one seventh.
+[01:32:09.020 --> 01:32:14.980]   And uh with the foregrounding show you're working. So we need to there's quite a few steps then for this one.
+[01:32:16.260 --> 01:32:21.700]   And. For.
+[01:32:27.700 --> 01:32:32.860]   This one then. There's quite a few steps.
+[01:32:33.260 --> 01:32:37.240]   Firstly. This is a positive number.
+[01:32:43.720 --> 01:32:49.080]   So. I want to say first.
+[01:32:53.640 --> 01:32:57.360]   Is zero. That's the first bit. That's a little bit more up there already. But he got that back.
+[01:32:57.600 --> 01:33:01.520]   There's there's a whole lot of digits involved in this.
+[01:33:01.800 --> 01:33:06.760]   And the first one is definitely look at the exponent and convert the number into binary.
+[01:33:07.760 --> 01:33:13.200]   Put it into scientific notation. Get the exponent at 128 to it.
+[01:33:13.960 --> 01:33:17.680]   Convert that into binary. Combine all together. That's what we have to do.
+[01:33:17.800 --> 01:33:24.640]   So there's a few steps there. But that's the first step. So we need to convert one seventh into binary.
+[01:33:27.760 --> 01:33:33.040]   A bit more challenging. So one seventh times two is two seconds.
+[01:33:34.660 --> 01:33:38.220]   They got a zero. The first bit. Two seconds.
+[01:33:38.780 --> 01:33:44.940]   Keep multiplying until it gets greater than one. Hour or so.
+[01:33:45.180 --> 01:33:51.940]   Let's give it another zero. 4/7. Times two is eight.
+[01:33:52.180 --> 01:33:55.840]   Seven. So this gives us a one and a remainder. One seventh.
+[01:33:57.580 --> 01:34:02.660]   Two. Then times two equals 2/7 and zero.
+[01:34:03.580 --> 01:34:06.620]   What we notice here. Let's move this up a bit.
+[01:34:08.580 --> 01:34:16.340]   What we notice here is that we've started one seventh with multiplying until we've got greater than one.
+[01:34:16.980 --> 01:34:20.820]   And that's our first bit which is non-negative which is not zero.
+[01:34:21.620 --> 01:34:26.380]   Let me subtract one from this. And we go there and it goes back to one seven. And it's the same we've seen before.
+[01:34:27.460 --> 01:34:36.240]   So what we'll see is that in binary, Um, this is 0.001001001001.
+[01:34:42.680 --> 01:34:54.960]   Uh, repeats forevermore okay. We can see that.
+[01:34:55.320 --> 01:35:03.960]   So it's multiplying. And then just get this, this, um, binary version of the number, which is, um.
+[01:35:06.920 --> 01:35:15.920]   Probably can't be written in a finite number of bits. Okay. So then we need to convert that into a in scientific notation.
+[01:35:21.360 --> 01:35:31.300]   Then becomes 1.001001001..... I'm.
+[01:35:35.100 --> 01:35:39.420]   Looking at the screen. I did that. Times two. The power.
+[01:35:41.580 --> 01:35:46.260]   The power. How would it be? Then one quick guess.
+[01:35:46.540 --> 01:35:53.860]   All that could be. Would I have to multiply that by four?
+[01:35:55.180 --> 01:35:58.260]   I have to go. One, two, three.
+[01:35:59.180 --> 01:36:02.420]   So it's three. Yeah. The first guess is right. So there's two to the power.
+[01:36:05.660 --> 01:36:10.900]   Minus three. Right. That's our hour.
+[01:36:11.380 --> 01:36:14.900]   But getting there. So our exponent then.
+[01:36:18.980 --> 01:36:26.940]   Is 128 minus three which is 1 to 5.
+[01:36:27.580 --> 01:36:31.390]   So now we have to convert one two, five into binary to get the exponent out.
+[01:36:34.990 --> 01:36:41.790]   So this bit will be. This part here will be a part of our number zero at the beginning and another part by number.
+[01:36:42.150 --> 01:36:52.590]   But we need this this converted into binary. So my my way of doing these double things is to see it's the same width as we've seen before.
+[01:36:53.030 --> 01:36:59.230]   But this is just done in a slightly different way. 3216 and four.
+[01:37:00.670 --> 01:37:05.030]   Two and one okay. So there's 128 going to 125. No it's too big.
+[01:37:05.510 --> 01:37:09.590]   So it has to be a zero. Then.
+[01:37:10.270 --> 01:37:24.190]   Right 60 464 does go to 125 once. The remainder of 105 -64 was at 74, 8.944, 14, 24, 61 and 61 left over.
+[01:37:26.550 --> 01:37:30.610]   That's 61 left over which then what? 32 goes into that.
+[01:37:30.770 --> 01:37:36.050]   Let's subtract 32 from that is 32, 40, 52, 60.
+[01:37:36.370 --> 01:37:42.930]   It's 29, 29 has 16 goes into that 16.
+[01:37:43.650 --> 01:37:54.010]   26 to 7, 21. These 13. I'm going to get 13 eight goes into that once.
+[01:37:55.210 --> 01:38:01.170]   Reminder eight nine 1011 1213 five. So four goes into it with remainder one.
+[01:38:01.570 --> 01:38:05.890]   So two has nothing to do with any one left over. So that's that's actual number.
+[01:38:06.210 --> 01:38:12.330]   You could do it the other way. Just we can just, you know, done it very quickly.
+[01:38:12.810 --> 01:38:16.210]   But you can do the multiplication method and that gives us our number.
+[01:38:17.290 --> 01:38:28.390]   So that's our opponent. The actual number is zero followed by this thing, I.
+[01:38:31.270 --> 01:38:36.430]   Put it into little brackets here so you can actually identify it. It's now all of this starting from here.
+[01:38:36.670 --> 01:38:39.710]   We ignore the one on here.
+[01:38:41.630 --> 01:38:44.710]   And I've got too many. I've got too many zeros.
+[01:38:46.790 --> 01:39:02.510]   Okay. Does this make sense. So now I've got 12345, 6789 1011 1213 1415 1617 1818.
+[01:39:06.230 --> 01:39:14.670]   Excuse me. 1920, 21, 24, 26, 27, 28 to 930 and 3132.
+[01:39:16.030 --> 01:39:21.870]   So it should actually end here. But this this number here makes it round up a bit.
+[01:39:22.070 --> 01:39:25.210]   So that's the rounding issue gives you that number.
+[01:39:26.210 --> 01:39:29.410]   That's our number in here. So sorry. More elaborate than the other question.
+[01:39:30.010 --> 01:39:36.450]   And um, so if you look at the marking scheme, there's a little bit of generosity for the first one here and a little bit more.
+[01:39:36.930 --> 01:39:41.330]   Have you worked for the second one? Um, just to make sure that no people.
+[01:39:42.170 --> 01:39:45.490]   There's a way we have to make some questions easier. Some questions a little bit.
+[01:39:45.690 --> 01:39:50.690]   Take a little bit more effort to get the more marks so that it stratify people out a bit more.
+[01:39:50.850 --> 01:39:54.810]   So that's what's going on there in the real world. You know, this is a lot harder than the other one.
+[01:39:55.130 --> 01:39:59.690]   But you think it's worth way blocks.
+[01:40:00.090 --> 01:40:06.210]   Okay. Fair enough. Um, that's the way in which we try to sort of, um, stratify people a bit more.
+[01:40:06.450 --> 01:40:10.290]   So to get a bit more effort in to get those marks. Okay.
+[01:40:11.090 --> 01:40:14.610]   Any questions on. Yeah. Can we see the working again?
+[01:40:15.250 --> 01:40:19.490]   Oh, yes. Which part? The this part. You know, that one is clear, actually.
+[01:40:19.810 --> 01:40:24.340]   But why in the scientific notation we have an extra pair of zeros in there.
+[01:40:24.660 --> 01:40:28.820]   So for here. Yes. So what would the notation you need to.
+[01:40:29.380 --> 01:40:32.740]   Oh, no. This this is a mistake. All right. Yeah. I mean, making a typo.
+[01:40:33.100 --> 01:40:38.620]   Thank you. Yeah. So basically what we do is you have to scientific notation, you have to have one of the digits.
+[01:40:41.540 --> 01:40:45.220]   Above the decimal point. And then it's to the power.
+[01:40:45.980 --> 01:40:50.100]   That's always the way in which you do it. So it's the very first non-zero digits when you want.
+[01:40:50.780 --> 01:40:53.980]   So you can shift it by 248 basically.
+[01:40:54.900 --> 01:40:58.340]   So this is this number here divided by eight is this number.
+[01:40:58.900 --> 01:41:03.980]   This is what we're doing at this is what two to power minus three is. That's so that's what we're doing there.
+[01:41:04.580 --> 01:41:13.220]   Um and it's this three that we're interested in. And we have to do the, the, the minor which we store.
+[01:41:13.620 --> 01:41:17.820]   The exponent is that we don't have any negative numbers. We always add up at 128 to it.
+[01:41:18.180 --> 01:41:25.400]   This gives us our 125, which is the thing we actually have to convert into binary, which is the piece that we are doing later right here.
+[01:41:26.160 --> 01:41:30.440]   So this is the and then just combine it all together and it's all plugging in.
+[01:41:30.720 --> 01:41:36.320]   And then we're just going to remember this part because this we don't need to remember this one because it's always going to be one.
+[01:41:37.480 --> 01:41:43.440]   Um so then you have to remember the everything that digits is to save another bit by doing that.
+[01:41:43.600 --> 01:41:50.240]   And that's what gives us our result. Okay. But there's a few elaborate steps in that.
+[01:41:50.400 --> 01:41:55.840]   But that's that's the work you have to do to get that that question. Okay.
+[01:41:56.000 --> 01:42:01.720]   Any other questions on your Mac representation and line rate.
+[01:42:02.080 --> 01:42:07.080]   Decimal conversion. Okay. So that's that's part is then done.
+[01:42:07.360 --> 01:42:10.680]   We're finished with that lecture and then we can move on.
+[01:42:12.360 --> 01:42:16.200]   The statistics part starts here.
+[01:42:31.500 --> 01:42:34.900]   Identify the following data as either time series or cross-sectional.
+[01:42:35.580 --> 01:42:42.620]   Explain your reasoning. 20 the 2017 CEO compensation the 500 largest US companies.
+[01:42:43.140 --> 01:42:46.900]   What would that be? Time series or cross-sectional?
+[01:42:50.100 --> 01:42:53.340]   Need to know what the definitions. Cross-sectional.
+[01:42:55.340 --> 01:43:02.060]   Yep. That's it. Cross-sectional. Thank you. Um, because it's all in a same point of time, just different companies.
+[01:43:02.620 --> 01:43:03.340]   That's what we've got there.
+[01:43:04.700 --> 01:43:16.580]   Come on to ask then question two, part two the annual compensation of the CEO for Coca Cola Enterprises from 2010 to 2017 is 2056 time series,
+[01:43:17.000 --> 01:43:21.640]   because it's just literally one, one person over number of weeks.
+[01:43:22.040 --> 01:43:32.520]   So let's put that into my answer sheet, which is question three a, um, sectional spell.
+[01:43:35.480 --> 01:43:42.280]   Box. For the.
+[01:43:44.960 --> 01:43:49.440]   Same time point two is time series.
+[01:43:52.520 --> 01:43:58.600]   As later. Well, that's, um.
+[01:44:00.360 --> 01:44:03.440]   Stable. Yes. Okay. That's something.
+[01:44:03.880 --> 01:44:07.440]   Something like that. Okay, so you've got the answer and an explanation.
+[01:44:09.120 --> 01:44:13.320]   Or there's ever a situation where it's like a very simple binary. Yes.
+[01:44:13.680 --> 01:44:17.900]   No time series. No time series. Just saying.
+[01:44:18.300 --> 01:44:19.380]   One looks to me like a guess.
+[01:44:19.860 --> 01:44:27.900]   So you know, you need to say something a little bit just to give me some justification, because otherwise, um, I can't really accept it.
+[01:44:28.020 --> 01:44:32.020]   So although I do say I try to mark the block, I do have to believe that you wrote.
+[01:44:32.460 --> 01:44:35.860]   And, you know, overall, the guess is not going to get any marks on it.
+[01:44:37.700 --> 01:44:43.420]   So especially when there's a limited number of choices, you need to need to give me something more.
+[01:44:44.660 --> 01:44:48.660]   Uh, yeah. Okay. Right. What level of measurement?
+[01:44:49.340 --> 01:44:54.100]   Nominal ordinal interval ratio is appropriate for the film rating system that you see in a TV guide.
+[01:44:54.580 --> 01:44:59.980]   One star, two star, three stars. Explain your reasoning for that ordinal.
+[01:45:01.820 --> 01:45:08.500]   Yeah, that's that's an ordinal. There's a ranking. And then we have to say why we think it's just ordinal.
+[01:45:12.660 --> 01:45:18.110]   Then it's no it's not an interval because there is no, um, meaningful description of the distances.
+[01:45:19.430 --> 01:45:24.310]   It's just, uh, one is bigger than the other, but you don't know by how much. That's right.
+[01:45:24.550 --> 01:45:28.070]   Yeah. And that is an order.
+[01:45:28.310 --> 01:45:34.350]   So it cannot be simply categorical. So there's a clear ranking of these things that's also ordinal.
+[01:45:34.950 --> 01:45:40.870]   I can spell ordinal. I don't remove marks as typos or spelling mistakes.
+[01:45:41.870 --> 01:45:50.630]   No issues with that. Okay. Um, there's a clear ranking, but, um, yeah, it is not interval.
+[01:45:55.670 --> 01:46:08.790]   Uh. We talked about the gaps are not obviously equal or something like that of B or.
+[01:46:12.190 --> 01:46:15.210]   Something like that. You know, as long as you say something and.
+[01:46:19.290 --> 01:46:28.290]   That'll be honest for that job. Good. The next question is a drawing question, and it's a good one question here,
+[01:46:28.570 --> 01:46:33.890]   because I don't want expecting to have rulers and to draw precise pictures.
+[01:46:34.570 --> 01:46:39.970]   They're meant to be sketches. So um, so the word keyword is a sketch.
+[01:46:40.690 --> 01:46:45.210]   So schools on an accounting exam range from 42 to 96 with quartiles.
+[01:46:46.050 --> 01:46:58.570]   Q1 61 Q2 at 77. Q3 at 85 gets a simple box block which is a five number summary without faces, using a clearly labelled x axis and describe its shape.
+[01:46:58.890 --> 01:47:06.690]   Skewed. Left. Skewed right. Symmetrical. Screwed. Screwed right. So.
+[01:47:09.850 --> 01:47:23.750]   Let's go and do some drawing. Okay.
+[01:47:24.070 --> 01:47:30.590]   So we need an x axis. And. Such this.
+[01:47:37.950 --> 01:47:43.950]   Allow me to put that. I'm going to draw it myself.
+[01:47:45.030 --> 01:47:48.670]   Terrible x. Okay. There we go. Then we need um.
+[01:47:51.670 --> 01:47:55.750]   Our boxplot. Looks like this.
+[01:47:55.910 --> 01:48:04.430]   So. I'm drawing my drawing.
+[01:48:04.990 --> 01:48:09.230]   Okay. Then they'll just make it clear what we're saying. Looks like the best.
+[01:48:13.850 --> 01:48:17.850]   So the night is 42 to 96. It's 42 here.
+[01:48:21.370 --> 01:48:25.570]   96 here. Right.
+[01:48:26.290 --> 01:48:29.530]   And then we have Pew pew. One is 61.
+[01:48:30.290 --> 01:48:36.970]   So that's here. Uh, Q3 is 85.
+[01:48:37.690 --> 01:48:46.570]   That's here. And Q2 is 77 I get that.
+[01:48:48.170 --> 01:48:52.050]   Yeah 77. Okay.
+[01:48:53.530 --> 01:48:56.810]   That's my drawing. Uh that's it.
+[01:48:57.290 --> 01:49:02.010]   So and that's good enough. Uh, as a drawing, it represents everything.
+[01:49:02.450 --> 01:49:05.530]   We've got the ends at 96 and 42.
+[01:49:06.290 --> 01:49:17.500]   We've got the got all the local relevant locations, and then all we need to do is say, what do we know about the distribution?
+[01:49:23.060 --> 01:49:28.380]   Skewed to the left. Skewed. Well, which way around do you think it's skewed?
+[01:49:29.940 --> 01:49:33.900]   It's heavier to the left and hence the issue.
+[01:49:34.140 --> 01:49:40.340]   That way people often get it the other way around. So this is um, this is skewed to the.
+[01:49:44.460 --> 01:49:51.740]   Median is to to the right.
+[01:49:55.340 --> 01:50:00.380]   Okay. So that's what it is.
+[01:50:00.700 --> 01:50:05.420]   That's just definitions. But that picture there is absolutely perfect okay.
+[01:50:07.040 --> 01:50:15.200]   Anything like that would be great. So a sketch with a pen doesn't have to be at all perfect with straight lines.
+[01:50:21.920 --> 01:50:27.320]   The only key thing would be to make sure that your median is is moved over enough.
+[01:50:28.440 --> 01:50:36.320]   Now, the only thing that I don't think I have properly, but it doesn't have to be exact at all.
+[01:50:38.200 --> 01:50:42.400]   Any questions on that? That's just a quick definition of the.
+[01:51:06.980 --> 01:51:14.420]   That solution has it nicely, nicely printed out. You know, that's not not, not at all the way I would expect it.
+[01:51:14.500 --> 01:51:18.620]   So you don't have to bring a rule if you don't want to take one. Um, okay.
+[01:51:19.140 --> 01:51:31.860]   Now on to the half of a set of parts are manufactured by machine A and half by machine B, 4% of all the parts are defective.
+[01:51:33.460 --> 01:51:36.460]   6% of the parts are manufactured by machine A are defective.
+[01:51:37.900 --> 01:51:42.740]   Find the probability that a part was manufactured on A given that the part is defective.
+[01:51:43.340 --> 01:51:50.820]   Explain your reason. So all this kind of talk about, given this, uh, probability given this thing versus, uh, something.
+[01:51:51.660 --> 01:52:00.180]   Um, so in this case, you've got a machine, probably it's, um, defective, given it's a machine, a or given, uh, we have a defective part.
+[01:52:00.540 --> 01:52:04.520]   Was it generated by machine A? This is all conditional probability ideas so listed.
+[01:52:05.240 --> 01:52:09.760]   When you see something like this, you should start thinking, yeah, this is something maybe to do with Bayes theorem.
+[01:52:10.120 --> 01:52:19.840]   And the whole essence of these problems is to actually most is to write it down and be able to say what's actually happening.
+[01:52:21.160 --> 01:52:32.200]   So we have don't need all this probability of a probability of of, of machine A is a half and machine B half.
+[01:52:32.480 --> 01:52:35.680]   And we know that. Plus there it's exclusive.
+[01:52:38.800 --> 01:52:57.880]   Then we have. We have probability of what of defective is we say said six is six 100.
+[01:52:59.000 --> 01:53:04.360]   We've got that. Then we have. Um.
+[01:53:06.400 --> 01:53:09.400]   Um, no. So I've got that, um. Detective?
+[01:53:09.960 --> 01:53:16.280]   Yep. That's it. And then it says this is a critical one.
+[01:53:16.640 --> 01:53:20.040]   6% of parts manufactured on machine are defective.
+[01:53:20.760 --> 01:53:27.840]   So probability of defective given generated at the was the one that created it.
+[01:53:28.640 --> 01:53:36.040]   Um, this is 6/100. Then the question asks, given that you've got a defective part.
+[01:53:37.840 --> 01:53:41.280]   Well, the problem is that the part was manufactured on machine and given it's a defective part.
+[01:53:41.560 --> 01:53:49.840]   So we want then we want is this we want, um, uh, given it's defective, it's that way round.
+[01:53:50.680 --> 01:53:53.840]   Okay. So that's what we've been asked to compute, right.
+[01:53:54.120 --> 01:54:06.080]   So that's setting all the scene. And for this one, it's actually fairly straightforward because this then is the Bayes theorem, which is on our notes.
+[01:54:06.440 --> 01:54:12.320]   The more more extreme version of it's on there. It's gotten that Bayes theorem is there.
+[01:54:12.760 --> 01:54:19.360]   The the full version is this one divided by um, basically a banded out.
+[01:54:19.600 --> 01:54:23.640]   This is the actual the the more complete version.
+[01:54:23.960 --> 01:54:26.040]   But we need the final question is actually a lot simpler.
+[01:54:29.720 --> 01:54:44.720]   This question is uh, any um given a times pi divided by um, uh, PD that's the that's what we need to do for that.
+[01:54:46.640 --> 01:54:52.600]   And we know everything which equals PD given a is 6/100.
+[01:54:58.480 --> 01:55:06.080]   He is a half. I.
+[01:55:11.760 --> 01:55:17.440]   Think just one. But then the other one is divided by PD, which is then divide by.
+[01:55:20.120 --> 01:55:37.840]   84 and hundredths. Which then equals well six hundredths times one half is 3/100, and dividing by 4/100 is the same as multiplying by.
+[01:55:40.560 --> 01:55:44.840]   100 divided by four. Like that.
+[01:55:46.240 --> 01:55:49.440]   That equals three quarters. That's the answer.
+[01:55:55.120 --> 01:56:00.240]   In a case like this. I mean, in this case, obviously presenting the Bayes theorem is the easiest one.
+[01:56:01.480 --> 01:56:07.360]   Answering with a contingency table is a valid option or not really a contingency.
+[01:56:08.000 --> 01:56:13.480]   If you wanted to build a contingency table. Um, I mean, I agree that in this case this is the easiest way.
+[01:56:13.600 --> 01:56:19.960]   No, but. Well, if you want to I mean, contingency tables are helpful to understand what's going on with the data.
+[01:56:20.760 --> 01:56:23.800]   If that's useful, then that that will be a helpful thing to do.
+[01:56:24.000 --> 01:56:27.880]   And you know, there are other questions involving contingency tables as well.
+[01:56:28.120 --> 01:56:35.000]   So that would be contingent tables are a good thing to know about definitely because they really underpin everything about joint probability,
+[01:56:35.920 --> 01:56:41.920]   the the unconditional probability, the conditional probabilities and how they relate is all in the convincing table.
+[01:56:42.200 --> 01:56:45.440]   So I certainly strongly recommend you to know your convention.
+[01:56:48.240 --> 01:56:55.400]   Thank you. Okay. Questions on that.
+[01:56:58.720 --> 01:57:04.800]   Mostly it's about coming up to read the question and notice where where their district probabilities,
+[01:57:05.400 --> 01:57:11.120]   where their conditional probabilities and which way round they are. Okay.
+[01:57:15.960 --> 01:57:22.720]   Final question then E is a simple one on number of combinations in a certain state.
+[01:57:23.080 --> 01:57:28.360]   United States car license plates consist of three letters A to Z, followed by three digits.
+[01:57:28.880 --> 01:57:33.120]   How many different plates can be issued? So the first one is A to Z.
+[01:57:33.320 --> 01:57:40.840]   That's 26 possibilities for the first character. Then there's 26 for the next character, which is a3 z.
+[01:57:41.640 --> 01:57:47.000]   Then it's 26 for the next character, and then it's what are the digits?
+[01:57:47.400 --> 01:57:53.730]   From that point on, 0 to 9 is ten possible outcomes for that, ten for the next, and finally ten temper, Max.
+[01:57:53.930 --> 01:57:59.490]   And that is the actual answer. You can work that out if you want to put a calculator with you.
+[01:58:00.290 --> 01:58:03.450]   Uh, leave it like that and I'll be happy with that as well.
+[01:58:04.170 --> 01:58:09.090]   Explains exactly what we are aiming for. That's the answer for that one.
+[01:58:10.250 --> 01:58:13.970]   It's just a number of different possible unique, uh, license plates you can generate.
+[01:58:15.770 --> 01:58:18.770]   Like the first letter could be A through to Z.
+[01:58:23.010 --> 01:58:26.450]   Six the first character. 26 possible characters.
+[01:58:26.890 --> 01:58:29.890]   The second letter. 26. Third letter.
+[01:58:30.530 --> 01:58:33.970]   Then it goes down into tens for each unique character.
+[01:58:34.410 --> 01:58:41.610]   So that's the total number, which apparently is if I can put my solution somewhere, I've got the pages all mixed up now.
+[01:58:52.170 --> 01:58:59.210]   But you need to see that. That's fine. 2 to 3 times ten to the power.
+[01:59:04.090 --> 01:59:07.690]   Play works out to be. What's about 17?
+[01:59:08.610 --> 01:59:16.730]   17 million. Okay.
+[01:59:18.610 --> 01:59:27.250]   That's the whole question. One question. Sorry. First, uh, the first stuff that we did in statistics.
+[01:59:29.450 --> 01:59:32.250]   Okay. Any questions on that?
+[01:59:33.170 --> 01:59:45.290]   First to our first two lectures, one to final one, which is about probability distributions, regression and hypothesis testing.
+[01:59:49.010 --> 01:59:52.050]   Then, um, in the Ardmore Hotel.
+[01:59:52.530 --> 01:59:58.250]   20% of customers pay by American Express card. Of the next ten customers, what is expected number?
+[01:59:58.570 --> 02:00:04.930]   Who's paid by American Express? What is the standard deviation? This is all about deciding which distribution that is.
+[02:00:08.610 --> 02:00:11.850]   Um for that. So.
+[02:00:16.210 --> 02:00:21.330]   This is a binomial problem. I've got 20% of the customers pay by max versus 1 in 20 chance.
+[02:00:21.810 --> 02:00:26.130]   Well, um, 1 in 5 chance of someone will pay by American Express.
+[02:00:27.210 --> 02:00:34.210]   Then it's about ten customers coming along, each one having a 1 in 5 chance of paying by by, uh, express.
+[02:00:34.770 --> 02:00:45.250]   So we know this is a. Question for a this is a binomial problem.
+[02:00:45.690 --> 02:00:49.970]   You can put it any way you like with success Probability.
+[02:00:55.970 --> 02:01:11.130]   20 to 20 over 100. N number of trials.
+[02:01:15.570 --> 02:01:20.570]   Is ten. So that's what we're trying to extract from the question.
+[02:01:22.770 --> 02:01:30.490]   And then we look that up on our cheat sheet which is here we have a look.
+[02:01:30.730 --> 02:01:34.850]   We scroll down and our distributions are all here. There's the binomial distribution.
+[02:01:40.130 --> 02:01:43.250]   Pi has a surface property. Remember that pi here is just a bit of notation.
+[02:01:44.770 --> 02:01:50.050]   Um, uh, it doesn't mean that the value pi, it's just a notation for the success probability and number other trials.
+[02:01:50.530 --> 02:01:56.610]   The mean is n times pi. Standard deviation is square root of n times pi times one minus pi.
+[02:01:56.810 --> 02:01:59.810]   So that's all we need. So the question asked us for.
+[02:02:02.610 --> 02:02:07.250]   What is expected number. Who will pay by max. That's the mean. And understand what that was.
+[02:02:07.970 --> 02:02:14.050]   And now. The expected number.
+[02:02:17.170 --> 02:02:28.170]   Is the mean which is n times p which is now ten times out of one.
+[02:02:29.010 --> 02:02:33.650]   Two equals two. So.
+[02:02:36.610 --> 02:02:48.690]   Then standard deviation. The square root of n p of one minus p.
+[02:02:51.730 --> 02:02:59.530]   Equals then square root of ten at ten times 0.2.
+[02:03:01.410 --> 02:03:04.890]   Times one minus point two.
+[02:03:06.530 --> 02:03:09.650]   Then simplify down to two. Um.
+[02:03:13.810 --> 02:03:17.610]   Two times one eight. Just 1.6.
+[02:03:20.290 --> 02:03:23.810]   Whatever that works out to be. Or if you leave it like that, I wouldn't be so.
+[02:03:26.810 --> 02:03:30.810]   I'd mark you down if you leave it into that form. I just need to work out a square root for that.
+[02:03:31.450 --> 02:03:34.570]   That's the standard deviation. That's a small question.
+[02:03:35.450 --> 02:03:43.490]   Reading the question of ask, answering what? What's being asked about and what is the situation that you have to apply the right formula?
+[02:03:43.970 --> 02:03:47.610]   Something like. Right.
+[02:03:54.650 --> 02:04:07.690]   Next question. The high fuel economy of the 2016 Lexus using premium fuel is a normally distributed random
+[02:04:08.090 --> 02:04:13.730]   variable with mean 27 miles per gallon and a standard deviation of 1.25 miles per gallon.
+[02:04:14.330 --> 02:04:18.850]   What is the standard error? The mean for a random sample of 16 Phillips by one driver.
+[02:04:21.370 --> 02:04:24.570]   Look at our cheat sheet for that. What's the standard error?
+[02:04:27.210 --> 02:04:32.850]   There it is. So it's simply for this one is.
+[02:04:38.410 --> 02:04:44.810]   The mean. Was this the standard deviation divided by b.
+[02:04:49.490 --> 02:04:53.970]   Error. Is.
+[02:04:56.850 --> 02:05:05.010]   Aggregation by the square root. And. Which then is.
+[02:05:07.810 --> 02:05:14.450]   Um. Deviation is 1.25 divided by square root of 16.
+[02:05:20.170 --> 02:05:25.970]   Was 1.25 divided by four. It's a quick peak.
+[02:05:27.370 --> 02:05:32.410]   Um. Um .3125. Okay.
+[02:05:34.010 --> 02:05:36.610]   And that's just a question about knowing the.
+[02:05:41.050 --> 02:05:47.210]   Appropriate form of use within the what interval would you expect the sample mean to form with 90% probability.
+[02:05:48.010 --> 02:05:52.810]   So now we know that this standard error distribution is a normally distributed one.
+[02:05:54.490 --> 02:06:00.210]   So what. Actually what we need is the 90% region.
+[02:06:01.690 --> 02:06:09.050]   So going back to our picture of our cheat sheet here and here here's our normal distribution.
+[02:06:10.170 --> 02:06:14.730]   It's asking for the regions. It's not the outlier part.
+[02:06:15.050 --> 02:06:19.570]   It's saying 90% of the interval needs to be within a particular range.
+[02:06:20.450 --> 02:06:23.530]   And that is it is this picture here.
+[02:06:24.810 --> 02:06:30.690]   It's been on a monitor plus Z. So the middle area has to be 90% which then corresponds to 1.64.
+[02:06:33.330 --> 02:06:36.610]   So that's what we need for scaling.
+[02:06:37.570 --> 02:06:47.330]   But that tells us that that's the size it would need to take plus or minus one .6.5 for this for the standard the with the standard normal,
+[02:06:47.770 --> 02:06:53.730]   then we need to, um, apply it to our, um, situation.
+[02:06:54.770 --> 02:06:59.210]   So it's now it's going to be um, with a lot of values.
+[02:06:59.530 --> 02:07:02.570]   Now already the mean is 27.0.
+[02:07:03.770 --> 02:07:08.930]   So it's going to be um, 27.0 plus or minus.
+[02:07:12.130 --> 02:07:23.050]   0.45. 1.645 times our standard error.
+[02:07:24.690 --> 02:07:29.210]   Uh, which is going to be this thing here, whatever that was exactly like that.
+[02:07:30.050 --> 02:07:34.490]   And that will be our result, which is then, um.
+[02:07:37.290 --> 02:07:46.210]   It comes out to be plus or minus. Zero point.
+[02:07:50.610 --> 02:07:57.450]   Oh. That'll be the. That'll be the interval. What do you think the sample mean would fall in, given that what we have here.
+[02:07:57.730 --> 02:08:01.450]   This information we have here. You know, the mean is 27.
+[02:08:02.490 --> 02:08:06.250]   We have a standard deviation 1.25. I did sample 16 values.
+[02:08:07.410 --> 02:08:10.610]   We expect them to be the average of those.
+[02:08:10.930 --> 02:08:17.570]   We expect them to be within um in that particular range 90% of the time.
+[02:08:17.930 --> 02:08:22.730]   That's that's things you get every time you have 16 samples and you take the average one, that will be different.
+[02:08:23.170 --> 02:08:27.410]   There won't be precisely 27. I'll move around, but 90% of the time it will be within that range.
+[02:08:28.210 --> 02:08:32.930]   Okay. Any questions on that?
+[02:08:37.850 --> 02:08:43.970]   Okay. Well closing in on the end. One more on the hypothesis testing sort of area.
+[02:08:44.530 --> 02:08:50.170]   If you repeated our hypothesis test 1000 times, in other words, a thousand different samples from the same population,
+[02:08:50.850 --> 02:08:59.170]   how many times you'd expect to commit a type one error assuming a null hypothesis were true, and alpha is 0.050 .05.
+[02:09:00.730 --> 02:09:03.770]   So this comes back to our cheat sheet again.
+[02:09:06.010 --> 02:09:10.810]   Now what our definitions are here is type one error.
+[02:09:11.970 --> 02:09:16.410]   Actually here's this thing. Alpha property of rejecting the null when the null is true.
+[02:09:17.210 --> 02:09:26.330]   This is actually what I've just stated in the question. And it said the question says how many times do you expect to commit a type one error?
+[02:09:26.690 --> 02:09:33.530]   If the null hypothesis is true and alpha 0.5, this is actually the probability of actually getting it wrong.
+[02:09:33.890 --> 02:09:36.210]   Basically that's the that is the probability of getting a type one error.
+[02:09:37.290 --> 02:09:45.970]   So it's just saying there's something that occurs with a probability of 0.05 and you've got a thousand versions of it.
+[02:09:46.130 --> 02:09:58.930]   What's the what's the expected value in this case, it's simply. Um, so I see um, it's going to be 0.0, 0.05 times 1000.
+[02:09:59.730 --> 02:10:10.170]   That's, that's what the answer is for that, which is 50. But we can say a bit more I'd say that alpha is the probability.
+[02:10:13.850 --> 02:10:18.450]   Of a type of an error.
+[02:10:23.890 --> 02:10:30.570]   That the uh which is actually makes up there.
+[02:10:31.730 --> 02:10:37.610]   So. That's our result.
+[02:10:40.610 --> 02:10:43.730]   And that's a more of a definitional thing for this question as well.
+[02:10:46.170 --> 02:10:52.210]   Okay. Onwards to the last part.
+[02:10:52.570 --> 02:10:58.210]   Now is a regression question. Consider the following fitted regression.
+[02:10:58.810 --> 02:11:05.050]   Computer participation equals 15.73 plus 0.032 times the microprocessor speed,
+[02:11:06.130 --> 02:11:10.570]   where computer power dissipation is measured in watts and local processor speed is measured for megahertz.
+[02:11:11.370 --> 02:11:15.050]   Interpret the slope. We discussed this kind of idea before.
+[02:11:15.810 --> 02:11:23.090]   We talk about the slope is it's basically looking at this value here. This is a line and this is the so this is the gradient.
+[02:11:23.890 --> 02:11:26.970]   So when you talk about the slope is what do we know about it.
+[02:11:27.370 --> 02:11:35.250]   And for this part then it's um. For every increase.
+[02:11:40.290 --> 02:11:45.440]   For every increase of one megahertz.
+[02:11:48.260 --> 02:12:00.100]   That's what we have. In microprocessor speed. The power dissipation.
+[02:12:07.500 --> 02:12:11.700]   36. .00.0321.
+[02:12:17.820 --> 02:12:22.300]   That's it. That's that's the that's. We're just talking about the.
+[02:12:26.740 --> 02:12:34.740]   Talking about the gradient. Now what is the prediction of computer power dissipation if the microprocessor speed is 3000MHz.
+[02:12:35.900 --> 02:12:42.220]   This is just then a substitution. Actually can you actually work with the formula in this case?
+[02:12:43.300 --> 02:12:48.820]   Uh. Power dissipation. Equals.
+[02:12:53.020 --> 02:12:58.780]   15.73 plus 0.003.
+[02:13:00.700 --> 02:13:04.780]   Two times 3000. See, that's the formula.
+[02:13:06.540 --> 02:13:10.820]   We've got. To work that out.
+[02:13:12.780 --> 02:13:20.540]   You don't even have a quick look. Turns out to be one one equals 111.73.
+[02:13:23.140 --> 02:13:26.180]   What's what's the thing with the units in it?
+[02:13:26.300 --> 02:13:28.740]   There's actual units involved. What's good to put them in?
+[02:13:30.460 --> 02:13:36.900]   There's a simple calculation that there's a substitution into this line, which is what the line says finally.
+[02:13:37.500 --> 02:13:42.060]   Is the intercept meaningful. Remember, that's when we set this thing to zero.
+[02:13:44.020 --> 02:13:48.580]   So in that case, a microprocessor speed of zero has a power dissipation of 15.73W.
+[02:13:50.700 --> 02:13:55.620]   Um, perhaps. Well, yeah.
+[02:13:56.180 --> 02:14:00.020]   Is it? You have to say something sensible in that case.
+[02:14:00.220 --> 02:14:05.620]   Well, what does it mean to have zero zero, uh, process speed?
+[02:14:06.180 --> 02:14:10.780]   It could mean it could argue it either way. I, you know, I'm not sure what's going on there.
+[02:14:11.420 --> 02:14:18.860]   Um, the intercept means zero processor speed. Um, is unlikely for a computer.
+[02:14:19.540 --> 02:14:23.580]   I mean, I don't think I wouldn't buy a computer. Has zero processor speed.
+[02:14:23.860 --> 02:14:28.500]   I mean, you need to have a computer that actually does some work. Um, so.
+[02:14:30.300 --> 02:14:35.340]   So maybe not realistic for that reason. There's kind of two reasons why you think why it's not realistic.
+[02:14:36.140 --> 02:14:39.540]   Um, and so you can also think what the intercept is. I've got an odd value here.
+[02:14:40.940 --> 02:14:41.620]   It's a positive value.
+[02:14:42.020 --> 02:14:47.460]   If it had been a negative value, if this had been negative at this point here, for example, then it would be completely nonsensical.
+[02:14:48.380 --> 02:14:54.980]   So the point is there is power dissipation happening at zero. Um, so it's unlikely, but no good to happen.
+[02:14:55.300 --> 02:14:57.380]   So I could, I could you could answer that.
+[02:14:57.620 --> 02:15:04.140]   But either way, if you made a sensible statement and you made it clear what you knew by when, it's the intercept.
+[02:15:04.860 --> 02:15:08.500]   So if you knew what it meant and you could apply it in a way that is reasonable.
+[02:15:09.060 --> 02:15:11.300]   The thing about statistics is that there's a little bit of interpretation,
+[02:15:12.260 --> 02:15:22.940]   but zero speed for microprocessor is a broken machine, basically saying, okay, and then we're done.
+[02:15:23.460 --> 02:15:29.020]   That's it. Then we're at the end of the exam and you can go get a cup of coffee afterwards.
+[02:15:29.420 --> 02:15:33.020]   And I'll be very happy to believe it's finished. That's it.
+[02:15:33.180 --> 02:15:37.740]   So again, just remember check all the Check all the questions.
+[02:15:38.100 --> 02:15:47.780]   Please start and just start wherever you like. Um, and just saying you're going to get a booklet put on your motto to do all your work in.
+[02:15:48.580 --> 02:15:55.220]   If you're going to do any like, um, some write some little notes or something and want to do some work.
+[02:15:55.980 --> 02:16:00.940]   Do that at the end of it. So it's always there. I can even have a look at that too, just in case.
+[02:16:01.380 --> 02:16:04.740]   And if you don't worry, if you run out of space, just get another booklet.
+[02:16:05.620 --> 02:16:10.700]   It'll also say on the front of the booklet, I'll ask you for which questions you did and which you order.
+[02:16:11.820 --> 02:16:16.780]   Sometimes in my case, you started question one, then went on to question two, then came back to question one.
+[02:16:17.500 --> 02:16:21.940]   Make sure you make it very clear. Question one A is here and question one becomes later.
+[02:16:22.700 --> 02:16:27.300]   Then I can find it because otherwise it can get very messy if I don't know where all the parts are.
+[02:16:27.500 --> 02:16:30.580]   So you can do that last bit at the end where when example.
+[02:16:31.100 --> 02:16:37.580]   Let's put that in and that'd be great. Bring pens with you and a non programmable calculator.
+[02:16:39.020 --> 02:16:43.740]   And so you can just do the computations. Uh by that don't need a ruler.
+[02:16:44.540 --> 02:16:49.660]   And that will be it. And actually I will be there. Uh to begin at the beginning of the exam.
+[02:16:50.740 --> 02:16:54.780]   Um, the rules have changed. As of this week, they decided to change it.
+[02:16:54.940 --> 02:17:00.300]   So I will be there to begin with. Um, and it will be a strike going on, I believe.
+[02:17:00.740 --> 02:17:06.220]   So be a bit bit of a nightmare getting in. So I'm going to be in about half an hour before the start.
+[02:17:06.580 --> 02:17:14.420]   I'll be in by nine. Um, and, uh, yes, I've seen all then and have a good Christmas for New Year, and I'll see you in the in the new year.
+[02:17:15.420 --> 02:17:18.460]   Thank you. Thank you professor. Great Christmas.
+[02:17:19.740 --> 02:17:25.500]   Thanks, David. Thank you. Thanks so much. Thank you.
+[02:17:34.260 --> 02:17:35.180]   How do you feel about it?
