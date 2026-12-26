@@ -53,60 +53,60 @@ The wording below is taken from the real papers. Paper codes: **S** = sample, **
 
 | Wording on the paper | Papers | Go to |
 |---|---|---|
-| "Find all satisfying assignments … by using an appropriate truth-table" | S, 25, J26 | Find all satisfying assignments |
-| "Is the sentence ‘If … then …’ equivalent to ‘Either … or …’? Translate … truth-table" | A26 | Find all satisfying assignments (equivalence) |
-| "Which of these boolean expressions are in DNF form? Give a very brief reason" | S, 25, A26 | Decide whether a formula is in DNF |
-| "Write the formula … in full DNF" | J26 | Decide … or write it in DNF |
-| "Compute $1101_2-0011_2$ … 4 bit positive binary values" | J26, A26 | Subtract two 4-bit binary numbers |
-| "Find the decimal representation of the positive binary number $1001.1001_2$" | 25 | Convert between binary and decimal |
-| "… decimal number represented by this word assuming it is a two's complement integer" | S | Read a two's complement word |
-| "Compute the (single precision) IEEE 754 representation of … Show your working" | all five | Encode a number in IEEE 754 |
+| "Find all satisfying assignments … by using an appropriate truth-table" | S, 25, J26 | [[#Find all satisfying assignments with a truth table\|Find all satisfying assignments]] |
+| "Is the sentence ‘If … then …’ equivalent to ‘Either … or …’? Translate … truth-table" | A26 | [[#Find all satisfying assignments with a truth table\|Find all satisfying assignments]] (equivalence) |
+| "Which of these boolean expressions are in DNF form? Give a very brief reason" | S, 25, A26 | [[#Decide whether a formula is in DNF, or write it in DNF\|Decide whether a formula is in DNF]] |
+| "Write the formula … in full DNF" | J26 | [[#Decide whether a formula is in DNF, or write it in DNF\|Decide … or write it in DNF]] |
+| "Compute $1101_2-0011_2$ … 4 bit positive binary values" | J26, A26 | [[#Subtract two 4-bit binary numbers\|Subtract two 4-bit binary numbers]] |
+| "Find the decimal representation of the positive binary number $1001.1001_2$" | 25 | [[#Convert between binary and decimal\|Convert between binary and decimal]] |
+| "… decimal number represented by this word assuming it is a two's complement integer" | S | [[#Read a two's complement word\|Read a two's complement word]] |
+| "Compute the (single precision) IEEE 754 representation of … Show your working" | all five | [[#Encode a number in IEEE 754 single precision\|Encode a number in IEEE 754]] |
 
 **Question 2**
 
 | Wording on the paper | Papers | Go to |
 |---|---|---|
-| "Compute / Solve the following expressions involving matrices, vectors and scalars" | all five | Compute matrix and vector expressions |
-| "Compute for each vector the corresponding eigenvalue. Describe your general approach" | J26, A26 | Find the eigenvalue of a given eigenvector |
-| "Compute the eigenvector for the eigenvalue 9 using the method from the lecture" | 24 | Find the eigenvectors for a given eigenvalue |
-| "Construct the matrix P / D and explain how you constructed it"; "Write down the matrix D" | S, 24, J26, A26 | Build P and D |
-| "Explain how you would compute $P^{-1}$ using the method from the lecture" | J26, A26 | Build P and D (the $P^{-1}$ explanation) |
-| "Does A have a spectral decomposition? In what way does it differ …?" | 24, 25 | Also know — matrices (spectral decomposition) |
-| "Compute the matrix A" (from its eigendecomposition; take out the ⅓ first) | 25 | Compute matrix and vector expressions |
-| "Describe the properties of the three matrices … of an $m\times n$ matrix" | S, 25 | Work with an SVD (to describe it) |
-| "Compute the matrix M" / "largest absolute value in $M-M_1$ … why of interest?" | S, 25 | Work with an SVD |
-| "Which two relationships must A, x, y and σ fulfill … what dimensions?" | 24 | Work with an SVD (missing σ or vector) |
+| "Compute / Solve the following expressions involving matrices, vectors and scalars" | all five | [[#Compute matrix and vector expressions\|Compute matrix and vector expressions]] |
+| "Compute for each vector the corresponding eigenvalue. Describe your general approach" | J26, A26 | [[#Find the eigenvalue of a given eigenvector\|Find the eigenvalue of a given eigenvector]] |
+| "Compute the eigenvector for the eigenvalue 9 using the method from the lecture" | 24 | [[#Find the eigenvectors for a given eigenvalue\|Find the eigenvectors for a given eigenvalue]] |
+| "Construct the matrix P / D and explain how you constructed it"; "Write down the matrix D" | S, 24, J26, A26 | [[#Build P and D, and explain how to get P⁻¹\|Build P and D]] |
+| "Explain how you would compute $P^{-1}$ using the method from the lecture" | J26, A26 | [[#Build P and D, and explain how to get P⁻¹\|Build P and D]] (the $P^{-1}$ explanation) |
+| "Does A have a spectral decomposition? In what way does it differ …?" | 24, 25 | [[#Also know — matrices\|Also know — matrices]] (spectral decomposition) |
+| "Compute the matrix A" (from its eigendecomposition; take out the ⅓ first) | 25 | [[#Compute matrix and vector expressions\|Compute matrix and vector expressions]] |
+| "Describe the properties of the three matrices … of an $m\times n$ matrix" | S, 25 | [[#Work with a singular value decomposition (SVD)\|Work with an SVD]] (to describe it) |
+| "Compute the matrix M" / "largest absolute value in $M-M_1$ … why of interest?" | S, 25 | [[#Work with a singular value decomposition (SVD)\|Work with an SVD]] |
+| "Which two relationships must A, x, y and σ fulfill … what dimensions?" | 24 | [[#Work with a singular value decomposition (SVD)\|Work with an SVD]] (missing σ or vector) |
 
 **Question 3**
 
 | Wording on the paper | Papers | Go to |
 |---|---|---|
-| "State the data type (categorical, discrete numerical, continuous numerical) and measurement level … explain your reasoning" | 24, 25, J26, A26 | State the data type and level |
-| "Identify the data as time series or cross-sectional" | S | Also know — data and probability |
-| "By considering the data type and measurement level, explain whether [mode / median / mean] is appropriate … if so, compute" | J26 | Choose and compute the mean, median and mode |
-| "Compute the mean, median and mode"; "… mean and IQR. Are both sensible?" | 24, 25, A26 | Choose and compute the mean, median and mode |
-| "Sketch a simple box plot … describe its shape" | S | Sketch a box plot |
-| "Contingency table … some entries are missing … You are told $P(\cdot\mid\cdot)=\dots$. Fill in all missing entries" | 24, J26, A26 | Fill in a contingency table |
-| "Construct a contingency table … Is it possible to complete? If not, complete as much as possible" | 25 | Fill in a contingency table |
-| "Find the probability that … given that …" (the reverse of what's given) | S | Reverse a conditional probability |
-| "How many different [plates] can be issued?" | S | Also know — data and probability (counting) |
+| "State the data type (categorical, discrete numerical, continuous numerical) and measurement level … explain your reasoning" | 24, 25, J26, A26 | [[#State the data type and level of measurement\|State the data type and level]] |
+| "Identify the data as time series or cross-sectional" | S | [[#Also know — data and probability\|Also know — data and probability]] |
+| "By considering the data type and measurement level, explain whether [mode / median / mean] is appropriate … if so, compute" | J26 | [[#Choose and compute the mean, median and mode\|Choose and compute the mean, median and mode]] |
+| "Compute the mean, median and mode"; "… mean and IQR. Are both sensible?" | 24, 25, A26 | [[#Choose and compute the mean, median and mode\|Choose and compute the mean, median and mode]] |
+| "Sketch a simple box plot … describe its shape" | S | [[#Sketch a box plot and describe its shape\|Sketch a box plot]] |
+| "Contingency table … some entries are missing … You are told $P(\cdot\mid\cdot)=\dots$. Fill in all missing entries" | 24, J26, A26 | [[#Fill in a contingency table with missing entries\|Fill in a contingency table]] |
+| "Construct a contingency table … Is it possible to complete? If not, complete as much as possible" | 25 | [[#Fill in a contingency table with missing entries\|Fill in a contingency table]] |
+| "Find the probability that … given that …" (the reverse of what's given) | S | [[#Reverse a conditional probability (Bayes)\|Reverse a conditional probability]] |
+| "How many different [plates] can be issued?" | S | [[#Also know — data and probability\|Also know — data and probability]] (counting) |
 
 **Question 4**
 
 | Wording on the paper | Papers | Go to |
 |---|---|---|
-| "Sort the scatterplots … in order of their linear correlation. Explain" | J26, A26 | Sort scatterplots by correlation |
-| "Explain whether or not it represents a CDF" | 25 | Also know — distributions and tests |
-| "What hypotheses would you use to test for underfilling / to determine if the aim is met?" | 24, 25, J26, A26 | Write the hypotheses |
-| "How many samples are needed to be able to reject at α = 0.05 if the true mean were …?" | 25, J26, A26 | Find the sample size needed to reject |
-| "Define Type I and Type II errors for this scenario, and compare the costs" | 24 | Also know — distributions and tests |
+| "Sort the scatterplots … in order of their linear correlation. Explain" | J26, A26 | [[#Sort scatterplots by correlation\|Sort scatterplots by correlation]] |
+| "Explain whether or not it represents a CDF" | 25 | [[#Also know — distributions and tests\|Also know — distributions and tests]] |
+| "What hypotheses would you use to test for underfilling / to determine if the aim is met?" | 24, 25, J26, A26 | [[#Write the hypotheses\|Write the hypotheses]] |
+| "How many samples are needed to be able to reject at α = 0.05 if the true mean were …?" | 25, J26, A26 | [[#Find the sample size needed to reject\|Find the sample size needed to reject]] |
+| "Define Type I and Type II errors for this scenario, and compare the costs" | 24 | [[#Also know — distributions and tests\|Also know — distributions and tests]] |
 | "… how many times would you expect to commit a Type I error?" | S | $\alpha\times$ the number of tests |
-| "Which company charges more per [mile / day]?"; "Which company would you choose for …?" | J26, A26 | Read and compare straight lines |
-| "Interpret the slope"; "Is the intercept meaningful?"; "Is it sensible to use this formula for …?" | S, 24 | Read and compare straight lines |
-| "Estimate the regression equation [and $R^2$] from the image" | 25 | Read and compare straight lines; Also know ($R^2$) |
-| "Normal with mean zero … $P(x>0.1)=0.05$, compute $P(-0.1<x<0.1)$" | 24 | Also know (normal symmetry) |
-| "expected number … standard deviation" (a fixed number of yes/no trials) | S | Also know (binomial) + formula sheet |
-| "standard error of the mean"; "within what interval … with 90 percent probability" | S | Also know (standard error) + the z table |
+| "Which company charges more per [mile / day]?"; "Which company would you choose for …?" | J26, A26 | [[#Read and compare straight lines\|Read and compare straight lines]] |
+| "Interpret the slope"; "Is the intercept meaningful?"; "Is it sensible to use this formula for …?" | S, 24 | [[#Read and compare straight lines\|Read and compare straight lines]] |
+| "Estimate the regression equation [and $R^2$] from the image" | 25 | [[#Read and compare straight lines\|Read and compare straight lines]]; [[#Also know — distributions and tests\|Also know]] ($R^2$) |
+| "Normal with mean zero … $P(x>0.1)=0.05$, compute $P(-0.1<x<0.1)$" | 24 | [[#Also know — distributions and tests\|Also know]] (normal symmetry) |
+| "expected number … standard deviation" (a fixed number of yes/no trials) | S | [[#Also know — distributions and tests\|Also know]] (binomial) + formula sheet |
+| "standard error of the mean"; "within what interval … with 90 percent probability" | S | [[#Also know — distributions and tests\|Also know]] (standard error) + the z table |
 
 ---
 
@@ -250,7 +250,7 @@ With 4 bits the range is −8 to +7. A carry out of the top bit is **not** an ov
 
 The layout is: 1 sign bit, then 8 exponent bits, then 23 fraction bits (Lecture 5 Part 3). The exponent is stored with **127 added**. The 2026 papers print the hint "127 is 01111111".
 
-![[afods-ieee.svg]]
+![[afods-ieee.svg|620]]
 
 1. **Sign:** positive → 0, negative → 1.
 2. **Binary:** write the number in binary. For the fraction part, use the multiply-by-2 method above.
@@ -491,7 +491,7 @@ A box plot draws the five numbers: minimum, $Q_1$, median, $Q_3$, maximum (Stats
 5. Name the shape, with the reason: a median to the right of the centre means skewed **left**.
 
 > [!example] David's sketch (sample paper: 42, 61, 77, 85, 96)
-> ![[afods-boxplot.svg]]
+> ![[afods-boxplot.svg|560]]
 > Skewed left: the median is to the right of the centre.
 
 ## Fill in a contingency table with missing entries
@@ -617,7 +617,7 @@ Use this when $\sigma$ is known (Stats Sec 4.2).
 
 A line is $y=b_0+b_1x$ (Stats Sec 4.3, 00:10:26).
 
-![[afods-line.svg]]
+![[afods-line.svg|420]]
 
 - **Slope $b_1$:** how much $y$ changes for each extra 1 unit of $x$. "Charges more per mile" means the bigger slope.
 - **Intercept $b_0$:** the value of $y$ when $x=0$. It is meaningful only if $x=0$ is realistic and inside the data.
