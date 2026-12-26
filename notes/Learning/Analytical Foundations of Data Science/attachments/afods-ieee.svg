@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="122.4pt" viewBox="0 0 648 122.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T18:51:02.724607</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 122.4 
+L 648 122.4 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.509302 68.245714 
+L 69.948837 68.245714 
+L 69.948837 16.577143 
+L 15.509302 16.577143 
+z
+" clip-path="url(#pc653a98eee)" style="fill: #f3d9d6; stroke: #1f2d3d; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 69.948837 68.245714 
+L 215.12093 68.245714 
+L 215.12093 16.577143 
+L 69.948837 16.577143 
+z
+" clip-path="url(#pc653a98eee)" style="fill: #d6e4f3; stroke: #1f2d3d; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 215.12093 68.245714 
+L 632.490698 68.245714 
+L 632.490698 16.577143 
+L 215.12093 16.577143 
+z
+" clip-path="url(#pc653a98eee)" style="fill: #e3f0d8; stroke: #1f2d3d; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(32.392351 39.477823)">sign</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(31.43532 51.480557)">1 bit</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(118.978634 39.477432)">exponent</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(128.636446 51.480166)">8 bits</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(404.599564 39.477823)">fraction</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(406.726126 51.480557)">23 bits</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(29.463914 88.66844)">0 = +</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(29.463914 99.470198)">1 = −</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="142.534884" y="94.069671" transform="rotate(-0 142.534884 94.069671)">stored = e + 127</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(363.568392 88.66844)">the bits after the leading 1</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'" transform="translate(366.731751 99.470901)">(the 1 itself is not stored)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc653a98eee">
+   <rect x="11.88" y="11.88" width="624.24" height="98.64"/>
+  </clipPath>
+ </defs>
+</svg>

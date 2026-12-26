@@ -250,14 +250,7 @@ With 4 bits the range is −8 to +7. A carry out of the top bit is **not** an ov
 
 The layout is: 1 sign bit, then 8 exponent bits, then 23 fraction bits (Lecture 5 Part 3). The exponent is stored with **127 added**. The 2026 papers print the hint "127 is 01111111".
 
-```text
- ┌──────┬──────────────┬────────────────────────────┐
- │ sign │   exponent   │             fraction              │
- │ 1 bit│    8 bits    │             23 bits               │
- └──────┴──────────────┴────────────────────────────┘
-  0 = +       e + 127      the bits after the leading 1
-  1 = −                    (the 1 itself is not stored)
-```
+![[afods-ieee.svg]]
 
 1. **Sign:** positive → 0, negative → 1.
 2. **Binary:** write the number in binary. For the fraction part, use the multiply-by-2 method above.
@@ -498,13 +491,7 @@ A box plot draws the five numbers: minimum, $Q_1$, median, $Q_3$, maximum (Stats
 5. Name the shape, with the reason: a median to the right of the centre means skewed **left**.
 
 > [!example] David's sketch (sample paper: 42, 61, 77, 85, 96)
-> ```text
->                        ┌───────────────┬───────┐
->     ───────────────────┤               │       ├───────────
->                        └───────────────┴───────┘
->     ├──────────────────┼───────────────┼───────┼──────────┤  Score
->     42                 61              77      85         96
-> ```
+> ![[afods-boxplot.svg]]
 > Skewed left: the median is to the right of the centre.
 
 ## Fill in a contingency table with missing entries
@@ -574,14 +561,7 @@ flowchart LR
 
 The correlation $r$ runs from −1 to +1 (Stats 1.3, 00:32:00).
 
-```text
-  r ≈ −1        r < 0, loose     r ≈ 0          r > 0, loose     r ≈ +1
-  •              •   •           •    •             •  •              •
-    •             •  •  •          •  •  •         •  •  •           •
-      •          •   •   •        •   •  •      •  •   •          •
-        •              •  •        •  •  •      •  •             •
-  tight fall     loose fall       no pattern     loose rise       tight rise
-```
+![[afods-scatter.svg]]
 
 1. Look at the **direction**: falling means negative, rising means positive.
 2. Look at **how tight** the points are: a tight line is near ±1, a loose cloud is near 0.
@@ -603,14 +583,7 @@ For other values of α, use the critical-value table on page 2 of the formula sh
 
 **Where the rejection region sits** (the same pictures are on page 2 of the formula sheet):
 
-```text
-  LEFT-TAILED  (H1: μ < μ0)      TWO-TAILED  (H1: μ ≠ μ0)       RIGHT-TAILED  (H1: μ > μ0)
-        .-"""-.                         .-"""-.                         .-"""-.
-      /         \                     /         \                     /         \
-  ███/           \___           ███/           \███           ___/           \███
-  reject │                       reject │         │ reject                   │ reject
-      −1.645                        −1.96     +1.96                       +1.645
-```
+![[afods-tails.svg]]
 
 ## Find the sample size needed to reject
 
@@ -644,20 +617,7 @@ Use this when $\sigma$ is known (Stats Sec 4.2).
 
 A line is $y=b_0+b_1x$ (Stats Sec 4.3, 00:10:26).
 
-```text
-   y │                 ╱
-     │               ╱ │ rise           slope b1 = rise ÷ run
-     │             ╱───┘                  = change in y per 1 unit of x
-     │           ╱  run
-     │         ╱
-     │       ╱
-     │     ╱
-     │   ╱
-  b0 ●╱                                intercept b0 = y where the line
-     │                                   crosses the y-axis (x = 0)
-     └──────────────────────────── x
-     0
-```
+![[afods-line.svg]]
 
 - **Slope $b_1$:** how much $y$ changes for each extra 1 unit of $x$. "Charges more per mile" means the bigger slope.
 - **Intercept $b_0$:** the value of $y$ when $x=0$. It is meaningful only if $x=0$ is realistic and inside the data.
