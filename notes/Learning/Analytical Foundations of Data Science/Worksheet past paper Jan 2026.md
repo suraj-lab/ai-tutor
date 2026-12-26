@@ -1,10 +1,10 @@
 ---
 topic: Past paper January 2026, sat with the formula sheet and the exam page only
-lecture: "~/Documents/BBK_BUCI091H7_2026_Analytical_Foundations_of_Data_Science_Jan.pdf; pack: formula sheet + [[40 Exam page (bring this)]]"
+lecture: "~/Documents/BBK_BUCI091H7_2026_Analytical_Foundations_of_Data_Science_Jan.pdf; pack: formula sheet + [[42 Exam sheet (bring this)]]"
 ---
 # Worksheet — January 2026 paper, testing the page
 
-**Rules:** 2 hours, on paper, with a calculator. Use only the printed formula sheet and [[40 Exam page (bring this)]].
+**Rules:** 2 hours, on paper, with a calculator. Use only the printed formula sheet and [[42 Exam sheet (bring this)]].
 
 After each part, fill in one row. "Missing or slow" is the column that improves the page.
 
