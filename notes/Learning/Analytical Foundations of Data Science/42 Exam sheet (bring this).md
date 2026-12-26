@@ -19,6 +19,97 @@ lecture: "all BUCI091H7 lectures + Revision Session; question types from the 202
 
 ---
 
+# Reading the question
+
+Read the whole paper first, then start where it feels easiest (Rev 00:01:49–00:02:05). For each part, read the **instruction word** and the **marks** before you start.
+
+## What the instruction words ask for
+
+| The paper says… | What they want | Revision session |
+|---|---|---|
+| "compute", "find" | the number, with the working that gets you there | "write everything down … it helps us give you more points" (00:28:41) |
+| "show your working" | **every** step; most marks are for the steps | 1(d) has more marks than 1(c) "to stratify people" (01:39:30) |
+| "explain", "justify", "explain your reasoning" | a reason in words. A bare answer scores nothing | "a guess is not going to get any marks" (01:44:09) |
+| "describe your general approach" | the method in a sentence **before** the numbers | |
+| "write down … and explain how you constructed it" | the object plus one sentence. Don't compute anything extra | "only three marks … how much work you should be doing" (00:31:01) |
+| "explain how you would compute … you do not need to compute it" | the steps in words, with no calculation | |
+| "describe … of an $m\times n$ matrix" | the **general** case, not only the matrix on the page | "if it says in general, please describe it in general" (00:35:03) |
+| "sketch" | rough, with a labelled axis; no ruler | "the keyword is a sketch" (01:46:34) |
+| "interpret", "is it meaningful", "is it sensible" | a judgement plus the reason, in the story's units | "if you made a sensible statement … that's fine" (02:14:57) |
+| marks: 1–3 | a short answer | |
+| marks: 6–12 | several steps, set out in full | |
+
+Also from the revision session:
+- Write a one-line plan of what you're looking for before answering, e.g. the DNF rule (00:07:26).
+- Re-check what you copied from the paper (00:16:04).
+- Put units on answers (02:13:23).
+- If you answer out of order, label each part clearly (02:16:17).
+
+## Exam wording → which section to use
+
+The wording below is taken from the real papers. Paper codes: **S** = sample, **24** = Jan 2024, **25** = Jan 2025, **J26** = Jan 2026, **A26** = Apr 2026.
+
+**Question 1**
+
+| Wording on the paper | Papers | Go to |
+|---|---|---|
+| "Find all satisfying assignments … by using an appropriate truth-table" | S, 25, J26 | Find all satisfying assignments |
+| "Is the sentence ‘If … then …’ equivalent to ‘Either … or …’? Translate … truth-table" | A26 | Find all satisfying assignments (equivalence) |
+| "Which of these boolean expressions are in DNF form? Give a very brief reason" | S, 25, A26 | Decide whether a formula is in DNF |
+| "Write the formula … in full DNF" | J26 | Decide … or write it in DNF |
+| "Compute $1101_2-0011_2$ … 4 bit positive binary values" | J26, A26 | Subtract two 4-bit binary numbers |
+| "Find the decimal representation of the positive binary number $1001.1001_2$" | 25 | Convert between binary and decimal |
+| "… decimal number represented by this word assuming it is a two's complement integer" | S | Read a two's complement word |
+| "Compute the (single precision) IEEE 754 representation of … Show your working" | all five | Encode a number in IEEE 754 |
+
+**Question 2**
+
+| Wording on the paper | Papers | Go to |
+|---|---|---|
+| "Compute / Solve the following expressions involving matrices, vectors and scalars" | all five | Compute matrix and vector expressions |
+| "Compute for each vector the corresponding eigenvalue. Describe your general approach" | J26, A26 | Find the eigenvalue of a given eigenvector |
+| "Compute the eigenvector for the eigenvalue 9 using the method from the lecture" | 24 | Find the eigenvectors for a given eigenvalue |
+| "Construct the matrix P / D and explain how you constructed it"; "Write down the matrix D" | S, 24, J26, A26 | Build P and D |
+| "Explain how you would compute $P^{-1}$ using the method from the lecture" | J26, A26 | Build P and D (the $P^{-1}$ explanation) |
+| "Does A have a spectral decomposition? In what way does it differ …?" | 24, 25 | Also know — matrices (spectral decomposition) |
+| "Compute the matrix A" (from its eigendecomposition; take out the ⅓ first) | 25 | Compute matrix and vector expressions |
+| "Describe the properties of the three matrices … of an $m\times n$ matrix" | S, 25 | Work with an SVD (to describe it) |
+| "Compute the matrix M" / "largest absolute value in $M-M_1$ … why of interest?" | S, 25 | Work with an SVD |
+| "Which two relationships must A, x, y and σ fulfill … what dimensions?" | 24 | Work with an SVD (missing σ or vector) |
+
+**Question 3**
+
+| Wording on the paper | Papers | Go to |
+|---|---|---|
+| "State the data type (categorical, discrete numerical, continuous numerical) and measurement level … explain your reasoning" | 24, 25, J26, A26 | State the data type and level |
+| "Identify the data as time series or cross-sectional" | S | Also know — data and probability |
+| "By considering the data type and measurement level, explain whether [mode / median / mean] is appropriate … if so, compute" | J26 | Choose and compute the mean, median and mode |
+| "Compute the mean, median and mode"; "… mean and IQR. Are both sensible?" | 24, 25, A26 | Choose and compute the mean, median and mode |
+| "Sketch a simple box plot … describe its shape" | S | Sketch a box plot |
+| "Contingency table … some entries are missing … You are told $P(\cdot\mid\cdot)=\dots$. Fill in all missing entries" | 24, J26, A26 | Fill in a contingency table |
+| "Construct a contingency table … Is it possible to complete? If not, complete as much as possible" | 25 | Fill in a contingency table |
+| "Find the probability that … given that …" (the reverse of what's given) | S | Reverse a conditional probability |
+| "How many different [plates] can be issued?" | S | Also know — data and probability (counting) |
+
+**Question 4**
+
+| Wording on the paper | Papers | Go to |
+|---|---|---|
+| "Sort the scatterplots … in order of their linear correlation. Explain" | J26, A26 | Sort scatterplots by correlation |
+| "Explain whether or not it represents a CDF" | 25 | Also know — distributions and tests |
+| "What hypotheses would you use to test for underfilling / to determine if the aim is met?" | 24, 25, J26, A26 | Write the hypotheses |
+| "How many samples are needed to be able to reject at α = 0.05 if the true mean were …?" | 25, J26, A26 | Find the sample size needed to reject |
+| "Define Type I and Type II errors for this scenario, and compare the costs" | 24 | Also know — distributions and tests |
+| "… how many times would you expect to commit a Type I error?" | S | $\alpha\times$ the number of tests |
+| "Which company charges more per [mile / day]?"; "Which company would you choose for …?" | J26, A26 | Read and compare straight lines |
+| "Interpret the slope"; "Is the intercept meaningful?"; "Is it sensible to use this formula for …?" | S, 24 | Read and compare straight lines |
+| "Estimate the regression equation [and $R^2$] from the image" | 25 | Read and compare straight lines; Also know ($R^2$) |
+| "Normal with mean zero … $P(x>0.1)=0.05$, compute $P(-0.1<x<0.1)$" | 24 | Also know (normal symmetry) |
+| "expected number … standard deviation" (a fixed number of yes/no trials) | S | Also know (binomial) + formula sheet |
+| "standard error of the mean"; "within what interval … with 90 percent probability" | S | Also know (standard error) + the z table |
+
+---
+
 # Question 1 — Logic and binary
 
 ## Find all satisfying assignments with a truth table
