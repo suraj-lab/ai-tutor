@@ -2,6 +2,8 @@
 topic: Lecture index, every lecture in one line per idea (bring with the formula sheet and page 40)
 lecture: "all BUCI091H7 lectures, via notes 01-33; lines drafted by a helper model from the notes and checked by the lead"
 ---
+
+> [!warning] Superseded by [[42 Exam sheet (bring this)]]. Don't print this one.
 # Lecture index: breadth, one line per idea
 
 Use it for anything the exam page doesn't cover. Lecture order; (lecture, timestamp). Formulas already on the formula sheet are left out.

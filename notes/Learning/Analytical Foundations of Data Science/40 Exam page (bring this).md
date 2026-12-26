@@ -2,6 +2,8 @@
 topic: The one double-sided page to bring (with the printed formula sheet)
 lecture: "built from the 2024-2026 past papers, the lectures and the Revision Session; see 39 Past papers analysis"
 ---
+
+> [!warning] Superseded by [[42 Exam sheet (bring this)]]. Don't print this one.
 # SIDE 1 — Q1 Logic & binary · Q2 Matrices
 
 > [!abstract] Q1 · Truth table (4.1, 00:21:39)
