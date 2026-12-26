@@ -1,169 +1,431 @@
 ---
-topic: Exam sheet, 2 sides, to bring with the printed formula sheet (replaces 40 and 41)
-lecture: "all BUCI091H7 lectures + Revision Session; layout from the note-methods research: comparison tables, a decision tree, one worked example per method, a mistakes list"
+topic: Exam notes to bring (with the printed formula sheet)
+lecture: "all BUCI091H7 lectures + Revision Session; question types from the 2024-2026 papers (note 39); writing rules from GOV.UK, NN/g, Practical Typography, RStudio cheatsheets, Diataxis"
 ---
-# SIDE A — What is the question asking? → method → trap
+# Exam notes — Analytical Foundations of Data Science
 
-**Use it like this:** read the question, find its row, and **decide the method before you look at anything else**. Then use the formula sheet or side B. Check the trap column at the end.
+**The question:** which method answers this question, and what are its steps?
+**The answer:** find the question type below. Each one says when it applies, gives the steps, shows one worked example, and lists the usual slips.
 
-**Formula sheet:** p.1 has descriptive stats (mean … CV, MAD, z, IQR, covariance, r), odds, the addition, conditional and multiplication laws, Bayes, $_nP_r$, $_nC_r$, and the discrete E(X), Var and uniform. p.2 has the binomial, continuous uniform, normal, standard error, Type I/II and power, $z_{calc}$, regression, $t$ for $r$, $b_1$, $b_0$, $R^2$, the **z table (middle area)** and the **critical values**.
+> [!tip] How to use these notes in the exam
+> 1. Read the exam question and decide which type it is **before** you open anything.
+> 2. Go to that section and follow the steps.
+> 3. Look formulas up on the formula sheet. The map below says which page each one is on.
+> 4. At the end, check your answer against "Common slips".
 
-### 1 · Logic and binary (Q1)
-
-| The question asks… | Method (when it applies) | Trap / check |
-|---|---|---|
-| all satisfying assignments | truth table: a column per variable, per $\neg$variable, per sub-formula, then the whole formula (4.1, 00:21:39). Answer = the rows where it's 1 | variable columns by block: rightmost 0,1 · next 00,11 · next 0000,1111 |
-| are two sentences or formulas equivalent? | translate: "if P then Q" = $P\to Q$; "either not P or Q" = $\neg P\vee Q$. One table, compare the final columns | equivalent only if they match in **every** row |
-| is it in DNF? | an OR of AND-clauses, with $\neg$ only on letters (4.2, 00:29:55) | ⊕, →, ↔, ¬( ) or ∨ inside a clause → not DNF. One clause, or only single letters → still DNF |
-| write it in (full) DNF | one clause per true row: $x$ if 1, $\neg x$ if 0, then OR them (4.2, 00:31:08) | every clause names **every** variable |
-| simplify, or prove a law | double negation, De Morgan (inwards), distribute, absorption $A\vee(A\wedge B)=A$ (4.2) | De Morgan **flips** ∧↔∨ |
-| value of $X\to Y$ | false **only** for 1→0; $X\to Y\equiv\neg X\vee Y$ (4.1, 00:20:48) | the ¬ goes on the **left**: $a\to\neg d\equiv\neg a\vee\neg d$ |
-| is a system consistent? | AND the formulas together; one satisfying row = consistent (4.2, 00:19:34) | |
-| binary ↔ decimal | place values …8 4 2 1 . ½ ¼ ⅛. Integer → binary: ÷2, remainders read **bottom-up** (L5 P1, 00:12:00) | fraction → binary: ×2, bits read **top-down** (L5 P2, 00:16:09) |
-| 4-bit subtraction | column by column; a borrowed 1 is worth **2** (L5 P1, 00:20:49) | check in decimal; keep 4 bits |
-| two's complement word | top bit 1 → negative: flip, +1, convert, put a − in front (L5 P2, 00:05:55) | 4 bits: −8 … +7 |
-| did it overflow? | two positives → negative, or two negatives → non-negative (L5 P2, 00:10:54) | a carry out is **not** overflow |
-| IEEE 754 single | sign → ×2 binary → $1.\text{x}\times2^e$ → $E=e+\mathbf{127}$ (8 bits) → 23 fraction bits after the 1 → round (L5 P3) | the leading 1 is not stored. E = 0: zero or subnormal; E = 255: ∞ or NaN |
-| why rounding error? | finite bits; 1/3 and 0.1 repeat in binary; subtracting nearly equal numbers (cancellation) (L5 P3, 00:11:34, 00:14:06) | |
-
-### 2 · Linear algebra (Q2)
-
-| The question asks… | Method (when it applies) | Trap / check |
-|---|---|---|
-| length, distance, angle | $\lVert x\rVert=\sqrt{x\cdot x}$; distance $\lVert a-b\rVert$; $\cos\theta=\frac{x\cdot y}{\lVert x\rVert\lVert y\rVert}$ (1.2) | dot product sign: + means under 90°, 0 means 90°, − means over. Rank angles by cos: biggest cos = smallest angle |
-| matrix/vector computations | the layout on side B; entry = row · column; $(m\times n)(n\times p)$ (3.1, 00:08:38) | $AB\ne BA$; the inner sizes must match |
-| solve a system | Gauss–Jordan on $(A\mid b)$ (2.2) | zero row with non-zero right side → no solution; a free variable → $t$ |
-| eigenvalue for a **given** $v$ | compute $Av$; $\lambda$ = ratio to $v$ (2.3, 00:04:25) | check **all** entries; $\mathbf 0$ is never an eigenvector |
-| eigenvector for a given λ | $(A-\lambda I)x=0$, Gauss–Jordan, free variable $t$, take $t=1$ (2.3, 00:09:38) | subtract λ **from the diagonal only**; λ = −2 means **add** 2 |
-| eigenvalues of a triangular or diagonal matrix | the diagonal entries (2.3, 00:18:06) | |
-| build P, D | $P$ = the eigenvectors as columns; $D$ = the eigenvalues in the same order (3.2, 00:08:31) | "write down D" for 3 marks: don't compute P |
-| $P^{-1}$ (compute or explain) | Gauss–Jordan on $(P\mid I)$ until the left is $I$ (3.1, 00:25:45). For 2×2: $\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ | if the left can't become $I$ → no inverse |
-| $A^k$, $A^5+3A^3$ | $PD^kP^{-1}$; $D^k$ = each diagonal entry to the power $k$ (3.2, 00:19:19) | |
-| spectral decomposition? | **symmetric** $A$ ($a_{ij}=a_{ji}$) → $P$ orthogonal, $A=PDP^T$ (3.2, 00:11:46) | eigendecomposition: $P^{-1}$, any diagonalisable matrix |
-| compute $A$ from $PDP^{-1}$ | take common scalars (e.g. ⅓) out of the outer matrices first | |
-| describe the SVD | $U$: $m\times m$ orthogonal, columns = left singular vectors; $\Sigma$: $m\times n$ rectangular diagonal, holding the σ's in order; $V$: $n\times n$ orthogonal, columns = right singular vectors (3.3, 00:09:01) | describe the **general** $m\times n$ case. The columns of $V$ = the rows of $V^T$. Add the picture |
-| σ, or a missing singular vector | $Av=\sigma u$ and $A^Tu=\sigma v$ (3.3, 00:02:00); or $\sigma=\sqrt{\text{eigenvalue of }A^TA}$ | $u$ has $m$ entries, $v$ has $n$ |
-| compute $M$ from its SVD | $\sum\sigma_iu_iv_i^T$; take the roots out first (Rev 00:45:00) | unpaired columns of $U$ drop out; keep it exact |
-| zero a σ; why it matters | drop that term; $M-M_1=\sigma_ku_kv_k^T$. Its largest absolute entry = the approximation error (3.3, 00:21:42; Rev 01:06:26) | small σ ≈ noise; this is compression |
-
-### 3 · Data and probability (Q3)
-
-| The question asks… | Method (when it applies) | Trap / check |
-|---|---|---|
-| data type + level | categorical / discrete / continuous. Order? Equal gaps? True zero? → N/O/I/R (Stats 1.1) | °C → interval; durations and counts → ratio; age in whole years → discrete (lecture's table). Give a reason **each** |
-| time series or cross-sectional | one thing at regular times / many things at one time (1.1, 00:09:00) | a bare answer = a guess, 0 marks |
-| which average fits | nominal → mode; ordinal → + median; interval/ratio → + mean (1.1) | with skew or outliers, the median is better |
-| mean, median, mode | list: sort first. Frequency table: $\sum fx/\sum f$; median at position $(n+1)/2$ via running counts | bands (ordinal) → no mean |
-| spread, quartiles, outliers | $Q_1$, $Q_3$ = medians of the halves; IQR; fences at $1.5$ and $3\,$IQR. Beyond 2 SD = unusual, beyond 3 = outlier (1.3) | flag outliers for checking, don't delete them |
-| shape, skew | named by the **tail**; right skew: mode < median < mean; box plot: median right of centre → skewed **left** (1.2, 1.3) | label the axis |
-| share within $k$ SDs | Chebyshev: at least $1-1/k^2$; normal: 68 / 95 / 99.7% (1.3, 00:18:30) | |
-| correlation from plots | judge direction + how tight; $r$ from −1 to +1 (1.3, 00:32:00) | linear only; not cause |
-| contingency table with gaps | totals first; turn each "given" into a count; condition = the total you divide by (Sec 2.3) | check every row and column sum |
-| $P(A\mid B)$ from a table | cell ÷ **B's** row/column total (2.3, 00:05:58) | $P(A\mid B)\ne P(B\mid A)$ |
-| or / and / not | addition law (minus the overlap); complement $1-P$; independent if $P(A\mid B)=P(A)$ (Sec 2.2) | add without the overlap only if mutually exclusive |
-| "given" the reverse way | Bayes (sheet): name the events, list the givens, then substitute (Sec 2.4) | base rate: rare condition → many false positives |
-| tree diagram | first branches marginal, then conditional; multiply along a path (2.3, 00:07:23) | |
-| count the arrangements | boxes × choices; order matters → $P$, otherwise $C$ (2.4) | repeats allowed → plain counting rule |
-
-### 4 · Distributions, tests, lines (Q4)
-
-| The question asks… | Method (when it applies) | Trap / check |
-|---|---|---|
-| is this a valid distribution or CDF? | $P\ge0$, they sum to 1; a CDF never decreases and runs from 0 to 1 (Sec 3.1, 00:06:49) | |
-| E(X), Var from a table | columns $x$, $P$, $xP$, $(x-\mu)^2P$ (3.1, 00:08:04) | check ΣP = 1 |
-| binomial? | fixed $n$, 2 outcomes, the same π, independent (3.1, 00:26:20) → mean $n\pi$, SD $\sqrt{n\pi(1-\pi)}$ | at least $k$ = $1-P(\le k-1)$; give the SD as a decimal |
-| uniform | discrete $\frac{1}{b-a+1}$; continuous $\frac{x-a}{b-a}$ (3.1, 3.2) | continuous has no "+1" |
-| normal probability | standardise to $z$; symmetry: $P(-a<x<a)=1-2P(x>a)$ (3.2) | $P(X=c)=0$; sketch it and shade |
-| score from a percentile | $x=\mu+z\sigma$ (3.2, 00:21:37) | |
-| SE, range of sample means | $\sigma/\sqrt n$; $\mu\pm z\,\sigma/\sqrt n$, $z$ from the middle-area table (3.3) | variance → take the √ first |
-| estimators, CLT | unbiased, efficient, consistent; $\bar x$ is nearly normal when $n\ge30$ (3.3) | a bigger $n$ does not fix bias |
-| hypotheses, tails | the **tree below** (4.1, 00:15:21) | $H_0$ holds the "=" |
-| Type I / II, α, β, power | sheet definitions, **in the story's words**; smaller α → bigger β (4.1) | compare the costs |
-| test a mean (σ known) | 5 steps; $z_{calc}$ against the critical value; or p < α; or CI misses $\mu_0$ (4.2) | "fail to reject" ≠ "prove" |
-| sample size to reject | the tree below (**not from the lecture**) | round **up** |
-| is the correlation real? | $t=r\sqrt{\frac{n-2}{1-r^2}}$, d.f. $n-2$ (4.3, 00:04:08) | |
-| read or compare lines | slope = change per 1 unit; intercept = value at $x=0$ (meaningful?); substitute for a given $x$ (4.3, 00:11:29) | units; don't extrapolate outside the data |
-| line or $R^2$ from a plot | $b_1$ = rise/run; $b_0$ = where it crosses at $x=0$; $R^2$ near 1 = tight (4.3) | SST = SSR + SSE |
-
-```text
-HYPOTHESES → TEST → SAMPLE SIZE   (Sec 4.1 00:15:21; Sec 4.2; sample size not from the lecture)
-What is the worry?
-├─ too LOW  ("underfilling", "not less than μ0")  → H0: μ ≥ μ0   H1: μ < μ0   left tail   reject if z ≤ −1.645
-├─ too HIGH ("at most", "or less", "no more")     → H0: μ ≤ μ0   H1: μ > μ0   right tail  reject if z ≥ +1.645
-└─ EITHER   ("exactly", "on target")              → H0: μ = μ0   H1: μ ≠ μ0   two tails   reject if |z| ≥ 1.96
-   (α = .05; other α: the sheet's critical-value table)
-z_calc = (x̄ − μ0) / (σ/√n)   → past the critical value → reject H0 → say it in the story's words
-How many samples? Put x̄ = the "true" mean, solve |x̄−μ0|/(σ/√n) ≥ z_crit → √n ≥ z_crit·σ/|x̄−μ0| → square → ROUND UP
-```
+**Where things are on the formula sheet**
+- **Page 1:** descriptive statistics (mean, standard deviation, coefficient of variation, z-score, quartiles, covariance, correlation), odds, the probability laws, Bayes, permutations and combinations, and discrete distributions.
+- **Page 2:** binomial, uniform and normal distributions, standard error, Type I and II errors, the z test statistic, regression, the t test for correlation, and $R^2$. At the bottom are two z tables: one for the middle area and one with critical values.
 
 ---
 
-# SIDE B — One worked example per method, in the lecture's layout
+# Question 1 — Logic and binary
 
-**Truth table** (4.1, 00:23:31): is $\neg X\vee Y$ the same as $X\to Y$?
+## Find all satisfying assignments with a truth table
 
-| X | Y | ¬X | ¬X∨Y | X→Y |
-|---|---|---|---|---|
-| 0 | 0 | 1 | 1 | 1 |
-| 0 | 1 | 1 | 1 | 1 |
-| 1 | 0 | 0 | 0 | 0 |
-| 1 | 1 | 0 | 1 | 1 |
+Use this when asked for "all satisfying assignments", or whether two formulas are equivalent. A satisfying assignment is a row of 0s and 1s that makes the formula true.
 
-The last two columns are identical, so the formulas are equivalent.
+1. Give the formula a name, e.g. $\psi$, and name each part ($\varphi_1$, $\varphi_2$, …).
+2. Make one column per variable. Fill them by the block rule: the rightmost goes 0, 1, 0, 1; the next 0, 0, 1, 1; the next 0, 0, 0, 0, 1, 1, 1, 1.
+3. Add a column for each negated variable, then one for each part.
+4. Fill each part's column by looking for its easy case: where an AND is 1, or where an implication is 0.
+5. Add a last column for the whole formula.
+6. Answer in words: "The satisfying assignments are $A=1, B=0, C=1$ and …"
 
-**Binary subtraction** (L5 P1, 00:20:49): `1000 − 0101 = 0011`, i.e. 8 − 5 = 3. The borrow travels left through the zeros; each borrowed 1 is worth 2.
+To check **equivalence**, put both formulas in one table. They are equivalent only if their last columns match in **every** row.
 
-**IEEE 754** (L5 P3, 00:07:17), encoding −0.75:
+> [!example] Lecture example (4.1, 00:23:31): is $\neg X\vee Y$ the same as $X\to Y$?
+> | X | Y | ¬X | ¬X ∨ Y | X → Y |
+> |---|---|---|---|---|
+> | 0 | 0 | 1 | 1 | 1 |
+> | 0 | 1 | 1 | 1 | 1 |
+> | 1 | 0 | 0 | 0 | 0 |
+> | 1 | 1 | 0 | 1 | 1 |
+>
+> The last two columns match in every row, so the two formulas are equivalent.
 
-| Step | Working |
+**The connectives**
+
+| X | Y | X ∧ Y (and) | X ∨ Y (or) | X ⊕ Y (exactly one) | X → Y (if… then) | X ↔ Y (same)* |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | **0** | 0 |
+| 1 | 1 | 1 | 1 | 0 | 1 | 1 |
+
+*↔ is not in the recordings I have.
+
+> [!warning] Common slips
+> - An implication is false **only** when the left side is 1 and the right side is 0.
+> - "If A then B" is not "A and B".
+> - Copying the formula wrong from the paper. Check it before you start (Rev 00:16:04).
+
+## Decide whether a formula is in DNF, or write it in DNF
+
+DNF (disjunctive normal form) means groups joined by OR, where each group is letters joined by AND. A NOT may sit only on a single letter (4.2, 00:29:55).
+
+**To decide**, check for any of these. If one is present, the formula is not in DNF:
+- an XOR (⊕), an implication (→) or a biconditional (↔)
+- a NOT in front of a bracket, like ¬(A ∧ B)
+- an OR inside a group
+
+A single group ($A\wedge B\wedge C$) and single letters joined by OR ($A\vee B\vee C$) **are** in DNF (Rev 00:09:12–00:10:26).
+
+**To write a formula in full DNF** (4.2, 00:31:08):
+1. Make its truth table.
+2. For each row where it is 1, write one group. Use the letter if it's 1 in that row, or ¬letter if it's 0.
+3. Join the groups with OR.
+
+> [!example] Two true rows
+> Rows $A=1,B=0,C=1$ and $A=1,B=1,C=0$ give $(A\wedge\neg B\wedge C)\vee(A\wedge B\wedge\neg C)$.
+
+## Subtract two 4-bit binary numbers
+
+Work column by column from the right, exactly as in decimal (Lecture 5 Part 1, 00:20:49).
+
+1. In each column, take the bottom bit from the top bit.
+2. If the top bit is too small, borrow 1 from the column on the left. Here it is worth **2**.
+3. Keep the answer to 4 bits.
+4. Check it by converting both numbers to decimal.
+
+> [!example] Lecture example
+> `1000 − 0101 = 0011`, that is 8 − 5 = 3. The borrow travels left through the zeros.
+
+## Convert between binary and decimal
+
+Each place is worth twice the place to its right: … 8, 4, 2, 1, then ½, ¼, ⅛ after the point (Lecture 5 Part 2, 00:13:46).
+
+- **Binary to decimal:** add up the place values where there is a 1. For example, $1001.1001_2 = 8+1+\tfrac12+\tfrac1{16} = 9.5625$.
+- **Whole number to binary:** divide by 2 repeatedly. Read the remainders **from the bottom up** (Part 1, 00:12:00).
+- **Fraction to binary:** multiply by 2 repeatedly. Write down the whole-number part, and carry on with the fraction only. Read the digits **from the top down** (Part 2, 00:16:09).
+
+## Read a two's complement word
+
+Use this when told the bits are a "two's complement integer" (Lecture 5 Part 2, 00:05:55).
+
+1. Look at the first bit. If it's 0, the number is positive: convert as normal.
+2. If it's 1, the number is negative. Flip every bit.
+3. Add 1.
+4. Convert to decimal and put a minus sign in front.
+
+> [!example] Sample paper
+> `111…11101`: flip to `000…00010`, add 1 to get `000…00011` = 3. The answer is **−3**.
+
+With 4 bits the range is −8 to +7. A carry out of the top bit is **not** an overflow. Overflow is when two positives give a negative, or two negatives give a non-negative (Part 2, 00:10:54).
+
+## Encode a number in IEEE 754 single precision
+
+The layout is: 1 sign bit, then 8 exponent bits, then 23 fraction bits (Lecture 5 Part 3). The exponent is stored with **127 added**. The 2026 papers print the hint "127 is 01111111".
+
+1. **Sign:** positive → 0, negative → 1.
+2. **Binary:** write the number in binary. For the fraction part, use the multiply-by-2 method above.
+3. **Normalise:** move the point to just after the first 1, giving $1.\text{something}\times2^{e}$.
+4. **Exponent:** compute $e+127$ and write it as 8 bits. Take away 128, 64, 32, 16, 8, 4, 2 and 1 in turn, writing 1 when it fits and 0 when it doesn't.
+5. **Fraction:** write the bits **after** the leading 1. Pad them with zeros to 23 bits. The leading 1 itself is not stored.
+6. **Round:** if the binary repeats and the next bit is 1, add 1 to the last bit.
+7. **Write it out** as `sign | exponent | fraction`.
+
+> [!example] Lecture example (Part 3, 00:07:17): encode −0.75
+> 1. Sign: negative, so **1**.
+> 2. Binary: 0.75 × 2 = **1**.5, keep 0.5; 0.5 × 2 = **1**.0, done. So $0.75 = 0.11_2$.
+> 3. Normalise: $0.11_2 = 1.1_2\times2^{-1}$.
+> 4. Exponent: $-1+127 = 126 = 64+32+16+8+4+2$, which is `01111110`.
+> 5. Fraction: the bit after the leading 1 is `1`, then 22 zeros.
+> 6. Answer: `1 | 01111110 | 10000000000000000000000`.
+
+> [!warning] Common slips
+> - Adding 128 instead of 127.
+> - Storing the leading 1.
+> - Reading the multiply-by-2 bits from the bottom up. Read them **top down**.
+
+## Also know — logic and numbers
+
+- **Implication as OR:** $X\to Y$ means the same as $\neg X\vee Y$. The NOT goes on the **left** part (4.1, 00:20:48).
+- **XOR as basics:** $X\oplus Y$ means the same as $(X\wedge\neg Y)\vee(\neg X\wedge Y)$ (4.1, 00:26:26).
+- **De Morgan:** push the NOT inwards and **flip** the operator. $\neg(A\wedge B)=\neg A\vee\neg B$ (4.2, 00:14:29).
+- **Absorption:** $A\vee(A\wedge B)=A$ (4.2, 00:02:42).
+- **Consistent system:** several formulas that can all be true at once. Join them with AND and look for a true row (4.2, 00:19:34).
+- **Ones' complement:** flip every bit. It has two zeros, `0000` and `1111` (Lecture 5 Part 2, 00:04:02).
+- **Special exponents:** exponent 0 means zero or a subnormal (no leading 1). Exponent 255 means infinity or NaN, "not a number" (Part 3, 00:07:49).
+- **Why rounding error happens:** numbers like 1/3 and 0.1 repeat forever in binary, so they get cut off. Subtracting two nearly equal numbers magnifies the error, which is called cancellation (Part 3, 00:11:34, 00:14:06).
+
+---
+
+# Question 2 — Matrices
+
+## Compute matrix and vector expressions
+
+Write the left matrix on the left and the next one above and to its right. The answer goes in the gap between them (3.1, 00:08:38).
+
+```
+              [  B  ] [  C  ]
+     [  A  ]  [ AB  ] [ ABC ]
+```
+
+1. Check the sizes. An $m\times n$ times an $n\times p$ gives an $m\times p$. The inner numbers must match.
+2. Each entry is a row of the left matrix times a column of the matrix above: multiply the pairs and add.
+3. Write each of these sums out. Use big minus signs (Rev 00:26:33).
+4. For three matrices, put the third one above and to the right of the second. Its answer goes underneath it (Rev 00:27:06).
+
+> [!example] Felix's chain (Rev 00:27:06)
+> ```
+>               [ 1 -2]   [-4  3]
+>               [-4 -1]   [-4  1]
+>    [-1  0]    [-1  2]   [ -4  -1]
+>    [-3 -3]    [ 9  9]   [-72  36]
+> ```
+> For example, the 9 in the middle is $(-3)(1)+(-3)(-4) = -3+12$.
+
+A dot product gives **one number**: multiply matching entries and add. A number in front can be applied at the end (1.1, 00:17:06; Rev 00:22:47).
+
+## Find the eigenvalue of a given eigenvector
+
+Use this when the eigenvectors are given and you need the eigenvalues. By definition, $A\mathbf v=\lambda\mathbf v$ (2.3, 00:04:25).
+
+1. Compute $A\mathbf v$.
+2. Compare it with $\mathbf v$, entry by entry. The eigenvalue $\lambda$ is the number you multiply $\mathbf v$ by to get $A\mathbf v$.
+3. Check that the same number works for **every** entry.
+4. Write "$\lambda_1 = \dots$" for each vector.
+
+> [!example] Numbers mine
+> $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ and $\mathbf v=(1,-1)$. Then $A\mathbf v=(2-1,\ 1-2)=(1,-1)=1\cdot\mathbf v$, so $\lambda=1$.
+
+## Find the eigenvectors for a given eigenvalue
+
+Use this when the eigenvalue is given and you need the eigenvectors (2.3, 00:09:38).
+
+1. Subtract $\lambda$ from the **diagonal entries only**. This gives $A-\lambda I$.
+2. Write it with a zero right-hand side and reduce it with Gauss–Jordan.
+3. You will get a row of zeros. One variable is therefore free: call it $t$.
+4. Write the set of eigenvectors, e.g. "all $t(1,1)$ with $t\ne0$". For one concrete eigenvector, take $t=1$.
+5. Check that $A\mathbf v=\lambda\mathbf v$.
+
+**Gauss–Jordan** (2.2, 00:11:16): divide the pivot row so the pivot becomes 1. Then clear the rest of that column, above and below, by taking multiples of the pivot row away. Move on to the next pivot.
+
+> [!warning] Common slips
+> - For $\lambda=-2$, you **add** 2 to the diagonal.
+> - The zero vector is never an eigenvector.
+
+## Build P and D, and explain how to get P⁻¹
+
+Use this for $A=PDP^{-1}$ (3.2, 00:08:31).
+
+- **P:** "the eigenvectors, as columns, in the order $\mathbf v_1, \mathbf v_2, \mathbf v_3$."
+- **D:** "a diagonal matrix the same size as $A$. The eigenvalues are on its diagonal, in the same order as the columns of $P$, and every other entry is 0."
+- **P⁻¹, explained** (3.1, 00:25:45): "Write $P$ and the identity matrix side by side, $(P\mid I)$. Apply Gauss–Jordan row operations until the left side becomes $I$. The right side is then $P^{-1}$. If the left side cannot become $I$, then $P$ has no inverse."
+
+> [!example] $(P\mid I)$ by hand (numbers mine)
+> ```
+> [1  1 | 1 0]   R2−R1 →  [1  1 |  1  0]   R2÷(−2) → [1 1 | 1   0 ]   R1−R2 → [1 0 | ½  ½]
+> [1 −1 | 0 1]            [0 −2 | −1  1]             [0 1 | ½  −½]            [0 1 | ½ −½]
+> ```
+> So $P^{-1}=\begin{pmatrix}\tfrac12&\tfrac12\\\tfrac12&-\tfrac12\end{pmatrix}$. Check that $PP^{-1}=I$.
+
+For a 2 × 2 matrix you can also use the shortcut: swap the two diagonal entries, negate the other two, and divide by $ad-bc$ (3.1, 00:26:05).
+
+If a question only asks you to "write down D" for 3 marks, don't compute $P$ (Rev 00:31:01).
+
+## Compute a power such as A⁵
+
+If $A=PDP^{-1}$, then $A^k=PD^kP^{-1}$ (3.2, 00:19:19).
+
+1. Raise each diagonal entry of $D$ to the power $k$.
+2. Multiply out $P\,D^k\,P^{-1}$.
+
+For $A^5+3A^3$, compute $P\,(D^5+3D^3)\,P^{-1}$.
+
+## Work with a singular value decomposition (SVD)
+
+**To describe it** (3.3, 00:09:01), write about the general $m\times n$ case, not only the matrices given (Rev 00:34:44):
+
+> $U$ is a square $m\times m$ orthogonal matrix ($U^TU=I$). Its columns are the left singular vectors. $\Sigma$ is an $m\times n$ rectangular diagonal matrix. Its diagonal holds the singular values in order, and every other entry is 0. $V$ is a square $n\times n$ orthogonal matrix. Its columns are the right singular vectors, which means they are the rows of $V^T$. Each set $(\mathbf u_i, \mathbf v_i, \sigma_i)$ belongs together: $M\mathbf v_i=\sigma_i\mathbf u_i$.
+
+**To compute M** (Rev 00:45:00):
+1. Use $M=\sigma_1\mathbf u_1\mathbf v_1^T+\sigma_2\mathbf u_2\mathbf v_2^T+\dots$
+2. Columns of $U$ that have no matching $\sigma$ drop out.
+3. Take a common factor out of each vector, so whole numbers are left.
+4. Each $\mathbf u\mathbf v^T$ is a column times a row: entry $(i,j)$ is $u_i\times v_j$.
+
+**When a singular value is set to zero:** its term disappears. $M-M_1$ is the dropped term. Its largest absolute entry measures how good the approximation $M_1$ is (3.3, 00:21:42; Rev 01:06:26).
+
+**To find a missing σ:** compute $A\mathbf v$. It equals $\sigma\mathbf u$ (3.3, 00:02:00).
+
+## Also know — matrices
+
+- **Length:** $\lVert\mathbf x\rVert=\sqrt{\mathbf x\cdot\mathbf x}$. **Distance between points:** $\lVert\mathbf a-\mathbf b\rVert$ (1.2).
+- **Angle:** $\cos\theta=\dfrac{\mathbf x\cdot\mathbf y}{\lVert\mathbf x\rVert\,\lVert\mathbf y\rVert}$. A positive dot product means under 90°, zero means exactly 90°, negative means over 90° (1.2, 00:18:14).
+- **Order matters:** $AB$ is usually not $BA$ (3.1, 00:15:35).
+- **Three cases after Gauss–Jordan:** only 1s on the diagonal means one solution. A row of zeros with a non-zero right side means no solution. Zero rows with leftover variables mean infinitely many solutions (2.2, 00:17:42).
+- **Triangular or diagonal matrix:** its eigenvalues are its diagonal entries (2.3, 00:18:06).
+- **Spectral decomposition:** a symmetric matrix ($a_{ij}=a_{ji}$) has an orthogonal $P$, so $A=PDP^T$ (3.2, 00:11:46).
+- **Singular values** are the square roots of the eigenvalues of $A^TA$ (3.3, 00:05:22).
+
+---
+
+# Question 3 — Data and probability
+
+## State the data type and level of measurement
+
+Give **both**, each with a reason. A bare answer is marked as a guess (Rev 01:44:18).
+
+**Data type** (Stats 1.1, 00:07:39):
+- **Categorical:** labels, with no arithmetic.
+- **Discrete numerical:** counts: 0, 1, 2, …
+- **Continuous numerical:** measured, so it can take any value in a range.
+
+**Level of measurement** (Stats 1.1, 00:12:02). Ask these in order:
+
+| Question | If no | If yes |
+|---|---|---|
+| Is there a natural order? | **nominal** | ask the next |
+| Are the gaps equal and meaningful? | **ordinal** | ask the next |
+| Does 0 mean "none"? | **interval** | **ratio** |
+
+> [!example] Model answers
+> - "Speed in km/h: continuous numerical, ratio. It is measured, and 0 km/h means no speed."
+> - "Engine type: categorical, nominal. These are labels with no order."
+> - Temperature in °C is interval, because 0 °C is not "no temperature".
+> - The lecture's own table lists age in whole years as discrete.
+
+## Choose and compute the mean, median and mode
+
+First, check which averages the level of measurement allows (Stats 1.1):
+- **nominal:** mode only
+- **ordinal**, such as price bands: mode and median
+- **interval or ratio:** mode, median and mean
+
+1. **Mode:** the most frequent value.
+2. **Median:** sort the values. Take the one at position $(n+1)/2$, or the average of the middle two. In a frequency table, use running totals to find that position.
+3. **Mean:** add the values and divide by how many there are. In a frequency table, use $\sum f x\div\sum f$.
+4. Say whether each one is sensible. With skew or outliers, the median describes the data better than the mean.
+
+## Fill in a contingency table with missing entries
+
+A contingency table counts how many fall in each row-and-column combination (Stats Sec 2.3, 00:00:06).
+
+1. Redraw the **whole** table, totals included.
+2. Use the totals: every row adds up to its row total, every column to its column total, and everything to the grand total.
+3. Turn each given probability into a count. The **condition**, the part after the bar, is the total you divide by. So $P(\text{Youth}\mid\text{Hardback})=\tfrac12$ means Youth-and-Hardback $=\tfrac12\times$ the Hardback total.
+4. Fill in whatever you can, then repeat steps 2 and 3.
+5. Check every row and column sum.
+6. For any conditional probability from the table: divide the cell by the total of the **condition's** row or column.
+
+> [!example] Lecture example (Sec 2.3, 00:05:30)
+> The executive MBA row is 6, 16 and **15**, with a total of **37**. So $P(\text{High}\mid\text{Executive})=15/37=0.405$. Divide by 37, not by the grand total of 360.
+
+## Reverse a conditional probability (Bayes)
+
+Use this when you're given $P(D\mid A)$ but asked for $P(A\mid D)$ (Stats Sec 2.4).
+
+1. Name the events in words, e.g. "A = made on machine A; D = defective".
+2. Write every given fact as a probability, with the bar the right way round.
+3. Write down what is asked.
+4. Use Bayes from the formula sheet. If $P(D)$ is not given, its bottom line is $P(D\mid A)P(A)+P(D\mid A')P(A')$.
+5. Substitute, compute, and say what it means in one sentence.
+
+> [!example] Lecture example (Sec 2.4, 00:07:20)
+> $P(\text{pregnant})=0.1$, $P(\text{positive}\mid\text{pregnant})=0.96$, $P(\text{positive}\mid\text{not})=0.05$.
+> $P(\text{pregnant}\mid\text{positive})=\dfrac{0.096}{0.096+0.045}=0.68$.
+
+## Also know — data and probability
+
+- **Time series:** one thing measured at regular times. **Cross-sectional:** many things at one point in time (Stats 1.1, 00:09:00).
+- **Quartiles:** $Q_1$ is the median of the lower half and $Q_3$ the median of the upper half. IQR $=Q_3-Q_1$ (Stats 1.3, 00:25:00).
+- **Outliers:** more than 2 standard deviations from the mean is unusual, and more than 3 is an outlier. The box-plot fences are $1.5\times$IQR beyond the quartiles (Stats 1.3, 00:22:05, 00:28:20).
+- **Skew is named by its tail.** With right skew, mode < median < mean. On a box plot, a median to the right of the centre means skewed **left** (Stats 1.2, 1.3).
+- **Chebyshev:** at least $1-1/k^2$ of any data lies within $k$ standard deviations. For normal data it's 68%, 95% and 99.7% for 1, 2 and 3 standard deviations (Stats 1.3, 00:18:30).
+- **Complement:** $P(\text{not }A)=1-P(A)$. **Independent** means $P(A\mid B)=P(A)$ (Sec 2.2).
+- **Tree diagram:** the first branches are plain probabilities and the second are conditional. Multiply along a path (Sec 2.3, 00:07:23).
+- **Counting:** multiply the choices for each position. If the order matters it's a permutation; if not, a combination (Sec 2.4).
+
+---
+
+# Question 4 — Distributions, tests and lines
+
+## Sort scatterplots by correlation
+
+The correlation $r$ runs from −1 to +1 (Stats 1.3, 00:32:00).
+
+1. Look at the **direction**: falling means negative, rising means positive.
+2. Look at **how tight** the points are: a tight line is near ±1, a loose cloud is near 0.
+3. Put the plots in the order asked, giving one reason per plot.
+
+Correlation measures straight-line patterns only, and it does not show cause.
+
+## Write the hypotheses
+
+The null hypothesis $H_0$ always contains the "equals" part. The company's worry decides the other one (Stats Sec 4.1, 00:15:21).
+
+| The worry | $H_0$ | $H_1$ | Reject (α = 0.05) |
+|---|---|---|---|
+| too low: "underfilling", "not less than 500" | $\mu\ge500$ | $\mu<500$ | $z\le-1.645$ |
+| too high: "at most 1 minute", "no more than" | $\mu\le1$ | $\mu>1$ | $z\ge+1.645$ |
+| either way: "exactly 500", "on target" | $\mu=500$ | $\mu\ne500$ | $|z|\ge1.96$ |
+
+For other values of α, use the critical-value table on page 2 of the formula sheet.
+
+## Find the sample size needed to reject
+
+> [!note] Not from the lecture
+> No recording shows this method. It rearranges the z formula from the formula sheet.
+
+1. Write the hypotheses and find the critical $z$ from the table above.
+2. If the **variance** is given, take its square root to get $\sigma$.
+3. Put the "true" mean in place of $\bar x$ in $z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}$.
+4. Solve for $\sqrt n$. Square it, and **round up** to a whole number.
+
+> [!example] Target 500 g, true mean 495 g, σ = 5, left-tailed
+> You need $\dfrac{495-500}{5/\sqrt n}\le-1.645$. That means $\sqrt n\ge1.645$, so $n\ge2.71$, so **n = 3**.
+
+## Test a mean with z
+
+Use this when $\sigma$ is known (Stats Sec 4.2).
+
+1. State $H_0$ and $H_1$.
+2. Choose α and look up the critical value.
+3. Compute $z=\dfrac{\bar x-\mu_0}{\sigma/\sqrt n}$.
+4. If $z$ is beyond the critical value, reject $H_0$.
+5. Say what this means in the story's own words.
+
+> [!example] Lecture example (Sec 4.2, 00:04:27)
+> $\mu_0=216$, $\sigma=0.023$, $n=50$, $\bar x=216.007$. The standard error is $0.023/\sqrt{50}=0.003253$, so $z=0.007/0.003253=2.152$. Right-tailed: $2.152>1.645$, so reject.
+
+"Fail to reject" does not mean $H_0$ is proved (Sec 4.1, 00:08:24).
+
+## Read and compare straight lines
+
+A line is $y=b_0+b_1x$ (Stats Sec 4.3, 00:10:26).
+
+- **Slope $b_1$:** how much $y$ changes for each extra 1 unit of $x$. "Charges more per mile" means the bigger slope.
+- **Intercept $b_0$:** the value of $y$ when $x=0$. It is meaningful only if $x=0$ is realistic and inside the data.
+- **To choose between two lines** for a given $x$: put $x$ into both, compare them, and give the units.
+- **Far outside the data** (extrapolating): say it is not reliable, and why.
+
+> [!example] Lecture example (Sec 4.3, 00:11:29)
+> Rent = 150 + 1.05 × square feet. Each extra square foot adds **\$1.05** a month. The \$150 at 0 square feet is not meaningful: "you wouldn't be renting a room which has no space".
+
+## Also know — distributions and tests
+
+- **Binomial** needs a fixed number of trials $n$, two outcomes, the same chance π each time, and independent trials. Its mean is $n\pi$ (Sec 3.1, 00:26:20).
+- **"At least k"** equals $1-P(\text{at most }k-1)$ (Sec 3.1, 00:27:06).
+- **A valid CDF** never goes down, and runs from 0 up to 1 (Sec 3.1, 00:06:49).
+- **Normal distribution:** it is symmetric, so $P(x>a)=P(x<-a)$. The chance of any single exact value is 0 (Sec 3.2).
+- **Standard error** is $\sigma/\sqrt n$. To halve it you need four times the sample. The mean of 30 or more values is close to normal (the central limit theorem) (Sec 3.3).
+- **Type I error:** rejecting $H_0$ when it is true. **Type II error:** keeping $H_0$ when it is false. Describe both in the story's words and compare their costs (Sec 4.1).
+- **Is a correlation real?** Use $t=r\sqrt{\frac{n-2}{1-r^2}}$ with $n-2$ degrees of freedom (Sec 4.3, 00:04:08).
+- **$R^2$** is the share of the variation the line explains. It is near 1 when the points hug the line (Sec 4.3, 00:24:57).
+
+---
+
+# Mistakes I make
+
+| What I do wrong | The check that catches it |
 |---|---|
-| sign | negative → 1 |
-| ×2 table | 0.75 → 1.5 (**1**, keep 0.5) → 1.0 (**1**, keep 0): so $0.11_2$ |
-| normalise | $1.1_2\times2^{-1}$ |
-| exponent | $-1+127=126$ = 64+32+16+8+4+2 = `01111110` |
-| fraction | the bits after the leading 1: `1`, padded to 23 |
-| answer | `1 | 01111110 | 10000000000000000000000` |
-
-**Matrix chain** (Felix, Rev 00:27:06): each answer goes under the matrix above it.
-```
-              [ 1 -2]   [-4  3]
-              [-4 -1]   [-4  1]
-   [-1  0]    [-1  2]   [ -4  -1]
-   [-3 -3]    [ 9  9]   [-72  36]
-```
-For example, the entry $9$ is $(-3)(1)+(-3)(-4)=-3+12$.
-
-**Eigenvalue from a given eigenvector** (definition 2.3, 00:04:25; numbers mine): $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $v=(1,-1)$. Then $Av=(2-1,\ 1-2)=(1,-1)=1\cdot v$, so $\lambda=1$, and both entries agree.
-
-**$(P\mid I)$** (3.1, 00:25:45; numbers mine):
-```
-[1  1 | 1 0]   R2−R1 →  [1  1 |  1  0]   R2÷(−2) → [1 1 |  1   0 ]   R1−R2 → [1 0 | ½  ½]
-[1 −1 | 0 1]            [0 −2 | −1  1]             [0 1 |  ½  −½]            [0 1 | ½ −½]
-```
-So $P^{-1}=\begin{pmatrix}\tfrac12&\tfrac12\\\tfrac12&-\tfrac12\end{pmatrix}$. Check $PP^{-1}=I$.
-
-**Contingency table** (Sec 2.3, 00:05:30): MBA programme × engagement, 360 students. Executive row: 6, 16, **15**, total **37**.
-$P(\text{High}\mid\text{Exec})=15/37=0.405$: you divide by the **given's** total, not by 360.
-
-**z-test** (Sec 4.2, 00:04:27): $\mu_0=216$, $\sigma=0.023$, $n=50$, $\bar x=216.007$.
-$SE=0.023/\sqrt{50}=0.003253$, so $z=0.007/0.003253=2.152$.
-Right-tailed: $2.152>1.645$ → reject. Two-tailed: $2.152>1.96$ → reject.
-
-**Sample size** (rearranged, not from the lecture): $\mu_0=500$, true mean 495, σ = 5, left tail.
-$\sqrt n\ge1.645\times5/5=1.645$, so $n\ge2.71$, so **n = 3**.
-
-**Reading a line** (Sec 4.3, 00:11:29): Rent = 150 + 1.05 × SqFt.
-Each extra sq ft adds **\$1.05** a month. \$150 at 0 sq ft is not meaningful: "you wouldn't be renting a room which has no space".
-
-### Mistakes I make: error → the check that catches it
-
-| Error (from my sessions) | Check |
-|---|---|
-| $0-(-4)$ written as $-4$ | minus a negative = **plus**: redo every "−(−)" |
-| $-16\div(-16)$ written as 0; $(-2)(-2)$ as $-4$ | anything ÷ itself = **1**; negative × negative = **+** |
-| $a\to\neg d$ rewritten as $a\vee\neg d$ | the ¬ goes on the **left** part: $\neg a\vee\neg d$ |
-| De Morgan without flipping the operator | ¬(A∧B) → ¬A **∨** ¬B |
-| truth-table variable columns guessed | block lengths 1, 2, 4 from the right; count them |
-| "if A then B" read as A ∧ B | an implication is false only for 1 → 0 |
-| answers without labels | write "$x_1=\dots$", "$\lambda_1=\dots$", "n = …" |
-| *(add errors from the Jan 2026 attempt here)* | |
+| write $0-(-4)$ as $-4$ | minus a negative is **plus** |
+| write $-16\div(-16)$ as 0 | anything divided by itself is **1** |
+| write $(-2)\times(-2)$ as $-4$ | negative times negative is **positive** |
+| rewrite $a\to\neg d$ as $a\vee\neg d$ | the NOT goes on the left part: $\neg a\vee\neg d$ |
+| use De Morgan without flipping the operator | ¬(A ∧ B) becomes ¬A **∨** ¬B |
+| guess the variable columns in a truth table | block lengths 1, 2, 4 from the right |
+| give answers without labels | write "$\lambda_1 = \dots$", "$n = \dots$" |
+| *(add mistakes from the January 2026 attempt)* | |
