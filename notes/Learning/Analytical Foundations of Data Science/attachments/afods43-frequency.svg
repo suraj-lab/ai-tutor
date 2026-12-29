@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 188" width="540" height="188" role="img" aria-labelledby="title desc">
+  <title id="title">Price-to-earnings ratios for 44 companies</title>
+  <desc id="desc">Six equal-width bins contain 2, 24, 11, 4, 1 and 2 companies. The tallest bar is 10 to under 20. The longer tail goes to the right.</desc>
+  <rect width="540" height="188" fill="white" rx="6"/>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#17344a" text-anchor="middle">
+    <text x="10" y="17" text-anchor="start" font-weight="bold">Companies</text>
+    <path d="M42 34H498 M42 82H498" stroke="#afbdc6" stroke-dasharray="4 4"/>
+    <text x="23" y="39">24</text><text x="23" y="87">12</text><text x="23" y="135">0</text>
+    <g stroke="#17344a" stroke-width="1.5" fill="#b6d9e7">
+      <rect x="42" y="122" width="76" height="8"/><rect x="118" y="34" width="76" height="96" fill="#26627d"/>
+      <rect x="194" y="86" width="76" height="44"/><rect x="270" y="114" width="76" height="16"/>
+      <rect x="346" y="126" width="76" height="4"/><rect x="422" y="122" width="76" height="8"/>
+      <path d="M42 26V130H507" fill="none"/>
+    </g>
+    <g font-weight="bold"><text x="80" y="115">2</text><text x="156" y="55" fill="white">24</text><text x="232" y="79">11</text><text x="308" y="107">4</text><text x="384" y="119">1</text><text x="460" y="115">2</text></g>
+    <text x="42" y="149">0</text><text x="118" y="149">10</text><text x="194" y="149">20</text><text x="270" y="149">30</text><text x="346" y="149">40</text><text x="422" y="149">50</text><text x="498" y="149">60</text>
+    <text x="270" y="177" font-weight="bold">Price-to-earnings ratio</text>
+  </g>
+</svg>

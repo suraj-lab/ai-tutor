@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 162" width="510" height="162" role="img" aria-labelledby="title desc">
+  <title id="title">Middle 90 percent of a standard normal distribution</title>
+  <desc id="desc">The 90 percent between minus 1.645 and plus 1.645 leaves five percent in each tail. The mean is zero.</desc>
+  <rect width="510" height="162" fill="white" rx="6"/>
+  <path fill="#316783" d="M15 125 Q83 125 139.85 96.54V125Z M495 125 Q427 125 370.15 96.54V125Z"/>
+  <path d="M139.85 125V96.54 C183 68 208 15 255 15 C302 15 327 68 370.15 96.54V125Z" fill="#d6eaf0"/>
+  <g stroke="#183247" fill="none">
+    <path stroke-width="2" d="M15 125 Q83 125 139.85 96.54 C183 68 208 15 255 15 C302 15 327 68 370.15 96.54 Q427 125 495 125 M12 125H498"/>
+    <path stroke-width="1.5" d="M139.85 96.54V131 M370.15 96.54V131 M255 101V131 M255 15V39"/>
+    <path d="M68 83L119 114 M442 83L391 114"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#183247" font-size="15">
+    <text x="255" y="60">Middle area</text><text x="255" y="84" font-size="20" font-weight="bold">90%</text>
+    <text x="60" y="74">5%</text><text x="450" y="74">5%</text>
+    <text x="139.85" y="150">−1.645</text><text x="255" y="150">0</text><text x="370.15" y="150">+1.645</text><text x="497" y="150">z</text>
+  </g>
+</svg>
