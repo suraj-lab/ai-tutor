@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="184" viewBox="0 0 790 184">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#143d55"/></marker></defs>
+<rect x="1" y="1" width="788" height="182" rx="12" fill="#f5f8fa" stroke="#bbced5"/><path d="M385 12V172" stroke="#96acb6"/>
+<g font-family="Segoe UI, sans-serif" fill="#113e53" font-size="19"><g font-weight="bold"><text x="20" y="28">Distance: join the tips</text><text x="405" y="28">Angle: start at the same point</text></g>
+<g stroke="#143d55" fill="none" stroke-width="2.6" marker-end="url(#tip)"><path d="M59 158L100 45"/><path d="M59 158L301 110"/><path d="M554 157L492 53"/><path d="M554 157L615 53"/></g>
+<path d="M301 110L100 45" stroke="#126859" stroke-width="4" marker-end="url(#tip)"/>
+<path d="M531 118A45 45 0 0 1 577 118" stroke="#126859" stroke-width="4" fill="none"/>
+<text x="32" y="170">0</text><text x="47" y="67">a</text><text x="176" y="152">b</text><text x="101" y="45">(2, 7)</text><text x="305" y="112">(9, 3)</text><text x="163" y="60" font-weight="bold" fill="#126859">a − b</text>
+<text x="464" y="59">u</text><text x="620" y="59">w</text><text x="582" y="166">origin</text><text x="547" y="102" fill="#126859" font-weight="bold" font-size="24">θ</text>
+</g></svg>
